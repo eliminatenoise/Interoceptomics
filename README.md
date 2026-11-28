@@ -2,6 +2,8 @@
 
 **[Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Explore the experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Read the atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)**
 
+[Compare phone and optical knee movement](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/phoneKneeMotion). Rotate a recorded body, forecast knee travel and reveal the later measurement.
+
 [Compare recorded movements](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/jointRecordedMovement). Choose a recording from a person, macaque or zebra finch and compare the forecast with the later measured outcome.
 
 [Open birdsong forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/birdsongForecasts). Compare recorded song and brain activity with a model you can run in the browser.

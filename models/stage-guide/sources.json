@@ -596,5 +596,13 @@
       "https://doi.org/10.6084/m9.figshare.14502198.v2"
     ],
     "terms": "See the recording and model credits with the included viewer."
+  },
+  "phone_optical_motion": {
+    "route": "#movement-model/phoneKneeMotion",
+    "location": "joint-movement/phone/",
+    "study": "https://doi.org/10.5281/zenodo.18399031",
+    "anatomy": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "forecasts_scored": 34828,
+    "weights": "9da5d5fe8cd7eeedfd6114fe2bc50abb47420c93ea6876daa35ae21eb5d94411"
   }
 }
