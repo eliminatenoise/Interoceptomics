@@ -583,5 +583,18 @@
     "archive_sha256": "8b0accde755393ca111a724bc31d6a6850ac5d03c573568973d4d4f99372e32d",
     "weights": "a674b3fbbfda95a8beebe534b69b8429ca1bf2905cc9b6aad9c0fb629075f911",
     "terms": "CC BY 4.0 for the original FALCON B1 recordings and transformed excerpts. See the embedded source notices."
+  },
+  "joint_recorded_movement": {
+    "route": "#movement-model/jointRecordedMovement",
+    "local": "joint-movement/",
+    "model": "NeuroTranslate 0.1 joint movement forecast",
+    "systems": 5,
+    "weights": "d9ac8fb97cf3dac75ad8874eef77b6629aa18896000e8fe4725048ff79ffb7f9",
+    "primary_sources": [
+      "https://snel-repo.github.io/falcon/datasets.html",
+      "https://doi.org/10.6084/m9.figshare.988376",
+      "https://doi.org/10.6084/m9.figshare.14502198.v2"
+    ],
+    "terms": "See the recording and model credits with the included viewer."
   }
 }
