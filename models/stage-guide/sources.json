@@ -562,5 +562,17 @@
       "https://doi.org/10.5683/SP2/JRHDRN"
     ],
     "included": "Three CMU optical excerpts, two CC BY 4.0 overground excerpts and illustrative camera projections. MoVi appears only in aggregate comparisons."
+  },
+  "grasp_forecasts": {
+    "route": "#movement-model/graspSignals",
+    "local": "grasp-forecasts/",
+    "model": "NeuroTranslate 0.1 grasp",
+    "study_sha256": "1cf84bb652ed97ccaf3f750ff15941d57004814d75495e2ae848c05e4f782c3a",
+    "sources": [
+      "https://doi.org/10.1038/sdata.2014.47",
+      "https://doi.org/10.48324/dandi.000941/0.241029.1405",
+      "https://dandiarchive.org/dandiset/001209/draft"
+    ],
+    "excerpts": "Credited derived signals from three people and two macaques, with measures and availability defined separately."
   }
 }
