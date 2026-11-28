@@ -574,5 +574,14 @@
       "https://dandiarchive.org/dandiset/001209/draft"
     ],
     "excerpts": "Credited derived signals from three people and two macaques, with measures and availability defined separately."
+  },
+  "birdsong_forecasts": {
+    "route": "#movement-model/birdsongForecasts",
+    "local": "birdsong/",
+    "model": "NeuroTranslate 0.1 compact birdsong forecast",
+    "source": "https://dandiarchive.org/dandiset/001046",
+    "archive_sha256": "8b0accde755393ca111a724bc31d6a6850ac5d03c573568973d4d4f99372e32d",
+    "weights": "a674b3fbbfda95a8beebe534b69b8429ca1bf2905cc9b6aad9c0fb629075f911",
+    "terms": "CC BY 4.0 for the original FALCON B1 recordings and transformed excerpts. See the embedded source notices."
   }
 }

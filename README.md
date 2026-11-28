@@ -2,6 +2,8 @@
 
 **[Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Explore the experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Read the atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)**
 
+[Open birdsong forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/birdsongForecasts). Compare recorded song and brain activity with a model you can run in the browser.
+
 [Open grasp forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/graspSignals). Follow brain, muscle and movement measurements from the same recorded trial.
 
 [Open the 3D movement forecast](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/spatialMotion) to compare predicted and measured body positions and try the paired muscle recordings.
