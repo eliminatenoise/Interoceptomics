@@ -604,5 +604,15 @@
     "anatomy": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
     "forecasts_scored": 34828,
     "weights": "9da5d5fe8cd7eeedfd6114fe2bc50abb47420c93ea6876daa35ae21eb5d94411"
+  },
+  "joint_bend_replay": {
+    "route": "#movement-model/jointBendReplay",
+    "location": "joint-movement/bends/",
+    "fitness": "https://doi.org/10.5281/zenodo.18399031",
+    "external": "https://doi.org/10.7910/DVN/GRRROM",
+    "anatomy": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "weights": "e92d512741f847c2659a9ee10a03454ed6f94802819cb99913d7690192a35f12",
+    "eligible_people_fitness": 5,
+    "eligible_people_external": 19
   }
 }
