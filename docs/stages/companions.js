@@ -18,6 +18,11 @@ const models = {
     url: 'hand-position-forecast/index.html',
     reading: 'Compare six forecasts of hand movement over 100 milliseconds on three recorded days from one macaque. See how extending recent motion compares with using brain activity or averaging the two forecasts. The coordinate editor starts with invented values.'
   },
+  graspLoad: {
+    title: 'Finger movement and grip force',
+    url: 'grasp-load/',
+    reading: 'Choose the sensors, forecast the next part of a grasp and reveal the measured forces and bottle height.'
+  },
   continuousHand: {
     title: 'Finger movement and pressing force',
     url: 'untimed-hand/',
@@ -399,16 +404,16 @@ const models = {
 const choicesByStep = {
   'map-brain2body': ['humanWrist', 'handForecasts', 'muscleChange', 'area2Force', 'crossPersonWrist', 'contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'wrist', 'spindle', 'muscle', 'cortex', 'coverage', 'scalp'],
   'map-body2body': ['walkingInstructions', 'melbourneWalkingForecast', 'targetReach', 'cylinderRotation', 'stride', 'words', 'pedal', 'utahForceForecast'],
-  'virtual-challenge': ['neuroSurge', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'words', 'stride'],
+  'virtual-challenge': ['neuroSurge', 'graspLoad', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'words', 'stride'],
   'motorsensation': ['contactForecast', 'fingertipTouch', 'macaqueTouch', 'reachFeedback', 'reachWeek', 'corticalReach', 'visualBalance', 'spindle', 'exercise', 'vibrationV2', 'vibration', 'visualTail', 'visualTailCohort'],
-  'handler': ['graspBalanceRecording', 'graspSensors', 'targetReach', 'cylinderRotation', 'graspBalanceForecast'],
+  'handler': ['graspLoad', 'graspBalanceRecording', 'graspSensors', 'targetReach', 'cylinderRotation', 'graspBalanceForecast'],
   'read-function': ['humanWrist', 'crossPersonWrist', 'vibrationV2', 'vibration', 'trip', 'cortex', 'coverage', 'scalp', 'visualTail', 'visualTailCohort'],
   '0.1': ['trip', 'wrist'],
   '0.2': ['trip'],
   '5.3': ['exercise', 'trip'],
   'composite': ['exercise', 'overground', 'trip'],
   'mechanics': ['contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'area2Force', 'handForecasts', 'muscleChange', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'stride', 'spindle', 'reflex', 'knee', 'overground', 'pedal'],
-  'movement-model': ['fingerFeedback', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
+  'movement-model': ['fingerFeedback', 'graspLoad', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
   'myoception': ['muscle', 'muscleChange', 'spindle', 'muscleBalance', 'reflex', 'wrist', 'rhythm', 'overground', 'exercise'],
   'visceroception': ['visceral', 'pelvic', 'visceralClock', 'vibrationV2', 'vibration', 'heartBreathing', 'exercise'],
   'humans': ['humanWrist', 'fingertipTouch', 'macaqueTouch', 'crossPersonWrist', 'wrist', 'stride', 'cortex', 'coverage', 'scalp']

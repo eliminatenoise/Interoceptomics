@@ -15,7 +15,7 @@ from zipfile import ZipFile
 PREFIX = 'NeuroSurge Lite/'
 ENTRY = 'scene/example/preview.html'
 SETUP = '/stages/simple.html#neurosurge-offline'
-STUDY_DIRS = {'scene/src/joint/' + name for name in ('grasp', 'birdsong', 'movement', 'movement/phone', 'movement/bends', 'grips', 'fingers', 'paths', 'cues', 'glove', 'untimed-hand')}
+STUDY_DIRS = {'scene/src/joint/' + name for name in ('grasp', 'birdsong', 'movement', 'movement/phone', 'movement/bends', 'grips', 'fingers', 'paths', 'cues', 'glove', 'untimed-hand', 'grasp-load')}
 MIME = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -72,7 +72,7 @@ class GameHandler(BaseHTTPRequestHandler):
         name = PurePosixPath(member)
         study = (
             str(name.parent) in STUDY_DIRS and name.name in ('index.html','simple.html','technical.html','credits.html')
-        ) or member in ('scene/src/joint/fingers/recurrence.html', 'scene/src/joint/fingers/partial.html', 'scene/src/joint/fingers/range.html')
+        ) or member in ('scene/src/joint/grasp-load/sources.html', 'scene/src/joint/fingers/recurrence.html', 'scene/src/joint/fingers/partial.html', 'scene/src/joint/fingers/range.html')
         if study:
             policy = policy.replace("frame-ancestors 'none'", "frame-ancestors 'self'")
         if playable:
