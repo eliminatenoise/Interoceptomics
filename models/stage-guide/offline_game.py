@@ -72,7 +72,7 @@ class GameHandler(BaseHTTPRequestHandler):
         name = PurePosixPath(member)
         study = (
             str(name.parent) in STUDY_DIRS and name.name in ('index.html','simple.html','technical.html','credits.html')
-        ) or member in ('scene/src/joint/fingers/recurrence.html', 'scene/src/joint/fingers/partial.html')
+        ) or member in ('scene/src/joint/fingers/recurrence.html', 'scene/src/joint/fingers/partial.html', 'scene/src/joint/fingers/range.html')
         if study:
             policy = policy.replace("frame-ancestors 'none'", "frame-ancestors 'self'")
         if playable:

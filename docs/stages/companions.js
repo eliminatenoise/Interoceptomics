@@ -365,7 +365,7 @@ const models = {
     offlineReading: 'Open NeuroSurge Lite in its own tab. If you still need the game ZIP, the tab shows where to get it. Press F to type a movement. Press C to open the camera controls.',
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/partial-hand-2026-11-29/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-range-2026-11-29/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },
