@@ -15,6 +15,7 @@ from zipfile import ZipFile
 PREFIX = 'NeuroSurge Lite/'
 ENTRY = 'scene/example/preview.html'
 SETUP = '/stages/simple.html#neurosurge-offline'
+STUDY_DIRS = {'scene/src/joint/' + name for name in ('grasp', 'birdsong', 'movement', 'movement/phone', 'movement/bends', 'grips')}
 MIME = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -32,8 +33,9 @@ WORKER_CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect
 
 
 class GameHandler(BaseHTTPRequestHandler):
-    def __init__(self, *args, archive, **kwargs):
+    def __init__(self, *args, archive, prefix=PREFIX, **kwargs):
         self.archive = archive
+        self.prefix = prefix
         super().__init__(*args, **kwargs)
 
     def do_GET(self):
@@ -55,9 +57,9 @@ class GameHandler(BaseHTTPRequestHandler):
             return
         member = path[1:] + ('index.html' if path.endswith('/') else '')
         try:
-            entry = self.archive.getinfo(PREFIX + member)
+            entry = self.archive.getinfo(self.prefix + member)
         except KeyError:
-            if PREFIX + member + '/index.html' in self.archive.NameToInfo:
+            if self.prefix + member + '/index.html' in self.archive.NameToInfo:
                 self.send_response(301)
                 self.send_header('Location', quote(path, safe='/') + '/' + (('?' + request.query) if request.query else ''))
                 self.send_header('Content-Length', '0')
@@ -67,6 +69,10 @@ class GameHandler(BaseHTTPRequestHandler):
             return
         playable = member in (ENTRY, 'movement-mirror.html')
         policy = WORKER_CSP if member == 'scene/src/camera/pose-worker.js' else CSP
+        name = PurePosixPath(member)
+        study = str(name.parent) in STUDY_DIRS and name.name in ('index.html','simple.html','technical.html','credits.html')
+        if study:
+            policy = policy.replace("frame-ancestors 'none'", "frame-ancestors 'self'")
         if playable:
             policy += "; media-src 'self' blob:"
         allowed = '(self)' if playable else '()'
@@ -79,7 +85,7 @@ class GameHandler(BaseHTTPRequestHandler):
         self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
         self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('X-Frame-Options', 'DENY')
+        self.send_header('X-Frame-Options', 'SAMEORIGIN' if study else 'DENY')
         self.send_header('Cache-Control', 'no-cache')
         self.send_header('ETag', tag)
         if not fresh:
@@ -118,9 +124,12 @@ def optional_game(root, config):
             fallback = '/stages/simple.html#game-edition'
             continue
         with ZipFile(BytesIO(data)) as archive:
-            archive.getinfo(PREFIX + ENTRY)
+            prefixes = [p for p in (PREFIX, 'NeuroSurge-Lite/') if p + ENTRY in archive.NameToInfo]
+            if len(prefixes) != 1:
+                yield '/stages/simple.html#game-edition'
+                return
             try:
-                server = ThreadingHTTPServer(('127.0.0.1', 0), partial(GameHandler, archive=archive))
+                server = ThreadingHTTPServer(('127.0.0.1', 0), partial(GameHandler, archive=archive, prefix=prefixes[0]))
             except OSError:
                 yield '/stages/simple.html#game-launch'
                 return

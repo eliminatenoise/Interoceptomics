@@ -21,7 +21,7 @@ const models = {
   gripCues: {
     title: 'Recorded hand grips',
     url: 'grip-signals/',
-    reading: 'Follow scalp and muscle readings from the go cue to contact and the top of the rail.'
+    reading: 'Choose a muscle and follow its signal from the go cue through contact and lift.'
   },
   jointBendReplay: {
     title: 'Elbow and knee replay',
@@ -360,7 +360,7 @@ const models = {
     offlineReading: 'Open NeuroSurge Lite in its own tab. If you still need the game ZIP, the tab shows where to get it. Press F to type a movement. Press C to open the camera controls.',
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-body81-reach-view-2026-11-28/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-muscle-atlas-2026-11-29/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },
