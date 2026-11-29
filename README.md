@@ -1,14 +1,8 @@
 # Interoceptomics
 
-[Full Research Edition hand comparison](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/recurrence.html) · Examine five- and eight-pass forecasts at sixty recorded times.
-
-
-[Compare finger forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback) · [Simple guide](docs/stages/finger-feedback/simple.html) · [Technical guide](docs/stages/finger-feedback/technical.html)
-
-
-[Open the finger movement demo](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback). Pick a recording to compare a forecast with the same hand 0.30 seconds later.
-
 **[Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Explore the experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Read the atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)**
+
+**Finger movement** · [Compare a partly visible hand](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/partial.html) · [Open the finger recording](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback) · [Compare five and eight passes](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/recurrence.html) · [Simple guide](docs/stages/finger-feedback/simple.html) · [Technical guide](docs/stages/finger-feedback/technical.html)
 
 [Play recorded hand grips](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/gripCues). Choose a muscle to see the recorded signal and compare it with the next 0.2-second forecast.
 
