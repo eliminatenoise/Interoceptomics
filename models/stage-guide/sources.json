@@ -174,7 +174,7 @@
     }
   },
   "file_blobs": {
-    "docs/stages/README.md": "d139f2f379210c64b84575feb3fdf94314000f62",
+    "docs/stages/README.md": "15d01f3699218cf6806366c5f98ede00e4da6103",
     "docs/stages/area2-hand-force/compare.js": "b8528ffee44c093c00a2e21cce48d1f66cff97b0",
     "docs/stages/area2-hand-force/index.html": "09eef93ba7dfc7c707cf8ab33ec1895cbd2bc9df",
     "docs/stages/area2-hand-force/results.json": "5e231f13e6569bd89827d03aa26781efd3598987",
@@ -186,7 +186,7 @@
     "docs/stages/chest-vibration-v2/results.json": "63ce797fea6673abe71f30d84762e0c048302407",
     "docs/stages/chest-vibration-v2/style.css": "78e20010a5550257d2a1d1df15d961b012c6428c",
     "docs/stages/chest-vibration-v2/technical.html": "9bc76b5b8c0831f3a15e4b4f660b86d887f91ecf",
-    "docs/stages/companions.js": "5ebdfbecbbd33a4bfcd211cf4ed5591d4ba7e8e7",
+    "docs/stages/companions.js": "b04457963d2b74fba534000d1f9e7991d0648971",
     "docs/stages/finger-angle-test/NOTICE.md": "02076ce687dfe97d66662629b42725ee1a71917f",
     "docs/stages/finger-angle-test/index.html": "a9a70af6b088989d48be48416d675831e3ca669c",
     "docs/stages/finger-angle-test/results.json": "dec210be846067bbffe73b9c7499eb90afce89b5",
@@ -251,9 +251,9 @@
     "docs/stages/recording/ramp-summary.js": "f07dda0639fd1f099f6ddbb2c7993123b4c88f46",
     "docs/stages/recording/wrist.js": "999886a9fffbf441543890d416bad1062fc9ba1f",
     "docs/stages/roadmap.js": "b124c9af65d1fcd3bcdc36432700769cdae74372",
-    "docs/stages/simple.html": "42f87ee709b1ceb8dc0b7d1d7dba7214d2659294",
+    "docs/stages/simple.html": "a793c02515821f84846198138ef3af47f2fab5c1",
     "docs/stages/style.css": "a4c5018d471db9ac9dd1ee2aa04994b2093f9b07",
-    "docs/stages/technical.html": "56b69be623a0dca1f9c4282fe04f7564cf4a97a4",
+    "docs/stages/technical.html": "3e122dc1289e7172380e624396d354f8b5e4bbcb",
     "docs/stages/walking-force-forecast.html": "34306a02261402878d473d3232aaad5d15af7f52",
     "docs/stages/walking-pass-count/compare.js": "490791b84bd6f9e91f148f02cfcabaea8af63d25",
     "docs/stages/walking-pass-count/index.html": "4d9373e263011b60a83508674f54fe8365651cf2",
@@ -524,7 +524,21 @@
     "docs/stages/grasp-load/case-4.bin": "a21c91a16dcf1fe24c00f9a77f3fd2be364134e3",
     "docs/stages/grasp-load/case-5.bin": "9000c57d5774b9c7e2b6089c483714eb69526988",
     "docs/stages/grasp-load/case-6.bin": "241169f36ed064aef67013065f4a18c7782bc555",
-    "docs/stages/grasp-load/recordings.json": "bbaefa4b976bb26f38e03b5de703e2ff8ac1bbe0"
+    "docs/stages/grasp-load/recordings.json": "bbaefa4b976bb26f38e03b5de703e2ff8ac1bbe0",
+    "docs/stages/camera-contact/rig-view.mjs": "e7aa5f157aa3b59edb3ff3f0979874fe77f77c38",
+    "docs/stages/camera-contact/index.html": "7a052d5fb6a45d8b86551eb67f866acff02464a8",
+    "docs/stages/camera-contact/style.css": "c4c97b88deadcdc22d5f97d12060078d2d0b43db",
+    "docs/stages/camera-contact/viewer.mjs": "8ffd8a9e4ab569e7d66fd0d7c9ec4f3af26e168d",
+    "docs/stages/camera-contact/simple.html": "966ecba9809b001edbd6df92f4c4390d9f8c946c",
+    "docs/stages/camera-contact/technical.html": "d3b1e02c215a15c20a2422f16132851b7ddca596",
+    "docs/stages/camera-contact/credits.html": "edcc2402245abe78168609dcee148d9ffa620b1c",
+    "docs/stages/camera-contact/recorded-hands.glb": "ecb50cb3b06b3a39a22aad25148f62c595cb1298",
+    "docs/stages/camera-contact/gala-008.mp4": "9573c55684a88dfb1b1a9834d71a50b100251950",
+    "docs/stages/camera-contact/gala-031.mp4": "99b7fe871e56636d74b111198618727f37a16889",
+    "docs/stages/camera-contact/og-028.mp4": "35a39b8a2b0e5b3c7e737c9afbda180b1e29a021",
+    "docs/stages/camera-contact/examples.json": "3216e8373402ed57bfadcb9ae14db08306e84bf5",
+    "docs/stages/camera-contact/point-view.mjs": "65674df6e843a6d05b9939ba6f5c56cb15f3a006",
+    "docs/stages/camera-contact/point-track.mjs": "292a4d89967dcf895fb8d95d5f90a4d4058af08c"
   },
   "files": {
     "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -545,7 +559,7 @@
     "docs/inside/recording-forecast.html": "b9ce42f1b9fdb462df3abb4a5c1e343c2dc7ed059934df82e2b6cf5974542f47",
     "docs/inside/style.css": "53583e6efddcb09f00f05997ab9fa55764d7adf32cede6d41735bcef8152a699",
     "docs/inside/viewer.js": "4ff8d4d47526ef3a50747f3a62e421f4a801475df471ec4f379d1b690728fc15",
-    "docs/stages/README.md": "aa9bfe48ee73ce34c587238a53154ee26ef09714075e4b20402c0aa87e251fd3",
+    "docs/stages/README.md": "2e3ae83fcd6a48ed9cebfed4d491629ec18bb25169b4fb9c37aa2e8f8676e7df",
     "docs/stages/area2-hand-force/compare.js": "127c1c1e3242a9198ca9f8ceba05b103b346c1a92c78d30f9c1906a7853860b7",
     "docs/stages/area2-hand-force/index.html": "9392254c6932d16772e13c56396cb28f1c4b050c6118f2d72fd7ae637fb7ad36",
     "docs/stages/area2-hand-force/results.json": "e1569226aeef2cf9d5e9511edc8b81f48a0df313e4dfbaa75174a27faf9554e8",
@@ -557,7 +571,7 @@
     "docs/stages/chest-vibration-v2/results.json": "4d418dc5f0f667f2d5b7efe5e84f9ce58a349f687883133b8973db52352f377e",
     "docs/stages/chest-vibration-v2/style.css": "c452f741b08fad08dd5018d0aa68f63705564f1ee385c307f71216417733daed",
     "docs/stages/chest-vibration-v2/technical.html": "bdd621aaf0173e25ff1bbd0259358cab621b7fd3397a6261fdc495bca3ca12c8",
-    "docs/stages/companions.js": "22cb437a26ebdd96902a692114a1db914fc64bb1ae844e11061f244aa2a9eb1d",
+    "docs/stages/companions.js": "78a4f5a3902b61e0e359d55de5bd2be6097ae8d1f725d146a3e3408a06dbf73f",
     "docs/stages/finger-angle-test/NOTICE.md": "f299b19f56aea960140f0220fa0eb59e8398e168165d22874a5dc09831fa8ce5",
     "docs/stages/finger-angle-test/index.html": "86e72ecda184366fd0e9dbb89bc00a3b5135df12e0f8046fb9b0630d318cfa9e",
     "docs/stages/finger-angle-test/results.json": "f838dadebbc6a1f1536204ac63e7a7fa82ba604ff8d57a2f75802944023e014b",
@@ -641,9 +655,9 @@
     "docs/stages/recording/wtrack/view.js": "44d8c9eb8fba02911c83432ec4ffa21f29afa91b37bcebd3f4b0aba48da18314",
     "docs/stages/roadmap.js": "decf23e890f9556b72812ce995a83584bf87f8a7557fceb772ffbce8598e4292",
     "docs/stages/scene.js": "471a725ab24cb491a78bfc047f0306e6e8bc19005c5918e23a41b96c9c649381",
-    "docs/stages/simple.html": "b2e039f6fd04d38f614221a292f2b39150193d6cee5abca61231ef73a9b717cf",
+    "docs/stages/simple.html": "4fb6539af1d89ff0f59e59a8c1ec2cb5807a9796a347b3121d3fdf24088bd2ba",
     "docs/stages/style.css": "daeaf842277aa56546ff5887f59c3c5284f11b8eb4f6890e6bd492469cbea909",
-    "docs/stages/technical.html": "b42fb24532d4c97be22e3c980a8e68837a4913316e536b6ce4c42bec0dc48f9a",
+    "docs/stages/technical.html": "86a59c5e6456bf5b44e3c1992e9c22053ba5077fde9dd2c5ad8588150894fe9b",
     "docs/stages/walking-force-forecast.html": "41bc5a3993a5d366b8cc76ba2f09fc9374651d9061b70b6e32c648b1e4aa512c",
     "docs/stages/walking-pass-count/compare.js": "6c63bb0644d5c50611914c0fb7d6b723ff3a3771ce74d861305f6ba0bca9a740",
     "docs/stages/walking-pass-count/index.html": "500b3e5f30c60013bcbd623974b6f86f00f0c33b3c0a38b7a8bc3c2dd2f020ee",
@@ -895,7 +909,21 @@
     "docs/stages/grasp-load/case-4.bin": "e71594a8dc7ac2dfcf7a5be12bee3bed870ab721ba937d8ca9fc0b06fb168a87",
     "docs/stages/grasp-load/case-5.bin": "88ff9755efd6b043eef6fa9f44cf852fc4c00a1bd51ffa79500bccb6ebe4dcfc",
     "docs/stages/grasp-load/case-6.bin": "82ce361c686a8dcee6e3352e439899eb5073de07b2a63618c413bc8020d99df1",
-    "docs/stages/grasp-load/recordings.json": "afbdeebf21e3ad3308a7b038d4617d0e4e92f8bfe90a7f7f5a348d454072901c"
+    "docs/stages/grasp-load/recordings.json": "afbdeebf21e3ad3308a7b038d4617d0e4e92f8bfe90a7f7f5a348d454072901c",
+    "docs/stages/camera-contact/rig-view.mjs": "c2447175b7a8a4118f259731893a0c82b29c73724cc09e3afea2b31f3279a403",
+    "docs/stages/camera-contact/index.html": "2b7d50cac3fdd4ce402ce21447a690b23ee866d5850a453289b59160b8ad1558",
+    "docs/stages/camera-contact/style.css": "1083b32414b04b42246382846a38d337ce2ad9b13aaede05f9c74623b45c643f",
+    "docs/stages/camera-contact/viewer.mjs": "e55164fec78aec386aabb48882d4f52b6398dd40232e19477f4e2d10c50f7ba3",
+    "docs/stages/camera-contact/simple.html": "3fd602ba893c2f118f6c70102cc2a7b29523385fd3266c9fb46af614dbc0bb0f",
+    "docs/stages/camera-contact/technical.html": "ec41216185d4a2916ecd773d9e934afb0afeeb4a5bd2f4f3042b5896bf9e0c21",
+    "docs/stages/camera-contact/credits.html": "82dbaa527c42744b9cd5d8ff5fc4c9ebd9520da72b7bb0cc3f41a4b27e295ffa",
+    "docs/stages/camera-contact/recorded-hands.glb": "13f62fe1230388bd678ff04b1fa31f24255f186a0dc1527d6524ce0de205b90e",
+    "docs/stages/camera-contact/gala-008.mp4": "73fd8ea62e29ec7417410db595ed7d671e6aae4c443cd396a604a697dbfa4128",
+    "docs/stages/camera-contact/gala-031.mp4": "4cdb23d311460bc4930436a22e7f683572115b3a4eecff0ba76089b3a6b4a1b3",
+    "docs/stages/camera-contact/og-028.mp4": "8dc68dfab7585dd902e39514406749c3cebbfc1166be6b09f00904961bed3f6a",
+    "docs/stages/camera-contact/examples.json": "69ec26af0d97820a94ad1e38fafaef8d24495acdab8b782bb09425ae86a3b061",
+    "docs/stages/camera-contact/point-view.mjs": "26b90610fceef3dfa4aba433ca42ddd8865890a3ff0f23cab2e1e844ce1f149c",
+    "docs/stages/camera-contact/point-track.mjs": "553b2d27071af10d21f48909fc4373669fb5226a01c43174cb1ee9b2544864e9"
   },
   "finger_angle_two_person_test": {
     "horizon_milliseconds": 320,
@@ -1044,10 +1072,10 @@
     "game_url": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/",
     "optional_archive": {
       "filename": "NeuroSurge-Lite.zip",
-      "release": "grasp-load-2026-11-30",
-      "download_url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroSurge-Lite.zip",
-      "bytes": 40504075,
-      "sha256": "24139d98929475a580f2a5982d9892c87acb24522537f2973ac61de7058cbdd5"
+      "release": "camera-contact-2026-11-30",
+      "download_url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroSurge-Lite.zip",
+      "bytes": 40758393,
+      "sha256": "5e66e740df27e3bd1d6e6d29eade511f74b452974fddce1ff22c54b877ad1871"
     },
     "presentation": "separate browser tab",
     "stage": "virtual-challenge",
@@ -1256,5 +1284,12 @@
     "data": "https://doi.org/10.17605/OSF.IO/XJ6DW",
     "licence": "CC BY 4.0 for derived measurements and reference anatomy; CC0 for project-owned code and weights",
     "model": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/grasp-load-2026-11-30/NeuroTranslate-Grasp-Load.zip"
+  },
+  "camera_contact": {
+    "version": "camera-contact-2026-11-30",
+    "study": "camera-contact/",
+    "sources": "camera-contact/credits.html",
+    "model": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/NeuroTranslate-Camera-Contact.zip",
+    "glove_mechanisms": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/camera-contact-2026-11-30/Recorded-Glove-Hands.glb"
   }
 }
