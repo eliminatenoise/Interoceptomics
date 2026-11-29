@@ -2,6 +2,8 @@
 
 **[Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Explore the experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Read the atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)**
 
+[Play recorded hand grips](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/gripCues). Watch the switches and change the model’s sensor inputs.
+
 [Replay elbows and knees](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/jointBendReplay). Rotate the recorded body and compare a camera estimate with the measured bend.
 
 [Compare phone and optical knee movement](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/phoneKneeMotion). Rotate a recorded body, forecast knee travel and reveal the later measurement.

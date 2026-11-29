@@ -614,5 +614,17 @@
     "weights": "e92d512741f847c2659a9ee10a03454ed6f94802819cb99913d7690192a35f12",
     "eligible_people_fitness": 5,
     "eligible_people_external": 19
+  },
+  "recorded_hand_grips": {
+    "route": "#movement-model/gripCues",
+    "location": "grip-signals/",
+    "sources": [
+      "https://doi.org/10.17605/OSF.IO/RSV4Z",
+      "https://doi.org/10.6084/m9.figshare.988376"
+    ],
+    "anatomy": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+    "model_sha256": "53c0a71097120110eb9d46a1617cd2b639ac517ce6137146a03acfb6cd36cf01",
+    "new_test_people": 4,
+    "previously_assessed_way_people": 3
   }
 }
