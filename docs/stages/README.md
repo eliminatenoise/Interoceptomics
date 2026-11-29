@@ -6,6 +6,10 @@
 
 Use the **Stage or task** menu to change experiments. The Previous and Next buttons or the left and right arrow keys move through the steps. **Copy link to this view** shares the step, the selected model and your diagram settings. In the right-wrist trial it also shares the trace position and forecast settings. The link opens the public guide and leaves any companion closed. Use the displayed address if clipboard copying is unavailable.
 
+## Compare two finger forecast methods
+
+Open **Finger movement and forearm signals**, choose **Finger angles from video** and switch between **Personalized camera forecast** and **Blend using recent errors**. The two drawings compare the forecast with the later movement. [Open the recordings](finger-feedback/index.html).
+
 ## Check a wrist forecast against a recording
 
 1. [Open the right-wrist trial](https://eliminatenoise.github.io/Interoceptomics/stages/#map-brain2body). Move **Time from the visual cue** to read three seconds of scalp voltage, forearm voltage and wrist movement.
@@ -64,4 +68,4 @@ Rebuild the downloadable guide from the root of an Interoceptomics checkout with
 
 The roadmap follows the selected 111-slide presentation script with NeuroReplay at 0.3 and 0.5. The source technical PDF has SHA-256 `ae07b1d7784ad28945b7ece9da528da585037032292f347e7dafec3c01b24e7d`. The programme terms used here follow glossary revision 39, SHA-256 `2dfd29ae05c509025bd5c1a74a940a2a933b78c6c44fe2f94030d6fb69709741`. Interotomics is the accepted short form of Interoceptomics. The project dedicates its own guide text, diagram geometry and viewer code to the public domain under [CC0 1.0](../../LICENSE). The wrist measurements and fitted forecasts retain their [source credits and CC BY 4.0 terms](recording/WRIST-NOTICE.md). The walking measurements retain their [CC BY 4.0 attribution](recording/NOTICE.md). The W-track positions and spikes retain their [CC BY 4.0 attribution](recording/MAZE-NOTICE.md). The separate atlas download carries its own licences and notices. [Atlas credits](../../RIGHTS.md)
 
-To play NeuroSurge Lite from the offline Stage Guide, put the [compatible game ZIP](https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroSurge-Lite.zip) beside the extracted guide folder or its launcher. Leave the game zipped and reopen the guide launcher. In **Enter a virtual challenge**, choose **Open NeuroSurge in a separate tab**. The Python launcher serves the verified game on this computer. [Setup instructions](simple.html#neurosurge-offline) · [Technical details](technical.html#neurosurge-offline)
+To play NeuroSurge Lite from the offline Stage Guide, put the [compatible game ZIP](https://github.com/eliminatenoise/NeuroTranslation/releases/download/hand-tracking-2026-11-29/NeuroSurge-Lite.zip) beside the extracted guide folder or its launcher. Leave the game zipped and reopen the guide launcher. In **Enter a virtual challenge**, choose **Open NeuroSurge in a separate tab**. The Python launcher serves the verified game on this computer. [Setup instructions](simple.html#neurosurge-offline) · [Technical details](technical.html#neurosurge-offline)

@@ -1,5 +1,8 @@
 # Interoceptomics
 
+[Compare finger forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback) · [Simple guide](docs/stages/finger-feedback/simple.html) · [Technical guide](docs/stages/finger-feedback/technical.html)
+
+
 [Open the finger movement demo](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback). Pick a recording to compare a forecast with the same hand 0.30 seconds later.
 
 **[Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Explore the experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Read the atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)**
