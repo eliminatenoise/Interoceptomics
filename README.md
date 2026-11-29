@@ -1,5 +1,8 @@
 # Interoceptomics
 
+[Full Research Edition hand comparison](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/recurrence.html) · Examine five- and eight-pass forecasts at sixty recorded times.
+
+
 [Compare finger forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback) · [Simple guide](docs/stages/finger-feedback/simple.html) · [Technical guide](docs/stages/finger-feedback/technical.html)
 
 

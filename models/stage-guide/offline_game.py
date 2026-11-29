@@ -70,7 +70,9 @@ class GameHandler(BaseHTTPRequestHandler):
         playable = member in (ENTRY, 'movement-mirror.html')
         policy = WORKER_CSP if member == 'scene/src/camera/pose-worker.js' else CSP
         name = PurePosixPath(member)
-        study = str(name.parent) in STUDY_DIRS and name.name in ('index.html','simple.html','technical.html','credits.html')
+        study = (
+            str(name.parent) in STUDY_DIRS and name.name in ('index.html','simple.html','technical.html','credits.html')
+        ) or member == 'scene/src/joint/fingers/recurrence.html'
         if study:
             policy = policy.replace("frame-ancestors 'none'", "frame-ancestors 'self'")
         if playable:
