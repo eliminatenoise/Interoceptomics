@@ -15,7 +15,7 @@ from zipfile import ZipFile
 PREFIX = 'NeuroSurge Lite/'
 ENTRY = 'scene/example/preview.html'
 SETUP = '/stages/simple.html#neurosurge-offline'
-STUDY_DIRS = {'scene/src/joint/' + name for name in ('grasp', 'birdsong', 'movement', 'movement/phone', 'movement/bends', 'grips', 'fingers', 'paths', 'cues')}
+STUDY_DIRS = {'scene/src/joint/' + name for name in ('grasp', 'birdsong', 'movement', 'movement/phone', 'movement/bends', 'grips', 'fingers', 'paths', 'cues', 'glove')}
 MIME = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
     '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
