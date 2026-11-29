@@ -1,5 +1,8 @@
 # Use the experiment guide
 
+[Word flows in Simple](simple.html#word-flows) · [Word flows in Technical](technical.html#word-flows)
+
+
 [Full Research Edition hand comparison](finger-feedback/recurrence.html) · Examine five- and eight-pass forecasts at sixty recorded times.
 
 

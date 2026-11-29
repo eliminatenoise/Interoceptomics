@@ -52,11 +52,11 @@ export const groups = [
     step('0.4','Spatial Orientation',46,'winding','Follow the turn and check the direction the point faces as well as its position.','Record heading, available cues and the turns taken. Compare against a simple route-following baseline.','M03'),
     step('0.5','NeuroReplay',47,'winding-replay','Delay the guide and move through a corner to compare the replay with the moving point.','Compare the winding task independently with matched and delayed guidance. Retention needs a separate trainer-off test.','M13W')
   ]),
-  group('big', 'Stage 1 · Geno-Humanisation', [
-    step('1.1','Geno-Transplantation',49,'compare','The proposal concerns one human-related feature in a model organism. An illustration cannot show whether the feature works.','Compare the specified feature and its independent functional outcome. No change or outcome has been demonstrated.','B01')
+  group('big', 'Stage 1 · EndoHumanisation', [
+    step('1.1','XenoTransgenesis',49,'compare','The proposal concerns one human-related feature in a model organism. An illustration cannot show whether the feature works.','Compare the specified feature and its independent functional outcome. No change or outcome has been demonstrated.','B01')
   ]),
-  group('big', 'Stage 2 · Xeno-Humanisation', [
-    step('2.1','Xeno-Transplantation',51,'compare','The proposed comparison distinguishes the presence of donor tissue from its contribution to a function in the host.','Define a comparison and an independent outcome. The two schematic groups carry no tissue measurements.','B03')
+  group('big', 'Stage 2 · ExoHumanisation', [
+    step('2.1','XenoTransplantation',51,'compare','The proposed comparison distinguishes the presence of donor tissue from its contribution to a function in the host.','Define a comparison and an independent outcome. The two schematic groups carry no tissue measurements.','B03')
   ]),
   group('big', 'From nervous system to movement', [
     step('composite','Neural Composite',52,'loop','A neural composite would link brain and spinal cord signals to muscle activity and movement during the same action. Follow the exercise and pressure loop in the atlas. Then choose Follow one stride from muscles to the floor. Move the slider from one right footfall to the next to see how three measurements change during the group’s average slow stride.','Markers tracked the body, skin electrodes measured voltage near muscles in the right leg, and plates measured the load against the floor. The instruments recorded the same walks. The curves line up by percentage of the stride. The walkers included can differ from curve to curve. No sensor recorded brain or spinal cord activity during these walks. The rat trip shows brain-cell firing and movement in a separate study with its own clock.'),

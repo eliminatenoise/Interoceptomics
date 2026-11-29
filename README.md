@@ -1,5 +1,8 @@
 # Interoceptomics
 
+[Programme word flows](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#word-flows) · [Technical reference](https://eliminatenoise.github.io/Interoceptomics/stages/technical.html#word-flows)
+
+
 **[Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Explore the experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Read the atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)**
 
 **Finger movement** · [Compare a partly visible hand](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/partial.html) · [Open the finger recording](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback) · [Compare five and eight passes](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/recurrence.html) · [Simple guide](docs/stages/finger-feedback/simple.html) · [Technical guide](docs/stages/finger-feedback/technical.html)

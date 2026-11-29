@@ -5,6 +5,173 @@
 <main id="content"><h1>Technical guide to the experiment stages</h1>
 <p><a href="./#movement-model/fingerFeedback">Finger movement and forearm signals</a>. The compact model issues 300 ms forecasts from eight 50 ms observations. The camera option adjusts the forecast after a later frame supplies the earlier target. The offline recording also includes eight electrical channels and wrist movement. Right and left hands retain separate finger rotations in saved takes.</p>
 <nav aria-label="Contents"><a href="#movement-mirror">Movement mirror</a><a href="#wrist">Wrist</a><a href="#hand-forecasts">Hand forecasts</a> <a href="#finger-angles">Finger angles</a> <a href="#muscle-change">Muscle change</a><a href="#hand-force">Hand and force</a><a href="#walking">Walking and force</a><a href="#track">Rat track</a><a href="#sensory">Sensory pathways</a><a href="#proposal">Proposals</a><a href="#offline">Offline use</a><a href="#directory">All 50 steps</a></nav>
+<section id="word-flows"><h2>Word flows</h2>
+<p>Interoceptomics combines interoception and connectomics. Neuroengineering supplies the experimental approach. Applications include interventional neurology and neuroscience. Its formal disciplinary classification remains open.</p>
+<p>The glossary contains 27 formal word flows. Read the three overarching sequences first. The later groups distinguish composed paths, complementary views, proposed tests and analogies.</p>
+<p>A finger joint constrains release of a piano key. A bend estimate gains meaning from the hand, passage and tempo, and an independent keyboard timestamp tests it. A recorded cue can then be replayed and withdrawn to measure delayed learning and transfer to an unfamiliar passage.</p>
+<h3>The three overarching word flows</h3>
+<p>Form, explanation and operation give three readings of the same experiment.</p>
+<dl>
+<dt><strong>Most abstract logic</strong></dt>
+<dd>Form → Function → Feature<br>Which structure, what does it do in this setting, and which feature would show it? A joint constrains possible movement. A recorded angle is one feature of the movement that actually occurs.</dd>
+<dt><strong>Core account of AI</strong></dt>
+<dd>Representation → Context → Grounding<br>A representation encodes a signal. The task, organism, time and units give it context. An independent measurement grounds the interpretation.</dd>
+<dt><strong>Programme operations</strong></dt>
+<dd>NeuroTranslate → NeuroReplay → NeuroTransfer<br>Translate between specified observations, replay a time-bound example, then test what transfers to another session, task or learner. Test again with trainer input removed.</dd>
+</dl>
+<details><summary>Engineering and accounts of thinking</summary>
+<p>The engineering shorthand defines a test. The three systems of thinking are conceptual accounts, with System 3 proposed for human–AI teamwork.</p>
+<dl>
+<dt><strong>Engineering</strong></dt>
+<dd>Formulation → Specification → Verification<br>State the question, define the signal and success criterion, then compare the result with that criterion.</dd>
+<dt><strong>Accounts of thinking</strong></dt>
+<dd>System 1 — fast and intuitive → System 2 — slow and deliberative → System 3 — smart and compressed<br>The first two labels describe modes of thinking. System 3 is the programme’s proposed human–AI supervisory framing.</dd>
+</dl>
+</details>
+<details><summary>Signals, actions and transfer routes</summary>
+<p>These views connect biological signals, observations of action and the feedback available on the next attempt.</p>
+<dl>
+<dt><strong>Perception and action</strong></dt>
+<dd>Perception → Sensation → Action<br>The programme distinguishes what is perceived, what is sensed, and what the body does. Sensory feedback from the outcome informs the next action. This is a conceptual sequence rather than a fixed latency ordering.</dd>
+<dt><strong>Neural scale</strong></dt>
+<dd>Structure → Activity → Action<br>A connection map constrains a possible mechanism. Recorded activity and observed action test the explanation.</dd>
+<dt><strong>Muscle</strong></dt>
+<dd>Activity → Contraction → Movement<br>Recorded muscle activity, mechanical contraction and measured motion are different observables. A prediction across them needs aligned clocks and units.</dd>
+<dt><strong>Organ</strong></dt>
+<dd>Activity → Organ → Action<br>Identify the activity, the organ in which its effects are studied, and the task-level action that can be measured.</dd>
+<dt><strong>Brain2Spine2Body</strong></dt>
+<dd>Brain2Spine → Spine2Body → Brain2Body<br>The first two links compose the third. Each link has its own observations, timing and uncertainty.</dd>
+<dt><strong>Thought2Action2World</strong></dt>
+<dd>Thought2Action → Action2World → Thought2World<br>Link a declared intention to an action, then measure what the action changes in the world.</dd>
+<dt><strong>Information-transfer studies</strong></dt>
+<dd>Brain2Body → Brain2Brain → Agent2Brain<br>Three proposed study routes: within a brain–body system, between a biological trainer and trainee, and from a software trainer to a biological trainee.</dd>
+<dt><strong>Sensorimotor feedback</strong></dt>
+<dd>Sensory input and afferent signals → Integration in the nervous system → Efferent motor output → Muscle activity and contraction → Measured movement → Sensory feedback<br>One movement can supply input for the next. Record which stages were observed and their timing. A muscle electrical recording, a simulated muscle force and a measured displacement answer different questions.</dd>
+<dt><strong>Task, language and movement</strong></dt>
+<dd>Cue or instruction → Movement attempt → Observed outcome → Textual description<br>An instruction defines what was asked. A sensor measures what happened. An annotation can describe that outcome. Language reported by a participant, a task cue and a retrospective label have different evidential status.</dd>
+</dl>
+</details>
+<details><summary>Molecular scales and analogies</summary>
+<p>Expression, organism-wide maps and model names refer to different levels of description.</p>
+<dl>
+<dt><strong>Molecular expression</strong></dt>
+<dd>DNA → RNA → Protein<br>For a protein-coding gene, transcription and translation connect the stages. RNA processing, regulation and environment affect the product.</dd>
+<dt><strong>Molecular scale</strong></dt>
+<dd>Genome → Transcriptome → Proteome<br>Distinguish the DNA sequence, the RNAs expressed under a given condition, and the proteins present under that condition.</dd>
+<dt><strong>Molecular model analogy</strong></dt>
+<dd>AlphaGenome → AlphaTranscriptome (proposed here) → AlphaFold (protein structure)<br>AlphaTranscriptome names a desired capability in this programme. AlphaGenome already covers some RNA expression and splicing tasks. AlphaProteome names the protein-scale endpoint in the programme’s analogy. An official AlphaFold successor or renaming under that name remains unverified. AlphaProteo is a separate protein-design project.</dd>
+</dl>
+</details>
+<details><summary>Movement measurement and modelling</summary>
+<p>Keep the method, model component and possible software implementation identifiable.</p>
+<dl>
+<dt><strong>Movement methods</strong></dt>
+<dd>Motion capture → Muscle simulation → Movement modelling<br>Measure motion, model the mechanics, then fit and test the learner on declared tasks.</dd>
+<dt><strong>Movement components</strong></dt>
+<dd>MoCap → MyoSim → LMM<br>Short form for motion capture, musculoskeletal simulation and the Large Movement Model. Component names MoCap ReComp and MyoSim Replay retain their specific meanings.</dd>
+<dt><strong>Movement architecture</strong></dt>
+<dd>Relay compositing → Physics engine → Large Movement Model<br>In the MoCap component, relay compositing joins time-aligned observations from different views. Earlier notes also use neural composite for a signal representation. Keep each source and its meaning explicit. Constrain proposed mechanics with measurements. Test the learner against outcomes kept separate from its inputs.</dd>
+<dt><strong>Candidate implementations</strong></dt>
+<dd>Bidirectional LiDAR → Adversarial networks → Transformer architecture<br>Opposed depth views, adversarial learning and temporal attention are candidate methods at different stages. Their fit to the task requires separate tests.</dd>
+</dl>
+</details>
+<details><summary>Biological maps and interfaces</summary>
+<p>Organise maps of evidence separately from proposed devices.</p>
+<dl>
+<dt><strong>Maps</strong></dt>
+<dd>Connectome → Interoceptome → Enactome<br>Map specified connections, internal-body sensing and task-linked actions and outcomes. Each map describes a different measurement domain.</dd>
+<dt><strong>Proposed prostheses</strong></dt>
+<dd>Cortical prosthesis → Spinal prosthesis → Peripheral prosthesis<br>Three anatomical levels for proposed interfaces. A device drawing does not establish what can be recorded or delivered.</dd>
+<dt><strong>Interface names</strong></dt>
+<dd>Brain pad → Spinal strip → Skin-prick suit<br>The presentation names its cortical, spinal and peripheral concepts by the form each drawing depicts.</dd>
+</dl>
+</details>
+<details><summary>Dysfunction and functional outcomes</summary>
+<p>Map dysfunction onto disease. Assistance, restoration and enhancement each need an outcome comparison.</p>
+<dl>
+<dt><strong>Mapping illness</strong></dt>
+<dd>Disorder → Dysfunction → Disease<br>The research target is to map dysfunction onto disease. Measure the impaired function first. Clinical attribution requires disease-specific evidence and differential explanations.</dd>
+<dt><strong>Restoration</strong></dt>
+<dd>Rehabilitation → Restoration<br>Test whether lost function returns and whether it persists after guidance ends.</dd>
+<dt><strong>Enhancement</strong></dt>
+<dd>Enablement → Enhancement<br>Define the starting capability and measure whether it extends to a new task. This is a separate aim from restoring lost function.</dd>
+</dl>
+</details>
+<details><summary>Additional word flows</summary>
+<p>Additional sequences and views outside the formal table.</p>
+<dl>
+<dt><strong>Task-level logic</strong></dt>
+<dd>Form → Function → Action<br>Action is an observable outcome in a defined task. Feature remains the third term in the more abstract flow.</dd>
+<dt><strong>Intended action</strong></dt>
+<dd>Intent → Action → Outcome → Sensory feedback → Perception and subsequent intent<br>Intent → Action<br>An observed consequence can change perception and subsequent intent. The short form identifies the controllable mapping.</dd>
+<dt><strong>Inside-out view</strong></dt>
+<dd>Brain → Spine → Body<br>Structure → Activity → Contraction<br>Brain → Body → World<br>Perception → Sensation → Movement<br>The anatomical route and the route to a change in the world have different endpoints. Their companion descriptions concern activity, contraction, sensation and movement.</dd>
+<dt><strong>Outside-in view</strong></dt>
+<dd>World → Body → Brain<br>Movement → Sensation → Perception<br>Start with the measured change outside the body and ask which sensory and neural observations can explain the response.</dd>
+<dt><strong>Organism-level comparison</strong></dt>
+<dd>Genotype · Phenotype · Ecotype<br>Genotype → Phenotype → Trait<br>The first set gives complementary lenses. Ecotype describes a locally adapted population or form. The presentation&#x27;s second sequence ends in a measured trait.</dd>
+<dt><strong>Individual profiles</strong></dt>
+<dd>Connetype? · Interotype? · Enactotype?<br>These are tentative names for individual connection, internal-sensing and action profiles. Repeatability and usefulness require independent evidence.</dd>
+<dt><strong>Semiosis analogy</strong></dt>
+<dd>Symbol · Index · Icon<br>Perception · Sensation · Action<br>Types of signs can be considered alongside perception, sensation and action. A fixed one-to-one correspondence is unestablished.</dd>
+<dt><strong>Full engineering cycle</strong></dt>
+<dd>Formulation → Specification → Verification → Evaluation<br>Software 0 → Software 1 → Software 2 → Software 3<br>Evaluation asks whether a verified result remains useful under the intended conditions. The three-term engineering shorthand stops at verification.</dd>
+<dt><strong>Evidence progression</strong></dt>
+<dd>Approximation → Plausibility → Test against independent ground truth → Bounded validation<br>Independent measurements can reject a plausible approximation. Biological virtualization is a stronger, bounded claim about reproduced behaviour and dynamics.</dd>
+<dt><strong>Emulation thesis</strong></dt>
+<dd>Virtual molecules → Virtual cells<br>Whole-body emulation → Whole-brain emulation<br>The molecular-to-cellular example motivates an analogy. Whole-body emulation as a necessary route to whole-brain emulation remains the author&#x27;s conjecture.</dd>
+<dt><strong>Programmability thesis</strong></dt>
+<dd>Molecules on demand → Actions on demand<br>A requested action needs an output route and an independent check of what the specified body actually did.</dd>
+<dt><strong>Communication directions</strong></dt>
+<dd>Brain2Brain · Agent2Agent · Agent2Brain · Brain2Agent<br>These are distinct directions of information exchange. A result in one direction does not establish a result in its reverse.</dd>
+<dt><strong>Body2Body</strong></dt>
+<dd>Physical body → Digital body<br>Digital body → Physical body<br>The physical-to-digital direction can use capture and retargeting. Moving a physical body in response to a digital signal requires a qualified output and independently measured response.</dd>
+</dl>
+</details>
+<details><summary>Word flows in experiments and models</summary>
+<p>Additional sequences and views outside the formal table.</p>
+<dl>
+<dt><strong>Big vision</strong></dt>
+<dd>Brain2Body → EndoHumanisation → ExoHumanisation → Brain2Brain → Agent2Brain → Agent vs Neurology<br>The six stages are numbered 0 through 5. The named steps of EndoHumanisation and ExoHumanisation are XenoTransgenesis and XenoTransplantation respectively. A study enters where it can answer its question.</dd>
+<dt><strong>Stage 0</strong></dt>
+<dd>NeuroTranslate → Spatial Navigation → NeuroReplay → Spatial Orientation → NeuroReplay<br>Spatial Navigation concerns the straight or orthogonal task. Spatial Orientation concerns heading and turns on a winding course. The two NeuroReplay steps evaluate replay in their respective settings.</dd>
+<dt><strong>Stage 3</strong></dt>
+<dd>Mind-Meld → NeuroTwin → NeuroTransfer → NeuroTwin → NeuroTransfer<br>NeuroTwin is the biological trainer role. Compare guidance with matched practice on the orthogonal and winding tasks.</dd>
+<dt><strong>Stage 4</strong></dt>
+<dd>Mind-Merge → NeuroTrainer → NeuroTrainee → NeuroTrainer → NeuroTrainee<br>NeuroTrainer is the software trainer. NeuroTrainee identifies the recipient. The learner and the software can change independently.</dd>
+<dt><strong>Stage 5</strong></dt>
+<dd>Pick the disease → Pick the agent → Neural composite → Physics engine → World model<br>Choose a defined functional outcome, a suitable comparator and a setting held out for assessment.</dd>
+<dt><strong>Kinship comparison</strong></dt>
+<dd>Monozygotic twins → Dizygotic twins → Matched unrelated pairs<br>This is the proposed order of the groups. Guidance is compared with equal practice within each relationship group.</dd>
+<dt><strong>Learning comparison</strong></dt>
+<dd>Guided acquisition → Immediate test after guidance ends → Delayed retention → Transfer to an unfamiliar task<br>Record time and practice hours to the same retained standard. Keep any movement support the learner needs; withdraw trainer-specific guidance.</dd>
+<dt><strong>Model transfer</strong></dt>
+<dd>Fixed-model first use → Limited calibration → Separate held-out assessment<br>Reserve a common assessment block that neither route uses for calibration. Report the data and time needed to adapt.</dd>
+<dt><strong>Small-vision sequence</strong></dt>
+<dd>Map Brain2Body → Map Body2Body → Virtual challenge → Learn from a demonstration → MotorSensation Is All You Need<br>NeuroHandler → NeuroJuggler → NeuroBoxer → NeuroArcher<br>Read → Write → React<br>These tasks progressively expose different observations and outcomes. Read, write and react are roles to check separately in Boxer and Archer.</dd>
+<dt><strong>Five-component prototype</strong></dt>
+<dd>Brain signals → Muscle signals → Measured movement → Virtual musculoskeletal body → Learning model<br>Synchronise the biological and movement measurements whenever they are available from the same event. The last two components produce simulations or learned predictions.</dd>
+<dt><strong>System 3 engineering route</strong></dt>
+<dd>Neural activity → Musculoskeletal simulation → Programmable model → NeuroTranslation<br>A measured outcome can return in time to affect the next prediction or a separately verified update.</dd>
+<dt><strong>Training and grounding</strong></dt>
+<dd>Pretraining on diverse compatible data → Fine-tuning on synchronized paired observations → Testing against independent motion and task outcomes<br>Include physical feedback or verifiable rewards only where they improve a comparison with independent observations.</dd>
+</dl>
+</details>
+<details><summary>Explanatory word flows</summary>
+<p>Additional sequences and views outside the formal table.</p>
+<dl>
+<dt><strong>AI narrative</strong></dt>
+<dd>Deep representations → Broader context through attention → Grounding through checkable outcomes<br>The analogy connects learned representation, access to broader context and outcomes that can be checked. It is a conceptual reading of selected developments, not a universal chronology of AI.</dd>
+<dt><strong>Access to knowledge</strong></dt>
+<dd>Data → Information → Knowledge → Understanding → Wisdom<br>The sequence illustrates a possible educational progression. Access to data alone cannot establish expertise or wisdom.</dd>
+<dt><strong>Presentation intervention sequence</strong></dt>
+<dd>Build a model-organism platform → Study defined human features → Read nervous-system function → Write useful feedback → Test action and learning<br>The monitor illustrates reading, the pacemaker illustrates delivering an output, and a dance illustrates the need to observe action and learning.</dd>
+</dl>
+</details>
+<h3>Compositions and checks</h3>
+<ul><li>Brain2Spine + Spine2Body gives Brain2Body.</li><li>Thought2Action + Action2World gives Thought2World.</li><li>DNA-to-RNA + RNA-to-protein gives DNA-to-protein for a protein-coding gene.</li></ul>
+<p>Form ≠ function · Genotype ≠ phenotype · Approximation ≠ virtualization · Plausibility ≠ precision</p>
+<p>A chain closes when an independently observed outcome returns as feedback and can change the next action or model update. Record the source, time and uncertainty of the feedback. Replay and an on-screen avatar can be tested separately from a biological feedback loop.</p></section>
 <h2 id="partial-hand">Forecast with part of a hand out of view</h2>
 <p>The trained model adds fifteen missing-input flags at every time sample. On five previously examined people, visible-joint error was 10.58° for the selected mixture and 11.38° for holding. The mixture improved in all five people. Transfer across camera systems remains uncertain.</p>
 <p><a href="finger-feedback/partial.html">Open the partial-hand comparison</a></p>
@@ -80,8 +247,8 @@
 <details><summary>Human movement · NeuroArcher</summary><ul><li><a href="./#archer">Two-hand coordination</a></li><li><a href="./#archer-read">Read</a></li><li><a href="./#archer-write">Write</a></li><li><a href="./#archer-react">React</a></li></ul></details>
 <details><summary>Animal learning · The five aims</summary><ul><li><a href="./#organism-platform">A model organism platform</a></li><li><a href="./#human-feature">A specific human-related feature</a></li><li><a href="./#read-function">An instrument for reading function</a></li><li><a href="./#write-function">A test of feedback</a></li><li><a href="./#retained-skill">Assistance and learning</a></li></ul></details>
 <details><summary>Animal learning · Stage 0 · Brain2Body</summary><ul><li><a href="./#0.1">0.1 · NeuroTranslate</a></li><li><a href="./#0.2">0.2 · Spatial Navigation</a></li><li><a href="./#0.3">0.3 · NeuroReplay</a></li><li><a href="./#0.4">0.4 · Spatial Orientation</a></li><li><a href="./#0.5">0.5 · NeuroReplay</a></li></ul></details>
-<details><summary>Animal learning · Stage 1 · Geno-Humanisation</summary><ul><li><a href="./#1.1">1.1 · Geno-Transplantation</a></li></ul></details>
-<details><summary>Animal learning · Stage 2 · Xeno-Humanisation</summary><ul><li><a href="./#2.1">2.1 · Xeno-Transplantation</a></li></ul></details>
+<details><summary>Animal learning · Stage 1 · EndoHumanisation</summary><ul><li><a href="./#1.1">1.1 · XenoTransgenesis</a></li></ul></details>
+<details><summary>Animal learning · Stage 2 · ExoHumanisation</summary><ul><li><a href="./#2.1">2.1 · XenoTransplantation</a></li></ul></details>
 <details><summary>Animal learning · From nervous system to movement</summary><ul><li><a href="./#composite">Neural Composite</a></li><li><a href="./#mechanics">Physics Engine</a></li><li><a href="./#environment">World Model</a></li><li><a href="./#stack">The three layers together</a></li><li><a href="./#movement-model">Large Movement Models</a></li></ul></details>
 <details><summary>Animal learning · Stage 3 · Brain2Brain</summary><ul><li><a href="./#3.1">3.1 · Mind-Meld</a></li><li><a href="./#3.2">3.2 · NeuroTwin</a></li><li><a href="./#3.3">3.3 · NeuroTransfer</a></li><li><a href="./#3.4">3.4 · NeuroTwin</a></li><li><a href="./#3.5">3.5 · NeuroTransfer</a></li></ul></details>
 <details><summary>Animal learning · Stage 4 · Agent2Brain</summary><ul><li><a href="./#4.1">4.1 · Mind-Merge</a></li><li><a href="./#4.2">4.2 · NeuroTrainer</a></li><li><a href="./#4.3">4.3 · NeuroTrainee</a></li><li><a href="./#4.4">4.4 · NeuroTrainer</a></li><li><a href="./#4.5">4.5 · NeuroTrainee</a></li></ul></details>
