@@ -18,6 +18,11 @@ const models = {
     url: 'hand-position-forecast/index.html',
     reading: 'Compare six forecasts of hand movement over 100 milliseconds on three recorded days from one macaque. See how extending recent motion compares with using brain activity or averaging the two forecasts. The coordinate editor starts with invented values.'
   },
+  continuousHand: {
+    title: 'Finger movement and pressing force',
+    url: 'untimed-hand/',
+    reading: 'Predict the next finger bend from earlier glove readings and compare the result with measured movement or explore the separate pressing exercise.'
+  },
   gloveStudy: {
     title: 'Hand instructions and measured finger bends',
     url: 'glove-study/',
@@ -394,7 +399,7 @@ const models = {
 const choicesByStep = {
   'map-brain2body': ['humanWrist', 'handForecasts', 'muscleChange', 'area2Force', 'crossPersonWrist', 'contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'wrist', 'spindle', 'muscle', 'cortex', 'coverage', 'scalp'],
   'map-body2body': ['walkingInstructions', 'melbourneWalkingForecast', 'targetReach', 'cylinderRotation', 'stride', 'words', 'pedal', 'utahForceForecast'],
-  'virtual-challenge': ['neuroSurge', 'gloveStudy', 'motorCues', 'limbPaths', 'words', 'stride'],
+  'virtual-challenge': ['neuroSurge', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'words', 'stride'],
   'motorsensation': ['contactForecast', 'fingertipTouch', 'macaqueTouch', 'reachFeedback', 'reachWeek', 'corticalReach', 'visualBalance', 'spindle', 'exercise', 'vibrationV2', 'vibration', 'visualTail', 'visualTailCohort'],
   'handler': ['graspBalanceRecording', 'graspSensors', 'targetReach', 'cylinderRotation', 'graspBalanceForecast'],
   'read-function': ['humanWrist', 'crossPersonWrist', 'vibrationV2', 'vibration', 'trip', 'cortex', 'coverage', 'scalp', 'visualTail', 'visualTailCohort'],
@@ -403,7 +408,7 @@ const choicesByStep = {
   '5.3': ['exercise', 'trip'],
   'composite': ['exercise', 'overground', 'trip'],
   'mechanics': ['contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'area2Force', 'handForecasts', 'muscleChange', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'stride', 'spindle', 'reflex', 'knee', 'overground', 'pedal'],
-  'movement-model': ['fingerFeedback', 'gloveStudy', 'motorCues', 'limbPaths', 'graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
+  'movement-model': ['fingerFeedback', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
   'myoception': ['muscle', 'muscleChange', 'spindle', 'muscleBalance', 'reflex', 'wrist', 'rhythm', 'overground', 'exercise'],
   'visceroception': ['visceral', 'pelvic', 'visceralClock', 'vibrationV2', 'vibration', 'heartBreathing', 'exercise'],
   'humans': ['humanWrist', 'fingertipTouch', 'macaqueTouch', 'crossPersonWrist', 'wrist', 'stride', 'cortex', 'coverage', 'scalp']
