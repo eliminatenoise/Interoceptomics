@@ -18,6 +18,11 @@ const models = {
     url: 'hand-position-forecast/index.html',
     reading: 'Compare six forecasts of hand movement over 100 milliseconds on three recorded days from one macaque. See how extending recent motion compares with using brain activity or averaging the two forecasts. The coordinate editor starts with invented values.'
   },
+  fingerFeedback: {
+    title: 'Finger movement and forearm signals',
+    url: 'finger-feedback/',
+    reading: 'Compare fifteen recorded finger bends with a forecast made 0.30 seconds earlier. Choose the camera, forearm electrodes or wrist motion as input.'
+  },
   gripCues: {
     title: 'Recorded hand grips',
     url: 'grip-signals/',
@@ -360,7 +365,7 @@ const models = {
     offlineReading: 'Open NeuroSurge Lite in its own tab. If you still need the game ZIP, the tab shows where to get it. Press F to type a movement. Press C to open the camera controls.',
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/grip-muscle-atlas-2026-11-29/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/finger-feedback-2026-11-29/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },
@@ -383,7 +388,7 @@ const choicesByStep = {
   '5.3': ['exercise', 'trip'],
   'composite': ['exercise', 'overground', 'trip'],
   'mechanics': ['contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'area2Force', 'handForecasts', 'muscleChange', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'stride', 'spindle', 'reflex', 'knee', 'overground', 'pedal'],
-  'movement-model': ['graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
+  'movement-model': ['fingerFeedback', 'graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
   'myoception': ['muscle', 'muscleChange', 'spindle', 'muscleBalance', 'reflex', 'wrist', 'rhythm', 'overground', 'exercise'],
   'visceroception': ['visceral', 'pelvic', 'visceralClock', 'vibrationV2', 'vibration', 'heartBreathing', 'exercise'],
   'humans': ['humanWrist', 'fingertipTouch', 'macaqueTouch', 'crossPersonWrist', 'wrist', 'stride', 'cortex', 'coverage', 'scalp']
