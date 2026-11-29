@@ -1,6 +1,6 @@
 # Interoceptomics
 
-[Programme word flows](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#word-flows) · [Technical reference](https://eliminatenoise.github.io/Interoceptomics/stages/technical.html#word-flows)
+[Test a forecast on a recorded hand](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#recorded-feedback) · [Programme word flows](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#word-flows) · [Technical reference](https://eliminatenoise.github.io/Interoceptomics/stages/technical.html#word-flows)
 
 
 **[Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Explore the experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Read the atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)**

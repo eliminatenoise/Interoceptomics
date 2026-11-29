@@ -246,14 +246,14 @@
     "docs/stages/optic-flow/reader.js": "504cd0057da21573f10853b7f0f9d163038efb96",
     "docs/stages/optic-flow/style.css": "b84a11b524fe51f0352e52287b264b51ed1cc730",
     "docs/stages/optic-flow/technical.html": "c9f1b347c9e98a245611a1c5a55fade3e0309231",
-    "docs/stages/reading.css": "a1075e9d27112db4ee810841f601cd101b2c0b8f",
+    "docs/stages/reading.css": "85fbd5b832f76ee4e1730611f8b5024a9a1562b5",
     "docs/stages/recording/ramp-results.json": "97e7ba43f03da074abab684be18c93d08c9d6e4d",
     "docs/stages/recording/ramp-summary.js": "f07dda0639fd1f099f6ddbb2c7993123b4c88f46",
     "docs/stages/recording/wrist.js": "999886a9fffbf441543890d416bad1062fc9ba1f",
     "docs/stages/roadmap.js": "b124c9af65d1fcd3bcdc36432700769cdae74372",
-    "docs/stages/simple.html": "fcafeda7c078ae26cf92f4b53190808ee2efa0c8",
+    "docs/stages/simple.html": "5aa6c53fd77b6543477886baa6a58a2c023658f0",
     "docs/stages/style.css": "a4c5018d471db9ac9dd1ee2aa04994b2093f9b07",
-    "docs/stages/technical.html": "0a3cf3cea9777dce8db1060a1cafc5d8948bc111",
+    "docs/stages/technical.html": "1afa40972b38776257bfc72618f07969b152e0e4",
     "docs/stages/walking-force-forecast.html": "34306a02261402878d473d3232aaad5d15af7f52",
     "docs/stages/walking-pass-count/compare.js": "490791b84bd6f9e91f148f02cfcabaea8af63d25",
     "docs/stages/walking-pass-count/index.html": "4d9373e263011b60a83508674f54fe8365651cf2",
@@ -431,7 +431,7 @@
     "docs/stages/finger-feedback/examples.json": "715ed7eb6da78756373ecbe4f8468118f42840f4",
     "docs/stages/finger-feedback/hand-joints.json": "7de17fe9f7d9150cfe81e7e036e4ad26ba192cff",
     "docs/stages/finger-feedback/hand.mjs": "e3f574751ae3d4395d0b87b0defa2d969ab9bc62",
-    "docs/stages/finger-feedback/index.html": "d1834f2c15cdfbfc0db2c256d74ff80bc78e7a4d",
+    "docs/stages/finger-feedback/index.html": "3b0689da2045717f9feba19d05f5ffcc62ae0ab8",
     "docs/stages/finger-feedback/live.mjs": "5d18f94aa622f032fa443fc101f7e9a3fac46283",
     "docs/stages/finger-feedback/model.json": "7e096d2ad1113ea21c2ea768fb62013180cfaa2a",
     "docs/stages/finger-feedback/model.mjs": "25c47dd4dc3bab3e51205e0f167229712e761483",
@@ -453,7 +453,9 @@
     "docs/stages/finger-feedback/partial-spec.json": "d61875ffaad9a9abb42ce5bb546e36f0701d647b",
     "docs/stages/finger-feedback/partial-view.mjs": "3a5c5531a5328189aff5b0c391c8adf21e810d14",
     "docs/stages/finger-feedback/partial-weights.safetensors": "39eacb5ba6556dbde432adad668537289e2b9cf8",
-    "docs/stages/finger-feedback/partial.html": "b7ee4f30bcf62eb64f48f6ab7de6c12c5d3bf377"
+    "docs/stages/finger-feedback/partial.html": "b7ee4f30bcf62eb64f48f6ab7de6c12c5d3bf377",
+    "docs/stages/finger-feedback/word-flow.mjs": "6fa77527a7a80c581a8a7430620c96d821194ffa",
+    "docs/stages/finger-feedback/word-flow-examples.json": "30c0b57c4bda1db83c38a152f548d651adb64172"
   },
   "files": {
     "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -546,7 +548,7 @@
     "docs/stages/optic-flow/reader.js": "424052a989f8b92c35dc6807281b2cdfc9b4915aae5393770757d166251ccd8a",
     "docs/stages/optic-flow/style.css": "1f13d52d2efe5ebaa89f4d598e5d925dcb0ae3fd0036f33e76bbf28807b5390f",
     "docs/stages/optic-flow/technical.html": "8f01ee9a49ee817b3226d7152f2cce238c1c960b105672b89a313f9a5a2e3443",
-    "docs/stages/reading.css": "821519864112cb8e98a22c35cc8fa6cb3e425d01321c8062c228c46902b0b020",
+    "docs/stages/reading.css": "8b3744e072e2e25fc3aafed906f32fb6f2f09c770e8cd5962e2d0a6b42796d5b",
     "docs/stages/recording/MAZE-NOTICE.md": "1e93a23f379676d1f22cf22f6864b2c8d97ba11f29c65539ec7041049a794fd6",
     "docs/stages/recording/NOTICE.md": "2e2b271c065d12dd751906ba2fb13c9047e66ad0880ad134d1b9fd11f2f081b0",
     "docs/stages/recording/WRIST-NOTICE.md": "4e1608f3b05a62e27e5efbd9dba19c904a309791c8ad61dda99aedbf8d899cdc",
@@ -570,9 +572,9 @@
     "docs/stages/recording/wtrack/view.js": "44d8c9eb8fba02911c83432ec4ffa21f29afa91b37bcebd3f4b0aba48da18314",
     "docs/stages/roadmap.js": "decf23e890f9556b72812ce995a83584bf87f8a7557fceb772ffbce8598e4292",
     "docs/stages/scene.js": "471a725ab24cb491a78bfc047f0306e6e8bc19005c5918e23a41b96c9c649381",
-    "docs/stages/simple.html": "09e9f2b78f91113de3da9ef3595c13a924e30272e9eb5e08f2dc5fa396a32856",
+    "docs/stages/simple.html": "095310102d4af5dd5e1e28604e5030912e58150e9fbc4161cf6a11cd34ca0685",
     "docs/stages/style.css": "daeaf842277aa56546ff5887f59c3c5284f11b8eb4f6890e6bd492469cbea909",
-    "docs/stages/technical.html": "42e7c92c6a4bd86d6c9ff578207907f96efbc214b8283456ad943ed79ebf876e",
+    "docs/stages/technical.html": "db8121b4e466bc05b5b3c1b29c4b169f17d88b2ea89bdfd7bae0f4e3e8b05a35",
     "docs/stages/walking-force-forecast.html": "41bc5a3993a5d366b8cc76ba2f09fc9374651d9061b70b6e32c648b1e4aa512c",
     "docs/stages/walking-pass-count/compare.js": "6c63bb0644d5c50611914c0fb7d6b723ff3a3771ce74d861305f6ba0bca9a740",
     "docs/stages/walking-pass-count/index.html": "500b3e5f30c60013bcbd623974b6f86f00f0c33b3c0a38b7a8bc3c2dd2f020ee",
@@ -731,7 +733,7 @@
     "docs/stages/finger-feedback/examples.json": "3fb3efedb791d5e6e6e7e7f782b7959ba0090b191a17661d4db7a85d8227e85b",
     "docs/stages/finger-feedback/hand-joints.json": "c465e6c1cb4393cc5e88bd319c56ecf3cfe320532b2c906f93a8dcc4242d1717",
     "docs/stages/finger-feedback/hand.mjs": "b196646b8a056c981a4b435f74f31deb58022d0c5b0ff75472efae119066019c",
-    "docs/stages/finger-feedback/index.html": "54741faab83dafe63c488aba0a4042c794163a04f9fcfa284baa0fad3ed5b2c5",
+    "docs/stages/finger-feedback/index.html": "2c3b0fa2efe4e866a34f921b438ee7e6b8e6a356ef4d747f1fb1fb9177a2e375",
     "docs/stages/finger-feedback/live.mjs": "8a5914f3ab31236fb1409e262b118482069e872f938d3d8b9556e091742a73bf",
     "docs/stages/finger-feedback/model.json": "5f71a11ec01354f418c870685458727bad2ab930a7bbe80218fad92a8cd33d42",
     "docs/stages/finger-feedback/model.mjs": "24d2d89e438fab5398881ec04e8778ae2b4f38d2f81fd8e6968c4140793dae0f",
@@ -753,7 +755,9 @@
     "docs/stages/finger-feedback/partial-spec.json": "c0a5c79bd41c784eaaa462784c25692bb701519a1aaca393650c53d5cafd07bc",
     "docs/stages/finger-feedback/partial-view.mjs": "d2e41f259a9f3832c84a15bd785b411c6fcbf6aeafcf5c5e253fc0beea1c6970",
     "docs/stages/finger-feedback/partial-weights.safetensors": "124f337188eec793da23ba6010abea2fbbdf3ef9465119d01b7b8ec6ab146fc5",
-    "docs/stages/finger-feedback/partial.html": "3422f4441b25185adaadd19867a2cd3945a83a4d438f979de97ab2163db0c0d9"
+    "docs/stages/finger-feedback/partial.html": "3422f4441b25185adaadd19867a2cd3945a83a4d438f979de97ab2163db0c0d9",
+    "docs/stages/finger-feedback/word-flow.mjs": "ab8f6da3735b5d9deeda89f63758056c92f1fb5b287d6d98385b50960bd4d257",
+    "docs/stages/finger-feedback/word-flow-examples.json": "5e976f9b0237d29fa6b2e24e237c81c6e9c80b91cce30128a10cb784beda21c9"
   },
   "finger_angle_two_person_test": {
     "horizon_milliseconds": 320,
@@ -786,7 +790,7 @@
     "checkpoint_sha256": "d285453548c7e7254116bec4f9b39bf35865d98e2e8123beac2e47f66eaacc86",
     "neurotranslation_commit": "3d3455f53058d3eeb382403f2ef10eeb1a87412c",
     "offline_companion_registry_sha256": "4a5a5dd8fa20daa525888850408f9b46cf7256556d04b79c0fa5026994b3741a",
-    "scope": "Generated editable examples and recorded aggregate scores. The exercise forecasts each device’s next 100 milliseconds on its own clock.",
+    "scope": "Generated editable examples and recorded aggregate scores. The exercise forecasts each device\u2019s next 100 milliseconds on its own clock.",
     "source_browser_sha256": "c3353332da1a9152968f4479845bf791e2fa98ff261954b042e2bfb54076e239"
   },
   "hand_forecast_evidence": {
@@ -1067,6 +1071,15 @@
         "selected": 10.58186098419156
       },
       "partial_default": "last"
+    },
+    "word_flow_example": {
+      "page": "docs/stages/simple.html#recorded-feedback",
+      "technical": "docs/stages/technical.html#recorded-feedback",
+      "glossary_revision": 45,
+      "glossary_sha256": "98de70adecb89855425b565951dcf7da62395f80f1c3be218722d2b450b6fc3b",
+      "checkpoint_sha256": "4460d010b10e6a4f7612aecf7cb55182120d96928beb13e2d7689f30655fb09e",
+      "data": "https://doi.org/10.5281/zenodo.19453843",
+      "external_validation": "https://github.com/facebookresearch/emg2pose"
     }
   }
 }

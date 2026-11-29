@@ -4,8 +4,8 @@
 <body><a class="skip" href="#content">Skip to the guide</a><header><nav aria-label="Stage guide"><a href="./">Open the experiment guide</a><a href="technical.html">Technical guide</a></nav></header>
 <main id="content"><h1>Simple guide to the experiment stages</h1>
 <p><a href="./#movement-model/fingerFeedback">Finger movement and forearm signals</a>. Choose a finger and compare the later camera angle with the forecast. Use Stage guide to return to the experimental steps.</p>
-<nav aria-label="Contents"><a href="#movement-mirror">Movement mirror</a><a href="#wrist">Wrist</a><a href="#hand-forecasts">Hand forecasts</a> <a href="#finger-angles">Finger angles</a> <a href="#muscle-change">Muscle change</a><a href="#hand-force">Hand and force</a><a href="#walking">Walking and force</a><a href="#track">Rat track</a><a href="#sensory">Sensory pathways</a><a href="#proposal">Proposals</a><a href="#offline">Offline use</a><a href="#directory">All 50 steps</a></nav>
-<section id="word-flows"><h2>Word flows</h2>
+<nav aria-label="Contents"><a href="#recorded-feedback">Recorded feedback</a><a href="#movement-mirror">Movement mirror</a><a href="#wrist">Wrist</a><a href="#hand-forecasts">Hand forecasts</a> <a href="#finger-angles">Finger angles</a> <a href="#muscle-change">Muscle change</a><a href="#hand-force">Hand and force</a><a href="#walking">Walking and force</a><a href="#track">Rat track</a><a href="#sensory">Sensory pathways</a><a href="#proposal">Proposals</a><a href="#offline">Offline use</a><a href="#directory">All 50 steps</a></nav>
+<section id="word-flows" data-glossary-revision="45" data-glossary-sha256="98de70adecb89855425b565951dcf7da62395f80f1c3be218722d2b450b6fc3b"><h2>Word flows</h2>
 <p>Interoceptomics combines interoception, how the body senses its internal state, with connectomics, the study of neural connections. Neuroengineering gives researchers ways to measure these signals and test feedback. Neuroscience and interventional neurology are possible applications. Its formal place among fields remains open.</p>
 <p>A word flow keeps the terms of one idea together. Start with the three overarching flows. A sequence can describe a path through a body, a way to organise evidence or a comparison to run. The arrow has the meaning given beside each flow.</p>
 <p>A finger joint constrains release of a piano key. A bend estimate gains meaning from the hand, passage and tempo, and an independent keyboard timestamp tests it. A recorded cue can then be replayed and withdrawn to measure delayed learning and transfer to an unfamiliar passage.</p>
@@ -13,12 +13,33 @@
 <p>Form, explanation and operation give three readings of the same experiment. In a piano lesson, a key sensor records when the finger releases. It can check the camera&#x27;s guess. A later attempt with the tutor switched off can check what the learner kept.</p>
 <dl>
 <dt><strong>Most abstract logic</strong></dt>
-<dd>Form → Function → Feature<br>Which structure, what does it do in this setting, and which feature would show it? A joint constrains possible movement. A recorded angle is one feature of the movement that actually occurs.</dd>
+<dd>Form → Function → Feature<br>Form describes the structure under study. Function describes what it does in a particular task. A feature is an observable property that helps test that account, such as the angle of a bending joint.</dd>
 <dt><strong>Core account of AI</strong></dt>
-<dd>Representation → Context → Grounding<br>A representation encodes a signal. The task, organism, time and units give it context. An independent measurement grounds the interpretation.</dd>
+<dd>Representation → Context → Grounding<br>A representation encodes an observation. Context identifies whose body was measured, during which task, at what time and in which units. Grounding checks the interpretation against evidence kept separate from the prediction.</dd>
 <dt><strong>Programme operations</strong></dt>
 <dd>NeuroTranslate → NeuroReplay → NeuroTransfer<br>Translate between specified observations, replay a time-bound example, then test what transfers to another session, task or learner. Test again with trainer input removed.</dd>
 </dl>
+<details id="recorded-feedback" class="flow-example"><summary>Test a forecast on a recorded hand</summary>
+<p>Choose a finger joint. The model sees eight earlier camera readings and predicts how far the joint will bend three tenths of a second later. Tests on three people favoured using a quarter of the change the model predicted. If the model predicts a bend of 12° more than the last reading, the forecast uses 3° more. The two ranges surround the same prediction. The starting range comes from errors measured in those same three people. The second range can also use earlier errors on the hand you chose. Select <strong>Reveal later angle</strong> to check the guess. Each press of <strong>Next forecast</strong> moves these recordings forward one second. By then the previous outcome is available.</p>
+<div class="flow-controls" data-flow="controls" hidden>
+<div class="flow-picks"><label>Recording <select data-flow="recording"></select></label>
+<label>Finger joint <select data-flow="joint"></select></label></div>
+<p data-flow="clock"></p>
+<dl class="flow-readings">
+<dt>Earlier outcomes available</dt><dd data-flow="count"></dd>
+<dt>Starting camera angle</dt><dd data-flow="angle"></dd>
+<dt>Predicted angle 0.30 seconds later</dt><dd data-flow="point"></dd>
+<dt>Range from the development recordings</dt><dd data-flow="fixed"></dd>
+<dt>Range using earlier errors on this hand</dt><dd data-flow="adaptive"></dd></dl>
+<div class="flow-actions"><button type="button" data-flow="back">Previous forecast</button>
+<button type="button" data-flow="reveal">Reveal later angle</button>
+<button type="button" data-flow="next">Next forecast</button></div>
+<p data-flow="actual" role="status" hidden></p></div>
+<p data-flow="status" role="status"></p>
+<noscript><p>Enable JavaScript to step through the recordings. The measured comparison appears below.</p></noscript>
+<p>A separate test used twenty people and a different hand-tracking system. Of 2,057 scheduled chances to make a forecast, 178 lacked enough earlier readings. The model issued 1,879 forecasts. Another 38 lacked the later reading needed to check them, leaving 1,841 to score. The starting range contained the later angle about 63 times in 100. Using earlier errors raised that to about 75 in 100. The range also grew wider, from 33.7° to 47.1° on average. The intended rate was 80 in 100. To weigh both effects, the researchers counted every degree of width and added ten points for each degree a reading fell outside the range. On that measure, where a lower score is better, the average fell from 116.7° to 88.9°. Using earlier errors to move the central guess was a separate test. Its average error rose slightly, from 19.16° to 19.33°.</p><p>The range score improved for all twenty people on the second system. To see how much the average depended on who took part, the researchers repeatedly drew groups from those same people. The middle 95% of estimates put the score improvement between 14.15° and 43.63° and the increase in central-guess error between 0.10° and 0.23°. The five people whose recordings supply the examples had a 7.56° average improvement in range score. Repeating the calculation on those five gave estimates from a 1.23° worsening to a 19.48° improvement. These figures describe variation across people. The 80% range on the controls concerns one upcoming finger angle.</p><p>The joint gives us a structure, bending is the function studied here, and the recorded angle is a feature. The later reading from the same camera checks the forecast and can guide the next range. A learner gaining a skill calls for a different observation. Remove the coaching, wait, and test the learner on a new task.</p>
+<p><a href="finger-feedback/index.html">Rotate and replay the recorded hand</a> · <a href="finger-feedback/credits.html">Recording and model credits</a> · <a href="https://github.com/facebookresearch/emg2pose">External tracking dataset</a></p></details>
+<script type="module" src="finger-feedback/word-flow.mjs"></script>
 <details><summary>Engineering and accounts of thinking</summary>
 <p>The engineering shorthand defines a test. The three systems of thinking are conceptual accounts, with System 3 proposed for human–AI teamwork. Before fitting software, decide what error would matter. Afterwards, check whether the improvement helped the person do the task.</p>
 <dl>

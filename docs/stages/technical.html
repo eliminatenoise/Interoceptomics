@@ -4,8 +4,8 @@
 <body><a class="skip" href="#content">Skip to the guide</a><header><nav aria-label="Stage guide"><a href="./">Open the experiment guide</a><a href="simple.html">Simple guide</a></nav></header>
 <main id="content"><h1>Technical guide to the experiment stages</h1>
 <p><a href="./#movement-model/fingerFeedback">Finger movement and forearm signals</a>. The compact model issues 300 ms forecasts from eight 50 ms observations. The camera option adjusts the forecast after a later frame supplies the earlier target. The offline recording also includes eight electrical channels and wrist movement. Right and left hands retain separate finger rotations in saved takes.</p>
-<nav aria-label="Contents"><a href="#movement-mirror">Movement mirror</a><a href="#wrist">Wrist</a><a href="#hand-forecasts">Hand forecasts</a> <a href="#finger-angles">Finger angles</a> <a href="#muscle-change">Muscle change</a><a href="#hand-force">Hand and force</a><a href="#walking">Walking and force</a><a href="#track">Rat track</a><a href="#sensory">Sensory pathways</a><a href="#proposal">Proposals</a><a href="#offline">Offline use</a><a href="#directory">All 50 steps</a></nav>
-<section id="word-flows"><h2>Word flows</h2>
+<nav aria-label="Contents"><a href="#recorded-feedback">Recorded feedback</a><a href="#movement-mirror">Movement mirror</a><a href="#wrist">Wrist</a><a href="#hand-forecasts">Hand forecasts</a> <a href="#finger-angles">Finger angles</a> <a href="#muscle-change">Muscle change</a><a href="#hand-force">Hand and force</a><a href="#walking">Walking and force</a><a href="#track">Rat track</a><a href="#sensory">Sensory pathways</a><a href="#proposal">Proposals</a><a href="#offline">Offline use</a><a href="#directory">All 50 steps</a></nav>
+<section id="word-flows" data-glossary-revision="45" data-glossary-sha256="98de70adecb89855425b565951dcf7da62395f80f1c3be218722d2b450b6fc3b"><h2>Word flows</h2>
 <p>Interoceptomics combines interoception and connectomics. Neuroengineering supplies the experimental approach. Applications include interventional neurology and neuroscience. Its formal disciplinary classification remains open.</p>
 <p>The glossary contains 27 formal word flows. Read the three overarching sequences first. The later groups distinguish composed paths, complementary views, proposed tests and analogies.</p>
 <p>A finger joint constrains release of a piano key. A bend estimate gains meaning from the hand, passage and tempo, and an independent keyboard timestamp tests it. A recorded cue can then be replayed and withdrawn to measure delayed learning and transfer to an unfamiliar passage.</p>
@@ -13,12 +13,33 @@
 <p>Form, explanation and operation give three readings of the same experiment.</p>
 <dl>
 <dt><strong>Most abstract logic</strong></dt>
-<dd>Form → Function → Feature<br>Which structure, what does it do in this setting, and which feature would show it? A joint constrains possible movement. A recorded angle is one feature of the movement that actually occurs.</dd>
+<dd>Form → Function → Feature<br>Form describes the structure under study. Function describes what it does in a particular task. A feature is an observable property that helps test that account, such as the angle of a bending joint.</dd>
 <dt><strong>Core account of AI</strong></dt>
-<dd>Representation → Context → Grounding<br>A representation encodes a signal. The task, organism, time and units give it context. An independent measurement grounds the interpretation.</dd>
+<dd>Representation → Context → Grounding<br>A representation encodes an observation. Context identifies whose body was measured, during which task, at what time and in which units. Grounding checks the interpretation against evidence kept separate from the prediction.</dd>
 <dt><strong>Programme operations</strong></dt>
 <dd>NeuroTranslate → NeuroReplay → NeuroTransfer<br>Translate between specified observations, replay a time-bound example, then test what transfers to another session, task or learner. Test again with trainer input removed.</dd>
 </dl>
+<details id="recorded-feedback" class="flow-example"><summary>Test a forecast on a recorded hand</summary>
+<p>Inspect sixteen one-second forecast issues per recording. At each issue the compact model receives eight angle samples at 50 ms intervals. The centre uses 25% of the model’s predicted change from the last angle. Three development participants supplied that weight and the joint-specific starting ranges. Select <strong>Reveal later angle</strong> for the camera estimate at 300 ms. <strong>Next forecast</strong> advances the recording by one second.</p>
+<div class="flow-controls" data-flow="controls" hidden>
+<div class="flow-picks"><label>Recording <select data-flow="recording"></select></label>
+<label>Finger joint <select data-flow="joint"></select></label></div>
+<p data-flow="clock"></p>
+<dl class="flow-readings">
+<dt>Earlier outcomes available</dt><dd data-flow="count"></dd>
+<dt>Starting camera angle</dt><dd data-flow="angle"></dd>
+<dt>Predicted angle 0.30 seconds later</dt><dd data-flow="point"></dd>
+<dt>Range from the development recordings</dt><dd data-flow="fixed"></dd>
+<dt>Range using earlier errors on this hand</dt><dd data-flow="adaptive"></dd></dl>
+<div class="flow-actions"><button type="button" data-flow="back">Previous forecast</button>
+<button type="button" data-flow="reveal">Reveal later angle</button>
+<button type="button" data-flow="next">Next forecast</button></div>
+<p data-flow="actual" role="status" hidden></p></div>
+<p data-flow="status" role="status"></p>
+<noscript><p>Enable JavaScript to step through the recordings. The measured comparison appears below.</p></noscript>
+<p>For ten comparable joints on a second tracking system, 178 of 2,057 scheduled issues lacked valid input across twenty people. Of 1,879 issued forecasts, 38 lacked the later observation, leaving 1,841 for scoring. At a target of 80%, equal-person mean coverage rose from 63.4% to 74.9% and mean width rose from 33.7° to 47.1°. The interval score fell from 116.7° to 88.9°. The score adds interval width to ten times the distance of an observation outside the interval. A separate correction to the centre raised mean absolute error from 19.16° to 19.33°.</p><p>Across twenty external participants, adaptive minus fixed interval score was −27.81° (paired participant bootstrap 95% interval −43.63 to −14.15°). The centre correction changed mean absolute error by +0.164° (+0.100 to +0.228°). For the five EMG-FK participants represented by the excerpts, the interval-score change was −7.56° (−19.48 to +1.23°). These 10,000-resample intervals describe participant variation in average performance. Each displayed 80% interval concerns a single future bend.</p><p>The observation closes the software feedback loop when it enters a later range calculation. The replay checks predictions against a later estimate from the same recording system. Transfer of skill between learners would require delayed testing after trainer input is withdrawn, including an unfamiliar task.</p>
+<p><a href="finger-feedback/index.html">Rotate and replay the recorded hand</a> · <a href="finger-feedback/credits.html">Recording and model credits</a> · <a href="https://github.com/facebookresearch/emg2pose">External tracking dataset</a></p></details>
+<script type="module" src="finger-feedback/word-flow.mjs"></script>
 <details><summary>Engineering and accounts of thinking</summary>
 <p>The engineering shorthand defines a test. The three systems of thinking are conceptual accounts, with System 3 proposed for human–AI teamwork.</p>
 <dl>
