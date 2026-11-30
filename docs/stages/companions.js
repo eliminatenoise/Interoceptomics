@@ -1,5 +1,7 @@
 const atlas = '../atlas/backslash/';
 
+export const cameraRestart = 'If the camera permission prompt takes focus, return to the game and select Start camera again.';
+
 export const backslashDownload = {
   label: 'Download Backslash circuits and PDF (ZIP)',
   url: 'https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip',
@@ -401,7 +403,7 @@ const models = {
   neuroSurge: {
     title: 'Play NeuroSurge',
     url: neuro + 'previews/neurosurge/',
-    reading: 'Choose Full or Lite. Press F to type a movement in the Command box. To follow your movement, press C, choose Start camera and allow video access when the browser asks.',
+    reading: 'Choose Full or Lite. Press F to type a movement in the Command box. Press C to open the motion recorder. Choose a limb under Follow, then select Start camera to request video. ' + cameraRestart,
     offlineReading: 'Open NeuroSurge Lite in its own tab. If you still need the game ZIP, the tab shows where to get it. Press F to type a movement. Press C to open the camera controls.',
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',

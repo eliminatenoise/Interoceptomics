@@ -1,13 +1,13 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "bytes": 105199564,
-  "sha256": "4b85bc02408d59818d136e8bd84d502ba5281017293fddf0d36cd4aef34c790e",
+  "bytes": 105200002,
+  "sha256": "44df3a31d8349b50fc25c798291add98375ef4ee963da92fbeb174f1b76cdd74",
   "members": 1119,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-walking-force-gaps-2026-12-01/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-walking-force-gaps-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-walking-force-gaps-2026-12-01",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-game-controls-2026-12-01/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-game-controls-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-atlas-game-controls-2026-12-01",
   "previous_archive": {
-    "commit": "6051b6638bbacd086c45126dbd55eec055b38478",
-    "sha256": "dcf6e40c020edd95e2a2f2afc00643d21ef6786022f3f1339f5ffc95bb1c8de4"
+    "commit": "8d01f504f112f56c5264c4b21ef79b9b879d6db1",
+    "sha256": "4b85bc02408d59818d136e8bd84d502ba5281017293fddf0d36cd4aef34c790e"
   }
 }

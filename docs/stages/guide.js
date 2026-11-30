@@ -1,4 +1,4 @@
-import {backslashDownload,bindCompanions,neuroSurgeUrl} from './companions.js';
+import {backslashDownload,bindCompanions,cameraRestart,neuroSurgeUrl} from './companions.js';
 import {allSteps,groups,visions,technicalPage} from './roadmap.js';
 import {sceneInfo,showScene} from './scene.js';
 import {selectWalkingLimb} from './recording/view.js';
@@ -9,11 +9,13 @@ import {bindFloorForce} from './recording/treadmill/floor-force/panel.mjs';
 import {showWristRecording,wristView,waitForWristView} from './recording/wrist.js';
 
 const $=id=>document.getElementById(id);
+// The standalone launcher replaces the hosted game chooser with this local route.
+const bundledGuide=neuroSurgeUrl==='/open-neurosurge/';
 const external={
   model:'https://eliminatenoise.github.io/NeuroTranslation/',
   arm:'https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/daily-sports-arm',
   atlas:'https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip',
-  atlasGuide:'https://github.com/eliminatenoise/Interoceptomics#open-it-in-three-steps'
+  atlasGuide:bundledGuide ? '../packages/backslash/Backslash-Atlas/README.html' : 'https://github.com/eliminatenoise/Interoceptomics#backslash-of-the-brain'
 };
 const limbs={
   'left-arm':['Left arm','1'],'left-leg':['Left leg','2'],'right-leg':['Right leg','3'],'right-arm':['Right arm','4']
@@ -143,9 +145,9 @@ function updateCoverage(){
   $('coverage-data').replaceChildren();
   row('Game control','Press '+key+' in NeuroSurge to select the '+name.toLowerCase()+'. W/A/S/D move the virtual limb.', ['Play NeuroSurge',neuroSurgeUrl,true]);
   const movement=id.endsWith('arm')?'bend or straighten the elbow':'bend or straighten the knee';
-  row('Words to avatar','Press F in NeuroSurge and enter “'+(id.startsWith('right')?'Bend my right ':'Bend my left ')+(id.endsWith('arm')?'elbow':'knee')+'” to '+movement+'. On supported browsers, you can dictate the same instruction. The five-sensor forecast uses recorded movement signals.');
+  row('Words to avatar','Press F to open the Command box in NeuroSurge and enter “'+(id.startsWith('right')?'Bend my right ':'Bend my left ')+(id.endsWith('arm')?'elbow':'knee')+'” to '+movement+'. On supported browsers, you can dictate the same instruction. The five-sensor forecast uses recorded movement signals.');
   const cameraAction=rightArm?'uses the image to estimate shoulder abduction and elbow bend':id==='left-arm'?'uses the imaged wrist and upper arm to steer the virtual reaching hand and estimate elbow bend':'estimates the selected knee’s bend from the imaged hip, knee and ankle';
-  row('Camera preview','Press C in NeuroSurge to open the recorder. Select a limb and choose Start camera to request video. The '+name.toLowerCase()+' mode '+cameraAction+'. These are estimates from the image. Browser checks used simulated camera input.');
+  row('Camera preview','Press C to open the motion recorder. Under Follow, choose a limb, then select Start camera to request video.'+(bundledGuide?'':' '+cameraRestart)+' The '+name.toLowerCase()+' mode '+cameraAction+'. These are estimates from the image. Browser checks used simulated camera input.');
   row('Earlier held-out study',rightArm?'A walking study predicted three future accelerometer axes from a right-arm sensor, 120 milliseconds ahead. Two people were held out. Mean absolute error in the stored sensor units was 0.855 for the Transformer, 0.781 for ridge and 1.182 for repeating the last reading. Ridge won.':'The earlier held-out assessment used a right-arm sensor. The five-placement walking example above includes this limb in its training data.',['Read the right-arm study',external.arm]);
   row('Missing observations','The game pose and camera landmarks do not measure brain activity, spinal signals, muscle electrical activity, force or sensory feedback. Named tasks still need their own synchronized observations.');
 }
