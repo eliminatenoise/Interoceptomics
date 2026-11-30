@@ -4,7 +4,7 @@ The atlas viewer opens on the project's website, and it can also be downloaded a
 
 ## Experiment guide
 
-Extract the entire ZIP and open **Windows.cmd**, **macOS.command** or **Linux.sh**. You need Python 3.10 or newer and a browser. The human recordings, animal-stage diagrams and Backslash atlas work offline. The separate NeuroTranslate models and NeuroSurge game open online. [Open the guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Download the offline edition](downloads/stage-guide/Interoceptomics-Stage-Guide.zip)
+Extract the entire ZIP and open **Windows.cmd**, **macOS.command** or **Linux.sh**. You need Python 3.10 or newer and a browser. The human recordings, animal-stage diagrams and Backslash atlas work offline. The separate NeuroTranslate models and NeuroSurge game open online. [Open the guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Download the offline edition](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-treadmill-2026-12-01/Interoceptomics-Stage-Guide.zip)
 
 ## Between two pressure readings
 

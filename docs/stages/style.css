@@ -103,3 +103,15 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 @media(max-width:480px){.companion-frame{margin-inline:calc(-1rem - 16px)}}
 
 @media(max-width:760px){.workspace>*{min-width:0}.workspace select{min-width:0;max-width:100%}.workspace h2{overflow-wrap:anywhere}}
+
+#treadmill { margin: 1rem 0; }
+#treadmill[hidden] { display: none; }
+#treadmill-controls { border: 1px solid #9caab4; border-radius: .55rem; padding: .8rem; }
+#treadmill-controls > summary { font-weight: 700; cursor: pointer; }
+#treadmill-player { background: #0c1821; border-radius: .55rem; padding: .65rem; margin: .65rem 0; }
+#treadmill-player :is(input, select, button) { color-scheme: dark; }
+#treadmill-player :is(button, select) { color: #f2f8fb; background: #233d4d; border-color: #6b8291; }
+#treadmill-player :is(label, summary) { color: var(--floor-muted); }
+#treadmill-player a { color: #c1ebdf; }
+#treadmill-player .floor-layout { min-width: 0; }
+.treadmill-lab { margin-top: .75rem; }

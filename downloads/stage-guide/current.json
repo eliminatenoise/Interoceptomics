@@ -1,0 +1,13 @@
+{
+  "file": "Interoceptomics-Stage-Guide.zip",
+  "bytes": 105191931,
+  "sha256": "dcf6e40c020edd95e2a2f2afc00643d21ef6786022f3f1339f5ffc95bb1c8de4",
+  "members": 1116,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-treadmill-2026-12-01/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-treadmill-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-treadmill-2026-12-01",
+  "previous_archive": {
+    "commit": "f67587c6c716255001812062351a0c5372a73bd3",
+    "sha256": "c702621052f2e3634cb6bf3b4c0381059452a1fb74e04a7eaf6150ac717c5402"
+  }
+}

@@ -62,6 +62,12 @@ def offline_companions(data, archives, game_archive):
     return text.encode('utf-8')
 
 
+def offline_rights(data, prefix):
+    original = b'(docs/stages/recording/treadmill/SOURCES.md)'
+    local = f'({prefix}stages/recording/treadmill/SOURCES.md)'.encode('ascii')
+    return data.replace(original, local)
+
+
 def companion_bytes(product, commit, override, fetch):
     url = product.get('archive_url')
     if url is None:
@@ -117,10 +123,11 @@ def main():
                     data = data.replace(b"new URL('motor-cues.safetensors',import.meta.url)", b'null')
                 if path.startswith('docs/'):
                     add('www/' + path.removeprefix('docs/'), data)
+                elif path == 'RIGHTS.md':
+                    add(path, offline_rights(data, 'www/'))
+                    add('www/RIGHTS.md', offline_rights(data, ''))
                 else:
                     add(path, data)
-                    if path == 'RIGHTS.md':
-                        add('www/RIGHTS.md', data)
 
             for slug, product in archives.items():
                 archive = companion_bytes(product, inventory['source_commit'], override.get(slug), args.fetch_companions)

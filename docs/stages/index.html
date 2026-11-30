@@ -6,6 +6,7 @@
 <title>Experiment guide · Interoceptomics</title>
 <link rel="stylesheet" href="recording/wtrack/style.css">
 <link rel="stylesheet" href="recording/orientation/style.css">
+<link rel="stylesheet" href="recording/treadmill/floor-force/style.css">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,7 +15,7 @@
 <main>
 <h1>Human movement and animal learning</h1>
 <p class="intro">Choose <strong>Human movement</strong> to check a saved wrist forecast against a recording. Choose <strong>Animal learning</strong> for proposed tests of animal learning after guidance stops. The 3D diagrams illustrate proposed setups. The recordings come from earlier studies.</p>
-<p><a href="https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/main/downloads/stage-guide/Interoceptomics-Stage-Guide.zip">Download the guide for offline use (ZIP)</a></p>
+<p><a href="https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-treadmill-2026-12-01/Interoceptomics-Stage-Guide.zip">Download the guide for offline use (ZIP)</a></p>
 <nav aria-label="Stage guide editions"><a data-stage-reader href="technical.html">Technical guide</a> · <a data-stage-reader href="simple.html">Simple guide</a> · <a data-stage-reader href="simple.html#word-flows">Word flows</a></nav>
 <nav class="visions" aria-label="Choose an experiment"><a id="small-link" href="#map-brain2body">Human movement <span>Small vision · NeuroTranslation × NeuroSurge</span></a><a id="big-link" href="#0.1">Animal learning <span>Big vision · Interoceptomics</span></a></nav>
 <noscript>This guide needs JavaScript for its controls. Read the <a href="../current/Interoceptomics-Script-Technical.pdf">technical script</a> or <a href="../current/Interoceptomics-Script-Simple.pdf">simple script</a>.</noscript>
@@ -101,6 +102,17 @@
 <p>The recordings come from a lighted open arena. The map shows the recorded positions from these excerpts in the source’s tracking units. The arrows show direction at a fixed length. The plot puts zero degrees to the right and angles increase anticlockwise. We checked that choice against travel on both days. The alignment still needs a separate calibration for precise angular measurements.</p>
 <p>The separate 3D schematic shows the proposed winding course. Its marker moves along a programmed path.</p></details>
 <p class="data-credit">Kate Jeffery, <i>Data + code for Lomi et al., 2023</i>, version 1. <a href="https://doi.org/10.6084/m9.figshare.22802861.v1">Dataset</a> · <a href="https://doi.org/10.1016/j.isci.2023.106993">Study</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="recording/orientation/NOTICE.md">Source files and calculation</a></p>
+</section>
+<section id="treadmill" aria-labelledby="treadmill-title" hidden>
+<details id="treadmill-controls">
+<summary id="treadmill-title">Treadmill step and floor force</summary>
+<p>Pick a recording. Select <strong>Jump to forecast</strong> and try both force histories. Then reveal the measured impulse and compare it with the five forecasts. Use <strong>Turn view</strong> and <strong>Tilt view</strong> to look around the recorded markers.</p>
+<div id="treadmill-player" data-floor-player></div>
+<details class="treadmill-lab">
+<summary>Results from a separate walking lab</summary>
+<p>The separate Białystok study compared nine forecasts on 56,983 recorded windows from 324 people. With the latest 80 ms of force hidden, the earlier delayed specialist averaged 10.73 N·s of error. The two-forecast blend averaged 11.06 N·s and missed the replacement threshold. <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok">Technical and Simple reports</a></p>
+</details>
+</details>
 </section>
 <div class="scene">
 <div class="scene-line"><strong id="scene-title"></strong><span>3D schematic</span></div>

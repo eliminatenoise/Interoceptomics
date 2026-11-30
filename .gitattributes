@@ -96,3 +96,5 @@ downloads/cross-person-wrist.zip binary
 docs/visceral-clock/** -text
 docs/visceral-clock/*.cmd whitespace=cr-at-eol
 downloads/visceral-clock.zip binary
+
+docs/stages/recording/treadmill/treadmill-switch/data.json -text

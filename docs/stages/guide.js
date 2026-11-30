@@ -5,6 +5,7 @@ import {selectWalkingLimb} from './recording/view.js';
 import {mountWTrack} from './recording/wtrack/view.js';
 import {showMazeRecording} from './recording/maze.js';
 import {mountOrientation} from './recording/orientation/view.js';
+import {bindFloorForce} from './recording/treadmill/floor-force/panel.mjs';
 import {showWristRecording,wristView,waitForWristView} from './recording/wrist.js';
 
 const $=id=>document.getElementById(id);
@@ -26,6 +27,25 @@ const showCompanions=bindCompanions($('companions'), $('walk-reader'),selectComp
 const canvas=document.querySelector('.scene canvas');
 const orientation=mountOrientation($('orientation-player'),'277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557');
 let current,localOrigin,wtrackMounted = false,copyAttempt=0;
+
+const treadmillSection=$('treadmill');
+const treadmillDetails=$('treadmill-controls');
+let treadmillPlayer, treadmillOpen=false;
+function showTreadmill() {
+  const available=current?.id==='0.1' || current?.id==='movement-model';
+  treadmillSection.hidden=!available;
+  const active=available && treadmillDetails.open;
+  if(active===treadmillOpen)return;
+  treadmillOpen=active;
+  if(active){
+    treadmillPlayer??=bindFloorForce($('treadmill-player'),'07b15c924390f7e1022e5f011b6c69df2cf1454bf5452ad89dc44d13f7fb65c0','treadmill');
+    void treadmillPlayer.show(()=>treadmillOpen);
+  }else{
+    treadmillPlayer?.hide();
+  }
+}
+treadmillDetails.addEventListener('toggle',showTreadmill);
+
 const last={small:'map-brain2body',big:'0.1'};
 
 function clearShare(){
@@ -198,6 +218,7 @@ function render(directionFocus=false){
   const showOrientation = current.id === '0.4';
   $('orientation').hidden = !showOrientation;
   orientation.setActive(showOrientation);
+  showTreadmill();
   showWristRecording(current.id === 'map-brain2body',view);
   $('coverage').hidden=!small;$('recording').hidden=!small;
   $('limb-wrap').hidden=!small && current.scene!=='body';
