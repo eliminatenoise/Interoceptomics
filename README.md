@@ -1,5 +1,26 @@
 # Interoceptomics
 
+Interoceptomics is a proposed field that would study how the body senses its own state, such as a heartbeat or a breath. Sensing what happens inside the body is called *interoception*. Mapping connections between nerve cells is called *connectomics*. The map helps identify possible routes for signals. Measurements would test what happens along those routes.
+
+## Start here
+
+### [Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/)
+
+Turn the models and trace routes between muscles, organs and the brain.
+
+### [Explore the experiments](https://eliminatenoise.github.io/Interoceptomics/stages/)
+
+Follow the proposed stages and compare example forecasts with recorded movement.
+
+### [Download offline copies](#offline-copies)
+
+Save the atlas or experiment guide with its desktop launcher.
+
+<details>
+<summary>More recordings, atlas views and project links</summary>
+
+<!-- Add new study and download links here. -->
+
 [Compare a forecast with measured pad pressure](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/pressurePad) · [Compare camera movement and measured touch](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/cameraContact) · [Compare grip force and bottle height](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/graspLoad) · [Finger movement and pressing force](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/continuousHand) · [Hand instructions and measured finger movement](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/gloveStudy) · [Scalp signals and movement cues](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/motorCues) · [Test a forecast on a recorded hand](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#recorded-feedback) · [Programme word flows](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#word-flows) · [Technical reference](https://eliminatenoise.github.io/Interoceptomics/stages/technical.html#word-flows)
 
 
@@ -21,13 +42,18 @@
 
 [Open the 3D movement forecast](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/spatialMotion) to compare predicted and measured body positions and try the paired muscle recordings.
 
-[Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip) · [Download the offline experiment guide](https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/main/downloads/stage-guide/Interoceptomics-Stage-Guide.zip)
 
 **[Open the Interoceptomics dashboard](https://eliminatenoise.github.io/NeuroTranslation/projects/?project=interoceptomics)** · [Technical index](https://eliminatenoise.github.io/NeuroTranslation/projects/technical.html?project=interoceptomics)
 
-Interoceptomics is a proposed field that would study how the body senses its own state, such as a heartbeat or a breath. Sensing what happens inside the body is called *interoception*. Mapping connections between nerve cells is called *connectomics*. The map helps identify possible routes for signals. Measurements would test what happens along those routes.
-
 <a href="https://eliminatenoise.github.io/NeuroTranslation/projects/?project=interoceptomics"><img src="docs/atlas/assets/overview.png" width="480" alt="Open the Interoceptomics dashboard. This atlas view shows regions on the inside of the left half of a reference brain."></a>
+
+</details>
+
+## Offline copies
+
+[Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
+
+[Download the offline experiment guide](https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/main/downloads/stage-guide/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 
@@ -38,6 +64,8 @@ For the offline experiment guide, extract the ZIP and run the launcher for your 
 The [experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) also contains earlier recordings of a walk and a rat on a W-shaped track. The 3D sketches show the planned setups. Interoceptomics has yet to run its proposed experiments.
 
 ## Open an atlas or read the proposal
+
+[Read the Brain2Body proposal](https://github.com/eliminatenoise/Papers-and-Publications#brain2body) in Technical or Simple.
 
 - **[Backslash of the Brain](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/)** lets you trace pathways from muscles and organs through the brain and spinal cord. Turn the anatomical models or open a slice. [About this atlas](#backslash-of-the-brain)
 - **[Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/)** lets you turn, cut and measure a 3D model of the left half of a reference brain. The regions come from the Allen Institute's published atlas. [About this viewer](#the-atlas-viewer-a-brain-map-you-can-turn-cut-and-measure)
