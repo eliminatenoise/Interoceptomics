@@ -13,7 +13,11 @@ const models = {
   loop: ['The sensorimotor loop', [[mint,'Motor path'],[amber,'Sensory return']]]
 };
 const straightPath = [[-3,0],[3,0]];
-const windingPath = [[-3,-1.5],[-1.5,-1.5],[-1.5,1.5],[.2,1.5],[.2,-1.5],[1.7,-1.5],[1.7,.8],[3,.8]];
+// Sample a smooth centreline for the proposed winding corridor.
+const windingPath = Array.from({length: 33}, (_, i) => {
+  const part = i / 32;
+  return [-3 + 6 * part, 1.25 * Math.sin(2.5 * Math.PI * part - Math.PI / 2)];
+});
 const limbNames = {'left-arm':'Left arm','right-arm':'Right arm','left-leg':'Left leg','right-leg':'Right leg'};
 function atDistance(path,t) {
   const lengths=path.slice(1).map(([x,z],i)=>Math.hypot(x-path[i][0],z-path[i][1]));
@@ -97,6 +101,7 @@ export function showScene(canvas, step, limb, t, angle, mode) {
       const [rx,rz]=atDistance(path,ref);circle(rx,.11,rz,.25,paper);
     }
     if(step.id==='0.2')return 'The dot is '+pct+'% along the programmed corridor. Use the Camera frame slider above to follow the rat’s measured position on the W-track.';
+    if(step.id==='0.4')return 'The schematic marker is '+pct+'% along the programmed winding course.';
     return 'Prescribed route '+pct+'% complete.'+(step.scene.endsWith('-replay')?' Replay '+(mode==='off'?'off.':Math.round(ref*100)+'% through the same route.'):'')+' No animal position has been recorded.';
   }
   if(human){

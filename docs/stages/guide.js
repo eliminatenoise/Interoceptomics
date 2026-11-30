@@ -4,6 +4,7 @@ import {sceneInfo,showScene} from './scene.js';
 import {selectWalkingLimb} from './recording/view.js';
 import {mountWTrack} from './recording/wtrack/view.js';
 import {showMazeRecording} from './recording/maze.js';
+import {mountOrientation} from './recording/orientation/view.js';
 import {showWristRecording,wristView,waitForWristView} from './recording/wrist.js';
 
 const $=id=>document.getElementById(id);
@@ -23,6 +24,7 @@ const referenceOptions=['matched','delayed','off'];
 const shareFields=['time','angle','reference','limb','wrist-row','wrist-cutoff','wrist-inputs'];
 const showCompanions=bindCompanions($('companions'), $('walk-reader'),selectCompanion);
 const canvas=document.querySelector('.scene canvas');
+const orientation=mountOrientation($('orientation-player'),'277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557');
 let current,localOrigin,wtrackMounted = false,copyAttempt=0;
 const last={small:'map-brain2body',big:'0.1'};
 
@@ -193,6 +195,9 @@ function render(directionFocus=false){
     mountWTrack($('wtrack-forecast'));
   }
   showMazeRecording(showWTrack);
+  const showOrientation = current.id === '0.4';
+  $('orientation').hidden = !showOrientation;
+  orientation.setActive(showOrientation);
   showWristRecording(current.id === 'map-brain2body',view);
   $('coverage').hidden=!small;$('recording').hidden=!small;
   $('limb-wrap').hidden=!small && current.scene!=='body';

@@ -1,0 +1,205 @@
+.orientation-player {
+  --orientation-head: #164b43;
+  --orientation-travel: #9f431b;
+  --orientation-trail: #728e82;
+  margin-block: 1rem;
+  min-width: 0;
+}
+
+.orientation-player [hidden],
+.orientation-player .orientation-no-arrow {
+  display: none !important;
+}
+
+#orientation-data {
+  display: grid;
+  gap: .9rem;
+}
+
+.orientation-controls,
+.orientation-view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem 1rem;
+}
+
+.orientation-controls {
+  align-items: end;
+  background: #edf2eb;
+  border-radius: 8px;
+  padding: .8rem;
+}
+
+.orientation-controls button,
+.orientation-controls select,
+.orientation-examples button,
+#orientation-retry {
+  min-height: 44px;
+  max-width: 100%;
+}
+
+.orientation-controls select {
+  display: block;
+}
+
+#orientation-play {
+  min-width: 5.1rem;
+}
+
+.orientation-timeline {
+  flex: 1 0 min(100%, 14rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .2rem .5rem;
+  min-width: 0;
+}
+
+.orientation-timeline input {
+  width: 100%;
+  margin: 0;
+  min-height: 28px;
+  accent-color: var(--orientation-head);
+}
+
+#orientation-time,
+.orientation-readout dd {
+  font-variant-numeric: tabular-nums;
+}
+
+#orientation-time,
+.orientation-key,
+#orientation-little-travel,
+#orientation-status {
+  font-size: .85rem;
+}
+
+#orientation-retry {
+  margin-top: .4rem;
+}
+
+.orientation-plot {
+  flex: 2 1 17rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.orientation-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f0f4ee;
+  border: 1px solid #ced5cc;
+  border-radius: 8px;
+}
+
+.orientation-trail {
+  fill: none;
+  stroke: var(--orientation-trail);
+  stroke-width: 1.9px;
+  stroke-linecap: round;
+  opacity: .68;
+}
+
+.orientation-head-arrow,
+.orientation-travel-arrow {
+  fill: none;
+  stroke: var(--arrow);
+  stroke-width: 2.9px;
+}
+
+.orientation-head-arrow {
+  --arrow: var(--orientation-head);
+}
+
+.orientation-travel-arrow {
+  --arrow: var(--orientation-travel);
+}
+
+.orientation-arrow-tip {
+  fill: var(--arrow);
+  stroke: none;
+}
+
+.orientation-travel-shaft {
+  stroke-dasharray: 5 4;
+}
+
+.orientation-dot {
+  fill: #fff;
+  stroke: var(--orientation-head);
+  stroke-width: 2.4px;
+}
+
+.orientation-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  list-style: none;
+  margin: .5rem 0 0;
+  padding: 0;
+}
+
+.orientation-key li {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.orientation-key span {
+  width: 1.2rem;
+  border-top: 2px solid var(--orientation-head);
+}
+
+.orientation-key .orientation-key-trail,
+.orientation-key .orientation-key-dot {
+  width: .48rem;
+  height: .48rem;
+  border: 2px solid var(--orientation-head);
+  border-radius: 50%;
+}
+
+.orientation-key .orientation-key-trail {
+  background: var(--orientation-trail);
+  border-color: var(--orientation-trail);
+}
+
+.orientation-key .orientation-key-dot {
+  background: white;
+}
+
+.orientation-key .orientation-key-travel {
+  border-top: 2px dashed var(--orientation-travel);
+}
+
+.orientation-readout {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.orientation-readout dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .6rem;
+}
+
+.orientation-readout dd {
+  overflow-wrap: normal;
+}
+
+#orientation-little-travel {
+  margin-top: .55rem;
+}
+
+.orientation-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .55rem;
+  margin-top: .35rem;
+}
+
+#orientation-examples-label {
+  font-size: .85rem;
+  font-weight: 660;
+}
