@@ -1,4 +1,4 @@
-import {backslashDownload,bindCompanions} from './companions.js';
+import {backslashDownload,bindCompanions,neuroSurgeUrl} from './companions.js';
 import {allSteps,groups,visions,technicalPage} from './roadmap.js';
 import {sceneInfo,showScene} from './scene.js';
 import {selectWalkingLimb} from './recording/view.js';
@@ -8,9 +8,7 @@ import {showWristRecording,wristView,waitForWristView} from './recording/wrist.j
 
 const $=id=>document.getElementById(id);
 const external={
-  game:'https://eliminatenoise.github.io/NeuroSurge/',
   model:'https://eliminatenoise.github.io/NeuroTranslation/',
-  camera:'https://github.com/eliminatenoise/NeuroSurge/pull/2',
   arm:'https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/daily-sports-arm',
   atlas:'https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip',
   atlasGuide:'https://github.com/eliminatenoise/Interoceptomics#open-it-in-three-steps'
@@ -19,6 +17,7 @@ const limbs={
   'left-arm':['Left arm','1'],'left-leg':['Left leg','2'],'right-leg':['Right leg','3'],'right-arm':['Right arm','4']
 };
 const publicGuide='https://eliminatenoise.github.io/Interoceptomics/stages/';
+const readerLinks=document.querySelectorAll('[data-stage-reader]');
 const manualLink=$('manual-stage-link'), shareFeedback=$('share-feedback');
 const referenceOptions=['matched','delayed','off'];
 const shareFields=['time','angle','reference','limb','wrist-row','wrist-cutoff','wrist-inputs'];
@@ -52,6 +51,7 @@ function locationFor(step,companion,view){
 function selectCompanion(step,companion){
   clearShare();
   history.replaceState(history.state,'',locationFor(step,companion,location.hash.includes('?')?captureView(true):null));
+  updateReaderLinks();
 }
 async function copyView(){
   clearShare();
@@ -84,20 +84,34 @@ async function copyView(){
     shareFeedback.textContent='Copy the selected address.';
   }
 }
-function link(text,href){
-  const a=document.createElement('a');a.textContent=text;a.href=href;return a;
+function link(text,href,separateTab=false){
+  const a=document.createElement('a');
+  a.textContent=text;a.href=href;
+  if(separateTab){a.target='_blank';a.rel='noopener noreferrer';}
+  return a;
 }
-function resource(text,href){$('resources').append(link(text,href));}
+function resource(text,href,separateTab=false){$('resources').append(link(text,href,separateTab));}
+function updateReaderLinks(){
+  if(!current)return;
+  const companion=$('companions').hidden ? null : $('companion-choice').value;
+  const route=locationFor(current.id,companion,captureView(true)).slice(1);
+  for(const reader of readerLinks){
+    const url=new URL(reader.href);
+    url.searchParams.set('stage',route);
+    reader.href=url.href;
+  }
+}
 function renderScene(){
   const t=Number($('moment').value),angle=Number($('angle').value);
   $('moment-out').textContent=t+'%';$('angle-out').textContent=angle+'°';
   const state=showScene(canvas,current,$('limb').value,t/100,angle,$('mode').value);
   $('scene-caption').textContent=state;
+  updateReaderLinks();
 }
 function row(name,description,source){
   const div=document.createElement('div'), dt=document.createElement('dt'),dd=document.createElement('dd');
   dt.textContent=name;dd.textContent=description;
-  if(source)dd.append(' ',link(source[0],source[1]));
+  if(source)dd.append(' ',link(...source));
   div.append(dt,dd);$('coverage-data').append(div);
 }
 function updateCoverage(){
@@ -105,11 +119,11 @@ function updateCoverage(){
   const id=$('limb').value,[name,key]=limbs[id],rightArm=id==='right-arm';
   $('coverage-title').textContent=name+' · movement coverage';
   $('coverage-data').replaceChildren();
-  row('Game control','Press '+key+' in NeuroSurge to select the '+name.toLowerCase()+'. W/A/S/D move the virtual limb.', ['Play NeuroSurge',external.game]);
+  row('Game control','Press '+key+' in NeuroSurge to select the '+name.toLowerCase()+'. W/A/S/D move the virtual limb.', ['Play NeuroSurge',neuroSurgeUrl,true]);
   const movement=id.endsWith('arm')?'bend or straighten the elbow':'bend or straighten the knee';
-  row('Words to avatar','In the separate F-key game draft, type a supported action such as “'+(id.startsWith('right')?'Bend my right ':'Bend my left ')+(id.endsWith('arm')?'elbow':'knee')+'”. Its built-in map can '+movement+'. Optional on-device dictation supplies the same text. The five-sensor forecast does not take text as input.',['Inspect the movement draft',external.camera]);
+  row('Words to avatar','Press F in NeuroSurge and enter “'+(id.startsWith('right')?'Bend my right ':'Bend my left ')+(id.endsWith('arm')?'elbow':'knee')+'” to '+movement+'. On supported browsers, you can dictate the same instruction. The five-sensor forecast uses recorded movement signals.');
   const cameraAction=rightArm?'uses the image to estimate shoulder abduction and elbow bend':id==='left-arm'?'uses the imaged wrist and upper arm to steer the virtual reaching hand and estimate elbow bend':'estimates the selected knee’s bend from the imaged hip, knee and ankle';
-  row('Camera preview','In the separate game draft, pressing C opens the camera controls. With permission, the '+name.toLowerCase()+' mode '+cameraAction+'. These are image-plane estimates. The published draft was tested with simulated camera input.',['Inspect the camera draft',external.camera]);
+  row('Camera preview','Press C in NeuroSurge to open the recorder. Select a limb and choose Start camera to request video. The '+name.toLowerCase()+' mode '+cameraAction+'. These are estimates from the image. Browser checks used simulated camera input.');
   row('Earlier held-out study',rightArm?'A walking study predicted three future accelerometer axes from a right-arm sensor, 120 milliseconds ahead. Two people were held out. Mean absolute error in the stored sensor units was 0.855 for the Transformer, 0.781 for ridge and 1.182 for repeating the last reading. Ridge won.':'The earlier held-out assessment used a right-arm sensor. The five-placement walking example above includes this limb in its training data.',['Read the right-arm study',external.arm]);
   row('Missing observations','The game pose and camera landmarks do not measure brain activity, spinal signals, muscle electrical activity, force or sensory feedback. Named tasks still need their own synchronized observations.');
 }
@@ -212,7 +226,7 @@ function render(directionFocus=false){
     resource('Follow 41 markers in three recorded movements ↗','https://eliminatenoise.github.io/NeuroTranslation/whole-body/');
   if(small){
     resource('Run the five-sensor forecast model ↗','https://github.com/eliminatenoise/NeuroTranslation/tree/main/benchmarks/daily-sports-limbs#open-the-local-demo');
-    resource('Open the NeuroSurge game ↗',external.game);
+    resource('Open the NeuroSurge game ↗',neuroSurgeUrl,true);
   }
   if(['0.1','0.3','0.4','0.5'].includes(current.id))
     resource('Follow a recorded rat and two brain cells on a W-track', '#0.2');
@@ -242,6 +256,7 @@ function move(delta){
 }
 $('next').onclick=()=>move(1);$('previous').onclick=()=>move(-1);
 $('copy-stage-link').addEventListener('click',copyView);
+for(const reader of readerLinks)reader.addEventListener('click',updateReaderLinks);
 $('group-select').onchange=e=>location.hash=e.target.value;
 for(const id of ['angle','moment','mode'])$(id).addEventListener('input',renderScene);
 $('limb').onchange=()=>{renderScene();updateCoverage();selectWalkingLimb($('limb').value);};

@@ -105,43 +105,60 @@ class GameHandler(BaseHTTPRequestHandler):
                     pass
 
 
-@contextmanager
-def optional_game(root, config):
-    """Use the exact game beside the launcher or beside its folder, if supplied."""
+def archive_bytes(root, config):
+    """Prefer the current verified archive anywhere in the two recognised locations."""
+    current = config['bytes'], config['sha256']
+    earlier = {(v['bytes'], v['sha256']) for v in config.get('compatible_archives', ())}
+    known_sizes = {n for n, _ in earlier | {current}}
     fallback = SETUP
+    compatible = None
     for directory in (root, root.parent):
         path = directory / config['filename']
         try:
-            if path.stat().st_size != config['bytes']:
+            size = path.stat().st_size
+            if size not in known_sizes:
                 fallback = '/stages/simple.html#game-edition'
                 continue
             with path.open('rb') as stream:
-                data = stream.read(config['bytes'] + 1)
+                data = stream.read(size + 1)
         except FileNotFoundError:
             continue
         except OSError:
             fallback = '/stages/simple.html#game-edition'
             continue
-        if sha256(data).hexdigest() != config['sha256']:
+        identity = len(data), sha256(data).hexdigest()
+        if identity == current:
+            return data, fallback
+        if identity in earlier:
+            if compatible is None:
+                compatible = data
+        else:
             fallback = '/stages/simple.html#game-edition'
-            continue
-        with ZipFile(BytesIO(data)) as archive:
-            prefixes = [p for p in (PREFIX, 'NeuroSurge-Lite/') if p + ENTRY in archive.NameToInfo]
-            if len(prefixes) != 1:
-                yield '/stages/simple.html#game-edition'
-                return
-            try:
-                server = ThreadingHTTPServer(('127.0.0.1', 0), partial(GameHandler, archive=archive, prefix=prefixes[0]))
-            except OSError:
-                yield '/stages/simple.html#game-launch'
-                return
-            with server:
-                thread = Thread(target=server.serve_forever, daemon=True)
-                thread.start()
-                try:
-                    yield f'http://127.0.0.1:{server.server_port}/{ENTRY}?edition=lite'
-                finally:
-                    server.shutdown()
-                    thread.join()
+    return compatible, fallback
+
+
+@contextmanager
+def optional_game(root, config):
+    """Use a verified game beside the launcher or beside its folder, if supplied."""
+    data, fallback = archive_bytes(root, config)
+    if data is None:
+        yield fallback
         return
-    yield fallback
+    with ZipFile(BytesIO(data)) as archive:
+        prefixes = [p for p in (PREFIX, 'NeuroSurge-Lite/') if p + ENTRY in archive.NameToInfo]
+        if len(prefixes) != 1:
+            yield '/stages/simple.html#game-edition'
+            return
+        try:
+            server = ThreadingHTTPServer(('127.0.0.1', 0), partial(GameHandler, archive=archive, prefix=prefixes[0]))
+        except OSError:
+            yield '/stages/simple.html#game-launch'
+            return
+        with server:
+            thread = Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                yield f'http://127.0.0.1:{server.server_port}/{ENTRY}?edition=lite'
+            finally:
+                server.shutdown()
+                thread.join()
