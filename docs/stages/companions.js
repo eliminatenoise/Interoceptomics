@@ -237,6 +237,11 @@ const models = {
     url: 'walking-force-forecast.html',
     reading: 'Adding force readings improved the impulse forecast for all 16 walkers at 0.6 m/s. The companion links the recorded results and an offline model with invented inputs.'
   },
+  walkingForceGaps: {
+    title: 'Compare walking force forecasts with missing readings',
+    url: 'walking-force-gaps/',
+    reading: 'Choose one of seven gaps in recent force readings. Compare the saved errors for forecasts of the next 100 milliseconds of upward force on a loaded floor plate.'
+  },
   walkingPassCount: {
     title: 'Compare walking forecasts by pass count',
     url: 'walking-pass-count/',
@@ -427,8 +432,8 @@ const choicesByStep = {
   '0.2': ['trip'],
   '5.3': ['exercise', 'trip'],
   'composite': ['exercise', 'overground', 'trip'],
-  'mechanics': ['contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'area2Force', 'handForecasts', 'muscleChange', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'stride', 'spindle', 'reflex', 'knee', 'overground', 'pedal'],
-  'movement-model': ['fingerFeedback', 'pressurePad', 'cameraContact', 'graspLoad', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'wristLabForecasts', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
+  'mechanics': ['contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'area2Force', 'handForecasts', 'muscleChange', 'walkingForceGaps', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'stride', 'spindle', 'reflex', 'knee', 'overground', 'pedal'],
+  'movement-model': ['fingerFeedback', 'pressurePad', 'cameraContact', 'graspLoad', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'wristLabForecasts', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingForceGaps', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
   'myoception': ['muscle', 'muscleChange', 'spindle', 'muscleBalance', 'reflex', 'wrist', 'rhythm', 'overground', 'exercise'],
   'visceroception': ['visceral', 'pelvic', 'visceralClock', 'vibrationV2', 'vibration', 'heartBreathing', 'exercise'],
   'humans': ['humanWrist', 'fingertipTouch', 'macaqueTouch', 'crossPersonWrist', 'wrist', 'stride', 'cortex', 'coverage', 'scalp']

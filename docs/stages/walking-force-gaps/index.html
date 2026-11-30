@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare walking force forecast errors at seven gaps in recent plate readings.">
+<title>Walking force forecasts with missing readings · Interoceptomics</title>
+<link rel="stylesheet" href="../optic-flow/style.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+<script src="compare.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#comparison">Skip to the comparison</a>
+<header><nav aria-label="Stage Guide">
+<a href="../#movement-model/walkingForceGaps" target="_top">Movement model stage</a>
+<a href="../simple.html#walking-force-gaps">Simple guide</a>
+<a href="../technical.html#walking-force-gaps">Technical guide</a>
+</nav></header>
+<main>
+<h1>Walking force forecasts with missing readings</h1>
+<p>A floor plate measured the upward force as people walked across it. The models used earlier force readings to predict how much force would add up over the next 100 milliseconds. Choose how much of the latest force history was hidden and compare the saved forecast errors.</p>
+<section id="comparison" aria-labelledby="comparison-title">
+<h2 id="comparison-title">Forecast errors by missing history</h2>
+<p>677 intervals from 168 trials and 43 people aged 13–18. Each person counts equally. Smaller errors mean the forecasts came closer to the measured impulse.</p>
+<div id="gap-comparison" class="result" hidden>
+<fieldset id="gap-controls">
+<legend>Missing force history</legend>
+<div class="gap-choices">
+<label><input type="radio" name="gap" value="0"><span>0 ms</span></label>
+<label><input type="radio" name="gap" value="20"><span>20 ms</span></label>
+<label><input type="radio" name="gap" value="40"><span>40 ms</span></label>
+<label><input type="radio" name="gap" value="60"><span>60 ms</span></label>
+<label><input type="radio" name="gap" value="80"><span>80 ms</span></label>
+<label><input type="radio" name="gap" value="100" checked><span>100 ms</span></label>
+<label><input type="radio" name="gap" value="120"><span>120 ms</span></label>
+<label><input type="radio" name="gap" value="primary"><span>5-gap mean</span></label>
+</div>
+</fieldset>
+<p id="gap-status" role="status"></p>
+<p class="score-key" id="score-key">Mean absolute error (N·s). Bars use the same 0–60 N·s scale for every selection.</p>
+<dl aria-describedby="score-key" class="scores">
+<div><dt>Blend</dt><dd><span class="track" aria-hidden="true"><span class="bar"></span></span><span class="score"></span></dd></div>
+<div><dt>Earlier model</dt><dd><span class="track" aria-hidden="true"><span class="bar"></span></span><span class="score"></span></dd></div>
+<div><dt>Hold last force</dt><dd><span class="track" aria-hidden="true"><span class="bar"></span></span><span class="score"></span></dd></div>
+<div><dt>Recent trend</dt><dd><span class="track" aria-hidden="true"><span class="bar"></span></span><span class="score"></span></dd></div>
+<div><dt>Model without added hold</dt><dd><span class="track" aria-hidden="true"><span class="bar"></span></span><span class="score"></span></dd></div>
+</dl>
+</div>
+<p class="finding"><strong>The blend missed the replacement criteria.</strong> At 100 ms it had 25.9% more error than the earlier model. The limit was 3%. Over the five new gaps, its mean error was 24.7% lower than the earlier model and 2.4% lower than hold. The paired 95% interval ranged from 0.78 N·s worse to 1.39 N·s better than hold. The rule required the whole interval to favour the blend.</p>
+<details>
+<summary>Show all scores</summary>
+<div class="table-wrap" role="region" aria-label="All floor force forecast scores" tabindex="0">
+<table id="all-scores">
+<caption>Mean absolute impulse error (N·s)</caption>
+<thead><tr><th scope="col">Gap</th><th scope="col">Blend</th><th scope="col">Earlier model</th><th scope="col">Hold last force</th><th scope="col">Recent trend</th><th scope="col">Model without added hold</th></tr></thead>
+<tbody>
+<tr id="gap-0"><th scope="row">0 ms</th><td>5.64</td><td>5.64</td><td>7.88</td><td>7.45</td><td>5.64</td></tr>
+<tr id="gap-20"><th scope="row">20 ms</th><td>10.59</td><td>23.30</td><td>9.46</td><td>10.97</td><td>10.92</td></tr>
+<tr id="gap-40"><th scope="row">40 ms</th><td>11.71</td><td>19.65</td><td>10.58</td><td>17.06</td><td>12.07</td></tr>
+<tr id="gap-60"><th scope="row">60 ms</th><td>13.13</td><td>17.08</td><td>11.53</td><td>29.50</td><td>13.64</td></tr>
+<tr id="gap-80"><th scope="row">80 ms</th><td>16.42</td><td>16.61</td><td>12.99</td><td>45.60</td><td>16.42</td></tr>
+<tr id="gap-100"><th scope="row">100 ms</th><td>16.56</td><td>13.16</td><td>16.21</td><td>52.21</td><td>18.14</td></tr>
+<tr id="gap-120"><th scope="row">120 ms</th><td>15.74</td><td>16.78</td><td>21.60</td><td>50.69</td><td>16.60</td></tr>
+<tr id="gap-primary"><th scope="row">Five new gaps</th><td>13.55</td><td>17.99</td><td>13.88</td><td>32.09</td><td>14.28</td></tr>
+</tbody>
+</table></div>
+</details>
+</section>
+<section aria-labelledby="measurement">
+<h2 id="measurement">Measurements and forecasts</h2>
+<p>The forecasts receive up to eight 20 ms force averages from the preceding 160 ms. A gap removes the newest averages. The measured outcome comes from 45 later force readings sampled at 450 Hz. Adding up force over time gives impulse, measured in newton-seconds (N·s). The walking recordings were held out from training and model selection. All model choices were fixed before scoring. The comparison shows published aggregate errors.</p>
+<ul>
+<li><strong>Earlier model.</strong> Trained with full history and with an 80 ms gap.</li>
+<li><strong>Hold last force.</strong> Extends the last available 20 ms average through the forecast.</li>
+<li><strong>Recent trend.</strong> Extends the direction of the latest two or three averages and sets negative projected force to zero.</li>
+<li><strong>Model without added hold.</strong> Uses the earlier model with full history and the model trained at all seven gaps when history is missing.</li>
+<li><strong>Blend.</strong> Matches the model without added hold at 0 and 80 ms. At 20, 40, 60, 100 and 120 ms it gives one eighth of the weight to hold last force.</li>
+</ul>
+<h2>Recorded contact</h2>
+<p>The recordings confirm that the plate stayed loaded throughout each interval. The forecasters still received only past force. This test leaves the accuracy at the beginning or end of foot contact open.</p>
+<p>A stricter check found three intervals from three people where one foot supplied the force throughout. Over the five new gaps, hold averaged 2.48 N·s of error and the blend averaged 4.20 N·s. The three intervals provide a descriptive check. Performance on single-foot loading remains uncertain.</p>
+</section>
+<footer>
+<p>Results from the published NeuroTranslate walking force comparison. Recordings by Zhiyuan Yang and colleagues, <i>A multi-task full-body motion capture and ground reaction force dataset of children and adolescents</i>. <a href="https://zenodo.org/records/21840566">Dataset</a> · <a href="https://doi.org/10.1038/s41597-026-08140-z">Data descriptor</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p><a href="https://github.com/eliminatenoise/NeuroTranslation/blob/24ad7fb235e007f748edc4f100796aec3fef4f3c/benchmarks/delayed-floor-force/recurrent/walking-gaps/SIMPLE.md">Simple report</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/blob/24ad7fb235e007f748edc4f100796aec3fef4f3c/benchmarks/delayed-floor-force/recurrent/walking-gaps/TECHNICAL.md">Technical report</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/blob/24ad7fb235e007f748edc4f100796aec3fef4f3c/benchmarks/delayed-floor-force/recurrent/walking-gaps/results.json">Source results</a></p>
+</footer>
+</main>
+</body>
+</html>

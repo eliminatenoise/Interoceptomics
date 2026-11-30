@@ -53,7 +53,7 @@ Save the atlas or experiment guide with its desktop launcher.
 
 [Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
 
-[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-treadmill-2026-12-01/Interoceptomics-Stage-Guide.zip)
+[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-walking-force-gaps-2026-12-01/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 
@@ -136,6 +136,8 @@ To open the download, extract the entire ZIP and run **Windows.cmd**, **macOS.co
 [Open the interactive experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/). Choose **Human movement** (Small vision) for the movement tasks in people and their available game, camera and recording evidence. Choose **Animal learning** (Big vision) for the six proposed animal stages. In [Stage 0.2 · Spatial Navigation](https://eliminatenoise.github.io/Interoceptomics/stages/#0.2), predict a rat’s next position on a W-shaped track, first from its past positions and then with the electrical pulses of its brain cells (spikes) added. Reveal what the camera recorded. An earlier trip from the same published study has a separate frame-by-frame replay. Scrub through an original 3D sketch, turn the view, and open the relevant page of the technical script. A link to a particular step keeps that step selected when someone else opens it.
 
 In [Stage 0.4 · Spatial Orientation](https://eliminatenoise.github.io/Interoceptomics/stages/#0.4), compare where one rat’s head faced with where it travelled on two recording dates. The replay and the 3D drawing of the proposed course both work in the offline guide.
+
+[Compare walking force forecasts with missing readings](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/walkingForceGaps). Choose one of seven gaps in past force readings and compare the errors on 677 intervals when the plate stayed loaded. The blend missed the replacement criteria.
 
 Open [Treadmill step and floor force](https://eliminatenoise.github.io/Interoceptomics/stages/#0.1) under NeuroTranslate to replay marker motion and check five force forecasts against the same plate measurement.
 

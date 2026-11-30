@@ -1,13 +1,13 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "bytes": 105191931,
-  "sha256": "dcf6e40c020edd95e2a2f2afc00643d21ef6786022f3f1339f5ffc95bb1c8de4",
-  "members": 1116,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-treadmill-2026-12-01/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-treadmill-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-treadmill-2026-12-01",
+  "bytes": 105199564,
+  "sha256": "4b85bc02408d59818d136e8bd84d502ba5281017293fddf0d36cd4aef34c790e",
+  "members": 1119,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-walking-force-gaps-2026-12-01/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-walking-force-gaps-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-walking-force-gaps-2026-12-01",
   "previous_archive": {
-    "commit": "f67587c6c716255001812062351a0c5372a73bd3",
-    "sha256": "c702621052f2e3634cb6bf3b4c0381059452a1fb74e04a7eaf6150ac717c5402"
+    "commit": "6051b6638bbacd086c45126dbd55eec055b38478",
+    "sha256": "dcf6e40c020edd95e2a2f2afc00643d21ef6786022f3f1339f5ffc95bb1c8de4"
   }
 }
