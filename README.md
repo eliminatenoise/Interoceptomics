@@ -17,35 +17,46 @@ Follow the proposed stages and compare example forecasts with recorded movement.
 Save the atlas or experiment guide with its desktop launcher.
 
 <details>
-<summary>More recordings, atlas views and project links</summary>
+<summary>Browse recordings, guides and project links</summary>
 
 <!-- Add new study and download links here. -->
 
-[Compare a forecast with measured pad pressure](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/pressurePad) · [Compare camera movement and measured touch](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/cameraContact) · [Compare grip force and bottle height](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/graspLoad) · [Finger movement and pressing force](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/continuousHand) · [Hand instructions and measured finger movement](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/gloveStudy) · [Scalp signals and movement cues](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/motorCues) · [Test a forecast on a recorded hand](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#recorded-feedback) · [Programme word flows](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#word-flows) · [Technical reference](https://eliminatenoise.github.io/Interoceptomics/stages/technical.html#word-flows)
+### Compare touch and grip
 
+- [Compare a forecast with measured pad pressure](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/pressurePad)
+- [Compare camera movement and measured touch](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/cameraContact)
+- [Compare grip force and bottle height](https://eliminatenoise.github.io/Interoceptomics/stages/#handler/graspLoad)
+- [Play recorded hand grips](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/gripCues). Choose a muscle to see its recorded signal and the forecast 0.2 seconds ahead.
+- [Open grasp forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/graspSignals). Follow brain, muscle and movement measurements from the same recorded trial.
 
-**[Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Explore the experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Read the atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)**
+### Test finger forecasts
 
-**Finger movement** · [Compare a partly visible hand](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/partial.html) · [Open the finger recording](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback) · [Compare five and eight passes](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/recurrence.html) · [Simple guide](docs/stages/finger-feedback/simple.html) · [Technical guide](docs/stages/finger-feedback/technical.html)
+- [Open the finger recording](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/fingerFeedback) · [Simple guide](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/simple.html) · [Technical guide](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/technical.html)
+- [Compare a partly visible hand](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/partial.html) · [Compare five and eight passes](https://eliminatenoise.github.io/Interoceptomics/stages/finger-feedback/recurrence.html)
+- [Finger movement and pressing force](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/continuousHand)
+- [Hand instructions and measured finger movement](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/gloveStudy)
+- [Test a forecast on a recorded hand](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#recorded-feedback)
 
-[Play recorded hand grips](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/gripCues). Choose a muscle to see the recorded signal and compare it with the next 0.2-second forecast.
+### Replay body movement
 
-[Replay elbows and knees](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/jointBendReplay). Rotate the recorded body and compare a camera estimate with the measured bend.
+- [Replay elbows and knees](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/jointBendReplay). Rotate the recorded body and compare a camera estimate with the measured bend.
+- [Compare phone and optical knee movement](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/phoneKneeMotion). Rotate a recorded body, forecast knee travel and reveal the later measurement.
+- [Open the 3D movement forecast](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/spatialMotion). Compare predicted and measured body positions and inspect the paired muscle recordings.
 
-[Compare phone and optical knee movement](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/phoneKneeMotion). Rotate a recorded body, forecast knee travel and reveal the later measurement.
+### Follow brain and body recordings
 
-[Compare recorded movements](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/jointRecordedMovement). Choose a recording from a person, macaque or zebra finch and compare the forecast with the later measured outcome.
+- [Scalp signals and movement cues](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/motorCues)
+- [Compare recorded movements](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/jointRecordedMovement). Choose a recording from a person, macaque or zebra finch and compare the forecast with the later measured outcome.
+- [Open birdsong forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/birdsongForecasts). Compare recorded song and brain activity with a model you can run in the browser.
 
-[Open birdsong forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/birdsongForecasts). Compare recorded song and brain activity with a model you can run in the browser.
+### Read the guides and atlas
 
-[Open grasp forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/graspSignals). Follow brain, muscle and movement measurements from the same recorded trial.
+- Experiment guide · [Simple guide](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html) · [Technical guide](https://eliminatenoise.github.io/Interoceptomics/stages/technical.html)
+- Programme word flows · [Simple guide](https://eliminatenoise.github.io/Interoceptomics/stages/simple.html#word-flows) · [Technical guide](https://eliminatenoise.github.io/Interoceptomics/stages/technical.html#word-flows)
+- [Read the illustrated atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)
+- [Open the Interoceptomics dashboard](https://eliminatenoise.github.io/NeuroTranslation/projects/?project=interoceptomics) · [Technical index](https://eliminatenoise.github.io/NeuroTranslation/projects/technical.html?project=interoceptomics)
 
-[Open the 3D movement forecast](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/spatialMotion) to compare predicted and measured body positions and try the paired muscle recordings.
-
-
-**[Open the Interoceptomics dashboard](https://eliminatenoise.github.io/NeuroTranslation/projects/?project=interoceptomics)** · [Technical index](https://eliminatenoise.github.io/NeuroTranslation/projects/technical.html?project=interoceptomics)
-
-<a href="https://eliminatenoise.github.io/NeuroTranslation/projects/?project=interoceptomics"><img src="docs/atlas/assets/overview.png" width="480" alt="Open the Interoceptomics dashboard. This atlas view shows regions on the inside of the left half of a reference brain."></a>
+<img src="docs/atlas/assets/overview.png" width="480" alt="Labelled regions on the inner surface of the left half of a reference brain.">
 
 </details>
 
