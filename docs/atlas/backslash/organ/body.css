@@ -22,3 +22,5 @@
 .hra-tools label { color: #444a40; font: 600 12px/1.25 Arial, Helvetica, sans-serif; }
 .hra-tools select { flex: 1 1 10em; min-width: 0; max-width: 18em; height: auto; min-height: 30px; appearance: auto; background: #fff; border: 1px solid #b9bdb0; color: #30342d; border-radius: 4px; padding: 3px 5px; font: 13px/1.2 Arial, Helvetica, sans-serif; }
 .hra-note { font-size: 11px; color: #545a50; }
+
+.hra-tools [hidden]{display:none}.hra-camera{display:inline-flex;gap:.3em;flex-wrap:wrap}.hra-camera button{min-height:30px;padding:3px 7px;font:600 12px/1.2 Arial,Helvetica,sans-serif;color:#30342d;background:#fff;border:1px solid #a6aaa0;border-radius:4px}.hra-camera button[aria-pressed=true]{color:#fff;background:#305c4d}.hra-field canvas:focus-visible{outline:3px solid #18745c;outline-offset:-3px}

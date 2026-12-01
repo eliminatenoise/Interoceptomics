@@ -15,7 +15,7 @@
 <main>
 <h1>Human movement and animal learning</h1>
 <p class="intro">Choose <strong>Human movement</strong> to check a saved wrist forecast against a recording. Choose <strong>Animal learning</strong> for proposed tests of animal learning after guidance stops. The 3D diagrams illustrate proposed setups. The recordings come from earlier studies.</p>
-<p><a href="https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-verified-atlas-sections-2026-12-01/Interoceptomics-Stage-Guide.zip">Download the guide for offline use (ZIP)</a></p>
+<p><a href="https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-stage-models-2026-12-01/Interoceptomics-Stage-Guide.zip">Download the guide for offline use (ZIP)</a></p>
 <nav aria-label="Stage guide editions"><a data-stage-reader href="technical.html">Technical guide</a> · <a data-stage-reader href="simple.html">Simple guide</a> · <a data-stage-reader href="simple.html#word-flows">Word flows</a></nav>
 <nav class="visions" aria-label="Choose an experiment"><a id="small-link" href="#map-brain2body">Human movement <span>Small vision · NeuroTranslation × NeuroSurge</span></a><a id="big-link" href="#0.1">Animal learning <span>Big vision · Interoceptomics</span></a></nav>
 <noscript>This guide needs JavaScript for its controls. Read the <a href="../current/Interoceptomics-Script-Technical.pdf">technical script</a> or <a href="../current/Interoceptomics-Script-Simple.pdf">simple script</a>.</noscript>
@@ -116,15 +116,17 @@
 </section>
 <div class="scene">
 <div class="scene-line"><strong id="scene-title"></strong><span>3D schematic</span></div>
-<canvas aria-label="Interactive schematic. Read the scene description and current state below."></canvas>
+<canvas tabindex="0" aria-describedby="scene-camera-help" aria-label="Interactive schematic. Read the scene description and current state below."></canvas>
 <div class="legend" id="legend"></div>
 </div>
 <div class="controls">
 <div class="control"><label for="moment">Task time <output id="moment-out" for="moment"></output></label><input id="moment" type="range" min="0" max="100" value="35"></div>
-<div class="control"><label for="angle">View angle <output id="angle-out" for="angle"></output></label><input id="angle" type="range" min="-160" max="160" value="0"></div>
+<div class="control"><label for="angle">View angle <output id="angle-out" for="angle"></output></label><input id="angle" type="range" min="-180" max="180" value="0"></div>
 <div class="control" id="mode-wrap"><label for="mode">Reference</label><select id="mode"><option value="matched">Matched</option><option value="delayed">Delayed</option><option value="off">Off</option></select></div>
 <div class="control" id="limb-wrap"><label for="limb">Limb</label><select id="limb"><option value="left-arm">Left arm</option><option value="left-leg">Left leg</option><option value="right-leg">Right leg</option><option value="right-arm" selected>Right arm</option></select></div>
 </div>
+<div class="scene-tools"><button id="scene-pan" type="button" aria-pressed="false">Pan</button> <button id="scene-zoom-out" type="button">Zoom out</button> <button id="scene-zoom-in" type="button">Zoom in</button> <button id="scene-reset" type="button">Reset view</button></div>
+<p id="scene-camera-help">Drag or use the arrow keys to rotate. Select Pan to move the view. Pinch or scroll to zoom. Home resets the view. <a id="figure-source" href="figure/sources.html">Figure sources</a></p>
 <p class="readout" id="scene-caption"></p>
 <section class="evidence"><h3>Evidence and limits</h3><p id="evidence"></p><a id="script-link">Read this step in the technical script ↗</a></section>
 <section id="recording">

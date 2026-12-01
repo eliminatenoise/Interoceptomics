@@ -4,7 +4,7 @@ The atlas viewer opens on the project's website, and it can also be downloaded a
 
 ## Experiment guide
 
-Extract the entire ZIP and open **Windows.cmd**, **macOS.command** or **Linux.sh**. You need Python 3.10 or newer and a browser. The human recordings, animal-stage diagrams and Backslash atlas work offline. The separate NeuroTranslate model downloads are online. To play NeuroSurge Lite offline, leave the [game ZIP](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-activation-wave/NeuroSurge-Lite.zip) zipped beside the extracted guide folder or its launcher, then restart the launcher. [Open the guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Download the offline edition](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-verified-atlas-sections-2026-12-01/Interoceptomics-Stage-Guide.zip)
+Extract the entire ZIP and open **Windows.cmd**, **macOS.command** or **Linux.sh**. You need Python 3.10 or newer and a browser. The human recordings, animal-stage diagrams and Backslash atlas work offline. The separate NeuroTranslate model downloads are online. To play NeuroSurge Lite offline, leave the [game ZIP](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-activation-wave/NeuroSurge-Lite.zip) zipped beside the extracted guide folder or its launcher, then restart the launcher. [Open the guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Download the offline edition](https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-stage-models-2026-12-01/Interoceptomics-Stage-Guide.zip)
 
 ## Between two pressure readings
 

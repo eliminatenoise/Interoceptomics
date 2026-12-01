@@ -44,6 +44,7 @@ function shell(host) {
 
 function stills(ui, initial = 'all') {
   ui.field.querySelector('canvas')?.remove();
+  ui.toolbar.querySelector('.hra-camera')?.remove();
   ui.orientation.hidden = ui.scale.hidden = ui.parts.hidden = ui.label.hidden = ui.readout.hidden = true;
   ui.callouts.replaceChildren();
   ui.toolbar.hidden = false;
@@ -104,7 +105,9 @@ export async function createBody(host) {
     const world = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .001, 5);
     const controls = new OrbitControls(camera, canvas);
-    controls.enablePan = false;
+    controls.enablePan = true;
+    renderer.domElement.tabIndex = 0;
+    controls.listenToKeyEvents(renderer.domElement);
     controls.minZoom = .55;
     controls.maxZoom = 8;
     controls.minPolarAngle = .07;
@@ -253,10 +256,11 @@ export async function createBody(host) {
       selected = next;
       ui.root.dataset.organKey = next;
       ui.root.dataset.organMode = 'interactive';
-      ui.toolbar.hidden = next === 'all';
+      ui.toolbar.hidden = false;
+      ui.label.hidden = ui.parts.hidden = next === 'all';
       ui.parts.replaceChildren(new Option('Whole structure', '0'));
       (organs[next]?.parts || []).forEach(([name], i) => ui.parts.add(new Option(name, String(i+1))));
-      ui.note.textContent = 'Tap a surface for its name.';
+      ui.note.textContent = 'Drag to rotate. Use two fingers or select Pan to move the view. Tap an organ to identify it.';
       frame(0);
     }
     function orbit(delta) {
@@ -264,7 +268,33 @@ export async function createBody(host) {
       view.copy(camera.position).sub(controls.target).applyAxisAngle(new THREE.Vector3(0,1,0), delta);
       camera.position.copy(controls.target).add(view); controls.update();
     }
-    canvas.addEventListener('pointerdown', e => { clicks = [e.clientX, e.clientY]; });
+    const cameraTools=element('div','hra-camera',ui.toolbar);
+    function button(text,act){
+      const b=element('button','',cameraTools,text);b.type='button';b.onclick=act;return b;
+    }
+    const panButton=button('Pan',()=>{
+      const pan=panButton.getAttribute('aria-pressed')!=='true';
+      panButton.setAttribute('aria-pressed',String(pan));
+      controls.mouseButtons.LEFT=pan?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE;
+      controls.touches.ONE=pan?THREE.TOUCH.PAN:THREE.TOUCH.ROTATE;
+    });
+    panButton.setAttribute('aria-pressed','false');
+    function zoom(factor){
+      camera.zoom=Math.max(controls.minZoom,Math.min(controls.maxZoom,camera.zoom*factor));
+      camera.updateProjectionMatrix();controls.update();draw();
+    }
+    button('Zoom out',()=>zoom(1/1.24));
+    button('Zoom in',()=>zoom(1.24));
+    button('Reset view',()=>frame(Number(ui.parts.value)));
+    canvas.setAttribute('aria-label','Organ surfaces. Arrows pan, Shift and arrows rotate, plus and minus zoom, and Home resets the view.');
+    canvas.addEventListener('keydown',e=>{
+      if(e.key==='+'||e.key==='=')zoom(1.20);
+      else if(e.key==='-')zoom(1/1.20);
+      else if(e.key==='Home')frame(Number(ui.parts.value));
+      else return;
+      e.preventDefault();e.stopPropagation();
+    });
+    canvas.addEventListener('pointerdown', e => { canvas.focus({preventScroll:true}); clicks = [e.clientX, e.clientY]; });
     canvas.addEventListener('pointerup', e => {
       if (!clicks || Math.hypot(e.clientX-clicks[0],e.clientY-clicks[1]) > 4) return;
       const r = canvas.getBoundingClientRect();

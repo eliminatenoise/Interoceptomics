@@ -1,3 +1,19 @@
+let paintPerformer;
+let performerModule;
+function requestPerformer(canvas) {
+  if(!performerModule){
+    performerModule=import('./figure/performer.js').then(module=>{
+      paintPerformer=module.paintPerformer;
+    }).catch(()=>{paintPerformer=()=>false;});
+  }
+  if(!canvas.dataset.performerPending){
+    canvas.dataset.performerPending='true';
+    performerModule.then(()=>{
+      delete canvas.dataset.performerPending;
+      if(canvas.dataset.performer==='joints')canvas.dispatchEvent(new Event('performerready'));
+    });
+  }
+}
 // Original, unitless geometry. The drawn paths are specified here, never inferred from a recording.
 const mint = '#73e9bd', amber = '#ffc878', blue = '#8bc4ff', paper = '#e0eee5';
 const models = {
@@ -35,7 +51,7 @@ export function sceneInfo(scene) {
   const [title,keys]=models[k];
   return {title, keys:scene.endsWith('-replay')?[...keys,[paper,'Replay position']]:keys};
 }
-export function showScene(canvas, step, limb, t, angle, mode) {
+export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
   const {width,height}=canvas.getBoundingClientRect();
   if(!width || !height) return '';
   const dpr=Math.min(devicePixelRatio || 1,2);
@@ -44,9 +60,12 @@ export function showScene(canvas, step, limb, t, angle, mode) {
   const ctx=canvas.getContext('2d');
   if(!ctx) return 'The interactive canvas is unavailable. Use the step description and evidence below.';
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+  delete canvas.dataset.performer;
+  const panX=(camera.x||0)/100,panY=(camera.y||0)/100;
+  ctx.translate(width*panX,height*panY);
   const base=step.scene.replace('-replay',''), human=['body','juggle','box','target'].includes(base);
-  const az=(angle+(human?-13:-22))*Math.PI/180, el=human?.14:.44;
-  const scale=Math.min(width/(human?7.8:9.4),height/(human?3.95:4.6));
+  const az=(angle+(human?-13:-22))*Math.PI/180, el=(human?.14:.44)+(camera.tilt||0)*Math.PI/180;
+  const scale=Math.min(width/(human?7.8:9.4),height/(human?3.55:4.6))*(camera.zoom||100)/100;
   const lift=human?1.65:.58;
   function project([x,y,z]){
     const u=x*Math.cos(az)-z*Math.sin(az), v=x*Math.sin(az)+z*Math.cos(az);
@@ -77,23 +96,38 @@ export function showScene(canvas, step, limb, t, angle, mode) {
   ctx.lineCap='round';ctx.lineJoin='round';
   const ref=Math.max(0,mode==='delayed'?t-.2:t), pct=Math.round(t*100);
   if(base==='straight'||base==='winding'){
-    const path=base==='straight'?straightPath:windingPath, halfWidth=.35, walls=[];
+    const path=base==='straight'?straightPath:windingPath, halfWidth=.35;
     const offsets=path.slice(1).map(([x,z],i)=>{
       const dx=x-path[i][0],dz=z-path[i][1],len=Math.hypot(dx,dz);
-      return [-dz/len*halfWidth,dx/len*halfWidth];
+      return [-dz/len,dx/len];
     });
-    for(const side of [-1,1]){
-      const wall=path.map(([x,z],i)=>{
-        const a=offsets[Math.max(0,i-1)], b=offsets[Math.min(i,offsets.length-1)];
-        const f=(a[0]===b[0]&&a[1]===b[1])?.5:1;
-        return [x+side*(a[0]+b[0])*f,z+side*(a[1]+b[1])*f];
-      });
-      for(let i=1;i<wall.length;i++){
-        const [x,z]=wall[i-1],[u,v]=wall[i];
-        walls.push([[x,0,z],[u,0,v],[u,.25,v],[x,.25,z]]);
+    const rail=side=>path.map(([x,z],i)=>{
+      const a=offsets[Math.max(0,i-1)],b=offsets[Math.min(i,offsets.length-1)];
+      const m=side*halfWidth/(1+a[0]*b[0]+a[1]*b[1]);
+      return [x+(a[0]+b[0])*m,z+(a[1]+b[1])*m];
+    });
+    const sides=[rail(-1),rail(1)],panes=[];
+    const pt=([x,z],y)=>[x,y,z];
+    for(let i=1;i<path.length;i++) {
+      const [a,b]=sides;
+      face([pt(a[i-1],0),pt(a[i],0),pt(b[i],0),pt(b[i-1],0)],'#546760');
+      for(const side of sides){
+        const p=side[i-1],q=side[i];
+        face([pt(p,-.08),pt(q,-.08),pt(q,0),pt(p,0)],'#384842');
+        panes.push({depth:Math.sin(az)*(p[0]+q[0])+Math.cos(az)*(p[1]+q[1]),p,q});
       }
     }
-    for(const pts of walls){face(pts,'#abd9cc30');stroke(pts.slice(2),'#a8e4d4aa',1.7);}
+    panes.sort((a,b)=>a.depth-b.depth);
+    for(const {p,q} of panes){
+      face([pt(p,.02),pt(q,.02),pt(q,.25),pt(p,.25)],'#afd8dd2e');
+      stroke([pt(p,.24),pt(q,.24)],'#c7e3e6a8',1.25);
+    }
+    for(const side of sides){
+      for(let i=0;i<side.length;i++){
+        if(i!==0&&i!==side.length-1&&i%8!==0)continue;
+        stroke([pt(side[i],-.055),pt(side[i],.25)],'#adc8c2',1.3);
+      }
+    }
     stroke(path.map(([x,z])=>[x,.02,z]),'#91b5adad',1.4,[3,5]);
     for(const [p,color] of [[path[0],blue],[path.at(-1),amber]])circle(p[0],.015,p[1],.23,color);
     const [x,z]=atDistance(path,t);orb([x,.17,z],.17,mint);
@@ -107,9 +141,7 @@ export function showScene(canvas, step, limb, t, angle, mode) {
   if(human){
     const flex=Math.sin(t*Math.PI), shoulderY=2.45;
     const neck=[0,2.67,0], pelvis=[0,1.53,0];
-    face([[-.4,shoulderY,0],[.4,shoulderY,0],[.24,1.55,0],[-.24,1.55,0]],'#87b6aa55');
-    stroke([pelvis,neck],paper,3);orb([0,2.97,0],.22,paper);
-    const ends={};
+    const ends={}, chains={};
     for(const [side,s] of [['left',1],['right',-1]]){
       for(const part of ['arm','leg']){
         const key=side+'-'+part,on=key===limb,arm=part==='arm';
@@ -118,11 +150,30 @@ export function showScene(canvas, step, limb, t, angle, mode) {
         const joint=arm?[s*.42,shoulderY,0]:[s*.22,1.55,0];
         const mid=arm?[s*(.59+.29*f),1.91+.2*f,.50*f]:[s*(.24+.13*f),.83+.16*f,.54*f];
         const end=arm?[s*(.65+.44*f),1.37+.78*f,.80*f]:[s*(.25+.19*f),.13+.36*f,.72*f+.1];
-        const color=on?mint:'#a8c3b9';
-        stroke([[0,joint[1],0],joint,mid,end],color,Math.max(4,scale*.09));
-        for(const p of [joint,mid,end])orb(p,p===end?.105:.095,color);
+        chains[key]=[joint, mid, end];
         ends[key]=end;
       }
+    }
+    const shadow=ctx.createRadialGradient(0,0,.08,0,0,1);
+    shadow.addColorStop(0,'#051411bb');shadow.addColorStop(.64,'#071b155a');shadow.addColorStop(1,'#0a1b1700');
+    for(const name of ['left-leg','right-leg']){
+      const sole=chains[name][2],[x,y]=project([sole[0],.005,sole[2]]);
+      ctx.save();ctx.translate(x,y);ctx.scale(scale*.27,Math.max(3,scale*.11*Math.abs(Math.cos(el))));
+      ctx.fillStyle=shadow;ctx.fillRect(-1,-1,2,2);ctx.restore();
+    }
+    if(!paintPerformer)requestPerformer(canvas);
+    const painted=paintPerformer?.(ctx,chains,limb,{width,height,dpr,scale,lift,az,el,panX,panY});
+    canvas.dataset.performer=painted?'surface':'joints';
+    if(!painted) {
+      face([[-.4,shoulderY,0],[.4,shoulderY,0],[.24,1.55,0],[-.24,1.55,0]],'#87b6aa55');
+      stroke([pelvis,neck],paper,3);orb([0,2.97,0],.22,paper);
+      for(const [key,chain] of Object.entries(chains)) {
+        const color=key===limb?mint:'#a8c3b9';
+        stroke([[0,chain[0][1],0],...chain],color,Math.max(4,scale*.09));
+        chain.forEach((p,i)=>orb(p,i===2?.105:.095,color));
+      }
+    } else {
+      circle(ends[limb][0],ends[limb][1],ends[limb][2],.12,mint);
     }
     if(base==='juggle'){
       const x=(t-.5)*2.2;orb([x,2.15+1.08*Math.sin(Math.PI*t),.55],.13,amber);
@@ -163,7 +214,27 @@ export function showScene(canvas, step, limb, t, angle, mode) {
   if(base==='mechanics'){
     const theta=.18+1.55*t, pivot=[0,.45,0], end=[2.1*Math.cos(theta),.45+2.1*Math.sin(theta),0];
     stroke(Array.from({length:33},(_,i)=>{const a=.18+1.55*i/32;return [2.1*Math.cos(a),.45+2.1*Math.sin(a),0];}),amber,2,[4,5]);
-    stroke([[-2,.45,0],pivot,end],paper,8);orb(pivot,.18,blue);orb(end,.18,mint);
+    function link(a,b,half,thick) {
+      const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+      function point(p,side,z){return [p[0]-dy/len*side*half,p[1]+dx/len*side*half,z];}
+      const planes=[
+        [[point(a,-1,-thick),point(b,-1,-thick),point(b,1,-thick),point(a,1,-thick)],'#657d78'],
+        [[point(a,-1,thick),point(b,-1,thick),point(b,1,thick),point(a,1,thick)],'#a9bab2'],
+        [[point(a,1,-thick),point(b,1,-thick),point(b,1,thick),point(a,1,thick)],'#d4ded1'],
+        [[point(a,-1,-thick),point(b,-1,-thick),point(b,-1,thick),point(a,-1,thick)],'#526d68'],
+        [[point(b,1,-thick),point(b,-1,-thick),point(b,-1,thick),point(b,1,thick)],'#86958e']
+      ];
+      const depth=plane=>plane[0].reduce((total,[x,y,z])=>total+(x*Math.sin(az)+z*Math.cos(az))*Math.cos(el)+y*Math.sin(el),0);
+      planes.sort((a,b)=>depth(a)-depth(b));
+      for(const [pts,c] of planes)face(pts,c);
+    }
+    link([-2,.45,0],pivot,.11,.105);link(pivot,end,.105,.08);
+    const cap=(z,r)=>Array.from({length:41},(_,i)=>[pivot[0]+r*Math.cos(i*Math.PI/20),pivot[1]+r*Math.sin(i*Math.PI/20),z]);
+    for(const z of (Math.cos(az)>0?[-.14,.14]:[.14,-.14])){
+      face(cap(z,.205),'#7591a0');stroke(cap(z,.205),'#a4bec4',1.4);
+      face(cap(z,.09),'#455b64');stroke(cap(z,.075),'#81a5b3',1);
+    }
+    orb(end,.115,mint);
     return 'Geometric hinge angle '+Math.round(theta*180/Math.PI)+'°. The arc shows the allowed positions in this drawing. It contains no measured torque, force or muscle activation.';
   }
   function trace(u,z){return [(u-.5)*5.7,.7+.4*Math.sin(2*Math.PI*u),z];}

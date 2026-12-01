@@ -115,3 +115,9 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 #treadmill-player a { color: #c1ebdf; }
 #treadmill-player .floor-layout { min-width: 0; }
 .treadmill-lab { margin-top: .75rem; }
+
+.scene canvas{touch-action:none;cursor:grab}.scene canvas:active{cursor:grabbing}
+.scene canvas:focus-visible{outline:3px solid #147d70;outline-offset:2px}
+.scene-tools{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
+.scene-tools button[aria-pressed=true]{background:#18594b;color:white}
+#scene-camera-help{margin:.38rem 0;color:#415a50;font-size:.85rem}
