@@ -4,6 +4,8 @@ Technical edition, protocol version 1, 1 December 2026. [Simple edition](PROTOCO
 
 `PROTOCOL.json` governs where this text differs from it.
 
+**S1 fill-in.** Re-issued for seal C1. On 1 December 2026 stage D1 fetched the count and unit files of the 48 fitting people, and stage S1 set the numbers of section 17 from those files alone, by the rules written there. Each value added at S1 is marked "S1 fill-in"; the rules have not changed. The test people's files have not been fetched. Per-person values are in `PROTOCOL.json`.
+
 ## 1. What this protocol fixes
 
 This study measures how well two tape measures, one around the chest and one around the belly, tell the airflow in the breathing device at the face mask at the same moment, for a seated adult whom the model has never seen and with no calibration on that person. It also tests whether a model fitted on other people does better than two fixed gains.
@@ -181,7 +183,7 @@ Nobody has seen a recording, so the reading rules are written from the authors' 
 5. **Limb pressure drops.** `a(r)` = inspiratory-limb pressure + 0.150 cmH2O and `b(r)` = expiratory-limb pressure + 0.064 cmH2O. These are the authors' two fixed offsets, subtracted (-0.150 and -0.064 cmH2O; in counts, idle readings of 8,178.02 and 8,186.03).
 6. **Flow.** With `D(r) = b(r) - a(r)`: `F(r) = +K x sqrt(-D)` if D is below zero, otherwise `F(r) = -K x sqrt(D)`. K = 1.0761052198330656 L/s per square root of cmH2O, from the authors' discharge coefficient 0.97, air density 1.225 kg/m3, a bore of 15 mm narrowing to 10 mm, and 98.0665 Pa per cmH2O. Breathing in is positive. Near zero flow one count of pressure is 0.11 L/s.
 7. **Tape length.** With `t = counts / 4096` (turns of the barrel): `L = 108 + 2 x pi x (22 x t - 0.075 x t^2)` mm. This is the spiral formula. The authors' own formula holds the barrel radius fixed within a turn (`r = 22 - 0.15 x floor(t)` mm, `L = 108 + 2 x pi x r x t`), which jumps at each full turn; the spiral formula is the same radius law without the jump. One count is about 0.034 mm.
-8. **Scored span (correction 3).** Issue rows run from row 9,000 to one end row E, the same for everybody. E is fixed at C1 from the fitting people's gauge pressure (section 17, item 4). It is never above 100,000. Neither E nor any other reading rule uses a tape or a model output.
+8. **Scored span (correction 3).** Issue rows run from row 9,000 to one end row E, the same for everybody. E is fixed at C1 from the fitting people's gauge pressure (section 17, item 4). It is never above 100,000. S1 fill-in: E = 100,000, so the issue rows are rows 9,000 to 100,000. Neither E nor any other reading rule uses a tape or a model output.
 
 The dataset page gives this schedule: 60 s without CPAP, 30 s to connect the machine, pressure steps of 0.5 cmH2O held for 30 s with 20 s between them, 30 s to disconnect, and a closing 60 s without CPAP. The abstract says the steps run from 4 to 12 cmH2O and the methods say 4 to 20; the collection script and the nominal length fit 4 to 12 (17 steps, ending near 920 s, the closing period near 940 to 1,000 s). The highest step present is reported at S1 (item 9). The pressure always rises in the same order.
 
@@ -203,7 +205,7 @@ One estimate is made at every issue row i. Every input uses rows up to and inclu
 
 **Later windows.** Target windows that end 20, 50 and 100 rows after the issue row (0.2, 0.5 and 1.0 s) are descriptive (section 16).
 
-**If the rates differ (correction 2).** If section 17, item 1 finds that the fitting people's rates are not all within 2% of their median, every tape step is divided by the time it spans (the person's own row period measured on rows 1 to 6,000, times the number of rows), giving mm per second. The level block and the target do not change.
+**If the rates differ (correction 2).** If section 17, item 1 finds that the fitting people's rates are not all within 2% of their median, every tape step is divided by the time it spans (the person's own row period measured on rows 1 to 6,000, times the number of rows), giving mm per second. The level block and the target do not change. S1 fill-in: every fitting person's rate lies within 2% of the median, 100.02 rows per second, so tape steps are not divided.
 
 An estimate is computed wherever its history exists. The quality rules choose which rows are fitted and scored. They never change an estimate.
 
@@ -218,9 +220,9 @@ The rules read counts and time stamps only. None reads a model output, and no ru
 
 **Marks on rows.**
 
-- **Split.** A split lies between two rows whose time stamps differ by more than G = 0.1 s or go backwards (G is confirmed at S1, item 2). No window may span a split.
+- **Split.** A split lies between two rows whose time stamps differ by more than G = 0.1 s or go backwards (G is confirmed at S1, item 2). No window may span a split. S1 fill-in: G = 0.1 s is confirmed.
 - **Rail.** A row is at a rail if any of its three pressure counts is at or below 1,638 or at or above 14,746 (10% and 90% of the 16,384 counts).
-- **Device not breathed through.** A row is marked if it lies in a window of 1,501 consecutive rows (more than 15 s) in which the gauge count and both differential counts each stay inside their noise band. The bands are fixed on fitting people at S1 (item 3). This mark looks ahead: whether a row is marked can depend on the three pressure counts of up to 1,500 later rows. It reads no tape. It decides which rows are fitted and scored and which rows enter the target's running mean (section 9), and it never changes an input or an estimate. The causality test of section 14 covers inputs and outputs, not marks.
+- **Device not breathed through.** A row is marked if it lies in a window of 1,501 consecutive rows (more than 15 s) in which the gauge count and both differential counts each stay inside their noise band. The bands are fixed on fitting people at S1 (item 3). S1 fill-in: the bands are 60 counts for the gauge, 12 for the inspiratory and 15 for the expiratory differential pressure. This mark looks ahead: whether a row is marked can depend on the three pressure counts of up to 1,500 later rows. It reads no tape. It decides which rows are fitted and scored and which rows enter the target's running mean (section 9), and it never changes an input or an estimate. The causality test of section 14 covers inputs and outputs, not marks.
 - **Target-valid row.** A row that is neither at a rail nor marked "device not breathed through".
 - **Tape fault.** A row at which either tape changes by more than 1 mm from the row before. Its fault zone is that row and the next 100 rows (1 s).
 
@@ -229,13 +231,13 @@ The rules read counts and time stamps only. None reads a model output, and no ru
 1. Rows i-19 to i are all target-valid.
 2. Rows i-5,999 to i hold no split, and at least 3,000 of them are target-valid.
 3. Rows i-3,399 to i hold no row of a fault zone.
-4. Each tape's highest minus lowest length is at least 1 mm over rows i-2,999 to i, and also over rows i-3,399 to i-400 (the 1 mm is confirmed at S1, item 6).
+4. Each tape's highest minus lowest length is at least 1 mm over rows i-2,999 to i, and also over rows i-3,399 to i-400 (the 1 mm is confirmed at S1, item 6). S1 fill-in: 1 mm is confirmed.
 
 Rules 3 and 4 reach back 3,400 rows because the level block looks back 30 s and the stale twin looks 4.0 s further. One set of common rows serves every arm, both verdicts and every twin, so each verdict is scored on rows that are valid for all of its arms. This is stricter than a set per verdict.
 
 **People.** A person needs at least 15,000 common rows (600 s at the nominal rate) to be fitted or scored. A verdict needs at least 26 of the 32 test people; with fewer it is "not assessable".
 
-**Flags, not exclusions.** Shutter closures and gross movement are flagged by the rules of section 17, items 10 and 11. Flagged rows stay in every score, and errors are also reported inside and outside each flag.
+**Flags, not exclusions.** Shutter closures and gross movement are flagged by the rules of section 17, items 10 and 11. Flagged rows stay in every score, and errors are also reported inside and outside each flag. S1 fill-in: the shutter flag uses R = 6.625 cmH2O and flags no row of any fitting person; the movement flag uses changes over 100 rows of 4.80 mm (chest) and 4.73 mm (belly).
 
 **The chest depth and width in the count file's first row** are compared with the subject table at S1 and differences are listed. The subject table is the source.
 
@@ -298,7 +300,7 @@ Each gate is run on fitting people. If one fails, the test people stay unopened.
 - **Sensitivity gate (graft 3).** R1, estimated by the folds, and U1 must each have lower error than R0 on the primary target in at least 40 of the 48 fitting people. A fitting person who is excluded, or for whom U1 is not available, counts as not beating R0. If the gate fails, the pipeline is at fault, not the question.
 - **Expected half-width (graft 4, correction 10).** The freeze records, for each verdict, the half-width its 95% interval is expected to have: `1.96 x s / sqrt(32)`, with s the standard deviation over fitting people of `d` (section 15). For V1, d comes from the fold estimates of M* and R1. For V2 it comes from the final M* and the final C-stale on the fitting people and is labelled in-sample. If an expected half-width is above the verdict's threshold, the freeze says in advance that this verdict is unlikely to separate its threshold from no difference.
 - **Detectable effect.** For V1 the smallest mean effect detectable with 80% power is taken as `0.545 x s`, and the freeze records it. If it is above 0.20 the track returns to the lead.
-- **Fit time.** Section 21 gives the measured time of one fit of each arm on invented arrays. One A3 fit took about 20 s, against the limit of 240 s in section 19. The judge's outer limit of 1,200 s for one A3 fit is kept by that rule, because no fit runs past 240 s. The times are measured again with the real pipeline at S1 (item 12).
+- **Fit time.** Section 21 gives the measured time of one fit of each arm on invented arrays. One A3 fit took about 20 s, against the limit of 240 s in section 19. The judge's outer limit of 1,200 s for one A3 fit is kept by that rule, because no fit runs past 240 s. The times are measured again with the real pipeline at S1 (item 12). S1 fill-in: with the real pipeline, one A2 fit took 16.1 s and one A3 fit 21.4 s; both are under their limits, so the updates stay at 20,000 and 10,000.
 - **The freeze also holds** M* and every chosen setting (section 13), and the Simple sentence for each possible outcome of each verdict, written by the writer of the Simple edition from the meanings in section 15.
 
 ## 15. Scoring, statistics and verdicts
@@ -374,6 +376,42 @@ Each number below is set on the 48 fitting people only, by the rule beside it, a
 | 10 | Shutter flag | A candidate row r has `F(r-10)` at or below -0.3 L/s and `F(r)` within 0.1115 L/s of zero. Its pressure rise is `P(r) - P(r-10)`. The rises of all candidates form a histogram with bins of 0.25 cmH2O from 0 to 10, each person weighing equally. R is the middle of the widest run of empty bins that starts above 0.5 cmH2O and is at least 1 cmH2O wide. A closure starts at a candidate row whose rise is at or above R. The flag covers that row and the next 100. | No such run: R = 1.0 cmH2O and the flag is reported as uncertain. Flags cover more than 10% of scored rows in the median fitting person: the flag is dropped and the write-up says so. Neither returns to the lead; a flag never removes a row. |
 | 11 | Movement flag | For each tape: the median over fitting people of each person's 99th percentile of the absolute change over 100 rows, on issue rows 9,000 to E. A row is flagged if either tape exceeded its value at any issue row in the last 500 rows. | None; descriptive. |
 | 12 | Time of one fit of each arm with the real pipeline and the measured E | Wall-clock seconds on CPUs 8 to 15 with 8 threads. | The slow-fit rule of section 19: a fit above 120 s (A2) or 240 s (A3) is stopped and the arm's updates are halved once; if a fit is still over, the arm leaves the candidates. The number of updates is then set by this rule and frozen at C1. The estimates of section 19 do not change. |
+
+**S1 fill-in: values set on the 48 fitting people.** Set on 1 December 2026 by the rules above. Every file was readable and every person passed the check of counts against the unit file. Per-person values are in `PROTOCOL.json` under `s1_numbers`.
+
+| # | Value set at S1 | Guard |
+|---|---|---|
+| 1 | Median rate 100.02 rows per second (range 99.07 to 100.03). Every rate lies within 2% of the median, so rows are used as they are and tape steps are not divided. No rate changes inside a recording: the largest difference between a full block's rate and its recording's rate is 1.0%. Measured durations: 4 rows 0.0400 s, 20 rows 0.2000 s, 100 rows 0.9998 s, 200 rows 1.9995 s, 400 rows 3.999 s, 500 rows 4.999 s, 3,000 rows 29.99 s, 6,000 rows 59.99 s. The recordings of persons 2, 33, 42, 72 and 77 end with a single row written about 10 s after the row before it; that row is at a rail and belongs to no full block. | Not tripped (0 of 48). |
+| 2 | G = 0.1 s. In the median fitting person splits remove 0% of issue rows; 10 people have one or two splits. | Confirmed. |
+| 3 | Noise: 7.46 counts (gauge), 1.40 (inspiratory), 1.83 (expiratory). Bands: 60, 12 and 15 counts. The mark covers 0% of rows 9,000 to E in the median fitting person. | Not tripped. |
+| 4 | E = 100,000. The smallest Z is 101,064 (person 69); nobody is left out. | Not tripped. |
+| 5 | Share more than one count from the idle reading: 0.50 for the inspiratory sensor (24 of 48), 1.00 for the expiratory sensor (48 of 48). The authors' offsets stand. | None. |
+| 6 | 1 mm over 3,000 rows. The rule removes 0% of issue rows in the median fitting person. | Confirmed. |
+| 7 | 41 of 48 fitting people have at least 15,000 common rows. Persons 31, 33, 37, 43, 44, 47 and 53 have fewer; 43 and 44 have none, because common-row rule 4 removes all their issue rows. Median tape faults per person: 1. | Not tripped (41). |
+| 8 | 0.041 L/s, the median over the 42 people with at least 1,500 marked rows. | Not tripped. |
+| 9 | Highest step present: 8.0 cmH2O (4 people); the median person's highest step is 7.0 cmH2O. The medians over people for each step are in the table below; each person's means are over rows 500 to T, each row taking the step of section 16. | None. |
+| 10 | R = 6.625 cmH2O, the middle of the run of empty bins from 3.25 to 10 cmH2O. No candidate rise exceeds 3.19 cmH2O, so the flag covers no row of any fitting person. Not uncertain, not dropped. | Neither applies. |
+| 11 | 4.80 mm (chest) and 4.73 mm (belly) per 100 rows. | None. |
+| 12 | One fit of each arm on the 41 fitting people with at least 15,000 common rows, at E = 100,000, on a machine shared with other work: R1 0.02 s; R1d, 26 delays, 0.39 s; U1, 48 people, 0.09 s; A1, five penalties, 3.5 s; A2 16.1 s; A3 21.4 s. The updates stay at 20,000 (A2) and 10,000 (A3). | Neither limit passed. |
+
+Item 9: medians over people for each pressure step (a and b are the limb pressure drops of section 8).
+
+| Step (cmH2O) | People | Mean raw flow (L/s) | Mean a (cmH2O) | Mean b (cmH2O) |
+|---|---|---|---|---|
+| no mask pressure | 48 | 0.161 | 0.123 | 0.031 |
+| 2.0 | 48 | 0.235 | 0.410 | 0.186 |
+| 2.5 | 48 | 0.185 | 0.417 | 0.222 |
+| 3.0 | 48 | 0.189 | 0.494 | 0.288 |
+| 3.5 | 47 | 0.212 | 0.616 | 0.364 |
+| 4.0 | 47 | 0.204 | 0.705 | 0.438 |
+| 4.5 | 47 | 0.235 | 0.808 | 0.522 |
+| 5.0 | 46 | 0.290 | 0.892 | 0.591 |
+| 5.5 | 46 | 0.263 | 1.026 | 0.672 |
+| 6.0 | 41 | 0.299 | 1.110 | 0.753 |
+| 6.5 | 39 | 0.295 | 1.133 | 0.793 |
+| 7.0 | 31 | 0.104 | 1.034 | 0.850 |
+| 7.5 | 11 | -0.145 | 0.943 | 0.980 |
+| 8.0 | 4 | -0.452 | 0.791 | 1.088 |
 
 A rule that has to change between C0 and C1 makes a new protocol version, which a separate reviewer admits again while the test people stay unopened.
 
