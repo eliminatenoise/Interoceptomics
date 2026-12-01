@@ -34,7 +34,7 @@ if __name__ == "__main__":
             or [m["id"] for m in travel["markers"]] != [m["id"] for m in ref["markers"]]
             or (travel["unit"], travel["lag_frames"], travel["point_rate_hz"]) != ("mm", 20, 100)):
         raise ValueError("Marker pairs do not match the stride reference")
-    html = (SOURCE / "page.html").read_text().replace("__CSS__", (SOURCE / "style.css").read_text())
+    html = (SOURCE / "page.template").read_text().replace("__CSS__", (SOURCE / "style.css").read_text())
     html = html.replace("__DATA__", embed(ref)).replace("__TRAVEL__", embed(travel))
     scripts = "\n".join((SOURCE / name).read_text() for name in ("body.js", "reader.js"))
     camera = (HERE.parent / "viewer/recording-camera.js").read_text()

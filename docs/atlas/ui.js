@@ -50,6 +50,10 @@ boundaryKey.hidden = true;
 const atlasControls = document.querySelector('#atlas-controls');
 const sidebar = document.querySelector('aside');
 const narrow = matchMedia('(max-width: 800px)');
+// On a touch screen or a narrow window the 66 MB model (about 37 MB sent) waits for the visitor to ask for it.
+const modelStart = document.querySelector('#model-start');
+const askBeforeLoading = Boolean(modelStart) && (narrow.matches || matchMedia('(pointer: coarse)').matches);
+let modelRequested = !askBeforeLoading;
 const savedViewForm = document.querySelector('#open-saved-view');
 const savedViewInput = document.querySelector('#saved-view-fragment');
 const savedViewStatus = document.querySelector('#saved-view-status');
@@ -645,7 +649,9 @@ function syncAvailability() {
   controls.disabled = !ready;
   const message = failed
     ? '3D controls are unavailable. Reload the page to try again.'
-    : ready ? '3D controls ready.' : '3D controls unlock when the model is ready. The three flat cuts work already.';
+    : ready ? '3D controls ready.'
+    : modelRequested ? '3D controls unlock when the model is ready. The three flat cuts work already.'
+    : '3D controls unlock once you load the 3D model. The three flat cuts work already.';
   if (status.textContent !== message) status.textContent = message;
   status.classList.toggle('visually-hidden', ready);
   if (waitingSavedView && !waitingSavedView.annotation && (ready || failed)) restoreSavedView(waitingSavedView);
@@ -783,7 +789,23 @@ frame.addEventListener('load', () => {
     syncAvailability();
   }
 });
-frame.src = frame.dataset.src;
+if (askBeforeLoading) {
+  frame.hidden = true;
+  modelStart.hidden = false;
+  document.body.classList.add('model-waiting');
+  syncAvailability();
+  document.querySelector('#model-load').onclick = () => {
+    modelRequested = true;
+    modelStart.hidden = true;
+    frame.hidden = false;
+    document.body.classList.remove('model-waiting');
+    frame.src = frame.dataset.src;
+    frame.focus();
+    syncAvailability();
+  };
+} else {
+  frame.src = frame.dataset.src;
+}
 readSavedHash();
 
 try {

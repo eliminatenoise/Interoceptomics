@@ -28,7 +28,7 @@ assert len(ethics)==1
 src=HERE/'src'
 scripts='\n'.join(path.read_text() for path in (src/'anatomy.js', HERE.parent/'viewer/recording-camera.js', src/'surface.js', src/'view.js'))
 data=json.dumps({'regional':regional,'sites':sites,'timing':timing},separators=(',',':'),allow_nan=False).replace('<','\\u003c')
-output=(src/'page.html').read_text().replace('__STYLE__',(src/'style.css').read_text()).replace('__ETHICS__',html.escape(ethics[0])).replace('__DATA__',data).replace('__SCRIPT__',scripts)
+output=(src/'page.template').read_text().replace('__STYLE__',(src/'style.css').read_text()).replace('__ETHICS__',html.escape(ethics[0])).replace('__DATA__',data).replace('__SCRIPT__',scripts)
 bundled=''
 if args.local_anatomy:
     b=args.local_anatomy.read_bytes()
