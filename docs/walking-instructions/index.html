@@ -6,7 +6,7 @@
 <meta name="description" content="Replay one walker’s usual and fast strides together in 3D. Compare the time, distance and right-leg muscle recordings that went with each walking instruction.">
 <title>One walker, two instructions · Interoceptomics</title>
 <link rel="stylesheet" href="reader.css">
-<script defer src="recordings.js"></script><script defer src="scene.js"></script><script defer src="reader.js"></script>
+<script defer src="recordings.js"></script><script defer src="../viewer/recording-camera.js"></script><script defer src="scene.js"></script><script defer src="reader.js"></script>
 </head>
 <body><main>
 <header><p class="brand">Interoceptomics <span>/</span> Movement atlas</p>
@@ -15,13 +15,14 @@
 <noscript>This reader needs JavaScript. Both recorded walks are also available as downloadable 3D models below.</noscript>
 <section aria-label="Two walking trials in 3D">
 <div class="cards" id="bodies"></div>
+<p id="walk-camera-help" class="note">Both cameras move together. Drag either view or press the arrow keys to turn. Hold Shift to pan, or select Pan under that view. With two fingers, slide to pan or pinch to zoom. Scroll or press + and − to zoom. Home restores the starting view.</p>
 <div class="legend"><span class="key right"></span>Right side <span class="key left"></span>Left side <span class="key middle"></span>Midline <span class="trace"></span>Right heel path</div>
 <div class="tools">
 <div class="clock"><label for="alignment">Match the walks by</label><select id="alignment"><option value="right">Time after right foot strike</option><option value="phase">Fraction of right stride</option><option value="left">Time after left foot strike</option></select></div>
 <div class="scrub"><label for="position" id="position-label">Time after foot strike</label><div class="rail"><button id="play" type="button" aria-pressed="false">Play</button><input type="range" min="0" max="76" value="50" id="position"><output id="time" for="position"></output></div></div>
 </div>
 <div class="view"><label for="axes">Coordinates <select id="axes"><option value="travel">Direction of travel</option><option value="lab">Laboratory</option></select></label>
-<label for="camera">View <select id="camera"><option value="angle">Oblique</option><option value="side">Side</option><option value="front">End on</option></select></label><span>Drag either figure to turn both.</span></div>
+<label for="camera">View <select id="camera"><option value="angle">Oblique</option><option value="side">Side</option><option value="front">End on</option><option value="custom" disabled>Rotated view</option></select></label><span>Drag either figure to turn both.</span></div>
 <p class="note" id="clock-note"></p>
 </section>
 <section class="distance"><div><h2>How much ground?</h2><p id="distance-note">Forward travel of the pelvis since the selected foot struck the ground. The four pelvis markers supply its centre. Over one complete right stride the pelvis travelled 1.32 m in 0.99 s on the usual walk and 1.70 m in 0.76 s on the fast walk.</p></div>
@@ -47,5 +48,11 @@
 <p>The optical frame number begins at 1. Its exported time is (frame − 1) ÷ 100 seconds. Each muscle reading is the root mean square voltage of the corresponding 15 samples at 1,500 Hz, expressed in microvolts. These electrodes measure electrical activity near the muscle. They supply no direct recording from the brain or nerves.</p>
 <p><a href="NOTICE.txt">Credits and transformations</a> · <a href="sources.json">Recording identities</a> · <a href="DATA-LICENCE.txt">Data licence</a> · <a href="README.txt">Offline instructions</a></p>
 </section></main>
-<template id="walk-card"><article class="card"><div class="card-head"><div><p class="trial"></p><h2></h2></div><div class="speed"><b></b><span>m/s over stride</span></div></div><canvas class="body" role="img"></canvas><div class="card-foot"><span class="pose"></span><span class="stride"></span><span class="coordinates"></span></div></article></template>
+<template id="walk-card"><article class="card"><div class="card-head"><div><p class="trial"></p><h2></h2></div><div class="speed"><b></b><span>m/s over stride</span></div></div><canvas class="body" role="img" tabindex="0" aria-describedby="walk-camera-help"></canvas>
+<div class="walk-camera" role="group">
+  <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+  <button type="button" data-camera="farther">Zoom out</button>
+  <button type="button" data-camera="closer">Zoom in</button>
+  <button type="button" data-camera="reset">Reset view</button>
+</div><div class="card-foot"><span class="pose"></span><span class="stride"></span><span class="coordinates"></span></div></article></template>
 </body></html>
