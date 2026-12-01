@@ -120,12 +120,36 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
         next[axis] = slider.valueAsNumber;
         choose(next);
       };
-      canvas.onclick = event => {
+      function selectPixel(event) {
         const box = canvas.getBoundingClientRect();
+        if (!box.width || !box.height || event.clientX < box.left || event.clientX >= box.right
+            || event.clientY < box.top || event.clientY >= box.bottom) return;
         const next = [...point];
         next[u] = Math.floor((event.clientX - box.left) * width / box.width);
         next[v] = height - 1 - Math.floor((event.clientY - box.top) * height / box.height);
         choose(next);
+      }
+      let scrubPointer = null;
+      canvas.onpointerdown = event => {
+        if (!event.isPrimary || event.button !== 0 || event.pointerType === 'touch') return;
+        scrubPointer = event.pointerId;
+        canvas.setPointerCapture(event.pointerId);
+        selectPixel(event);
+      };
+      canvas.onpointermove = event => {
+        if (event.pointerId === scrubPointer && event.buttons === 1) selectPixel(event);
+      };
+      canvas.onpointerup = event => {
+        if (event.pointerId !== scrubPointer) return;
+        if (event.button === 0) selectPixel(event);
+        scrubPointer = null;
+      };
+      canvas.onpointercancel = canvas.onlostpointercapture = event => {
+        if (event.pointerId === scrubPointer) scrubPointer = null;
+      };
+      // Touch keeps its native scroll and pinch gestures. A completed tap selects its pixel.
+      canvas.onclick = event => {
+        if (event.button === 0 && (!event.pointerType || event.pointerType === 'touch')) selectPixel(event);
       };
       canvas.onkeydown = event => {
         const direction = arrowSteps[event.key];
