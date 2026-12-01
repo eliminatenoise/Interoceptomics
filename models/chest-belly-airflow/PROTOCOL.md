@@ -1,6 +1,6 @@
 # Chest and belly tape measures and device airflow: protocol
 
-Technical edition, protocol version 1, 1 December 2026. The Simple edition is written separately. [Machine-readable protocol](PROTOCOL.json) · [Allocation script](allocate.py) · [Allocation output](ALLOCATION.json) · [Downloader](fetch.py) · [Timing probe](timing_probe.py) · [Data credit](NOTICE.md)
+Technical edition, protocol version 1, 1 December 2026. [Simple edition](PROTOCOL-SIMPLE.md) · [Machine-readable protocol](PROTOCOL.json) · [Allocation script](allocate.py) · [Allocation output](ALLOCATION.json) · [Downloader](fetch.py) · [Timing probe](timing_probe.py) · [Data credit](NOTICE.md)
 
 `PROTOCOL.json` governs where this text differs from it.
 
@@ -68,10 +68,11 @@ The protocol follows the outline of the judge who chose this track (points P1 to
 
 ## 4. What has been seen so far, and by whom
 
-No count file, unit file, processed file, impedance file or figure of the dataset has been fetched or opened by the designer, the judge or the protocol writer. The saved request logs of all three list no such address.
+No count file, unit file, processed file, impedance file or figure of the dataset has been fetched or opened by anybody who has worked on this track: the survey reader, the designer, the judge, the protocol writer or the separate reviewer. Their saved request logs and source lists name no address of such a file.
 
 | Who | What they read before the allocation was computed |
 |---|---|
+| The survey reader | On 28 November 2026, for the survey of open datasets that came before the two designs: the dataset page, the licence page, and the folder pages of the count and unit files and of the processed files (names and sizes). |
 | The designer | The dataset page, README, licence, checksum manifest, the subject table (all rows), the public storage listings of the count and unit files and of the processed files (names and sizes), and the authors' three scripts. The processing script holds a number of seconds per person that aligns the two recording systems. |
 | The judge | The dataset page, licence, checksum manifest and the storage listing of the count and unit files (names and sizes); from the designer's saved copies, the subject table, the README and the three scripts. |
 | The protocol writer | The checksum manifest, the storage listing (names and sizes), the dataset page, the README, the licence and the three scripts, from saved copies whose hashes equal the pins. Of the subject table: its layout, its column names and the count of people per cell; `allocate.py` read the subject number and the "Trial Classification" column. Both device papers in full (section 6). |
@@ -79,6 +80,8 @@ No count file, unit file, processed file, impedance file or figure of the datase
 So three kinds of facts about single people were known before the order existed: the subject table, the file sizes, and the authors' alignment seconds. The designer wrote the salt and the key rule after seeing them. The key of a person depends on the salt, the subject number and the manifest's hash of that person's count file; none of the three kinds of facts enters it.
 
 The order was computed once, by `allocate.py`, on 1 December 2026 at 08:38:34 UTC, and is in `ALLOCATION.json`.
+
+Two more reads of the allowed files were made on 1 December 2026, after the order existed. The separate reviewer made seven requests of their own for the dataset page, the licence, the manifest and the subject table, recomputed the allocation with code of their own, and ran the `pins` stage of `fetch.py` once; that run halted at its first request, on a redirect (section 20). After the review the protocol writer ran the `pins` stage once with the redirect rule of section 20: six requests, for the licence, the manifest, the subject table and the dataset page. None of these requests named a recording.
 
 The designer also read the page, licence, manifest and storage listing of the second breathing set (10.13026/25q9-y416), and the judge read the page of that set and, through a mistyped address, the page of the share-alike record (10.13026/xfae-vv63). No recording of either was fetched. From this protocol on neither record is fetched at all.
 
@@ -126,10 +129,10 @@ Both papers are open access and were read in full on 28 November 2026 from the f
 
 | Point | What the papers say | Rule that applies |
 |---|---|---|
-| Where the flow meter sits | The 2023 device has two limbs joined by one-way valves into a Y. Each limb holds its own venturi (a tube that narrows from 15 mm to 10 mm) with its own differential pressure sensor. The inspiratory limb's inlet is connected to the CPAP machine's tubing, or left open when no CPAP is used. The expiratory limb's outlet opens to room air through the shutter housing. The third port goes to the filter and the face mask. The paper does not say whether air passes through both limbs at once while the machine holds pressure; the layout permits it. | The target keeps the name "device airflow at the face mask, leak included". Steady flow under mask pressure is measured on fitting people at S1 (section 17, item 9) and named in the limits (section 23). The lead is asked whether a flow value formed limb by limb should be added as a descriptive row (section 24). |
+| Where the flow meter sits | The 2023 device has two limbs joined by one-way valves into a Y. Each limb holds its own venturi (a tube that narrows from 15 mm to 10 mm) with its own differential pressure sensor. The inspiratory limb's inlet is connected to the CPAP machine's tubing, or left open when no CPAP is used. The expiratory limb's outlet opens to room air through the shutter housing. The third port goes to the filter and the face mask. The paper does not say whether air passes through both limbs at once while the machine holds pressure; the layout permits it. | The target keeps the name "device airflow at the face mask, leak included". Steady flow under mask pressure is measured on fitting people at S1 (section 17, item 9) and named in the limits (section 23). Version 1 forms no flow value limb by limb: the target is the authors' formula of section 8 and nothing else. |
 | How good the flow value is | 2023: against a reference flow meter the inspiratory venturi read flow 8.95% high on average (5.95% to 10.20%) and gauge pressure 1.69% low. 2022: the earlier device read flow with a steady offset of 8.6% on average, and the correction for it "is not included in the attached code". | No correction is applied. The target is the device's flow as the authors' formula gives it. Section 23 names this. |
-| Sensor zero and noise | 2023 names the sensor part (range plus or minus 1 psi, 5 V supply). Neither paper gives a zero reading or a noise figure, and neither says in words that a sensor reads its zero when its limb carries no flow. The two offsets in the dataset's processing script (-0.150 and -0.064 cmH2O) come without an account of how they were found. | Correction 5 needs the papers to confirm the idle-limb zero, and they do not in words. The authors' two fixed offsets are used. Each person's own zero is a descriptive row (section 16). Noise is measured on fitting people at S1 (item 3). The lead is asked whether one-way valves count as confirmation (section 24). |
-| The sampling loop | Neither paper prints the loop of the device's firmware. 2022 says the collection code records "at a frequency of 100 Hz". The dataset's collection script reads one line from the device per pass and stamps it with the host computer's clock. | Only the nominal rate is documented, so correction 2 applies: rows are the time base and each person's rate is measured at S1 (item 1). The firmware lies in a design-file record that is not on this track's list of allowed sources; it was not fetched. |
+| Sensor zero and noise | 2023 names the differential pressure sensor part (SSCDRRN001PD2A5) and a 5 V supply, and says that the sensor's operating range limits gauge pressure measurements to plus or minus 70 cmH2O. Neither paper gives a zero reading or a noise figure, and neither says in words that a sensor reads its zero when its limb carries no flow. The two offsets in the dataset's processing script (-0.150 and -0.064 cmH2O) come without an account of how they were found. | Correction 5 allows each person's own zero only if the papers confirm that a sensor reads its zero when its limb carries no flow. They do not. The papers name one-way valves between the limbs but give no idle reading, and a valve in the parts list is not taken as that confirmation. The authors' two fixed offsets therefore stand for every person, and the alternative is not used in version 1, whatever stage S1 finds (section 17, item 5). Each person's own zero is a descriptive row (section 16). Noise is measured on fitting people at S1 (item 3). |
+| The sampling loop | Neither paper prints the loop of the device's firmware. 2022 says the collection code records "at a frequency of 100 Hz". The dataset's collection script reads one line from the device per pass and stamps it with the host computer's clock. | Only the nominal rate is documented, so correction 2 applies: rows are the time base and each person's rate is measured at S1 (item 1). The firmware lies in the authors' design-file record (10.17632/7mshy2kcf3.3), which is not on this track's list of allowed sources. It was not fetched and is not read in version 1. |
 | When the shutter closes | 2023: a camera shutter in a housing on the expiratory limb; open when not powered, closed when powered; closures shorter than 100 ms. Neither the paper nor the dataset page says when or how often it closes. | Closures are found at S1 by a rule fixed on fitting people (item 10). They are flagged, never removed, and errors are reported inside and outside the flag. |
 | The tapes | 2022: a fibreglass dressmaker's tape on a spring-loaded barrel with a rotary encoder; 108 mm reads as fully wound; checked at 100 mm steps over 200 to 1,500 mm with a mean error of 0.5 mm (chest) and 0.4 mm (belly). The dataset page says the impedance belt sat around the chest below the chest tape. The 2023 paper says the authors treat a jump above 1 mm in 0.01 s as slippage. | The tape-fault rule of section 10 uses the same 1 mm in one row. |
 
@@ -147,7 +150,7 @@ cell   = the "Trial Classification" text of person n in the pinned subject table
 
 The subject number n is written in decimal without leading zeros. Person 1 is a fitting person by declaration, because the dataset page plots that person. In each of the eight cells the other people are ordered by ascending key: the first four are test people, the rest are fitting people with fold numbers 1 to 6 in that order. Person 1 is fold 1 of its cell.
 
-`allocate.py` reads only the pinned manifest and the pinned subject table, has a self-test on invented tables, and refuses to overwrite its output. It was run once.
+`allocate.py` reads only the pinned manifest and the pinned subject table, has a self-test on invented tables, and refuses to overwrite its output. It was run once. Its opening comment calls the rule "protocol section 3"; the rule is this section. The script is kept byte for byte as it was run, because its SHA-256 is given below.
 
 | Result | Value |
 |---|---|
@@ -217,7 +220,7 @@ The rules read counts and time stamps only. None reads a model output, and no ru
 
 - **Split.** A split lies between two rows whose time stamps differ by more than G = 0.1 s or go backwards (G is confirmed at S1, item 2). No window may span a split.
 - **Rail.** A row is at a rail if any of its three pressure counts is at or below 1,638 or at or above 14,746 (10% and 90% of the 16,384 counts).
-- **Device not breathed through.** A row is marked if it lies in a window of 1,501 consecutive rows (more than 15 s) in which the gauge count and both differential counts each stay inside their noise band. The bands are fixed on fitting people at S1 (item 3).
+- **Device not breathed through.** A row is marked if it lies in a window of 1,501 consecutive rows (more than 15 s) in which the gauge count and both differential counts each stay inside their noise band. The bands are fixed on fitting people at S1 (item 3). This mark looks ahead: whether a row is marked can depend on the three pressure counts of up to 1,500 later rows. It reads no tape. It decides which rows are fitted and scored and which rows enter the target's running mean (section 9), and it never changes an input or an estimate. The causality test of section 14 covers inputs and outputs, not marks.
 - **Target-valid row.** A row that is neither at a rail nor marked "device not breathed through".
 - **Tape fault.** A row at which either tape changes by more than 1 mm from the row before. Its fault zone is that row and the next 100 rows (1 s).
 
@@ -247,7 +250,7 @@ Rules 3 and 4 reach back 3,400 rows because the level block looks back 30 s and 
 | A2 | Small network: two hidden layers of 64 units on the tape steps of the last 2.0 s (or 1.0 s), the level block and the size block; 111 inputs and 11,393 weights with 2.0 s. | Candidate. |
 | A3 | Sequence network: five causal one-dimensional convolutions (kernel 5, dilations 1, 2, 4, 8 and 16, 16 channels) over the 125 tape steps of the last 5.0 s, joined at the end with the level and size blocks; 5,825 weights. | Candidate. |
 | M* | The candidate chosen in section 13. | Carries V1 and V2. |
-| U1 | The rule calibrated on the person: two gains and an offset fitted on the person's own rows 1 to 6,000, which lie before any mask pressure. | Descriptive. It needs the person's own airflow, so it is not available for a person never measured. |
+| U1 | The rule calibrated on the person: two gains and an offset fitted on the person's own rows 1 to 6,000, which lie before any mask pressure. | Descriptive. It needs device airflow recorded from that person, so it is not available for a person never measured. |
 | C-stale | M* refitted with every tape input 4.0 s older: tape steps and level block are computed at row i-400. The size block and the target stay. | Comparator of V2. |
 | C-swap | The frozen M* fed the inputs of another test person: the next one in key order in the same cell, wrapping round. | Descriptive; flagged as "schedule leak" if it beats R0. |
 | C-nosize | M* refitted without the size block. | Descriptive (correction 7). |
@@ -267,7 +270,7 @@ Details that complete the table:
 - **People weigh equally.** In the closed-form fits each row has weight 1 over its person's number of common rows. In the network fits a batch draws a person at random with equal chance among the people of the fit, then one of that person's common rows with equal chance, with replacement; the loss is the plain mean of the absolute error over the batch.
 - **Loss.** R1, R1d, U1 and A1 minimise squared error. A2 and A3 minimise absolute error.
 - **Scaling of inputs.** Tape steps are divided by one standard deviation per tape after one mean per tape is taken away, the same pair for every step back. Each level and size value has its own mean and standard deviation. All of these are person-weighted and come from the people of the fit: 40 in a fold fit, 48 in a final fit.
-- **A1.** The fit minimises the person-weighted mean squared error (the mean over people of each person's mean squared error on common rows) plus the penalty `k x v x (sum of squared weights)`, with v the mean person-weighted variance of the scaled inputs and k one of 0.1, 1, 10, 100, 1000, chosen by the folds.
+- **A1.** The fit minimises the person-weighted mean squared error (the mean over people of each person's mean squared error on common rows) plus the penalty `k x v x (sum of squared weights)`, with v the mean person-weighted variance of the scaled inputs and k one of 0.1, 1, 10, 100, 1000, chosen by the folds (section 13).
 - **A2.** AdamW with learning rate 0.001 and weight decay 0.0001; the library's one-cycle schedule with a top rate of 0.001 over all updates and its other settings as the pinned version ships them; batch 1,024; 20,000 updates. Two settings are compared in the folds: 25 or 50 tape steps (1.0 s or 2.0 s). The lower fold error wins; a tie goes to 25.
 - **A3.** The same optimiser and schedule; batch 256; 10,000 updates; one setting.
 - **No early stopping.** Every fit runs its full number of updates.
@@ -280,7 +283,7 @@ Details that complete the table:
 
 All choices are made inside the 48 fitting people, with the six folds of `ALLOCATION.json`: fit on five folds, estimate the sixth, and take each person's mean absolute error on their common rows. The fold error of an arm is the mean of these per-person errors.
 
-1. A1's k, A2's history setting and R1d's delay D are each chosen by lowest fold error.
+1. A1's k, A2's history setting and R1d's delay D are each chosen by lowest fold error. A tie means fold errors that are equal as computed, in 64-bit floating point. A tie goes to the larger k, to 25 tape steps and to the smaller D.
 2. M* is the simplest candidate, in the order A1, A2, A3, whose fold error is at most 1.01 times the lowest fold error among the three.
 3. Final models of every arm are then fitted on all 48 fitting people.
 
@@ -294,7 +297,7 @@ Each gate is run on fitting people. If one fails, the test people stay unopened.
 - **Sensitivity gate (graft 3).** R1, estimated by the folds, and U1 must each have lower error than R0 on the primary target in at least 40 of the 48 fitting people. A fitting person who is excluded, or for whom U1 is not available, counts as not beating R0. If the gate fails, the pipeline is at fault, not the question.
 - **Expected half-width (graft 4, correction 10).** The freeze records, for each verdict, the half-width its 95% interval is expected to have: `1.96 x s / sqrt(32)`, with s the standard deviation over fitting people of `d` (section 15). For V1, d comes from the fold estimates of M* and R1. For V2 it comes from the final M* and the final C-stale on the fitting people and is labelled in-sample. If an expected half-width is above the verdict's threshold, the freeze says in advance that this verdict is unlikely to separate its threshold from no difference.
 - **Detectable effect.** For V1 the smallest mean effect detectable with 80% power is taken as `0.545 x s`. If it is above 0.20 the track returns to the lead.
-- **Fit time.** Section 21 gives the measured time of one fit of each arm on invented arrays. One A3 fit took about 20 s, far inside the limit of 1,200 s. The times are measured again with the real pipeline at S1 (item 12).
+- **Fit time.** Section 21 gives the measured time of one fit of each arm on invented arrays. One A3 fit took about 20 s, against the limit of 240 s in section 19. The judge's outer limit of 1,200 s for one A3 fit is kept by that rule, because no fit runs past 240 s. The times are measured again with the real pipeline at S1 (item 12).
 - **The freeze also holds** the Simple sentence for each possible outcome of each verdict, written by the writer of the Simple edition from the meanings in section 15.
 
 ## 15. Scoring, statistics and verdicts
@@ -305,7 +308,7 @@ Each gate is run on fitting people. If one fails, the test people stay unopened.
 
 **Order of people.** Cells in the order `ALLOCATION.json` lists them; inside a cell, ascending subject number.
 
-**Interval (correction 16).** A paired bootstrap that resamples people inside each of the eight cells. `U = numpy.random.default_rng(20261128).random((10000, 8, 4))`. In resample b, cell c with m assessable people draws the people at positions `floor(U[b, c, j] x m)` for j = 0 to m-1. The statistic is the mean over all people drawn. The interval runs from the 2.5th to the 97.5th percentile of the 10,000 values. The same U serves every comparison. A cell with no assessable person adds nothing, and the write-up says so.
+**Interval (correction 16).** A paired bootstrap that resamples people inside each of the eight cells. `U = numpy.random.default_rng(20261128).random((10000, 8, 4))`. In resample b, cell c with m assessable people draws the people at positions `floor(U[b, c, j] x m)` for j = 0 to m-1. The statistic is the mean over all people drawn. The interval runs from the 2.5th to the 97.5th percentile of the 10,000 values, computed by `numpy.percentile` with its default linear method. The same U serves every comparison. A cell with no assessable person adds nothing, and the write-up says so.
 
 **p-value.** A two-sided sign-flip test. `S = numpy.random.default_rng(20261129).integers(0, 2, size=(100000, 32)) x 2 - 1`, one column per test person in the order above; the column of a person who is not assessable is dropped. `p = (1 + the number of rows of S for which |mean(S x d)| is at or above |mean(d)|) / 100,001`. The same S serves both tests.
 
@@ -315,7 +318,7 @@ Each gate is run on fitting people. If one fails, the test people stay unopened.
 
 1. **Supported:** mean d at or above T, adjusted p below 0.05, and d(p) above zero in at least 22 of 32 people (with fewer assessable people, two thirds of them, rounded up).
 2. **Harmed:** mean d at or below -T and adjusted p below 0.05.
-3. **Practically no change:** the whole 95% interval lies inside -T to +T.
+3. **Practically no change:** both ends of the 95% interval lie strictly inside -T to +T: the lower end is above -T and the upper end is below +T.
 4. **Inconclusive:** anything else.
 
 With fewer than 26 assessable test people the label is "not assessable".
@@ -362,14 +365,14 @@ Each number below is set on the 48 fitting people only, by the rule beside it, a
 | 2 | Time-stamp gap G that splits a recording | 0.1 s. | Confirmed if splits remove at most 2% of issue rows (9,000 to E) in the median fitting person. |
 | 3 | Noise of the three pressure counts, and the three noise bands | For each series and person: the standard deviation of row-to-row count differences over rows 1 to 6,000, divided by the square root of 2. The noise n is the median over people. The band is the larger of 2 counts and 8 x n rounded up to a whole count. A row is "device not breathed through" if it lies in 1,501 consecutive rows in which each series' highest minus lowest count is within its band. | The rule marks more than 5% of rows 9,000 to E in the median fitting person. |
 | 4 | End row E | For each person: L = the last row at which the median gauge pressure over the 500 rows ending there is above 2.0 cmH2O; Z = the first row of the last "device not breathed through" run of the cut recording, if that run starts after L, otherwise T. E = the smallest Z over fitting people, rounded down to a thousand, and at most 100,000. A person with no row above 2.0 cmH2O is listed and left out of this rule. | E below 80,000. |
-| 5 | Sensor-zero facts | For each differential sensor: the share of fitting people whose most frequent count in rows 1 to 6,000 is more than one count from the authors' idle reading (8,178.02 and 8,186.03). | None. The authors' offsets stand (section 6); the shares are reported. |
+| 5 | Sensor-zero facts | For each differential sensor: the share of fitting people whose most frequent count in rows 1 to 6,000 is more than one count from the authors' idle reading (8,178.02 and 8,186.03). | None. Correction 5 would switch to each person's own zero if either share were above one quarter and the device papers confirmed the idle-limb zero. The papers do not confirm it (section 6), so the authors' offsets stand whatever the shares are, and the alternative is not used in version 1. The shares are reported. |
 | 6 | Smallest tape range that counts as moving | 1 mm over 3,000 rows. | Confirmed if this rule removes at most 2% of issue rows in the median fitting person. |
 | 7 | Tape faults per person; the number of fitting people with at least 15,000 common rows | Counted with the rules of section 10. | Fewer than 40 of 48 fitting people. |
 | 8 | Noise of the target with nobody breathing | For each person: the standard deviation of the raw 20-row mean flow over rows marked "device not breathed through" anywhere in the cut recording. The number is the median over people who have at least 1,500 such rows. | Above 0.05 L/s; or fewer than 24 people have such rows, in which case it is reported as not measurable. |
 | 9 | Steady flow under mask pressure; the highest pressure step present | For each pressure step: the mean raw flow and each limb's mean pressure drop, as the median over people. | None; descriptive. |
 | 10 | Shutter flag | A candidate row r has `F(r-10)` at or below -0.3 L/s and `F(r)` within 0.1115 L/s of zero. Its pressure rise is `P(r) - P(r-10)`. The rises of all candidates form a histogram with bins of 0.25 cmH2O from 0 to 10, each person weighing equally. R is the middle of the widest run of empty bins that starts above 0.5 cmH2O and is at least 1 cmH2O wide. A closure starts at a candidate row whose rise is at or above R. The flag covers that row and the next 100. | No such run: R = 1.0 cmH2O and the flag is reported as uncertain. Flags cover more than 10% of scored rows in the median fitting person: the flag is dropped and the write-up says so. Neither returns to the lead; a flag never removes a row. |
 | 11 | Movement flag | For each tape: the median over fitting people of each person's 99th percentile of the absolute change over 100 rows, on issue rows 9,000 to E. A row is flagged if either tape exceeded its value at any issue row in the last 500 rows. | None; descriptive. |
-| 12 | Time of one fit of each arm with the real pipeline and the measured E | Wall-clock seconds on CPUs 8 to 15 with 8 threads. | One A3 fit above 1,200 s: its updates are cut or the arm is dropped before C1. The estimates of section 19 do not change. |
+| 12 | Time of one fit of each arm with the real pipeline and the measured E | Wall-clock seconds on CPUs 8 to 15 with 8 threads. | The slow-fit rule of section 19: a fit above 120 s (A2) or 240 s (A3) is stopped and the arm's updates are halved once; if a fit is still over, the arm leaves the candidates. The number of updates is then set by this rule and frozen at C1. The estimates of section 19 do not change. |
 
 A rule that has to change between C0 and C1 makes a new protocol version, which a separate reviewer admits again while the test people stay unopened.
 
@@ -377,12 +380,12 @@ A rule that has to change between C0 and C1 makes a new protocol version, which 
 
 | Stage or seal | What happens | What it opens |
 |---|---|---|
-| **C0 seal** | The allocation rule, `allocate.py`, the pins, `ALLOCATION.json`, this protocol with every fixed choice and the S1 rules, and the refusing downloader are on the public main branch. A separate reviewer has admitted the protocol and recomputed the allocation. | The 96 files of the fitting people. |
+| **C0 seal** | The allocation rule, `allocate.py`, the pins, `ALLOCATION.json`, this protocol with every fixed choice and the S1 rules (both editions and the machine-readable form), and the refusing downloader are on the public main branch. A separate reviewer has admitted the protocol and recomputed the allocation. | The 96 files of the fitting people. |
 | D1 | The 48 fitting people's count and unit files are fetched. | |
 | S1 | Facts on fitting people (section 17); the numbers are filled in; pipeline code and its tests on invented data are written; fit times are measured; a separate reviewer admits. | |
-| **C1 seal** | The protocol with the S1 numbers, re-issued. | Fitting. |
+| **C1 seal** | The protocol with the S1 numbers, re-issued in both editions and in its machine-readable form. | Fitting. |
 | S2 | Folds, the choice of M*, final fits, twin fits, the gates of section 14. | |
-| **C2 seal (freeze)** | `FREEZE.json`: hashes of the code, weights, fold tables and environment; the expected half-widths; the Simple sentence for each outcome. A separate reviewer checks the freeze. | The 64 files of the test people. |
+| **C2 seal (freeze)** | `FREEZE.json`: the SHA-256 of the allocation and of the protocol's two governing files (`PROTOCOL.md`, `PROTOCOL.json`) as they stand at the freeze; hashes of the code, weights, fold tables and environment; the expected half-widths; the Simple sentence for each outcome. A separate reviewer checks the freeze. | The 64 files of the test people. |
 | D2 | The 32 test people's files are fetched, only once the freeze commit is on the public main branch. | |
 | S3 | The quality report on the test people from the frozen rules, completed and hashed before any estimate is computed; the causality test; the estimates of every arm. | |
 | **C3 seal** | The quality report and the score lock (hashes of the estimates, the common-row tables and the report), before any error is computed. | Scoring. |
@@ -401,12 +404,12 @@ The lead pushes each seal. Any change after C1 is a numbered deviation with its 
 | The sensitivity gate fails | The pipeline is at fault; test people stay unopened; return to the lead. |
 | The detectable effect for V1 is above 20% | Return to the lead; test people stay unopened. |
 | The causality test fails | Before D2: the code is corrected and the freeze is made again. After D2: a numbered deviation, and the results are labelled. |
-| A fit runs more than twice its estimate (estimates: 60 s for one A2 fit, 120 s for one A3 fit; so above 120 s or 240 s) | We stop our own process. The updates of that arm are halved once, for every fit of the arm (A2 to 10,000, A3 to 5,000), as a numbered deviation. If a fit is still over, the arm leaves the candidates. All of this happens before the freeze. |
-| One A3 fit takes more than 1,200 s when timed | Its updates are cut or the arm is dropped before C1. |
+| A fit runs more than twice its estimate (estimates: 60 s for one A2 fit, 120 s for one A3 fit; so above 120 s or 240 s), whether it is timed at S1 (section 17, item 12) or run at S2 | We stop our own process. The updates of that arm are halved once, for every fit of the arm (A2 to 10,000, A3 to 5,000). If a fit is still over, the arm leaves the candidates. At S1 the change is written into the protocol re-issued at C1; at S2 it is a numbered deviation. All of this happens before the freeze. This one rule also keeps the judge's outer limit of 1,200 s for one A3 fit, because no fit runs past 240 s. |
 | Fewer than 26 test people are assessable | The verdicts are "not assessable". |
 | A download returns status 429 or a 5xx status | One retry after 60 s, then halt and report. |
+| A download answers with a redirect that section 20 does not allow | Halt and report. Nothing is followed. |
 | Somebody views a test person's data before the freeze is public | That person is dropped and the event is recorded. |
-| C-swap beats R0 (the 95% interval of mean d against R0 lies wholly above zero) | The write-up flags "schedule leak" beside every result. |
+| C-swap beats R0 (the lower end of the 95% interval of mean d against R0 is above zero) | The write-up flags "schedule leak" beside every result. |
 
 ## 20. Downloads
 
@@ -415,17 +418,19 @@ The lead pushes each seal. Any change after C1 is a numbered deviation with its 
 | Stage | Files | Opens when |
 |---|---|---|
 | `pins` | Licence, manifest, subject table, dataset page (no recording) | Always. |
-| `D1` | Count and unit files of the 48 fitting people: 96 files, 789,114,719 bytes | `ALLOCATION.json`, byte for byte as in this folder, is on the public main branch. |
-| `D2` | The same files of the 32 test people: 64 files, 530,384,910 bytes | In addition, `FREEZE.json` is in this folder, is byte for byte on the public main branch, and names this allocation. |
+| `D1` | Count and unit files of the 48 fitting people: 96 files, 789,114,719 bytes | `ALLOCATION.json`, `PROTOCOL.md`, `PROTOCOL.json` and `fetch.py`, each byte for byte as in this folder, are on the public main branch. |
+| `D2` | The same files of the 32 test people: 64 files, 530,384,910 bytes | In addition, `FREEZE.json` is in this folder, is byte for byte on the public main branch, and names this allocation and the SHA-256 of `PROTOCOL.md` and of `PROTOCOL.json` as in this folder. |
 
 - The list of files comes from `ALLOCATION.json` and from nowhere else (graft 5). A file of a test person is refused while the D2 gate is closed. No other file of the dataset can be requested through the script.
-- `FREEZE.json` must hold `"schema": "interoceptomics-freeze/1"`, `"study": "chest-belly-airflow"` and `"allocation_sha256"` equal to the SHA-256 of `ALLOCATION.json`.
+- `FREEZE.json` must hold `"schema": "interoceptomics-freeze/1"`, `"study": "chest-belly-airflow"`, `"allocation_sha256"` equal to the SHA-256 of `ALLOCATION.json`, and `"protocol_md_sha256"` and `"protocol_json_sha256"` equal to the SHA-256 of `PROTOCOL.md` and of `PROTOCOL.json` in this folder. So the test people's files open only for the protocol the freeze was made under.
 - A real run asks the public repository for the tip of its main branch. A dry run (`--dry-run`) makes no request and judges the gate from the local copy of that branch. Before C0 is public the dry run prints "REFUSED: stage D1 is closed" and makes no request.
-- One file at a time over one connection, at least 2.5 s between requests, a declared user agent, no redirect followed, no archive download. On status 429 or 5xx there is one retry after 60 s, then a halt.
-- A line is written to the private request log before every request (address, byte range, time) and one after it (status, bytes, SHA-256).
+- One request at a time, at least 2.5 s between requests, a declared user agent, no archive download. On status 429 or 5xx there is one retry after 60 s, then a halt.
+- **Redirects.** PhysioNet answers some file addresses with a redirect to its open storage host. The script follows one redirect per file, and only when the `Location` header equals exactly `https://physionet-open.s3.amazonaws.com/respiratory-dataset/1.0.0/` followed by the same relative file name. Any other `Location`, a redirect without one, a second redirect, or a redirect of the dataset page halts the stage. A redirect can therefore lead only to the file that was asked for, never to another person's file. The request to the storage host has its own two log lines and waits its 2.5 s like every other request. The SHA-256 check is the same whichever host sent the file, and the receipt names the address that sent it.
+- On 1 December 2026 the `pins` stage ran once with this rule and made six requests. PhysioNet answered the licence and the subject table with a redirect (status 302) to the storage address and sent the manifest and the dataset page directly; every file equalled its pin. Both kinds of answer occur, and the rule covers both. No recording address has been requested, so how PhysioNet answers those is not known before D1.
+- A line is written to the private request log before every request (address, byte range, time) and one after it (status, bytes, SHA-256). The script refuses a destination or a log file that is equal to or inside the repository's top folder.
 - The licence, manifest, subject table and page are read again and compared with the pins before D1 and before D2. Any difference stops the stage.
 - Each file goes into its own new directory outside the repository, is kept only if its SHA-256 equals the value in `ALLOCATION.json`, and gets a receipt. Code that reads the files lives elsewhere and runs with `python -I`.
-- D1 makes 100 requests to PhysioNet and D2 makes 68. The largest file is 12,290,780 bytes. Both stages together are 1.32 GB. The script stops if less than 3 GB of disk is free.
+- With no retry, D1 makes at least 100 requests (4 for the licence, the manifest, the subject table and the page, and 96 for the files) and at most 199, when each of the 99 file addresses redirects once. D2 makes at least 68 and at most 135. One file never takes more than three requests: the first, one redirect and one retry. The largest file is 12,290,780 bytes. Both stages together are 1.32 GB. The script stops if less than 3 GB of disk is free.
 - The gates guard against mistakes. They do not stop a person who edits the script. The reviews named in section 18 are the check on that.
 
 ## 21. Environment and measured fit times
@@ -440,7 +445,7 @@ The lead pushes each seal. Any change after C1 is a numbered deviation with its 
 
 NumPy came from PyPI. The CPU build of PyTorch came from the library's own index of CPU builds (`https://download.pytorch.org/whl/cpu`), because PyPI's build for this system is the one with graphics-processor support.
 
-`timing_probe.py` times one fit of each arm on invented arrays with the shape this protocol expects: 48 people, 100,000 rows each, 22,750 estimates per person. It reads no recording and no file of the dataset. It was run twice on 1 December 2026 on a shared machine. After the first run the loss line of the network fits was simplified to the rule of section 12, and the second run is the one in `TIMING-PROBE.json`.
+`timing_probe.py` times one fit of each arm on invented arrays with the shape this protocol expects: 48 people, 100,000 rows each, 22,750 estimates per person. The probe numbers its invented rows from 0, so its issue rows run from 9,000 to 99,996; with rows numbered from 1 and E at 100,000, as in section 8, a person has 22,751 issue rows. The probe reads no recording and no file of the dataset. It was run twice on 1 December 2026 on a shared machine. After the first run the loss line of the network fits was simplified to the rule of section 12, and the second run is the one in `TIMING-PROBE.json`. After the admission review the sentence that states the slow-fit rule was reworded, in the script and by hand in `TIMING-PROBE.json`, to the rule of section 19, and the limit the script compares its A3 time with became 240 s. No measured number changed and the probe was not run again.
 
 | Step | First run, s | Second run, s |
 |---|---|---|
@@ -456,7 +461,7 @@ The steps bound by memory varied about tenfold between the runs because other wo
 
 ## 22. What will be published
 
-In this folder, at the seals of section 18: this protocol and its machine-readable form, the allocation and its script, the unchanged checksum manifest (`pins/SHA256SUMS.txt`), the downloader, the timing probe and its result, the freeze, the quality report, the score lock, the results, the weights as NumPy arrays, the fold tables, per-person error tables under the dataset's own subject numbers and without groups, a predictor that needs NumPy only, invented examples, Technical and Simple editions, and `NOTICE.md`. The lead adds a row to the repository's `RIGHTS.md`.
+In this folder, at the seals of section 18: this protocol in its Technical and Simple editions (`PROTOCOL.md`, `PROTOCOL-SIMPLE.md`) and its machine-readable form, the allocation and its script, the unchanged checksum manifest (`pins/SHA256SUMS.txt`), the downloader, the timing probe and its result, the freeze, the quality report, the score lock, the results, the weights as NumPy arrays, the fold tables, per-person error tables under the dataset's own subject numbers and without groups, a predictor that needs NumPy only, invented examples, Technical and Simple editions, and `NOTICE.md`. The lead adds a row to the repository's `RIGHTS.md`.
 
 No recording, no waveform and no per-sample estimate is committed. The subject table is not committed.
 
@@ -469,6 +474,7 @@ The project's own code is under the repository's CC0 1.0 dedication. The dataset
 - **Pressure order is tied to time.** The mask pressure always rises in the same order, so the effect of pressure and the effect of time in the session cannot be told apart.
 - **The target is the device's own flow value.** In the authors' own test the device read flow about 9% high against a reference meter, and no correction is applied. The value includes any leak at the face mask.
 - **Flow through both limbs.** If air passes through both limbs at once while the machine holds pressure, the authors' formula, which takes one square root of the difference of the two pressure drops, is not the difference of the two limb flows. Whether this happens is measured at S1. The primary target takes away the running mean, which removes a steady part of such a flow but not its change within a breath.
+- **The baseline of V1 is fitted by squared error and scored by absolute error.** R1's two gains are the least-squares gains (section 12). Every arm is scored by mean absolute error, and the two networks are fitted by absolute error. Two gains fitted by absolute error could score slightly better than R1 does, so V1 compares M* with two fixed gains as least squares gives them, not with the best two gains for the scored error.
 - **Zero and small flows.** Near zero flow one count of pressure is 0.11 L/s, and the two sensor offsets are fixed values from the authors' script.
 - **32 test people.** People are the unit. Rows within a person follow one another and are not independent; they describe that person's error and are never counted as separate cases. A cell holds four test people, so results by group are rough.
 - **The size block rests on self-report and hand measurement.** Height, weight, chest depth and chest width are as the subject table gives them.
@@ -476,7 +482,7 @@ The project's own code is under the repository's CC0 1.0 dedication. The dataset
 - **The schedule is partly unclear.** The dataset page gives the top pressure as 12 cmH2O in one place and 20 in another.
 - **No reserve.** After this track the 80 people are spent for confirmatory tests. Any later method tried on them is exploratory.
 
-## 24. Departures from the reviewed design, and items for the lead
+## 24. Departures from the reviewed design, completed rules and decisions
 
 **Where each correction, graft and decision is applied.**
 
@@ -508,17 +514,19 @@ The project's own code is under the repository's CC0 1.0 dedication. The dataset
 
 **Departures.**
 
-1. The protocol and its machine-readable form are written at C0, not at S1, so that every fixed choice is sealed before a recording byte exists (graft 1 and the lead's decision on reviews).
+1. The protocol, in both editions and in its machine-readable form, is written at C0, not at S1, so that every fixed choice is sealed before a recording byte exists (graft 1 and the lead's decision on reviews).
 2. The judge's text names CPUs 0 to 7; the lead's decision names CPUs 8 to 15, which is used.
 3. The subject table is not committed and `ALLOCATION.json` carries no person's cell, although the licence would allow both (the lead's decision on health details). The manifest is committed unchanged in `pins/`.
 4. The dataset page is checked by five texts, not by a hash.
-5. `fetch.py` also refuses stage D1 until `ALLOCATION.json` is on the public main branch, and requires `FREEZE.json` to name the allocation.
+5. `fetch.py` also refuses stage D1 until `ALLOCATION.json`, `PROTOCOL.md`, `PROTOCOL.json` and the script itself are on the public main branch, and requires `FREEZE.json` to name the allocation and the SHA-256 of the protocol's two governing files. The judge's graft asks only that test files are refused until the freeze is public.
 6. The sensor-zero default stands because the papers do not give the confirmation in words (section 6).
 7. One request was logged after it was made (section 4).
 8. The CPU build of PyTorch came from the library's own index, not from PyPI (section 21).
-9. The timing probe was edited once after its first run, and both runs are reported (section 21).
+9. The timing probe was edited once after its first run, and both runs are reported. After the admission review its rule sentence was reworded without a new run (section 21).
+10. The judge's outline names `https://physionet.org/files/respiratory-dataset/1.0.0/` as the address of every download. PhysioNet answers some of those addresses with a redirect to its open storage host, so `fetch.py` follows one redirect per file, to the same file name under one fixed storage address and to nothing else (section 20).
+11. The judge's outer limit of 1,200 s for one A3 fit is not a separate rule. The slow-fit rule of section 19 stops any fit at 240 s, which keeps the outer limit.
 
-**Rules the protocol writer had to complete.** The judge's outline and the design left these open. Each is fixed above and is put to the lead and the separate reviewer before C0 is pushed.
+**Rules the protocol writer had to complete.** The judge's outline and the design left these open. Each is fixed above and is part of this version. The separate reviewer read all fifteen at the admission review of 1 December 2026 and accepted them with small notes on ties, the percentile method and the slow-fit rule; those notes are applied in sections 13, 15 and 19.
 
 1. One set of common rows for all arms and both verdicts, with input rules that reach back 3,400 rows (section 10).
 2. The running mean of the target is taken over target-valid rows and needs at least 3,000 of them (section 10).
@@ -536,13 +544,16 @@ The project's own code is under the repository's CC0 1.0 dedication. The dataset
 14. The handling of a file that cannot be read and of a missing size value (sections 8 and 9).
 15. The seeds, the noise and the tolerances of the causality test (section 14).
 
-**Items for the lead.**
+**Decisions written into this version.** The draft that the reviewer read left four points as questions. The admission review asked that the sealed text hold no open question, so each is settled here on the cautious side. A different answer needs a new protocol version, admitted again while the test people stay unopened.
 
-1. Whether to commit the subject table after all, or keep it out as here.
-2. Whether one-way valves count as the papers' confirmation that an idle limb reads zero. If so, correction 5's alternative could apply when its first condition is met.
-3. Whether a flow value formed limb by limb should be added as a descriptive row, given possible flow through both limbs under pressure.
-4. Whether S1 may read the device's firmware from the authors' design-file record (10.17632/7mshy2kcf3.3, CC BY 4.0), which is not on the list of allowed sources.
-5. Whether the completed rules above are accepted before C0 is pushed.
-6. The dataset page's top pressure of 12 against 20 cmH2O: nobody writes to the authors; the highest step present is reported at S1.
-7. Disk: about 14 GB were free on the working machine on 1 December 2026; D1 and D2 need 1.32 GB.
-8. The row in `RIGHTS.md` lies outside this folder and is the lead's to add.
+1. One-way valves are not taken as the papers' confirmation that an idle limb reads zero. The authors' offsets stand, and the alternative of correction 5 is not used in version 1 (section 6; section 17, item 5).
+2. No flow value is formed limb by limb. Possible flow through both limbs under mask pressure is measured at S1 (section 17, item 9) and stays among the limits (section 23).
+3. The device's firmware in the authors' design-file record (10.17632/7mshy2kcf3.3, CC BY 4.0) is not read. Rows stay the time base and each person's rate is measured (section 17, item 1).
+4. The fifteen completed rules above stand as written.
+
+**Notes for the lead.**
+
+1. The subject table stays out of the repository (section 5).
+2. The dataset page's top pressure of 12 against 20 cmH2O: nobody writes to the authors; the highest step present is reported at S1.
+3. Disk: about 14 GB were free on the working machine on 1 December 2026; D1 and D2 need 1.32 GB.
+4. The row in `RIGHTS.md` lies outside this folder and is the lead's to add.

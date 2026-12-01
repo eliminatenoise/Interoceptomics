@@ -10,12 +10,18 @@
   "governing_document": "This file governs where PROTOCOL.md differs. A rule that has to change between seals C0 and C1 makes a new protocol version, admitted again by a separate reviewer while the test people stay unopened. Any change after seal C1 is a numbered deviation in DEVIATIONS.md with its reason and time.",
   "editions": {
     "technical": "PROTOCOL.md",
-    "simple": "Written separately by another writer. Each edition is read by somebody who did not write it."
+    "simple": "PROTOCOL-SIMPLE.md",
+    "governing": "PROTOCOL.md and this file govern wherever the Simple edition differs from them.",
+    "reading": "Before the seal is pushed, both editions are read by somebody who did not write them."
   },
   "companion_files": {
     "PROTOCOL.md": {
-      "sha256": "eac5bd3be78acd9dce17849755f9afbc1a7e43b96b68859bf8f80f3d26627a2b",
+      "sha256": "820478f754c76acfa68fb1f44a598e4e3f9b7e92e3121d3392d50ea3d8a8d2d2",
       "role": "Technical edition of this protocol."
+    },
+    "PROTOCOL-SIMPLE.md": {
+      "sha256": "b268aaf40d8f33190f652b393ea0145d378dda3e6f8bea83ce312e6ec608569b",
+      "role": "Simple edition of this protocol."
     },
     "allocate.py": {
       "sha256": "1b7414895abe216f194bfd95aae51bbeac2d17f6d212fee299b1c8da73a4fb87",
@@ -31,19 +37,19 @@
       "role": "Unchanged copy of the release's checksum manifest (329 entries)."
     },
     "fetch.py": {
-      "sha256": "c08eaa1c65afeffed3ea26ceeb578460be88bff48f94bbda8ffdedc7c9909651",
-      "role": "Downloader with gates. Takes its list from ALLOCATION.json and refuses a stage whose seal is not on the public main branch. Standard library only."
+      "sha256": "0a2a793fa6ad015c06fcf47dcbf267051361b44fc11ccbe0fbb57a43c1c47db8",
+      "role": "Downloader with gates. Takes its list from ALLOCATION.json and refuses a stage whose seal is not on the public main branch. Follows at most one redirect per file, and only to the same file name under one fixed storage address. Standard library only."
     },
     "timing_probe.py": {
-      "sha256": "a0d061d5a6dfa09749eb6d117c2e722f4f6d7f95d5e01643fc5b9ec61e211a46",
+      "sha256": "58070646bdbbc53d690e4b5b4e05302c75592521be3cba7102151485d5569e68",
       "role": "Times one fit of each arm on invented arrays. Reads no recording and no dataset file."
     },
     "TIMING-PROBE.json": {
-      "sha256": "81600b0ba95fec62ba607f295aa351d9a8121f4d459eb8f05a1026b7e6484021",
-      "role": "Result of the second run of timing_probe.py."
+      "sha256": "66cafdd760e2dc09437db0ddede56300a6b8c02d9027be103a1ffe358c632248",
+      "role": "Result of the second run of timing_probe.py. After the admission review its rule sentence was reworded by hand; no measured number changed."
     },
     "NOTICE.md": {
-      "sha256": "af16c0c67ed5b668bb8fdb95bca18d63d98defc40cb3f6a5a918e511c95658f7",
+      "sha256": "25db222d7ecb5d971da9e1d237f994ce0bf74ef751ab5f0b59d081457c9ae23c",
       "role": "Data credit, licence terms and list of our changes."
     },
     ".gitattributes": {
@@ -110,8 +116,13 @@
     "return to the lead": "Work stops, the facts are reported, nothing changes without a decision, and the test people stay unopened."
   },
   "state_at_writing": {
-    "recording_bytes": "No count file, unit file, processed file, impedance file or figure of the dataset has been fetched or opened by the designer, the judge or the protocol writer. Their saved request logs list no such address.",
+    "recording_bytes": "No count file, unit file, processed file, impedance file or figure of the dataset has been fetched or opened by anybody who has worked on this track: the survey reader, the designer, the judge, the protocol writer or the separate reviewer. Their saved request logs and source lists name no address of such a file.",
     "seen_before_the_allocation_was_computed": {
+      "survey_reader": [
+        "on 2026-11-28, for the survey of open datasets that came before the two designs: the dataset page",
+        "licence page",
+        "folder pages of the count and unit files and of the processed files (names and sizes)"
+      ],
       "designer": [
         "dataset page",
         "README",
@@ -143,6 +154,12 @@
     ],
     "who_wrote_the_salt": "The designer, after seeing those three kinds of facts. The key of a person depends on the salt, the subject number and the manifest's hash of that person's count file; none of the three kinds of facts enters it.",
     "allocation_computed": "Once, by allocate.py, on 2026-12-01 at 08:38:34 UTC.",
+    "reads_after_the_allocation_was_computed": {
+      "date": "2026-12-01",
+      "separate_reviewer": "Seven requests of their own for the dataset page, the licence, the manifest and the subject table; the allocation recomputed with code of their own; one run of the pins stage of fetch.py, which halted at its first request, on a redirect.",
+      "protocol_writer": "After the review, one run of the pins stage with the redirect rule of download.redirects: six requests, for the licence, the manifest, the subject table and the dataset page.",
+      "recordings": "None of these requests named a recording."
+    },
     "other_records": "The designer read the page, licence, manifest and storage listing of the second breathing set (10.13026/25q9-y416). The judge read the page of that set and, through a mistyped address, the page of the share-alike record (10.13026/xfae-vv63). No recording of either was fetched. From this protocol on neither record is fetched at all.",
     "request_logged_after_the_fact": "One header-only request for LICENSE.txt by the protocol writer on 2026-12-01, with no body received, was not logged before it was made. It was entered in the private request log afterwards and is marked there."
   },
@@ -247,19 +264,19 @@
     "findings": {
       "where_the_flow_meter_sits": {
         "papers_say": "The 2023 device has two limbs joined by one-way valves into a Y. Each limb holds its own venturi (15 mm narrowing to 10 mm) with its own differential pressure sensor. The inspiratory limb's inlet is connected to the CPAP machine's tubing, or left open without CPAP. The expiratory limb's outlet opens to room air through the shutter housing. The third port goes to the filter and the face mask. The paper does not say whether air passes through both limbs at once while the machine holds pressure; the layout permits it.",
-        "rule": "The target keeps the name 'device airflow at the face mask, leak included'. Steady flow under mask pressure is measured on fitting people at S1 (s1_numbers item 9) and named in the limits. The lead is asked whether a flow value formed limb by limb should be added as a descriptive row."
+        "rule": "The target keeps the name 'device airflow at the face mask, leak included'. Steady flow under mask pressure is measured on fitting people at S1 (s1_numbers item 9) and named in the limits. Version 1 forms no flow value limb by limb: the target is the authors' formula of reading_a_recording and nothing else."
       },
       "accuracy_of_the_flow_value": {
         "papers_say": "2023: against a reference flow meter the inspiratory venturi read flow 8.95% high on average (5.95% to 10.20%) and gauge pressure 1.69% low. 2022: the earlier device read flow with a steady offset of 8.6% on average, and the correction for it is not included in the attached code.",
         "rule": "No correction is applied. The target is the device's flow as the authors' formula gives it."
       },
       "sensor_zero_and_noise": {
-        "papers_say": "2023 names the sensor part (range plus or minus 1 psi, 5 V supply). Neither paper gives a zero reading or a noise figure, and neither says in words that a sensor reads its zero when its limb carries no flow. The two offsets in the dataset's processing script (-0.150 and -0.064 cmH2O) come without an account of how they were found.",
-        "rule": "Correction 5 needs the papers to confirm the idle-limb zero, and they do not in words. The authors' two fixed offsets are used. Each person's own zero is a descriptive row. Noise is measured on fitting people at S1 (item 3)."
+        "papers_say": "2023 names the differential pressure sensor part (SSCDRRN001PD2A5) and a 5 V supply, and says that the sensor's operating range limits gauge pressure measurements to plus or minus 70 cmH2O. Neither paper gives a zero reading or a noise figure, and neither says in words that a sensor reads its zero when its limb carries no flow. The two offsets in the dataset's processing script (-0.150 and -0.064 cmH2O) come without an account of how they were found.",
+        "rule": "Correction 5 allows each person's own zero only if the papers confirm that a sensor reads its zero when its limb carries no flow. They do not. The papers name one-way valves between the limbs but give no idle reading, and a valve in the parts list is not taken as that confirmation. The authors' two fixed offsets therefore stand for every person, and the alternative is not used in version 1, whatever stage S1 finds (s1_numbers item 5). Each person's own zero is a descriptive row. Noise is measured on fitting people at S1 (item 3)."
       },
       "sampling_loop": {
         "papers_say": "Neither paper prints the loop of the device's firmware. 2022 says the collection code records at a frequency of 100 Hz. The dataset's collection script reads one line from the device per pass and stamps it with the host computer's clock.",
-        "rule": "Only the nominal rate is documented, so correction 2 applies: rows are the time base and each person's rate is measured at S1 (item 1). The firmware lies in a design-file record (10.17632/7mshy2kcf3.3) that is not on this track's list of allowed sources; it was not fetched."
+        "rule": "Only the nominal rate is documented, so correction 2 applies: rows are the time base and each person's rate is measured at S1 (item 1). The firmware lies in the authors' design-file record (10.17632/7mshy2kcf3.3), which is not on this track's list of allowed sources. It was not fetched and is not read in version 1."
       },
       "when_the_shutter_closes": {
         "papers_say": "2023: a camera shutter in a housing on the expiratory limb; open when not powered, closed when powered; closures shorter than 100 ms. Neither the paper nor the dataset page says when or how often it closes.",
@@ -613,7 +630,8 @@
     "device_not_breathed_through": {
       "rule": "A row is marked if it lies in a window of 1,501 consecutive rows in which the gauge count and both differential counts each stay inside their noise band.",
       "window_rows": 1501,
-      "bands": "S1 item 3"
+      "bands": "S1 item 3",
+      "looks_ahead": "This mark looks ahead: whether a row is marked can depend on the three pressure counts of up to 1,500 later rows. It reads no tape. It decides which rows are fitted and scored and which rows enter the target's running mean, and it never changes an input or an estimate. The causality test covers inputs and outputs, not marks."
     },
     "target_valid_row": "A row that is neither at a rail nor marked 'device not breathed through'.",
     "tape_fault": {
@@ -725,7 +743,7 @@
       "minimum_rows": 500,
       "otherwise": "U1 is 'not available' for the person.",
       "estimates": "Of the primary target: the two gains only. Of the raw form: the gains and the offset.",
-      "role": "descriptive; it needs the person's own airflow, so it is not available for a person never measured"
+      "role": "descriptive; it needs device airflow recorded from that person, so it is not available for a person never measured"
     },
     "C-stale": {
       "what": "M* refitted with every tape input 400 rows older: tape steps and level block are computed at row i-400. The size block and the target stay.",
@@ -734,7 +752,7 @@
     },
     "C-swap": {
       "what": "The frozen M* fed the complete input of another test person: the next one in key order in the same cell, wrapping round. Scored against the person's own target on rows that are common rows for both people.",
-      "flag": "'schedule leak' if the 95% interval of mean d against R0 lies wholly above zero.",
+      "flag": "'schedule leak' if C-swap beats R0: the lower end of the 95% interval of mean d against R0 is above zero.",
       "role": "descriptive"
     },
     "C-nosize": {
@@ -791,6 +809,7 @@
     ],
     "M*": "The simplest candidate, in the order A1, A2, A3, whose fold error is at most 1.01 times the lowest fold error among the three.",
     "tolerance": 1.01,
+    "ties": "A tie means fold errors that are equal as computed, in 64-bit floating point. A tie goes to the larger k, to 25 tape steps and to the smaller D.",
     "labelling": "Fold tables are published. Fold errors are labelled as fold errors on fitting people. They are not test results."
   },
   "budgets": {
@@ -846,7 +865,7 @@
       "limit": 0.2,
       "above": "Return to the lead."
     },
-    "fit_time": "One A3 fit above 1,200 s when timed: its updates are cut or the arm is dropped before C1.",
+    "fit_time": "timing_probe gives the measured time of one fit of each arm on invented arrays. One A3 fit took about 20 s, against the limit of 240 s in stop_rules. The judge's outer limit of 1,200 s for one A3 fit is kept by that rule, because no fit runs past 240 s. The times are measured again with the real pipeline at S1 (item 12).",
     "simple_sentences": "The freeze holds the Simple sentence for each possible outcome of each verdict, written by the writer of the Simple edition from outcome_meanings."
   },
   "scoring": {
@@ -862,6 +881,7 @@
         2.5,
         97.5
       ],
+      "percentile_method": "numpy.percentile with its default linear method, over the 10,000 values",
       "reuse": "The same U serves every comparison.",
       "empty_cell": "A cell with no assessable person adds nothing, and the write-up says so."
     },
@@ -898,7 +918,7 @@
       "26": 18
     },
     "Harmed": "Mean d at or below minus the threshold and adjusted p below 0.05.",
-    "Practically no change": "The whole 95% interval lies inside minus the threshold to plus the threshold.",
+    "Practically no change": "Both ends of the 95% interval lie strictly inside minus the threshold to plus the threshold: the lower end is above minus the threshold and the upper end is below plus the threshold.",
     "Inconclusive": "Anything else.",
     "not assessable": "Fewer than 26 assessable test people.",
     "wording": "Never 'validated' or 'proves'."
@@ -1005,7 +1025,7 @@
       "name": "Sensor-zero facts",
       "rule": "For each differential sensor: the share of fitting people whose most frequent count in rows 1 to 6,000 is more than one count from the authors' idle reading (8,178.02 and 8,186.03).",
       "people": "the 48 fitting people only",
-      "guard": "None. The authors' offsets stand; the shares are reported.",
+      "guard": "None. Correction 5 would switch to each person's own zero if either share were above one quarter and the device papers confirmed the idle-limb zero. The papers do not confirm it (device_papers.findings.sensor_zero_and_noise), so the authors' offsets stand whatever the shares are, and the alternative is not used in version 1. The shares are reported.",
       "values": {
         "share_more_than_one_count_away": {
           "inspiratory": null,
@@ -1087,7 +1107,7 @@
       "name": "Time of one fit of each arm with the real pipeline and the measured E",
       "rule": "Wall-clock seconds on CPUs 8 to 15 with 8 threads.",
       "people": "the 48 fitting people only",
-      "guard": "One A3 fit above 1,200 s: its updates are cut or the arm is dropped before C1. The fit-time estimates of the stop rules do not change.",
+      "guard": "The slow-fit rule of stop_rules: a fit above 120 s (A2) or 240 s (A3) is stopped and the arm's updates are halved once; if a fit is still over, the arm leaves the candidates. The number of updates is then set by this rule and frozen at C1. The fit-time estimates do not change.",
       "values": {
         "seconds": {
           "R1": null,
@@ -1104,7 +1124,7 @@
     {
       "name": "C0",
       "kind": "seal",
-      "what": "The allocation rule, allocate.py, the pins, ALLOCATION.json, this protocol with every fixed choice and the S1 rules, and the refusing downloader are on the public main branch. A separate reviewer has admitted the protocol and recomputed the allocation.",
+      "what": "The allocation rule, allocate.py, the pins, ALLOCATION.json, this protocol with every fixed choice and the S1 rules (both editions and the machine-readable form), and the refusing downloader are on the public main branch. A separate reviewer has admitted the protocol and recomputed the allocation.",
       "opens": "the 96 files of the fitting people"
     },
     {
@@ -1120,7 +1140,7 @@
     {
       "name": "C1",
       "kind": "seal",
-      "what": "The protocol with the S1 numbers, re-issued.",
+      "what": "The protocol with the S1 numbers, re-issued in both editions and in its machine-readable form.",
       "opens": "fitting"
     },
     {
@@ -1131,7 +1151,7 @@
     {
       "name": "C2",
       "kind": "seal",
-      "what": "The freeze, FREEZE.json: hashes of the code, weights, fold tables and environment; the expected half-widths; the Simple sentence for each outcome. A separate reviewer checks the freeze.",
+      "what": "The freeze, FREEZE.json: the SHA-256 of the allocation and of the protocol's two governing files (PROTOCOL.md, PROTOCOL.json) as they stand at the freeze; hashes of the code, weights, fold tables and environment; the expected half-widths; the Simple sentence for each outcome. A separate reviewer checks the freeze.",
       "opens": "the 64 files of the test people"
     },
     {
@@ -1188,12 +1208,8 @@
       "then": "Before D2: the code is corrected and the freeze is made again. After D2: a numbered deviation, and the results are labelled."
     },
     {
-      "if": "A fit runs more than twice its estimate (estimates: 60 s for one A2 fit, 120 s for one A3 fit).",
-      "then": "We stop our own process. The updates of that arm are halved once, for every fit of the arm (A2 to 10,000, A3 to 5,000), as a numbered deviation. If a fit is still over, the arm leaves the candidates. All of this happens before the freeze."
-    },
-    {
-      "if": "One A3 fit takes more than 1,200 s when timed.",
-      "then": "Its updates are cut or the arm is dropped before C1."
+      "if": "A fit runs more than twice its estimate (estimates: 60 s for one A2 fit, 120 s for one A3 fit; so above 120 s or 240 s), whether it is timed at S1 (s1_numbers item 12) or run at S2.",
+      "then": "We stop our own process. The updates of that arm are halved once, for every fit of the arm (A2 to 10,000, A3 to 5,000). If a fit is still over, the arm leaves the candidates. At S1 the change is written into the protocol re-issued at C1; at S2 it is a numbered deviation. All of this happens before the freeze. This one rule also keeps the judge's outer limit of 1,200 s for one A3 fit, because no fit runs past 240 s."
     },
     {
       "if": "Fewer than 26 test people are assessable.",
@@ -1204,11 +1220,15 @@
       "then": "One retry after 60 s, then halt and report."
     },
     {
+      "if": "A download answers with a redirect that download.redirects does not allow.",
+      "then": "Halt and report. Nothing is followed."
+    },
+    {
       "if": "Somebody views a test person's data before the freeze is public.",
       "then": "That person is dropped and the event is recorded."
     },
     {
-      "if": "C-swap beats R0 (the 95% interval of mean d against R0 lies wholly above zero).",
+      "if": "C-swap beats R0 (the lower end of the 95% interval of mean d against R0 is above zero).",
       "then": "The write-up flags 'schedule leak' beside every result."
     }
   ],
@@ -1223,7 +1243,8 @@
       "A2": 10000,
       "A3": 5000
     },
-    "A3_limit_at_the_probe": 1200
+    "judges_outer_limit_A3": 1200,
+    "note": "One slow-fit rule serves S1 and S2. It stops any fit above stop_above, which keeps the judge's outer limit."
   },
   "deviations": "Any change after C1 is a numbered deviation with its reason and time, listed in DEVIATIONS.md in this folder. A method changed after a test result has been seen is labelled exploratory.",
   "freeze": {
@@ -1231,9 +1252,13 @@
     "fields_the_downloader_requires": {
       "schema": "interoceptomics-freeze/1",
       "study": "chest-belly-airflow",
-      "allocation_sha256": "046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65"
+      "allocation_sha256": "046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65",
+      "protocol_md_sha256": "the SHA-256 of PROTOCOL.md in this folder at the freeze",
+      "protocol_json_sha256": "the SHA-256 of PROTOCOL.json in this folder at the freeze"
     },
+    "why_the_protocol_hashes": "The test people's files open only for the protocol the freeze was made under.",
     "contents": [
+      "the SHA-256 of the allocation and of the protocol's two governing files (PROTOCOL.md, PROTOCOL.json) as they stand at the freeze",
       "hashes of the code, the weights, the fold tables and the environment",
       "M* and every chosen setting",
       "the expected half-width of each verdict's interval and the detectable effect for V1",
@@ -1247,29 +1272,49 @@
     "stages": {
       "pins": {
         "files": "licence, manifest, subject table, dataset page (no recording)",
+        "requests_with_no_retry": {
+          "at_least": 4,
+          "at_most": 7
+        },
         "opens": "always"
       },
       "D1": {
         "files": 96,
         "bytes": 789114719,
-        "requests_to_the_data_host": 100,
-        "opens": "ALLOCATION.json, byte for byte as in this folder, is on the public main branch."
+        "requests_with_no_retry": {
+          "at_least": 100,
+          "at_most": 199
+        },
+        "opens": "ALLOCATION.json, PROTOCOL.md, PROTOCOL.json and fetch.py, each byte for byte as in this folder, are on the public main branch."
       },
       "D2": {
         "files": 64,
         "bytes": 530384910,
-        "requests_to_the_data_host": 68,
-        "opens": "In addition, FREEZE.json is in this folder, is byte for byte on the public main branch, and names this allocation."
+        "requests_with_no_retry": {
+          "at_least": 68,
+          "at_most": 135
+        },
+        "opens": "In addition, FREEZE.json is in this folder, is byte for byte on the public main branch, and names this allocation and the SHA-256 of PROTOCOL.md and of PROTOCOL.json as in this folder."
       }
     },
     "public_repository": "https://github.com/eliminatenoise/Interoceptomics",
     "gate_check": "A real run asks the public repository for the tip of its main branch. A dry run (--dry-run) makes no request and judges the gate from the local copy of that branch.",
     "pace_seconds_at_least": 2.5,
-    "connections": 1,
-    "redirects": "not followed",
+    "requests_at_a_time": 1,
+    "user_agent": "declared",
+    "redirects": {
+      "rule": "The script follows one redirect per file, and only when the Location header equals exactly the storage address followed by the same relative file name. Any other Location, a redirect without one, a second redirect, or a redirect of the dataset page halts the stage. A redirect can therefore lead only to the file that was asked for, never to another person's file.",
+      "storage_address": "https://physionet-open.s3.amazonaws.com/respiratory-dataset/1.0.0/",
+      "followed_per_file_at_most": 1,
+      "logging_and_pace": "The request to the storage host has its own two log lines and waits its 2.5 s like every other request.",
+      "check": "The SHA-256 check is the same whichever host sent the file, and the receipt names the address that sent it.",
+      "observed": "On 2026-12-01 the pins stage ran once with this rule and made six requests. PhysioNet answered the licence and the subject table with a redirect (status 302) to the storage address and sent the manifest and the dataset page directly; every file equalled its pin. No recording address has been requested, so how PhysioNet answers those is not known before D1."
+    },
+    "requests_per_file_at_most": 3,
+    "request_counts": "With no retry, D1 makes at least 100 requests (4 for the licence, the manifest, the subject table and the page, and 96 for the files) and at most 199, when each of the 99 file addresses redirects once. D2 makes at least 68 and at most 135. One file never takes more than three requests: the first, one redirect and one retry.",
     "archive_download": "none",
     "retry": "On status 429 or 5xx: one retry after 60 s, then halt.",
-    "log": "A line is written to the private request log before every request (address, byte range, time) and one after it (status, bytes, SHA-256).",
+    "log": "A line is written to the private request log before every request (address, byte range, time) and one after it (status, bytes, SHA-256). The script refuses a destination or a log file that is equal to or inside the repository's top folder.",
     "pins_re_read": "The licence, manifest, subject table and page are read again and compared with the pins before D1 and before D2. Any difference stops the stage.",
     "storage": "Each file goes into its own new directory outside the repository, is kept only if its SHA-256 equals the value in ALLOCATION.json, and gets a receipt. Code that reads the files lives elsewhere and runs with python -I.",
     "largest_file_bytes": 12290780,
@@ -1327,7 +1372,8 @@
       "sequence_network_steps": 125,
       "sequence_network_weights": 5825
     },
-    "runs": "Run twice on 2026-12-01 on a shared machine. After the first run the loss line of the network fits was simplified to the rule in fitting.person_weights; the second run is the one in TIMING-PROBE.json.",
+    "runs": "Run twice on 2026-12-01 on a shared machine. After the first run the loss line of the network fits was simplified to the rule in fitting.person_weights; the second run is the one in TIMING-PROBE.json. After the admission review the sentence that states the slow-fit rule was reworded, in the script and by hand in TIMING-PROBE.json, to the rule of stop_rules, and the limit the script compares its A3 time with became 240 s. No measured number changed and the probe was not run again.",
+    "issue_rows": "22,750 estimates per person. The probe numbers its invented rows from 0, so its issue rows run from 9,000 to 99,996; with rows numbered from 1 and E at 100,000, as in reading_a_recording, a person has 22,751 issue rows.",
     "seconds_first_run": {
       "invent_arrays": 0.27,
       "build_inputs_and_target": 4.52,
@@ -1348,12 +1394,13 @@
       "A2_small_network_one_fit": 12.38,
       "A3_sequence_network_one_fit": 19.44
     },
-    "reading": "The steps bound by memory varied about tenfold between the runs because other work shared the machine. The network fits were steady. One A3 fit took about 20 s, far inside the limit of 1,200 s."
+    "reading": "The steps bound by memory varied about tenfold between the runs because other work shared the machine. The network fits were steady. One A3 fit took about 20 s, against the limit of 240 s in stop_rules."
   },
   "publication": {
     "where": "This folder (models/chest-belly-airflow) of the Interoceptomics repository. The lead pushes.",
     "this_commit": [
       "PROTOCOL.md",
+      "PROTOCOL-SIMPLE.md",
       "PROTOCOL.json",
       "allocate.py",
       "ALLOCATION.json",
@@ -1397,6 +1444,7 @@
     "Pressure order is tied to time. The mask pressure always rises in the same order, so the effect of pressure and the effect of time in the session cannot be told apart.",
     "The target is the device's own flow value. In the authors' own test the device read flow about 9% high against a reference meter, and no correction is applied. The value includes any leak at the face mask.",
     "Flow through both limbs. If air passes through both limbs at once while the machine holds pressure, the authors' formula, which takes one square root of the difference of the two pressure drops, is not the difference of the two limb flows. Whether this happens is measured at S1. The primary target takes away the running mean, which removes a steady part of such a flow but not its change within a breath.",
+    "The baseline of V1 is fitted by squared error and scored by absolute error. R1's two gains are the least-squares gains. Every arm is scored by mean absolute error, and the two networks are fitted by absolute error. Two gains fitted by absolute error could score slightly better than R1 does, so V1 compares M* with two fixed gains as least squares gives them, not with the best two gains for the scored error.",
     "Near zero flow one count of pressure is 0.11 L/s, and the two sensor offsets are fixed values from the authors' script.",
     "32 test people. People are the unit. Rows within a person follow one another and are not independent. A cell holds four test people, so results by group are rough.",
     "The size block rests on self-report and hand measurement.",
@@ -1430,18 +1478,20 @@
     "lead: no reserve; thresholds; second set unopened; environment; health details": "question; labels; records_never_fetched; environment; data_sources.health_details; limits"
   },
   "departures_from_reviewed_design": [
-    "The protocol and its machine-readable form are written at C0, not at S1, so that every fixed choice is sealed before a recording byte exists (graft 1 and the lead's decision on reviews).",
+    "The protocol, in both editions and in its machine-readable form, is written at C0, not at S1, so that every fixed choice is sealed before a recording byte exists (graft 1 and the lead's decision on reviews).",
     "The judge's text names CPUs 0 to 7; the lead's decision names CPUs 8 to 15, which is used.",
     "The subject table is not committed and ALLOCATION.json carries no person's cell, although the licence would allow both (the lead's decision on health details). The manifest is committed unchanged in pins/.",
     "The dataset page is checked by five texts, not by a hash.",
-    "fetch.py also refuses stage D1 until ALLOCATION.json is on the public main branch, and requires FREEZE.json to name the allocation.",
+    "fetch.py also refuses stage D1 until ALLOCATION.json, PROTOCOL.md, PROTOCOL.json and the script itself are on the public main branch, and requires FREEZE.json to name the allocation and the SHA-256 of the protocol's two governing files. The judge's graft asks only that test files are refused until the freeze is public.",
     "The sensor-zero default stands because the papers do not give the confirmation in words.",
     "One request was logged after it was made.",
     "The CPU build of PyTorch came from the library's own index, not from PyPI.",
-    "The timing probe was edited once after its first run, and both runs are reported."
+    "The timing probe was edited once after its first run, and both runs are reported. After the admission review its rule sentence was reworded without a new run.",
+    "The judge's outline names https://physionet.org/files/respiratory-dataset/1.0.0/ as the address of every download. PhysioNet answers some of those addresses with a redirect to its open storage host, so fetch.py follows one redirect per file, to the same file name under one fixed storage address and to nothing else.",
+    "The judge's outer limit of 1,200 s for one A3 fit is not a separate rule. The slow-fit rule of stop_rules stops any fit at 240 s, which keeps the outer limit."
   ],
   "rules_completed_by_the_protocol_writer": {
-    "note": "The judge's outline and the design left these open. Each is fixed in this file and is put to the lead and the separate reviewer before C0 is pushed.",
+    "note": "The judge's outline and the design left these open. Each is fixed in this file and is part of this version. The separate reviewer read all fifteen at the admission review of 2026-12-01 and accepted them with small notes on ties, the percentile method and the slow-fit rule; those notes are applied in model_selection.ties, scoring.interval.percentile_method and stop_rules.",
     "items": [
       "One set of common rows for all arms and both verdicts, with input rules that reach back 3,400 rows.",
       "The running mean of the target is taken over target-valid rows and needs at least 3,000 of them.",
@@ -1460,12 +1510,17 @@
       "The seeds, the noise and the tolerances of the causality test."
     ]
   },
+  "decisions_in_this_version": {
+    "note": "The draft that the reviewer read left four points as questions. The admission review asked that the sealed text hold no open question, so each is settled here on the cautious side. A different answer needs a new protocol version, admitted again while the test people stay unopened.",
+    "items": [
+      "One-way valves are not taken as the papers' confirmation that an idle limb reads zero. The authors' offsets stand, and the alternative of correction 5 is not used in version 1 (device_papers.findings.sensor_zero_and_noise; s1_numbers item 5).",
+      "No flow value is formed limb by limb. Possible flow through both limbs under mask pressure is measured at S1 (s1_numbers item 9) and stays among the limits.",
+      "The device's firmware in the authors' design-file record (10.17632/7mshy2kcf3.3, CC BY 4.0) is not read. Rows stay the time base and each person's rate is measured (s1_numbers item 1).",
+      "The fifteen completed rules stand as written."
+    ]
+  },
   "lead_items": [
-    "Whether to commit the subject table after all, or keep it out as here.",
-    "Whether one-way valves count as the papers' confirmation that an idle limb reads zero. If so, correction 5's alternative could apply when its first condition is met.",
-    "Whether a flow value formed limb by limb should be added as a descriptive row, given possible flow through both limbs under pressure.",
-    "Whether S1 may read the device's firmware from the authors' design-file record (10.17632/7mshy2kcf3.3, CC BY 4.0), which is not on the list of allowed sources.",
-    "Whether the completed rules are accepted before C0 is pushed.",
+    "The subject table stays out of the repository.",
     "The dataset page's top pressure of 12 against 20 cmH2O: nobody writes to the authors; the highest step present is reported at S1.",
     "Disk: about 14 GB were free on the working machine on 2026-12-01; D1 and D2 need 1.32 GB.",
     "The row in RIGHTS.md lies outside this folder and is the lead's to add."

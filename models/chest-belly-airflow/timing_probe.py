@@ -292,8 +292,8 @@ def main():
             "A3_sequence_network_one_fit": t_a3,
         },
         "updates": {"A2": A2_UPDATES // divide, "A2_batch": A2_BATCH, "A3": A3_UPDATES // divide, "A3_batch": A3_BATCH},
-        "rule": "If one A3 fit takes more than 1,200 s, its updates are cut or the arm is dropped before seal C1.",
-        "A3_within_limit": t_a3 <= 1200,
+        "rule": "A fit that runs more than twice its estimate (above 120 s for A2, above 240 s for A3) is stopped; the arm's updates are halved once, and if a fit is still over, the arm leaves the candidates.",
+        "A3_within_limit": t_a3 <= 240,
         "note": "Times are wall-clock seconds for one run on a shared machine; errors on invented arrays are not reported.",
     }
     text = json.dumps(result, indent=2) + "\n"

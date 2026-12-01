@@ -7,11 +7,13 @@ is refused unless the seal that opens it is on the public main branch:
     pins  the licence text, the checksum manifest, the subject table and the
           dataset page (no recording); compared with the pins below
     D1    the count file and the unit file of each of the 48 fitting people;
-          refused unless ALLOCATION.json, byte for byte as in this folder,
-          is on the public main branch (seal C0)
+          refused unless ALLOCATION.json, PROTOCOL.md, PROTOCOL.json and this
+          script, byte for byte as in this folder, are on the public main
+          branch (seal C0)
     D2    the same two files of each of the 32 test people; refused unless,
           in addition, FREEZE.json is in this folder, is byte for byte on the
-          public main branch (seal C2) and names this allocation
+          public main branch (seal C2) and names this allocation and the
+          SHA-256 of PROTOCOL.md and of PROTOCOL.json as in this folder
 
 No other file of the dataset can be requested through this script.
 
@@ -27,11 +29,21 @@ requests a real run would make, or the reasons for refusal.
 A real run asks the public repository for the tip of its main branch, writes
 a line to the log before every request (URL, byte range, time) and one after
 it (status, bytes, SHA-256), waits at least 2.5 s between requests, uses one
-connection at a time, follows no redirect, retries once after 60 s on status
-429 or 5xx and then halts. Each file goes into its own new directory under
-DIR and is kept only if its SHA-256 equals the value in ALLOCATION.json.
-Downloaded files are data: keep DIR outside the repository and run code that
-reads them with isolated mode from another directory.
+connection at a time, retries once per file after 60 s on status 429 or 5xx
+and then halts.
+
+Redirects. The data host answers a file address either with the file (status
+200) or with a redirect to its open storage. One redirect per file is
+followed, and only when its Location header equals, character for character,
+the storage address below followed by the same relative file name. Any other
+Location, a second redirect, or a redirect of the dataset page halts the run.
+The request to the storage address has its own log lines before and after it
+and waits for the 2.5 s pace like every other request.
+
+Each file goes into its own new directory under DIR and is kept only if its
+SHA-256 equals the value in ALLOCATION.json. Downloaded files are data: keep
+DIR and FILE outside the repository and run code that reads the files with
+isolated mode from another directory.
 
 The gates guard against mistakes. They do not stop a person who edits this
 script or points it at another repository; the reviews named in the protocol
@@ -40,6 +52,7 @@ are the check on that.
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import shutil
@@ -56,6 +69,9 @@ PUBLIC_REPOSITORY = "https://github.com/eliminatenoise/Interoceptomics.git"
 PUBLIC_BRANCH = "refs/heads/main"
 LOCAL_COPY_OF_PUBLIC_BRANCH = "refs/remotes/origin/main"
 FILES_URL = "https://physionet.org/files/respiratory-dataset/1.0.0/"
+# The only address a redirect may lead to: this text plus the same relative file name.
+STORAGE_URL = "https://physionet-open.s3.amazonaws.com/respiratory-dataset/1.0.0/"
+REDIRECT_STATUSES = (301, 302, 303, 307, 308)
 PAGE_URL = "https://physionet.org/content/respiratory-dataset/1.0.0/"
 USER_AGENT = (
     "interoceptomics-chest-belly-airflow/1 (research download; one request every "
@@ -76,6 +92,9 @@ PAGE_TEXTS = (
 )
 STAGES = {"pins": None, "D1": "fitting", "D2": "test"}
 EXPECTED_FILES = {"D1": 96, "D2": 64}
+FILE_NAMES = {"counts": "PQ_rawData/Subject{n}_raw.csv", "units": "PQ_rawData/Subject{n}.csv"}
+# Files that must be on the public main branch, byte for byte as in this folder.
+SEALED_FILES = ("ALLOCATION.json", "PROTOCOL.md", "PROTOCOL.json", "fetch.py")
 PACE_SECONDS = 2.5
 RETRY_AFTER_SECONDS = 60
 MAX_FILE_BYTES = 64_000_000
@@ -143,46 +162,68 @@ class Run:
         if wait > 0:
             time.sleep(wait)
 
-    def get(self, name, url, target):
-        """One paced, logged request; the body is streamed to `target`."""
+    def request(self, name, url, target, attempt, redirected_from):
+        """One paced request with a log line before it and one after it."""
+        self.wait_for_pace()
+        before = {"phase": "before", "name": name, "url": url, "range": "", "attempt": attempt}
+        if redirected_from:
+            before["redirected_from"] = redirected_from
+        self.log(before)
+        request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
+        digest, size, status, location, too_large = hashlib.sha256(), 0, None, "", False
+        try:
+            with urllib.request.build_opener(NoRedirect).open(request, timeout=120) as response:
+                status = response.status
+                with open(target, "wb") as handle:
+                    for block in iter(lambda: response.read(1 << 16), b""):
+                        size += len(block)
+                        if size > MAX_FILE_BYTES:
+                            too_large = True
+                            break
+                        digest.update(block)
+                        handle.write(block)
+        except urllib.error.HTTPError as error:
+            status = error.code
+            location = (error.headers.get("Location") if error.headers is not None else "") or ""
+        except (OSError, http.client.HTTPException) as error:
+            status = f"no response ({type(error).__name__}: {error})"
+        finally:
+            self.last_request = time.monotonic()
+        after = dict(before, phase="after", status=status, bytes=size,
+                     sha256=digest.hexdigest() if size else "")
+        if location:
+            after["location"] = location
+        self.log(after)
+        if too_large:
+            raise Halt(f"{name}: response larger than {MAX_FILE_BYTES} bytes; halted")
+        return status, location, digest.hexdigest(), size
+
+    def get(self, name, url, target, storage_url=None):
+        """Fetch one file into `target`; return (SHA-256, bytes, address that sent the file).
+
+        `storage_url` is the one address a redirect may lead to. Without it no
+        redirect is followed. At most one redirect and one retry per file.
+        """
         if self.dry_run:
             raise Halt("internal error: a request was attempted in a dry run")
-        for attempt in (1, 2):
-            self.wait_for_pace()
-            self.log({"phase": "before", "name": name, "url": url, "range": "", "attempt": attempt})
-            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-            digest, size, status, location, too_large = hashlib.sha256(), 0, None, "", False
-            try:
-                with urllib.request.build_opener(NoRedirect).open(request, timeout=120) as response:
-                    status = response.status
-                    with open(target, "wb") as handle:
-                        for block in iter(lambda: response.read(1 << 16), b""):
-                            size += len(block)
-                            if size > MAX_FILE_BYTES:
-                                too_large = True
-                                break
-                            digest.update(block)
-                            handle.write(block)
-            except urllib.error.HTTPError as error:
-                status, location = error.code, error.headers.get("Location", "")
-            except urllib.error.URLError as error:
-                status = f"no response ({error.reason})"
-            finally:
-                self.last_request = time.monotonic()
-            record = {"phase": "after", "name": name, "url": url, "range": "", "attempt": attempt,
-                      "status": status, "bytes": size, "sha256": digest.hexdigest() if size else ""}
-            if location:
-                record["location"] = location
-            self.log(record)
-            if too_large:
-                raise Halt(f"{name}: response larger than {MAX_FILE_BYTES} bytes; halted")
+        address, redirected_from, attempt = url, "", 1
+        while True:
+            status, location, digest, size = self.request(name, address, target, attempt, redirected_from)
             if status == 200:
-                return digest.hexdigest(), size
+                return digest, size, address
+            if status in REDIRECT_STATUSES:
+                if redirected_from:
+                    raise Halt(f"{name}: the storage address answered with another redirect (status {status}); halted")
+                if storage_url is None or location != storage_url:
+                    raise Halt(f"{name}: status {status} with a redirect that is not allowed "
+                               f"(Location: {location or 'none'}); halted")
+                address, redirected_from = storage_url, url
+                continue
             if attempt == 1 and isinstance(status, int) and (status == 429 or 500 <= status < 600):
                 time.sleep(RETRY_AFTER_SECONDS)
+                attempt = 2
                 continue
             raise Halt(f"{name}: status {status}; halted, nothing was retried further")
-        raise Halt(f"{name}: halted after one retry")
 
     # ---- gates ------------------------------------------------------------
 
@@ -230,9 +271,12 @@ class Run:
         facts["public_main_commit"] = tip
         code, prefix = git("rev-parse", "--show-prefix")
         allocation = HERE / "ALLOCATION.json"
-        on_main = blob_on(tip, prefix + "ALLOCATION.json")
-        if on_main is None or on_main != local_blob(allocation):
-            reasons.append("seal C0: ALLOCATION.json as in this folder is not on the public main branch")
+        for name in SEALED_FILES:
+            on_main = blob_on(tip, prefix + name)
+            if on_main is None or on_main != local_blob(HERE / name):
+                # The protocol is sealed at C0 and re-issued at C1; the other files are sealed at C0.
+                seal = "C1" if self.stage == "D2" and name.startswith("PROTOCOL") else "C0"
+                reasons.append(f"seal {seal}: {name} as in this folder is not on the public main branch")
         if self.stage == "D2":
             freeze = HERE / "FREEZE.json"
             if not freeze.is_file():
@@ -253,6 +297,11 @@ class Run:
                     or document.get("allocation_sha256") != sha256_file(allocation)
                 ):
                     reasons.append("seal C2: FREEZE.json does not name this study and this allocation")
+                elif any(
+                    not (HERE / name).is_file() or document.get(key) != sha256_file(HERE / name)
+                    for key, name in (("protocol_md_sha256", "PROTOCOL.md"), ("protocol_json_sha256", "PROTOCOL.json"))
+                ):
+                    reasons.append("seal C2: FREEZE.json does not name the protocol as in this folder")
                 else:
                     code, commit = git("log", "-1", "--format=%H", tip, "--", "FREEZE.json")
                     facts["freeze_commit"] = commit
@@ -279,6 +328,8 @@ class Run:
                 continue
             for kind in ("counts", "units"):
                 entry = person["files"][kind]
+                if entry["name"] != FILE_NAMES[kind].format(n=person["subject"]):
+                    raise Halt(f"ALLOCATION.json names an unexpected file for person {person['subject']}")
                 if manifest.get(entry["name"]) != entry["sha256"]:
                     raise Halt(f"ALLOCATION.json and the manifest differ for {entry['name']}")
                 files.append({"subject": person["subject"], "role": person["role"], "kind": kind,
@@ -299,7 +350,7 @@ class Run:
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
         for name, (pin, size) in PINS.items():
             target = self.new_directory(f"{label}-{stamp}", name + ".d") / name
-            found, got = self.get(name, FILES_URL + name, target)
+            found, got, _ = self.get(name, FILES_URL + name, target, STORAGE_URL + name)
             if found != pin or got != size:
                 raise Halt(f"{name} differs from its pin; the stage stops and the lead is told")
         target = self.new_directory(f"{label}-{stamp}", "page.d") / "page.html"
@@ -322,13 +373,14 @@ class Run:
                 raise Halt(f"{directory.name} exists without a checked file; look at it by hand")
             directory.mkdir(parents=True)
             part = directory / (base + ".part")
-            found, size = self.get(entry["name"], FILES_URL + entry["name"], part)
+            found, size, sender = self.get(entry["name"], FILES_URL + entry["name"], part,
+                                           STORAGE_URL + entry["name"])
             if found != entry["sha256"]:
                 part.rename(directory / "REJECTED.bin")
                 raise Halt(f"{entry['name']}: SHA-256 differs from ALLOCATION.json; the file was set aside")
             part.rename(directory / base)
-            receipt = {"url": FILES_URL + entry["name"], "bytes": size, "sha256": found, "utc": utc(),
-                       "subject": entry["subject"], "kind": entry["kind"]}
+            receipt = {"url": FILES_URL + entry["name"], "received_from": sender, "bytes": size,
+                       "sha256": found, "utc": utc(), "subject": entry["subject"], "kind": entry["kind"]}
             (directory / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="ascii")
             self.log(dict(receipt, phase="receipt", name=entry["name"]))
 
@@ -349,7 +401,11 @@ class Run:
             print("  " + PAGE_URL)
             for entry in files:
                 print("  " + FILES_URL + entry["name"])
-            print(f"{len(PINS) + 1 + len(files)} requests; none was made (dry run).")
+            direct = len(PINS) + 1 + len(files)
+            print(f"Each file address may answer with one redirect to the same file name under {STORAGE_URL}")
+            print("No other redirect is followed, and none for the dataset page.")
+            print(f"{direct} requests if every file address answers directly, at most "
+                  f"{direct + len(PINS) + len(files)} if each redirects once; none was made (dry run).")
             return 0
         if shutil.disk_usage(self.dest).free < MIN_FREE_BYTES:
             raise Halt("less than 3 GB free at the destination")
@@ -366,15 +422,19 @@ def main():
     parser.add_argument("--stage", required=True, choices=sorted(STAGES))
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--dest", type=Path, help="directory outside the repository for received files")
-    parser.add_argument("--log", type=Path, help="request log (one JSON line before and after each request)")
+    parser.add_argument("--log", type=Path, help="request log outside the repository (one JSON line before and after each request)")
     args = parser.parse_args()
     if not args.dry_run:
         if args.dest is None or args.log is None:
             parser.error("a real run needs --dest and --log")
-        args.dest.mkdir(parents=True, exist_ok=True)
         code, top = git("rev-parse", "--show-toplevel")
-        if code == 0 and Path(top) in args.dest.resolve().parents:
-            parser.error("--dest must be outside the repository")
+        if code == 0:
+            top = Path(top).resolve()
+            for option, path in (("--dest", args.dest), ("--log", args.log)):
+                resolved = path.resolve()
+                if resolved == top or top in resolved.parents:
+                    parser.error(f"{option} must be outside the repository, not equal to or inside its top folder")
+        args.dest.mkdir(parents=True, exist_ok=True)
     try:
         return Run(args.stage, args.dry_run, args.dest, args.log).run()
     except Halt as halt:

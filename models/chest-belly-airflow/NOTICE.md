@@ -16,4 +16,4 @@ Guy EFS, Clifton JA, Knopp JL, Holder-Pearson LR and Chase JG. *Respiratory pres
 
 Guy EFS, Chase JG and Holder-Pearson LR. *Respiratory bi-directional pressure and flow data collection device with thoracic and abdominal circumferential monitoring*. HardwareX 12, e00354 (2022). [Tape paper](https://doi.org/10.1016/j.ohx.2022.e00354)
 
-The project's own code in this folder is dedicated to the public domain under the repository's CC0 1.0 dedication. The source dataset keeps its attribution licence, and the attribution stays with the allocation, the weights and the results derived from it. [CC0 dedication](../../LICENSE) · [Protocol, Technical edition](PROTOCOL.md)
+The project's own code in this folder is dedicated to the public domain under the repository's CC0 1.0 dedication. The source dataset keeps its attribution licence, and the attribution stays with the allocation, the weights and the results derived from it. [CC0 dedication](../../LICENSE) · [Protocol, Technical edition](PROTOCOL.md) · [Protocol, Simple edition](PROTOCOL-SIMPLE.md)
