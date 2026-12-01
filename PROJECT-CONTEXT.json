@@ -34,15 +34,15 @@
   "atlas_viewer": {
     "edition": "Interoceptomics Atlas Viewer, version of 2 December 2026",
     "archive": "downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip",
-    "bytes": 64352647,
-    "sha256": "8d123331c9eb37d4d25940193fa54387f6c959f79cd9620769c328ee1655781d",
+    "bytes": 64352886,
+    "sha256": "f2f641084c2b1f67d56814aa18ccf9c30ce8ca489e96a9c775cf96298f4d4cc1",
     "source_and_rights": "RIGHTS.md#the-atlas-viewer-download",
     "regular_files": 102,
-    "uncompressed_bytes": 121486165,
+    "uncompressed_bytes": 121487030,
     "package_manifest": {
       "file": "MANIFEST.json",
       "bytes": 23878,
-      "sha256": "cfbc1d953a45016d3cb7534cb827e186bf47cb7d97ce8bf4837b2be85ec9018f",
+      "sha256": "9060dd233fe6182ecdb2d9a1ae0ccd8fb610b12434b2284ed5548a06822064e9",
       "scope": "Sizes and checksums of the 101 other files in the archive, the counts recomputed from its data, and the identities of the upstream files."
     },
     "change": "This version (27 November 2026) makes four passages of the guide clearer, in each edition where they stand, and one of the page on where the anatomy comes from, and changes nothing in the viewer itself. The guide names the regions that keep Starting view when picked from the list (VPL, VPM, the red nucleus and the twenty drawn only when asked), and says that the parietal operculum, which has a surface of its own and also lies on the combined surface of the cortex, changes it as a cortical region under Part of a larger surface does: to Outer face from Insula exposed or Deep regions, and not from the other two views. The trouble row for \"can't open file\" with launch.py applies after using a start file, so python3 -B launch.py typed in another folder leads to the row on cd. The Simple guide says that a path dragged into a terminal needs no double quotes added. Both guides and both editions of the page on where the anatomy comes from say that the blue and copper of VPL and VPM tell the two apart and are not the colour groups. In viewer/index.html and viewer/README.md only the version date changed. The second build of 25 November 2026 gave the guide and the two pages about the anatomy a Technical and a Simple edition that state the same facts, and changed nothing in the viewer itself. The guide is simple.html and technical.html, and README.html is a copy of simple.html, byte for byte. The page on where the anatomy comes from is viewer/source.html (the Simple edition, at the address it had) and viewer/source-technical.html; the page on the twenty regions drawn only when asked is viewer/omissions.html (the Simple edition) and viewer/omissions-technical.html. Every count in the six pages is filled in from the data files by the build, which stops if one edition of a page states a count that the other does not. In viewer/index.html the three links to the guide name simple.html; no other line of the viewer's page or code changed. assets/overview.png was packed more tightly (509,677 bytes, where the file published before that build had 541,217) and holds the same pixels, which made room in the download for the four added pages and their style sheet, editions.css. The first build of 25 November 2026 shortened the wait for the first view on the website and changed nothing that is drawn. The ten files that say which region each surface point belongs to (assets/identity/, 4,577,012 bytes) are named .bin instead of .u32, with the same bytes: GitHub Pages compresses .bin and did not compress .u32. The small picture and the picture shown while the model loads come from a 900-pixel WebP copy (assets/overview-900.webp, 24,502 bytes) of assets/overview.png. assets/overview.png stays, for Backslash of the Brain, with the same pixels. The 3D model file keeps its bytes. The version of 24 November 2026 followed three audits of the viewer as a GUI. On a narrow screen the 3D model stays pinned at the top while the panel scrolls under it, with larger text and controls. The keyboard reaches, turns, moves and zooms the model. A faded picture of the brain and a count of the megabytes show the model arriving, and a stalled or broken download says so and offers to reload the page. A sentence under the colour key says what to do if two of the colours look alike. The flat cuts come before their explanation, with a second way back at the bottom. The panel of the download carries the link to the wrist viewer that the website copy already had. The first view of the 3D model is unchanged. The version of 21 November 2026 brought the rest, which this version keeps: surfaces for the twenty regions that had none (the white matter of the forebrain and five fibre bundles, nine fluid spaces, four regions of the smell pathway, the claustrum), made from the same atlas grid the same way as the thirty single-region surfaces of the main model file, one file each. A button draws the white matter and the fluid spaces in place; each of the twenty can be shown alone. The notes under Evidence and limits say what they said before in plain words: a cited source by its authors and year instead of a code, each structure explained before its abbreviation, and the sentence on how the sources were chosen once per region. Each note starts on a line of its own. The links to the sources show the citation alone, without the project's code, and a small gap separates one from the next. The three citations in the list of sources that gave no authors now give them. Four regions listed as \"… · left atlas surface\" have plain names. On the website the viewer moved from https://eliminatenoise.github.io/Interoceptomics/viewer/ to https://eliminatenoise.github.io/Interoceptomics/atlas/; the old address forwards there, keeping a saved view, and the pages of the download that give the address give the new one. Backslash of the Brain, a separate anatomy atlas at https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/, shows the viewer's 3D model inside its own pages and now runs on this copy.",
@@ -397,7 +397,7 @@
       "address": "https://eliminatenoise.github.io/Interoceptomics/atlas/",
       "folder": "docs/atlas",
       "files": 98,
-      "bytes": 121482359,
+      "bytes": 121483224,
       "largest_file": {
         "path": "assets/brain-left.glb",
         "bytes": 66100772,
@@ -635,6 +635,12 @@
         "requires_load_button": true,
         "hosted_transfer_mb": 37,
         "local_file_bytes": 66100772
+      },
+      "selection": {
+        "button": "primary",
+        "single_pointer": true,
+        "cancel_after_drag": true,
+        "ignores_right_click": true
       }
     }
   },

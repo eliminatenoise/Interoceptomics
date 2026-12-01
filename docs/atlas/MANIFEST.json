@@ -634,8 +634,8 @@
     },
     {
       "path": "viewer/viewer.js",
-      "bytes": 40832,
-      "sha256": "469a45d0ad2990c04e502a8347b346145f775393d35482876773f5d25a615fae",
+      "bytes": 41697,
+      "sha256": "f02c601c5570bc33c2fb4ac19d123549f17748be5e77821932ddaa583e93d909",
       "mode_octal": "0644"
     }
   ],
