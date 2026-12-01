@@ -1,10 +1,11 @@
+import {bindStudyCamera} from '../study-camera.mjs';
 const fingerStarts = [5, 8, 11, 14, 17];
 const palmEdges = [[0,1],[1,2],[2,0],[3,4],[3,0],[4,2]];
 const fingerColors = ['#e8b767','#f1d08b','#a6cfbb','#8cc9ce','#b5c0eb'];
 
 export function markerView(canvas) {
   const ctx = canvas.getContext('2d');
-  let yaw = -0.65, pitch = 0.50, last = null, record, observation;
+  let yaw = -0.65, pitch = 0.50, record, observation;
   function draw() {
     if (!observation || !ctx) return;
     const width = canvas.clientWidth, height = canvas.clientHeight;
@@ -14,14 +15,14 @@ export function markerView(canvas) {
     canvas.height = Math.round(height * pixelRatio);
     ctx.setTransform(pixelRatio,0,0,pixelRatio,0,0);
     ctx.fillStyle = '#0c1c21'; ctx.fillRect(0,0,width,height);
-    const center = record.scene_center_mm, scale = Math.min(width,height) / record.span_mm;
+    const center = record.scene_center_mm, scale = Math.min(width,height) / record.span_mm*camera.zoom;
     const project = (list, index) => {
       const xyz = list.slice(3*index,3*index+3);
       if (xyz.length !== 3 || !xyz.every(Number.isFinite)) return null;
       const [x,y,z] = xyz.map((v,i)=>v-center[i]);
       const across = Math.cos(yaw)*x - Math.sin(yaw)*y;
       const depth = Math.sin(yaw)*x + Math.cos(yaw)*y;
-      return [width/2+scale*across,height/2-scale*(Math.cos(pitch)*z-Math.sin(pitch)*depth)];
+      return [width*(.5+camera.x)+scale*across,height*(.5+camera.y)-scale*(Math.cos(pitch)*z-Math.sin(pitch)*depth)];
     };
     const marker = i => project(observation.markers,i);
     function line(a,b,color) {
@@ -51,16 +52,11 @@ export function markerView(canvas) {
     canvas.dataset.drawn='1';
   }
   function rotate(dx,dy){yaw+=dx;pitch=Math.max(-1.45,Math.min(1.45,pitch+dy));draw();}
-  canvas.addEventListener('pointerdown',e=>{last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{
-    if(!last)return;
-    rotate((e.clientX-last[0])*.011,(last[1]-e.clientY)*.011);last=[e.clientX,e.clientY];
+  const camera=bindStudyCamera(canvas,{
+    rotate(x,y){yaw+=x;pitch=Math.max(-1.45,Math.min(1.45,pitch+1*y));},
+    rotateDrag(x,y){yaw+=x*0.012;pitch=Math.max(-1.45,Math.min(1.45,pitch+0.01*y));},
+    resetView(){yaw=-.65;pitch=.5;},
+    draw(){draw();}
   });
-  for (const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{last=null;});
-  canvas.addEventListener('keydown',e=>{
-    const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];
-    if(d){e.preventDefault();rotate(...d);}
-  });
-  new ResizeObserver(draw).observe(canvas);
   return (meta,row)=>{record=meta;observation=row;draw();};
 }

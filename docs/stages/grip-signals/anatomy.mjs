@@ -1,3 +1,4 @@
+import {bindStudyCamera} from '../study-camera.mjs';
 const identity=Float32Array.of(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1);
 function shader(gl,type,src){
   const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);
@@ -13,14 +14,14 @@ const vertex=`#version 300 es
 layout(location=0) in vec3 position;
 uniform mat4 bone;
 uniform vec3 centre, axis;
-uniform vec2 turn;
+uniform vec2 turn, pan;
 uniform float size, aspect, zoom;
 out vec3 location;
 void main(){
   vec3 p=((bone*vec4(position,1.)).xyz-centre)*axis*zoom;
   float x=cos(turn.x)*p.x+sin(turn.x)*p.z,z=-sin(turn.x)*p.x+cos(turn.x)*p.z;
   location=vec3(x,cos(turn.y)*p.y-sin(turn.y)*z,sin(turn.y)*p.y+cos(turn.y)*z);
-  gl_Position=vec4(location.x/aspect,location.y,-location.z*.35,1.);
+  gl_Position=vec4(location.x/aspect+pan.x,location.y+pan.y,-location.z*.35,1.);
   gl_PointSize=size;
 }`;
 const fragment=`#version 300 es
@@ -41,7 +42,7 @@ export function anatomyView(canvas,view,meta,buffer,poses,locations){
   let gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
   if(!gl){canvas.setAttribute('aria-label','3D graphics unavailable. The signal values and controls remain available.');return {draw(){},available:false};}
   const p=program(gl,vertex,fragment);
-  const u=Object.fromEntries(['bone','centre','axis','turn','size','aspect','zoom','colour','marker','opacity'].map(n=>[n,gl.getUniformLocation(p,n)]));
+  const u=Object.fromEntries(['bone','centre','axis','turn','pan','size','aspect','zoom','colour','marker','opacity'].map(n=>[n,gl.getUniformLocation(p,n)]));
   function bind(positions,indices){
     const vao=gl.createVertexArray();gl.bindVertexArray(vao);
     const v=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,v);gl.bufferData(gl.ARRAY_BUFFER,positions,gl.STATIC_DRAW);
@@ -62,13 +63,12 @@ export function anatomyView(canvas,view,meta,buffer,poses,locations){
   const scalp=bind(Float32Array.from(locations.flatMap(([x,y,z])=>[78*y,-80-106*x,1538+105*z])));
   const centreOfAxis=i=>(minima[i]+maxima[i])/2;
   const muscleRadius=.55*Math.max(...maxima.map((v,i)=>v-minima[i]));
-  let drag=null, yaw=view==='muscle'?-.48:view==='head'?-.3:.64, tilt=view==='head'?.34:.10, redraw=()=>{};
-  canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(!drag)return; yaw+=(e.clientX-drag[0])*.012;tilt=Math.max(-1.45,Math.min(1.45,tilt+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];redraw();});
-  for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>{drag=null;});
-  canvas.addEventListener('keydown',e=>{
-    const v={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];
-    if(!v)return;e.preventDefault();yaw+=v[0];tilt=Math.max(-1.45,Math.min(1.45,tilt+v[1]));redraw();
+  let yaw=view==='muscle'?-.48:view==='head'?-.3:.64, tilt=view==='head'?.34:.10, redraw=()=>{};
+  const camera=bindStudyCamera(canvas,{
+    rotate(x,y){yaw+=x;tilt=Math.max(-1.45,Math.min(1.45,tilt+1*y));},
+    rotateDrag(x,y){yaw+=x*0.012;tilt=Math.max(-1.45,Math.min(1.45,tilt+0.009*y));},
+    resetView(){yaw=view==='muscle'?-.48:view==='head'?-.3:.64;tilt=view==='head'?.34:.10;},
+    draw(){redraw();}
   });
   function draw(row,state){
     redraw=()=>draw(row,state);
@@ -78,9 +78,9 @@ export function anatomyView(canvas,view,meta,buffer,poses,locations){
     gl.viewport(0,0,w,h);gl.clearColor(.067,.100,.106,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.useProgram(p);
     gl.uniform1f(u.opacity,1);
-    gl.uniform2f(u.turn,yaw,tilt);gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.zoom,Math.min(w/h,1)/(view==='head'?132:96));
+    gl.uniform2f(u.turn,yaw,tilt);gl.uniform2f(u.pan,2*camera.x,-2*camera.y);gl.uniform1f(u.aspect,w/h);gl.uniform1f(u.zoom,camera.zoom*Math.min(w/h,1)/(view==='head'?132:96));
     if(view==='muscle'){
-      gl.uniform1f(u.zoom,Math.min(w/h,1)/muscleRadius);
+      gl.uniform1f(u.zoom,camera.zoom*Math.min(w/h,1)/muscleRadius);
       gl.uniform3fv(u.centre,[centreOfAxis(0),centreOfAxis(2),-centreOfAxis(1)]);
       gl.uniform3fv(u.axis,[state.side==='right'?-1:1,1,1]);
       gl.uniformMatrix4fv(u.bone,false,new Float32Array([1,0,0,0,0,0,-1,0,0,1,0,0,0,0,0,1]));

@@ -1,3 +1,4 @@
+import {bindStudyCamera} from '../../study-camera.mjs';
 import {loadForecaster} from './forecast.mjs';
 import {optical, phone, referenceLegs} from './draw.mjs';
 
@@ -29,7 +30,7 @@ function display() {
   const {row,knee,reading,value,method}=c;
   const angle=Number(el('angle').value), later=reading?.reference;
   el('degrees').textContent=angle+'°';
-  optical(el('optical'),row,item.center,angle,knee,value,revealed,el('bones').checked?bones:null);
+  optical(el('optical'),row,item.center,angle,knee,value,revealed,el('bones').checked?bones:null,{...camera,tilt});
   phone(el('phone'),row,item,knee);
   el('frame').value=position;
   el('forecast').textContent=mm(value);
@@ -90,14 +91,18 @@ el('knee').onchange=()=>{showMeasurement(false);display();};
 el('method').onchange=display;el('bones').onchange=display;el('angle').oninput=display;
 el('play').onclick=play;el('reveal').onclick=()=>{showMeasurement(!revealed);display();};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-let drag;
 const surface=el('optical');
-surface.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={id:e.pointerId,x:e.clientX,angle:Number(el('angle').value)};surface.setPointerCapture(e.pointerId);});
-surface.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
-  el('angle').value=String(Math.max(-180,Math.min(180,Math.round(drag.angle+(e.clientX-drag.x)*.6))));display();
+let tilt=Math.atan2(.12,.99),yaw=Number(el('angle').value);
+el('angle').addEventListener('input',()=>{yaw=Number(el('angle').value);});
+function move(x,y){
+  yaw=((yaw+x+540)%360)-180;el('angle').value=Math.round(yaw);
+  tilt=Math.max(-1.45,Math.min(1.45,tilt+y));
+}
+const camera=bindStudyCamera(surface,{
+  rotate(x,y){move(x*180/Math.PI,y);},rotateDrag(x,y){move(x*.6,-y*.012);},
+  resetView(){tilt=Math.atan2(.12,.99);yaw=Number(el('angle').defaultValue);el('angle').value=yaw;},
+  draw:display
 });
-for(const event of ['pointerup','pointercancel','lostpointercapture'])surface.addEventListener(event,()=>{drag=null;});
 el('save').onclick=()=>{
   const c=current();if(!c?.reading)return;
   const record={format:'neurotranslate-phone-knee-1',tokens:Array.from({length:8},(_,i)=>Array.from(c.tokens.subarray(i*64,(i+1)*64))),

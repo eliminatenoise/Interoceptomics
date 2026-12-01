@@ -1,3 +1,4 @@
+import {bindStudyCamera} from '../study-camera.mjs';
 const component={5122:Int16Array,5123:Uint16Array,5126:Float32Array};
 const sizes={SCALAR:1,VEC3:3,VEC4:4};
 function matrix(t=[0,0,0],r=[0,0,0,1],scale=[1,1,1]){
@@ -15,14 +16,14 @@ layout(location=0) in vec3 position;
 uniform mat4 model;
 uniform vec3 center;
 uniform float scale,aspect;
-uniform vec2 angle;
+uniform vec2 angle, pan;
 out vec3 shown;
 void main(){
   vec3 v=((model*vec4(position,1.)).xyz-center)*scale;
   float x=cos(angle.x)*v.x+sin(angle.x)*v.z;
   float z=-sin(angle.x)*v.x+cos(angle.x)*v.z;
   shown=vec3(x,cos(angle.y)*v.y-sin(angle.y)*z,sin(angle.y)*v.y+cos(angle.y)*z);
-  gl_Position=vec4(shown.x/max(aspect,1.),shown.y*min(aspect,1.),-shown.z*.4,1.);
+  gl_Position=vec4(shown.x/max(aspect,1.)+pan.x,shown.y*min(aspect,1.)+pan.y,-shown.z*.4,1.);
 }`;
 const fragment=`#version 300 es
 precision highp float;
@@ -52,7 +53,7 @@ export async function mechanicalView(canvas){
   const program=gl.createProgram();gl.attachShader(program,shader(gl,gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl,gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('3D graphics could not start.');
   gl.useProgram(program);
-  const loc=Object.fromEntries(['model','color','angle','aspect','scale','center'].map(n=>[n,gl.getUniformLocation(program,n)]));
+  const loc=Object.fromEntries(['model','color','angle','aspect','scale','center','pan'].map(n=>[n,gl.getUniformLocation(program,n)]));
   const meshes=doc.meshes.map(item=>{
     const p=item.primitives[0],pos=access(p.attributes.POSITION),index=access(p.indices),vao=gl.createVertexArray();
     gl.bindVertexArray(vao);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,pos,gl.STATIC_DRAW);
@@ -63,13 +64,13 @@ export async function mechanicalView(canvas){
   });
   const anim=doc.animations[0],motion=doc.nodes.map(()=>({}));
   for(const c of anim.channels)motion[c.target.node][c.target.path]=access(anim.samplers[c.sampler].output);
-  const extra=doc.scenes[0].extras;let frame=0,side='both',yaw=0,pitch=-.20,drag=null;
+  const extra=doc.scenes[0].extras;let frame=0,side='both',yaw=0,pitch=-.20;
   function draw(){
     if(!canvas.clientWidth||!canvas.clientHeight)return;
     const ratio=Math.min(2,window.devicePixelRatio||1),w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     gl.viewport(0,0,w,h);gl.enable(gl.DEPTH_TEST);gl.clearColor(.045,.094,.115,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform1f(loc.aspect,w/h);gl.uniform1f(loc.scale,1.92/extra.span);gl.uniform2f(loc.angle,yaw,pitch);gl.uniform3fv(loc.center,extra.center);
+    gl.uniform1f(loc.aspect,w/h);gl.uniform1f(loc.scale,1.92*camera.zoom/extra.span);gl.uniform2f(loc.pan,2*camera.x,-2*camera.y);gl.uniform2f(loc.angle,yaw,pitch);gl.uniform3fv(loc.center,extra.center);
     function drawNode(i,parent){
       const n=doc.nodes[i];if(side!=='both'&&n.name.includes('/')&&!n.name.startsWith(side+'/'))return;
       const a=motion[i],tr=a.translation?.subarray(frame*3,frame*3+3)??n.translation,rot=a.rotation?.subarray(frame*4,frame*4+4)??n.rotation;
@@ -80,10 +81,12 @@ export async function mechanicalView(canvas){
     for(const i of doc.scenes[0].nodes)drawNode(i,matrix());
     canvas.dataset.drawn=String(frame);canvas.dataset.parts=String(meshes.length);
   }
-  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};
-  canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.012));drag=[e.clientX,e.clientY];draw();}};
-  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};
-  canvas.onkeydown=e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(d){e.preventDefault();yaw+=d[0];pitch=Math.max(-1.5,Math.min(1.5,pitch+d[1]));draw();}};
+  const camera=bindStudyCamera(canvas,{
+    rotate(x,y){yaw+=x;pitch=Math.max(-1.5,Math.min(1.5,pitch+-1*y));},
+    rotateDrag(x,y){yaw+=x*0.012;pitch=Math.max(-1.5,Math.min(1.5,pitch+0.012*y));},
+    resetView(){yaw=0;pitch=-.20;},
+    draw(){draw();}
+  });
   new ResizeObserver(draw).observe(canvas);draw();
   return {frames:extra.frames,show(t,which){if(!Number.isInteger(t)||t<0||t>=extra.frames||!['both','left','right'].includes(which))return;frame=t;side=which;draw();}};
 }
