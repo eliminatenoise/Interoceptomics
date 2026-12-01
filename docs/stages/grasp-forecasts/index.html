@@ -19,6 +19,7 @@
   <article class="panel result"><div class="row"><h2 id="view-title">Wrist displacement</h2><span id="horizon"></span></div>
     <div id="var-wrap" hidden><label><span id="var-label">Muscle</span><select id="variable"></select></label></div>
     <canvas id="forecast-plot" aria-label="Forecast and revealed measurement"></canvas>
+    <canvas id="wrist-view" hidden style="display:none" aria-label="Recorded and forecast wrist displacement in three dimensions"></canvas>
     <div id="orbit"><label>Rotate 3D view<input type="range" id="angle" min="-180" max="180" value="35" step="5"></label><label>Axis length<select id="span"><option>30</option><option selected>60</option><option>120</option><option>240</option></select> mm</label></div>
     <div class="legend"><span><i class="past"></i>Earlier measurement</span><span><i class="prediction"></i>Forecast</span><span id="reveal-key" hidden><i class="recorded"></i>Later measurement</span></div>
     <dl class="numbers"><div><dt>Forecast</dt><dd id="pred">—</dd></div><div><dt>Measured later</dt><dd id="gold">Hidden</dd></div><div><dt>Difference</dt><dd id="error">—</dd></div></dl>

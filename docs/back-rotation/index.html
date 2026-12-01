@@ -42,15 +42,17 @@
           <div class="pose">
             <h3>Sensor orientation</h3>
             <svg
-              id="device"
+              id="device" tabindex="0"
               role="img"
               aria-labelledby="pose-caption"
               viewBox="0 0 300 164"
             ></svg>
+            <div id="sensor-camera" class="sensor-camera-controls" role="group" aria-label="Sensor camera">
+              <button type="button" data-camera="pan" aria-pressed="false">Pan</button> <button type="button" data-camera="farther">Zoom out</button> <button type="button" data-camera="closer">Zoom in</button> <button type="button" data-camera="reset">Reset view</button>
+            </div>
             <p id="pose-caption">
               The solid plate shows the sensor now. The outline marks its
-              orientation at the start of this block. The plate stays centred so
-              you can see it turn.
+              orientation at the start of this block. Drag or use the arrow keys to turn the view. Shift and arrows pan, and Home restores the starting view.
             </p>
           </div>
           <div class="timeline">

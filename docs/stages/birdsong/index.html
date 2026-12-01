@@ -12,7 +12,7 @@
 <section class="workspace">
   <article class="surface"><div class="heading"><h2>Sound across frequencies</h2><span>20–40 ms ahead</span></div>
     <canvas id="spectrum" aria-label="Eight earlier sound measurements and the forecast across frequency bands"></canvas>
-    <div class="inline"><label>Rotate spectral view <input type="range" id="angle" min="-55" max="55" step="5" value="15"></label></div>
+    <div class="inline"><label>Rotate spectral view <input type="range" id="angle" min="-180" max="180" step="5" value="15"></label></div>
     <div class="legend"><span><i></i>Earlier sound</span><span><i class="guess"></i>Forecast</span><span id="truth-key" hidden><i class="truth"></i>Later recording</span></div>
     <label>Frequency band<select id="band"></select></label>
     <div class="readings"><div>Forecast<strong id="band-pred">—</strong></div><div>Measured<strong id="band-true">Hidden</strong></div><div>Difference<strong id="band-error">—</strong></div></div>

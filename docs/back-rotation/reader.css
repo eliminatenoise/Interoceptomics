@@ -416,3 +416,5 @@ h1 {
 }
 
 .reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}canvas[tabindex]{touch-action:none}
+
+#device{touch-action:none;overflow:hidden}.sensor-camera-controls{display:flex;gap:.4rem;flex-wrap:wrap}.sensor-camera-controls button[aria-pressed=true]{outline:2px solid currentColor}

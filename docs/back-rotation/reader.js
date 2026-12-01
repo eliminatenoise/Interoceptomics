@@ -190,13 +190,19 @@ const faceColour = [
   '#8fb9a8',
   '#a8c4ae',
 ];
+let sensorYaw=0, sensorTilt=0;
+const sensorCamera=window.bindRecordingCamera($('device'),$('sensor-camera'),{
+  rotate(dx,dy){sensorYaw+=dx;sensorTilt=Math.max(-1.5,Math.min(1.5,sensorTilt+dy));},
+  resetView(){sensorYaw=sensorTilt=0;},draw:paintDevice
+});
 function projectSensor(p) {
-  const [x, y, z] = p;
-  return [
-    150 + 66 * (0.86 * x + 0.5 * y),
-    82 + 66 * (0.26 * x - 0.45 * y - 0.86 * z),
-    -0.43 * x + 0.745 * y - 0.514 * z,
-  ];
+  const [x,y,z]=p;
+  const across=.86*x+.5*y,down=.26*x-.45*y-.86*z,depth=-.43*x+.745*y-.514*z;
+  const cs=Math.cos(sensorYaw),sn=Math.sin(sensorYaw),ct=Math.cos(sensorTilt),st=Math.sin(sensorTilt);
+  const rotatedDepth=-sn*across+cs*depth;
+  const scale=66*sensorCamera.zoom;
+  return [150+300*sensorCamera.x+scale*(cs*across+sn*depth),
+    82+164*sensorCamera.y+scale*(ct*down-st*rotatedDepth),st*down+ct*rotatedDepth];
 }
 function paintDevice() {
   const q = quaternionProduct(conjugate(clip().q[0]), clip().q[point]);

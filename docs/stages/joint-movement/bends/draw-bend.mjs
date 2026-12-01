@@ -105,15 +105,15 @@ function surfaces(ctx,bones,points,proj,selected) {
   }
 }
 
-export function body(canvas,row,bounds,rotation,joint,method,reveal,bones) {
+export function body(canvas,row,bounds,rotation,joint,method,reveal,bones,camera={x:0,y:0,zoom:1,tilt:Math.atan(.09)}) {
   const ctx=start(canvas),w=canvas.width,h=canvas.height;
   const center=bounds.center;
   const a=(rotation+bounds.heading)*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
-  const scale=Math.min((w-38)/bounds.width,(h-55)/bounds.height);
+  const scale=camera.zoom*Math.min((w-38)/bounds.width,(h-55)/bounds.height);
   function proj(p) {
     if(!finite(p))return null;
     const [x,y,z]=sub(p,center),depth=-si*x+co*z;
-    return [w/2+(co*x+si*z)*scale,(h-20)/2+(-y+.09*depth)*scale,depth];
+    return [w*(.5+camera.x)+(co*x+si*z)*scale,(h-20)/2+h*camera.y+(-y*Math.cos(camera.tilt)+depth*Math.sin(camera.tilt))*Math.hypot(1,.09)*scale,depth*Math.cos(camera.tilt)+y*Math.sin(camera.tilt)];
   }
   const points=row.marker.slice();
   for(let j=0;j<4;j++)points[chain[j][2]]=configuredLimb(row,j,method)?.tip??null;

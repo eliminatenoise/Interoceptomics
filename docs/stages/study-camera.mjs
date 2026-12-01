@@ -28,3 +28,22 @@ export function bindStudyCamera(canvas,hooks) {
   assigned.set(canvas,record);
   return record.state;
 }
+
+// Keep an existing yaw slider and the new pointer/keyboard camera in step.
+export function bindAngleCamera(canvas,slider,initialTilt,draw) {
+  let yaw=Number(slider.value),tilt=initialTilt;
+  slider.addEventListener('input',()=>{yaw=Number(slider.value);});
+  function move(dx,dy) {
+    yaw=((yaw+dx+540)%360)-180;
+    slider.value=Math.round(yaw);
+    tilt=Math.max(-1.45,Math.min(1.45,tilt+dy));
+  }
+  const camera=bindStudyCamera(canvas,{
+    rotate(x,y){move(x*180/Math.PI,y);},
+    rotateDrag(x,y){move(x*.55,-y*.012);},
+    resetView(){yaw=Number(slider.defaultValue);slider.value=yaw;tilt=initialTilt;},
+    draw
+  });
+  Object.defineProperty(camera,'tilt',{get:()=>tilt,configurable:true});
+  return camera;
+}
