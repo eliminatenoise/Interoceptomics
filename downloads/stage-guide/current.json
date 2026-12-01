@@ -1,13 +1,13 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "bytes": 109273915,
-  "sha256": "65dbb398f1c545ff13f2ef87f0ef9b61fbb99acd3925e009f035c3b4e7db97c5",
-  "members": 1128,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-recording-views-2026-12-01/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-recording-views-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "interactive-recording-views-2026-12-01",
+  "bytes": 109297612,
+  "sha256": "9371db129505d0e81f16312741d0fbda90950dcda6f47cac6a60d5b73491a004",
+  "members": 1139,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-spatial-recordings-2026-12-01/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-spatial-recordings-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "interactive-spatial-recordings-2026-12-01",
   "previous_archive": {
-    "commit": "b94939705991bf437fdb727961f9978f37259314",
-    "sha256": "721cae766dda971038fbba2b78845c6ca99c408b0ce638e48478f00befe82e96"
+    "commit": "270807ee880607f8d88e74e6cbdb7e7f8d22a3db",
+    "sha256": "65dbb398f1c545ff13f2ef87f0ef9b61fbb99acd3925e009f035c3b4e7db97c5"
   }
 }
