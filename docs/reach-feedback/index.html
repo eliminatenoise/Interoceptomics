@@ -10,6 +10,7 @@
     <title>After the reach · Interoceptomics</title>
     <link rel="stylesheet" href="style.css" />
     <script src="recordings.js" defer></script>
+    <script src="../viewer/recording-camera.js" defer></script>
     <script src="scene.js" defer></script>
     <script src="reader.js" defer></script>
   </head>
@@ -67,7 +68,7 @@
                 <canvas
                   id="scene"
                   tabindex="0"
-                  aria-label="3D hand and proximal-ulna marker trajectories. Drag or use arrow keys to rotate."
+                  aria-label="3D hand and proximal-ulna marker trajectories" aria-describedby="marker-camera-help"
                 ></canvas>
                 <div class="scene-key">
                   <span class="hand">Hand</span><span class="elbow">Elbow marker</span>
@@ -90,10 +91,13 @@
                   </select></label
                 >
               </div>
-              <p class="hint">
-                Drag or use the arrow keys to turn the shoulder-relative axes. A dotted line joins the
-                two marker sites.
-              </p>
+              <div id="marker-camera" role="group" aria-label="Marker camera">
+              <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+              <button type="button" data-camera="farther">Zoom out</button>
+              <button type="button" data-camera="closer">Zoom in</button>
+              <button type="button" data-camera="reset">Reset view</button>
+            </div>
+              <p class="hint" id="marker-camera-help">Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. A dotted line joins the two recorded marker sites.</p>
             </article>
             <article class="encoder">
               <div class="panel-title">

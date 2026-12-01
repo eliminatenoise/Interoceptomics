@@ -652,3 +652,8 @@ canvas {
     width: 100%;
   }
 }
+
+#marker-camera {display:flex;flex-wrap:wrap;gap:5px;margin:.5rem 0}
+#marker-camera button {min-height:32px}
+#marker-camera [aria-pressed="true"] {outline:2px solid currentColor}
+#scene {touch-action:none}

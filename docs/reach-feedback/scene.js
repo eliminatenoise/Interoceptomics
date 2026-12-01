@@ -136,8 +136,8 @@
         gl.VERTEX_SHADER,
         `
       attribute vec3 p; attribute vec3 n; attribute vec3 rgb;
-      uniform vec3 cx,cy,cz,center,scale; varying vec3 color;
-      void main(){vec3 d=p-center; gl_Position=vec4(dot(d,cx)*scale.x,dot(d,cy)*scale.y,-dot(d,cz)*scale.z,1.);
+      uniform vec3 cx,cy,cz,center,scale; uniform vec2 shift; varying vec3 color;
+      void main(){vec3 d=p-center; gl_Position=vec4(dot(d,cx)*scale.x,dot(d,cy)*scale.y,-dot(d,cz)*scale.z,1.);gl_Position.xy+=shift;
         float lit=length(n)<.1 ? 1. : .58+.42*max(0.,dot(n,normalize(-cx+cy+cz*1.6)));
         color=rgb*lit;}`,
       ),
@@ -154,6 +154,7 @@
     const buffer = gl.createBuffer(),
       colors = new Map();
     const attributes = ['p', 'n', 'rgb'].map((s) => gl.getAttribLocation(program, s));
+    const shift = gl.getUniformLocation(program, 'shift');
     const uniforms = ['cx', 'cy', 'cz', 'center', 'scale'].map((s) => gl.getUniformLocation(program, s));
     function color(s) {
       if (!colors.has(s))
@@ -174,6 +175,7 @@
         gl.enableVertexAttribArray(loc);
         gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 36, i * 12);
       });
+      gl.uniform2f(shift,2*camera.x,-2*camera.y);
       [cam.x, cam.y, cam.z, cam.center, cam.scale].forEach((v, i) => gl.uniform3fv(uniforms[i], v));
       const data = [];
       function vertex(p, n, c) {
@@ -213,12 +215,12 @@
     const vectors = all.map((p) => sub(p, center));
     const halfX = Math.max(0.18 * radius, ...vectors.map((p) => Math.abs(dot(p, x))));
     const halfY = Math.max(0.18 * radius, ...vectors.map((p) => Math.abs(dot(p, y))));
-    const px = Math.min((w - 64) / (2 * halfX), (h - 68) / (2 * halfY), (2.2 * (h - 68)) / (2 * radius)),
+    const px = camera.zoom * Math.min((w - 64) / (2 * halfX), (h - 68) / (2 * halfY), (2.2 * (h - 68)) / (2 * radius)),
       size = 1 / px;
     const cam = { x, y, z, center, scale: [(px * 2) / w, (px * 2) / h, 1 / (radius * 3)] };
     function project(p) {
       const d = sub(p, center);
-      return [w / 2 + dot(d, x) * px, h / 2 - dot(d, y) * px];
+      return [w * (0.5 + camera.x) + dot(d, x) * px, h * (0.5 + camera.y) - dot(d, y) * px];
     }
     const lines = [],
       balls = [];
@@ -351,38 +353,21 @@
     if (latest) render(...latest);
   };
   $('focus').addEventListener('change', redraw);
-  $('view').addEventListener('change', () => {
+  function chooseView() {
     [yaw, pitch] = presets[$('view').value];
+    Object.assign(camera,{x:0,y:0,zoom:1});
     redraw();
-  });
+  }
+  $('view').addEventListener('change', chooseView);
   function rotate(dx, dy) {
     yaw += dx;
     pitch = clamp(pitch + dy, -Math.PI / 2, Math.PI / 2);
     $('view').value = 'custom';
-    redraw();
   }
-  let drag = null;
-  arm.addEventListener('pointerdown', (e) => {
-    drag = [e.clientX, e.clientY];
-    arm.setPointerCapture(e.pointerId);
-  });
-  arm.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    rotate((e.clientX - drag[0]) * 0.013, (drag[1] - e.clientY) * 0.013);
-    drag = [e.clientX, e.clientY];
-  });
-  arm.addEventListener('lostpointercapture', () => (drag = null));
-  arm.addEventListener('keydown', (e) => {
-    const change = {
-      ArrowLeft: [-0.12, 0],
-      ArrowRight: [0.12, 0],
-      ArrowUp: [0, 0.12],
-      ArrowDown: [0, -0.12],
-    }[e.key];
-    if (change) {
-      e.preventDefault();
-      rotate(...change);
-    }
+  const camera = window.bindRecordingCamera(arm, $('marker-camera'), {
+    rotate, rotateDrag:(dx,dy)=>rotate(dx*.013,-dy*.013),
+    resetView:()=>{[yaw,pitch]=presets.oblique;$('view').value='oblique';},
+    draw:()=>{if(latest)drawArm(...latest);},
   });
   arm.addEventListener('webglcontextlost', () => {
     renderSolid = null;

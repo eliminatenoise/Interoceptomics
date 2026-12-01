@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="week.css">
   <script src="recordings.js" defer></script>
+  <script src="../../viewer/recording-camera.js" defer></script>
   <script src="../scene.js" defer></script>
   <script src="week.js" defer></script>
 </head>
@@ -30,9 +31,15 @@
       <div class="panels">
         <article class="optical">
           <div class="panel-title"><h3>Hand and forearm</h3><span>XYZ · metres</span></div>
-          <div class="scene-wrap"><canvas id="scene" tabindex="0" aria-label="Recorded hand and proximal-ulna markers in three dimensions. Drag or press an arrow key to rotate."></canvas><div class="scene-key"><span class="hand">Hand</span><span class="elbow">Proximal ulna</span></div></div>
+          <div class="scene-wrap"><canvas id="scene" aria-describedby="marker-camera-help" tabindex="0" aria-label="Recorded hand and proximal-ulna markers in three dimensions. Drag or press an arrow key to rotate."></canvas><div class="scene-key"><span class="hand">Hand</span><span class="elbow">Proximal ulna</span></div></div>
           <div class="settings"><label>Frame<select id="focus"><option value="both">Both markers</option><option value="hand">Hand</option><option value="elbow">Proximal ulna</option></select></label><label>View<select id="view"><option value="oblique">Oblique</option><option value="xy">XY</option><option value="xz">XZ</option><option value="yz">YZ</option><option value="custom" disabled>Rotated</option></select></label></div>
-          <p class="hint">The camera followed paint on the hand and the forearm near the elbow. Drag to turn the shoulder-relative axes.</p>
+          <div id="marker-camera" role="group" aria-label="Marker camera">
+              <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+              <button type="button" data-camera="farther">Zoom out</button>
+              <button type="button" data-camera="closer">Zoom in</button>
+              <button type="button" data-camera="reset">Reset view</button>
+            </div>
+          <p class="hint" id="marker-camera-help">Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. The camera followed paint on the hand and the forearm near the elbow.</p>
         </article>
         <article class="encoder">
           <div class="panel-title"><h3>Robot handle</h3><span>XY · centimetres</span></div>

@@ -24,6 +24,11 @@ def package(out):
     files = {s:(SHARED/s).read_bytes() for s in COMMON}
     files.update({n:(HERE/n).read_bytes() for n in LAUNCH})
     files.update({'one-week/'+n:(HERE/n).read_bytes() for n in sorted(include)})
+    camera = SHARED/'recording-camera.js'
+    if not camera.is_file():
+        camera = SHARED.parent/'viewer/recording-camera.js'
+    files['recording-camera.js'] = camera.read_bytes()
+    files['one-week/index.html'] = files['one-week/index.html'].replace(b'../../viewer/recording-camera.js', b'../recording-camera.js')
     files.update({'index.html':ENTRY, 'READ-ME.txt':(HERE/'READ-ME.txt').read_bytes()})
     manifest = ''.join(f'{hashlib.sha256(files[n]).hexdigest()}  {n}\n' for n in sorted(files))
     files['SHA256SUMS'] = manifest.encode()

@@ -45,29 +45,37 @@ def write_zip(output):
     ]
     paths = sorted(FILES + models)
     names = {p.relative_to(BASE).as_posix() for p in BASE.rglob("*") if p.is_file() and "one-week" not in p.relative_to(BASE).parts}
-    if names - {"SHA256SUMS"} != set(paths):
-        raise ValueError(
-            f"Files differ from inventory: {names.symmetric_difference(set(paths)) - {'SHA256SUMS'}}"
-        )
-    hashes = {n: hashlib.sha256((BASE / n).read_bytes()).hexdigest() for n in paths}
-    (BASE / "SHA256SUMS").write_text("".join(f"{hashes[n]}  {n}\n" for n in paths))
+    local_camera = BASE / 'recording-camera.js'
+    shared_camera = BASE.parent / 'viewer' / 'recording-camera.js'
+    if names - {"SHA256SUMS", "recording-camera.js"} != set(paths):
+        raise ValueError("Files differ from product inventory")
+    files = {n: (BASE / n).read_bytes() for n in paths}
+    camera_bytes = (local_camera if local_camera.is_file() else shared_camera).read_bytes()
+    hosted = b'../viewer/recording-camera.js' in files['index.html']
+    def manifest(items):
+        return ''.join(f"{hashlib.sha256(raw).hexdigest()}  {n}\n" for n,raw in sorted(items.items())).encode()
+    if hosted:
+        (BASE / 'SHA256SUMS').write_bytes(manifest({**files,'../viewer/recording-camera.js':camera_bytes}))
+    files['index.html'] = files['index.html'].replace(b'../viewer/recording-camera.js', b'recording-camera.js')
+    files['recording-camera.js'] = camera_bytes
+    files['SHA256SUMS'] = manifest(files)
     output.parent.mkdir(exist_ok=True, parents=True)
     with ZipFile(output, "w") as out:
-        for n in paths + ["SHA256SUMS"]:
+        for n in sorted(files):
             member = ZipInfo("Reach feedback/" + n, (2026, 11, 21, 0, 0, 0))
             member.create_system = 3
             member.external_attr = (
                 0o100755 if n.endswith((".sh", ".command")) else 0o100644
             ) << 16
             member.compress_type = ZIP_DEFLATED
-            out.writestr(member, (BASE / n).read_bytes(), compresslevel=6)
+            out.writestr(member, files[n], compresslevel=6)
     with ZipFile(output) as check:
         if check.testzip() is not None:
             raise ValueError("Damaged ZIP member")
-        for n, h in hashes.items():
-            if hashlib.sha256(check.read("Reach feedback/" + n)).hexdigest() != h:
+        for n, raw in files.items():
+            if check.read("Reach feedback/" + n) != raw:
                 raise ValueError(f"Hash mismatch for {n}")
-    print(f"{output.name}: {len(paths) + 1} files, {output.stat().st_size} bytes")
+    print(f"{output.name}: {len(files)} files, {output.stat().st_size} bytes")
 
 
 if __name__ == "__main__":
