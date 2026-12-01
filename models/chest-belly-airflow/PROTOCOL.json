@@ -20,7 +20,7 @@
       "role": "Technical edition of this protocol."
     },
     "PROTOCOL-SIMPLE.md": {
-      "sha256": "fd114e2385f96be3060b92f1936680d57acc5e55c964a9b89b05185334442709",
+      "sha256": "f91fbd0ca32dd571f0afde0380c3f8b6069409cbb418f7c057a277ab5eb9b631",
       "role": "Simple edition of this protocol."
     },
     "allocate.py": {
