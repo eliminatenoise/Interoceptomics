@@ -1,6 +1,8 @@
-# Where did the electrodes sit?
+# Electrode positions in five participants
 
 Five people performed the FingerFlex task with electrodes placed for their own clinical care. Compare the number of retained contacts in each anatomical region. Choose a participant to inspect the dots on that person's original cortical surface. The numbers D01–D05 refer to the development recordings bp, cc, ht, jc and jp in that order. [Open the comparison](https://eliminatenoise.github.io/Interoceptomics/cortex-coverage/)
+
+Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the study view. The Pan button switches dragging and arrow keys to panning.
 
 ## Use it offline
 

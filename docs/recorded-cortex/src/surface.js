@@ -1,5 +1,14 @@
 // Render the contributor's original surface and contact positions in the same frame.
-function cortexSurface(canvas, anatomy, selectSite) {
+function bindCortexCamera(canvas, controls, currentSurface) {
+  return window.bindRecordingCamera(canvas, controls, {
+    rotate: (dx,dy) => currentSurface()?.rotate(dx*100,dy*100),
+    rotateDrag: (dx,dy) => currentSurface()?.rotate(-dx*.6,dy*.6),
+    resetView: () => currentSurface()?.reset(),
+    draw: () => currentSurface()?.schedule(),
+    pick: (x,y) => currentSurface()?.pick(x,y),
+  });
+}
+function cortexSurface(canvas, anatomy, selectSite, camera) {
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
   const ctx=gl?null:canvas.getContext('2d');
   if (!gl && !ctx) throw Error('Your browser could not open a 3D or software canvas.');
@@ -27,25 +36,26 @@ function cortexSurface(canvas, anatomy, selectSite) {
     const length=Math.hypot(normal[i],normal[i+1],normal[i+2])||1;
     normal[i]/=length;normal[i+1]/=length;normal[i+2]/=length;
   }
-  let az=initialAz,el=initialEl,zoom=1,through=true,selected=0,drag=null,frame=0,lastView,disposed=false;
+  Object.assign(camera,{x:0,y:0,zoom:1});
+  let az=initialAz,el=initialEl,through=true,selected=0,frame=0,lastView,disposed=false;
   let colors=new Float32Array(contactCount*3).fill(.5), active=new Float32Array(contactCount).fill(1);
   const rad=Math.PI/180, ids=Array.from({length:contactCount},(_,i)=>i+1);
   function view() {
     const w=canvas.width,h=canvas.height, a=(az-90)*rad,e=el*rad;
     const direction=[Math.cos(a)*Math.cos(e),Math.sin(a)*Math.cos(e),Math.sin(e)];
     const right=[-Math.sin(a),Math.cos(a),0],up=[-Math.cos(a)*Math.sin(e),-Math.sin(a)*Math.sin(e),Math.cos(e)];
-    const sx=.84*zoom*Math.min(1,h/w),sy=.84*zoom*Math.min(1,w/h);
+    const sx=.84*camera.zoom*Math.min(1,h/w),sy=.84*camera.zoom*Math.min(1,w/h);
     const mat=new Float32Array([right[0]*sx,up[0]*sy,-direction[0]*.46,right[1]*sx,up[1]*sy,-direction[1]*.46,right[2]*sx,up[2]*sy,-direction[2]*.46]);
     const light=direction.map((v,i)=>v*.82+up[i]*.42-right[i]*.25);
-    return {mat,light,w,h};
+    return {mat,light,w,h,shift:[2*camera.x,-2*camera.y]};
   }
   let drawGpu,release,readSite;
   if(gl) {
     const vs=`#version 300 es
     in vec3 aPosition;in vec3 aNormal;in vec3 aColor;in float aFlag;in float aId;
-    uniform mat3 uView;uniform vec3 uLight;uniform float uMarker;uniform float uPixel;uniform float uSelected;
+    uniform mat3 uView;uniform vec2 uShift;uniform vec3 uLight;uniform float uMarker;uniform float uPixel;uniform float uSelected;
     out vec3 vColor;flat out float vId;flat out float vSelected;
-    void main(){gl_Position=vec4(uView*aPosition,1.);vId=aId;vSelected=float(abs(aId-uSelected)<.1 && uSelected>0.);
+    void main(){gl_Position=vec4(uView*aPosition,1.);gl_Position.xy+=uShift;vId=aId;vSelected=float(abs(aId-uSelected)<.1 && uSelected>0.);
       float shade=.42+.55*max(dot(aNormal,uLight),0.);vColor=mix(vec3(.83,.78,.72)*shade,aColor,uMarker);
       gl_PointSize=(aFlag>.5?10.:6.)*uPixel+vSelected*5.*uPixel;}`;
     const fs=`#version 300 es
@@ -62,7 +72,7 @@ function cortexSurface(canvas, anatomy, selectSite) {
     }
     gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     const attrib=Object.fromEntries(['aPosition','aNormal','aColor','aFlag','aId'].map(n=>[n,gl.getAttribLocation(program,n)]));
-    const uni=Object.fromEntries(['uView','uLight','uMarker','uPixel','uSelected','uPicking'].map(n=>[n,gl.getUniformLocation(program,n)]));
+    const uni=Object.fromEntries(['uView','uShift','uLight','uMarker','uPixel','uSelected','uPicking'].map(n=>[n,gl.getUniformLocation(program,n)]));
     const buffers=[],vaos=[];
     function attribute(name,array,size) {
       const buf=gl.createBuffer();buffers.push(buf);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
@@ -76,7 +86,7 @@ function cortexSurface(canvas, anatomy, selectSite) {
     drawGpu=(v,pick)=>{
       gl.viewport(0,0,v.w,v.h);gl.clearColor(...(pick?[0,0,0,1]:[.10,.15,.16,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.disable(gl.DITHER);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-      gl.uniformMatrix3fv(uni.uView,false,v.mat);gl.uniform3fv(uni.uLight,v.light);gl.uniform1f(uni.uPixel,canvas.width/canvas.clientWidth);
+      gl.uniformMatrix3fv(uni.uView,false,v.mat);gl.uniform2fv(uni.uShift,v.shift);gl.uniform3fv(uni.uLight,v.light);gl.uniform1f(uni.uPixel,canvas.width/canvas.clientWidth);
       gl.uniform1f(uni.uSelected,selected);gl.uniform1f(uni.uPicking,pick?1:0);gl.uniform1f(uni.uMarker,0);
       gl.bindVertexArray(surface);gl.drawElements(gl.TRIANGLES,tri.length,gl.UNSIGNED_INT,0);
       if(through)gl.disable(gl.DEPTH_TEST);
@@ -111,7 +121,7 @@ function cortexSurface(canvas, anatomy, selectSite) {
     const m=v.mat,out=new Float32Array(array.length);
     for(let i=0;i<array.length;i+=3) {
       const x=array[i],y=array[i+1],z=array[i+2];
-      out[i]=(1+m[0]*x+m[3]*y+m[6]*z)*v.w/2;out[i+1]=(1-m[1]*x-m[4]*y-m[7]*z)*v.h/2;out[i+2]=m[2]*x+m[5]*y+m[8]*z;
+      out[i]=(1+v.shift[0]+m[0]*x+m[3]*y+m[6]*z)*v.w/2;out[i+1]=(1-v.shift[1]-m[1]*x-m[4]*y-m[7]*z)*v.h/2;out[i+2]=m[2]*x+m[5]*y+m[8]*z;
     }
     return out;
   }
@@ -143,25 +153,18 @@ function cortexSurface(canvas, anatomy, selectSite) {
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
   function rotate(dx,dy){az+=dx;el=Math.max(-85,Math.min(85,el+dy));schedule();}
-  function magnify(by){zoom=Math.max(.55,Math.min(2.4,zoom*by));schedule();}
-  function reset(){az=initialAz;el=initialEl;zoom=1;schedule();}
-  function pick(event) {
+  function reset(){az=initialAz;el=initialEl;schedule();}
+  function pick(localX,localY) {
     if(!lastView)return;
-    const r=canvas.getBoundingClientRect(), x=(event.clientX-r.left)*canvas.width/r.width,y=(event.clientY-r.top)*canvas.height/r.height;
+    const r=canvas.getBoundingClientRect(), x=localX*canvas.width/r.width,y=localY*canvas.height/r.height;
     let id=0;
     if(gl){id=readSite(lastView,x,y);}
     else if(projectedContacts){let best=13;for(let i=0;i<contactCount;i++){const k=i*3,d=Math.hypot(x-projectedContacts[k],y-projectedContacts[k+1]);if(d<best){best=d;id=i+1;}}}
     if(id>0 && id<=contactCount)selectSite(id);
   }
-  const ctl=new AbortController(), opt={signal:ctl.signal};
-  canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};canvas.setPointerCapture(e.pointerId);},opt);
-  canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.d+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;rotate(-dx*.6,dy*.6);},opt);
-  canvas.addEventListener('pointerup',e=>{if(drag?.id===e.pointerId && drag.d<4)pick(e);drag=null;},opt);
-  canvas.addEventListener('pointercancel',()=>{drag=null;},opt);
-  canvas.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];if(d){e.preventDefault();rotate(...d);}else if(e.key==='Home'){e.preventDefault();reset();}else if(e.key==='+'||e.key==='='){e.preventDefault();magnify(1.15);}else if(e.key==='-'){e.preventDefault();magnify(1/1.15);}},opt);
   const resize=new ResizeObserver(schedule);resize.observe(canvas);schedule();
-  return {gpu:!!gl,rotate,magnify,reset,
+  return {gpu:!!gl,rotate,reset,pick,schedule,
     update(rgb,flags,id,xray){colors=Float32Array.from(rgb);active=Float32Array.from(flags);selected=id;through=xray;schedule();},
-    dispose(){disposed=true;ctl.abort();resize.disconnect();cancelAnimationFrame(frame);if(release)release();}
+    dispose(){disposed=true;resize.disconnect();cancelAnimationFrame(frame);if(release)release();}
   };
 }

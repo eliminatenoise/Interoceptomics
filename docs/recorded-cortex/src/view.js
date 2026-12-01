@@ -8,6 +8,7 @@
   const fmt=n=>(n>0?'+':'')+n.toFixed(2).replace('-','−');
   let band=$('band').value,cue=$('cue').value,area=1,id=markers.find(r=>r.region_code===1).index1;
   let viewer=null,job=0,controller=null;
+  const camera=bindCortexCamera($('mesh'),$('cortex-camera-controls'),()=>viewer);
   let timer=0;
   function timeMode(){return $('window-mode').value==='elapsed';}
   function windowRow(){return timing.by_cue[cue].windows[Number($('time-bin').value)];}
@@ -96,7 +97,7 @@
       if(ticket!==job)return;
       if(a.regions.length!==46||!markers.every((r,i)=>r.region_code===a.regions[i]))throw Error('The source regions do not match the recorded signal table.');
       if(viewer)viewer.dispose();
-      $('model').hidden=false;viewer=cortexSurface($('mesh'),a,selectContact);
+      $('model').hidden=false;viewer=cortexSurface($('mesh'),a,selectContact,camera);
       $('xray').checked=true;$('xray').disabled=!viewer.gpu;
       $('load-status').textContent='Verified original surface · 45,180 vertices · 46 recording contacts. '+(viewer.gpu?'WebGL 2 rendering.':'Software rendering shows every contact through the surface.');
       refresh();$('mesh').focus({preventScroll:true});
@@ -108,7 +109,6 @@
   $('file').addEventListener('change',()=>{if($('file').files[0])load($('file').files[0]);});
   $('cancel').addEventListener('click',()=>{++job;controller?.abort();controller=null;pending(false);$('load-status').textContent='Loading cancelled.';});
   $('left').onclick=()=>viewer?.rotate(-18,0);$('right').onclick=()=>viewer?.rotate(18,0);
-  $('zi').onclick=()=>viewer?.magnify(1.18);$('zo').onclick=()=>viewer?.magnify(1/1.18);$('reset').onclick=()=>viewer?.reset();
   if($('bundled-anatomy')){
     $('load').textContent='Open the bundled 3D brain';$('load-status').textContent='The original anatomy is included in this local copy. It opens without an internet connection.';
   }
