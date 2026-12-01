@@ -672,3 +672,5 @@ button[data-pair=shifted] .eye-rail span { background:#687c86; }
 .eye-detail p { margin: .22rem 0; font-size: .88rem; line-height: 1.45; }
 #eye-support { color: var(--muted); }
 @media(max-width: 540px) { .eye-chart { grid-template-columns: 1fr; gap: .4rem; } }
+
+.reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}[tabindex="0"]{touch-action:none}

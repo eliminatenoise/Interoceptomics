@@ -69,3 +69,5 @@ footer{padding:20px 0 8px;border-top:1px solid var(--edge);font-size:.88rem}
 @media(max-width:780px){.panels{grid-template-columns:1fr}.figure{aspect-ratio:1.65}.gap{margin-left:0}.panel>header{padding:15px 16px 10px}.bar{gap:12px 20px}.clock{padding:14px 2px}.mast{align-items:flex-start}.mast div{justify-content:flex-end}}
 @media(max-width:440px){.mast{padding-block:12px}.mast div{gap:5px 12px}.mast a{font-size:.76rem}.mast a.brand{font-size:1rem}.figure{aspect-ratio:1.35}.caption,.legend{padding-inline:12px}.rotation,.frame-pick{margin-inline:12px}.clock-top{gap:4px}.intro{padding-top:25px}.section-head{align-items:flex-start}td,th{font-size:.80rem}.section-head fieldset{width:100%}.frame-pick legend{font-size:.75rem}}
 @media(max-width:440px){.frame-pick{display:block}.frame-pick legend{float:none;padding:0 0 5px}.group span{white-space:normal}}
+
+.reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}[tabindex="0"]{touch-action:none}

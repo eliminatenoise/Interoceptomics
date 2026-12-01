@@ -27,16 +27,16 @@ const WristBody = (() => {
     return [[1,0,0],[0,1,0],[0,0,1]].flatMap(p=>[...G.sub(map(p),zero),0]).concat(zero,1);
   }
 
-  function camera(yaw, w, h) {
-    const a = yaw * Math.PI / 180, b = 0.075;
+  function camera(yaw, w, h, controls) {
+    const a = yaw * Math.PI / 180, b = controls.tilt;
     const c=Math.cos(a),s=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
-    const size=Math.min(w/12.65,h/8.85);
+    const size=Math.min(w/12.65,h/8.85)*controls.zoom;
     function view([x,y,z]) {
       const dx=c*x+s*z, dz=-s*x+c*z;
       return [dx, cb*(y-5.00)-sb*dz,sb*(y-5.00)+cb*dz];
     }
-    const screen=p=>{const [x,y,z]=view(p);return [w/2+x*size,h/2-y*size,z];};
-    const clip=matrix(p=>{const [x,y,z]=view(p);return [x*2*size/w,y*2*size/h,-z/12];});
+    const screen=p=>{const [x,y,z]=view(p);return [w*(.5+controls.x)+x*size,h*(.5+controls.y)-y*size,z];};
+    const clip=matrix(p=>{const [x,y,z]=view(p);return [x*2*size/w+2*controls.x,y*2*size/h-2*controls.y,-z/12];});
     return {screen,clip};
   }
 
@@ -126,12 +126,12 @@ const WristBody = (() => {
     const hardware=gpu(canvas);
     const draw=hardware || software(canvas);
     canvas.dataset.renderer=hardware?'WebGL':'Canvas 2D';
-    return function(frame,implant,yaw,w,h,ratio) {
+    return function(frame,implant,yaw,w,h,ratio,controls) {
       if(canvas.width!==Math.round(w*ratio) || canvas.height!==Math.round(h*ratio)){
         canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
       }
       const model=G.poseAt(frame,implant,WristSurface.joints);
-      const view=camera(yaw,w,h);
+      const view=camera(yaw,w,h,controls);
       draw(view,model.transforms,ratio);
       return {project:view.screen,pose:model.pose};
     };

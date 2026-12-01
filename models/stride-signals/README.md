@@ -22,3 +22,5 @@ To reproduce the aggregate itself, download the original walking ZIP and the art
 ## Credit
 
 Céline Schreiber and Florent Moissenet published *A multimodal dataset of human gait at different walking speeds established on injury-free adult participants*, Scientific Data 6, 111 (2019). The stride tables and the measurements embedded in the reader are CC BY 4.0. This project selected trials, aligned their walking directions and stride times, and calculated means and between-person variation. Source processing can turn missing force samples into zero and suppresses loads below 50 N. A small group mean can therefore be less than 50 N. The body surfaces, the marker links and the camera views are illustrations. The project dedicates its own code to CC0. The authors’ original licence accompanies the data. [Study](https://doi.org/10.1038/s41597-019-0124-4) · [Source licence and requested attribution](LICENCE) · [Project licence](../../LICENSE)
+
+Drag the stride model or focus it and use the arrow keys to rotate. Pan shifts the drawing, and pinch or scroll changes its magnification. Home restores the initial framing and keeps the selected marker and stride phase.

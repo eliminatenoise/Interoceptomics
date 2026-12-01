@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css" />
     <script src="atlas-data.js" defer></script>
     <script src="geometry.js" defer></script>
-    <script src="renderer.js" defer></script>
+    <script defer src="../viewer/recording-camera.js"></script><script src="renderer.js" defer></script>
     <script src="cue-fields.js" defer></script>
     <script src="agreement/counts.js" defer></script>
     <script src="agreement/view.js" defer></script>
@@ -71,7 +71,7 @@
       <section class="twins" aria-label="Scalp and right-arm instruments">
         <article class="instrument head">
           <div class="heading"><span>Scalp electrodes</span><span>61 EEG sites</span></div>
-          <div class="stage">
+          <div class="reference-camera-controls" data-camera-for="scalp" aria-label="Model camera"><button type="button" data-camera="pan" aria-pressed="false">Pan</button> <button type="button" data-camera="farther">Zoom out</button> <button type="button" data-camera="closer">Zoom in</button> <button type="button" data-camera="reset">Reset view</button></div><div class="stage">
             <canvas
               id="scalp"
               tabindex="0"
@@ -129,7 +129,7 @@
         </article>
         <article class="instrument arm">
           <div class="heading"><span>Right arm &amp; hand</span><span>Illustrated movement</span></div>
-          <div class="stage">
+          <div class="reference-camera-controls" data-camera-for="arm" aria-label="Model camera"><button type="button" data-camera="pan" aria-pressed="false">Pan</button> <button type="button" data-camera="farther">Zoom out</button> <button type="button" data-camera="closer">Zoom in</button> <button type="button" data-camera="reset">Reset view</button></div><div class="stage">
             <canvas
               id="arm"
               tabindex="0"

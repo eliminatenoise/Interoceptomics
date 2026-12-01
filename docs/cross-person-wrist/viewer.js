@@ -61,7 +61,7 @@
   }
   function anatomy(frame,implant,yaw) {
     const {w,h,ratio}=size(context); if(w<1||h<1)return;
-    const model=renderBody(frame,implant,yaw,w,h,ratio);
+    const model=renderBody(frame,implant,yaw,w,h,ratio,{...cameraState,tilt});
     const head=model.project([implant==='L'?.76:-.76,7.53,.4]);
     callout(context,head,names[implant]+' implant',head[0]>=w/2?1:-1,gold,w,-19,h);
     marker(context,head,4,gold);
@@ -193,14 +193,19 @@
   });
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   $('cut').addEventListener('click',()=>{stop();$('frame').value=0;request();});
-  $('front').addEventListener('click',()=>{$('yaw').value=0;request();});
+  $('front').addEventListener('click',()=>{$('yaw').value=turn=0;tilt=.075;request();});
   for(const el of document.querySelectorAll('input[name=implant],#mirror,#gap')) el.addEventListener('change',()=>{setGeometry();request();});
   for(const el of document.querySelectorAll('input[name=space],input[name=horizon],#yaw')) el.addEventListener('input',request);
   $('frame').addEventListener('input',()=>{stop();request();});
-  let drag=null;
-  $('model').addEventListener('pointerdown',e=>{drag={x:e.clientX,yaw:Number($('yaw').value)};$('model').setPointerCapture(e.pointerId);});
-  $('model').addEventListener('pointermove',e=>{if(drag){$('yaw').value=((drag.yaw+(e.clientX-drag.x)*.7+540)%360)-180;request();}});
-  for(const type of ['pointerup','pointercancel','lostpointercapture']) $('model').addEventListener(type,()=>{drag=null;});
+  let tilt=.075,turn=Number($('yaw').value);
+  $('yaw').addEventListener('input',()=>{turn=Number($('yaw').value);});
+  function move(dx,dy){
+    turn=((turn+dx*180/Math.PI+540)%360)-180;
+    tilt=Math.max(-1.4,Math.min(1.4,tilt+dy));$('yaw').value=Math.round(turn);
+  }
+  const cameraState=window.bindRecordingCamera($('model'),document.querySelector('[data-camera-for="model"]'),{
+    rotate:move,resetView(){tilt=.075;turn=Number($('yaw').defaultValue);$('yaw').value=turn;},draw:request
+  });
   new ResizeObserver(request).observe($('model'));
   setGeometry();render();
 })();

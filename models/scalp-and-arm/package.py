@@ -29,6 +29,8 @@ INVENTORY = (
 def pack(destination):
     destination.parent.mkdir(parents=True, exist_ok=True)
     entries = {name: (SOURCE / name).read_bytes() for name in INVENTORY}
+    entries["recording-camera.js"] = (SOURCE.parent / "viewer/recording-camera.js").read_bytes()
+    entries["index.html"] = entries["index.html"].replace(b"../viewer/recording-camera.js",b"recording-camera.js")
     counts = entries["agreement/counts.json"]
     if entries["agreement/counts.js"] != b"const AGREEMENT = " + counts.rstrip(b"\n") + b";\n":
         raise ValueError("Group counts and their browser copy differ")

@@ -15,3 +15,5 @@ table{border-collapse:collapse;width:100%;max-width:740px;font-size:.95rem}th,td
 .pin:after{content:attr(data-label);position:absolute;left:6px;bottom:25px;white-space:nowrap;background:#fffef8e8;border:1px solid #8faaa2;padding:1px 5px;border-radius:2px;font-size:.72rem;color:#224b41}.pin:before{content:'';position:absolute;left:5px;bottom:9px;width:1px;height:18px;background:#356a59}.pin.west:after{left:auto;right:3px}
 
 #electrical-trace{width:100%;height:135px;display:block;margin:10px 0}
+
+.reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}[tabindex="0"]{touch-action:none}

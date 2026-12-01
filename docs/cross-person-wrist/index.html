@@ -6,7 +6,7 @@
 <title>Which wrist moved? · Interoceptomics</title>
 <meta name="description" content="Turn two invented reaches in 3D. Compare what the camera sees when the implant or the image changes sides.">
 <link rel="stylesheet" href="style.css">
-<script defer src="surface.js"></script><script defer src="geometry.js"></script><script defer src="body.js"></script><script defer src="viewer.js"></script>
+<script defer src="surface.js"></script><script defer src="geometry.js"></script><script defer src="../viewer/recording-camera.js"></script><script defer src="body.js"></script><script defer src="viewer.js"></script>
 </head><body>
 <nav class="mast" aria-label="Atlas navigation"><a class="brand" href="https://eliminatenoise.github.io/Interoceptomics/">Interoceptomics</a><div><a href="https://eliminatenoise.github.io/Interoceptomics/human-wrist/">One wrist reach</a><a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cross-person-wrist.zip">Offline edition ↓</a></div></nav>
 <main><header class="intro"><p class="eyebrow">Human movement atlas</p><h1>Which wrist moved?</h1><p>A person facing you raises their right arm. It appears on your left. Mirror the camera and the same wrist crosses the screen. The implant stays on the same side of the head.</p></header>
@@ -16,7 +16,7 @@
 <label class="gap" for="gap">Landmark visibility <select id="gap"><option value="">All visible</option><option value="L_Elbow">Left elbow missing at −6</option><option value="R_Elbow">Right elbow missing at −6</option><option value="L_Shoulder">Left shoulder missing at −6</option><option value="L_endpoint">Left wrist missing at +15</option></select></label></div>
 <div class="panels">
 <section class="panel"><header><p class="eyebrow">Invented reach · 3D</p><h2>On the body</h2></header>
-<div class="figure model" id="model"><canvas id="surface" aria-hidden="true"></canvas><canvas id="labels" role="img" aria-label="Rotatable invented upper body, with both wrists and elbows and an illustrative implant side"></canvas></div>
+<div class="reference-camera-controls" data-camera-for="model" aria-label="Model camera"><button type="button" data-camera="pan" aria-pressed="false">Pan</button> <button type="button" data-camera="farther">Zoom out</button> <button type="button" data-camera="closer">Zoom in</button> <button type="button" data-camera="reset">Reset view</button></div><div class="figure model" id="model" tabindex="0" aria-label="Upper body model. Arrow keys rotate, Shift and arrows pan, plus and minus zoom. Home resets the model view."><canvas id="surface" aria-hidden="true"></canvas><canvas id="labels" role="img" aria-label="Rotatable invented upper body, with both wrists and elbows and an illustrative implant side"></canvas></div>
 <div class="legend"><span><i class="swatch right"></i>Right arm</span><span><i class="swatch left"></i>Left arm</span><span><i class="dot"></i>Implant side</span></div>
 <div class="rotation"><label for="yaw">Turn body <output id="angle"></output></label><input id="yaw" type="range" min="-180" max="180" step="1" value="-12"><button id="front">Face front</button></div>
 <p class="caption">Drag the body or use the angle slider. Depth comes from the illustrated body. The camera tracks a flat image.</p></section>

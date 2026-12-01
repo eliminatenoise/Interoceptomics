@@ -33,3 +33,5 @@ Wu G and colleagues (2005) specify joint coordinate systems using anatomical lan
 Run python derive_surface.py in this directory to reproduce surface.js. This optional development step retrieves three pinned files and checks their SHA-256 digests. To work offline, pass --source-dir followed by a folder that already contains base.obj, default.mhskel and default_weights.mhw from that revision. No dependency installation is required. To rebuild the offline ZIP from a repository checkout, use python docs/cross-person-wrist/package.py.
 
 Original reader, invented motion and diagrams are dedicated to the public domain under CC0 in LICENSE.txt. The graphical MakeHuman mesh and rig are CC0 under MAKEHUMAN-CC0.txt. The authors and publishers retain rights in the linked papers.
+
+Drag the model or use the arrow keys to rotate it. Select Pan to move the view, or hold Shift with an arrow key. Pinch, scroll or use the zoom buttons to magnify it. Home resets the camera. The selected trial and time are independent of the camera.

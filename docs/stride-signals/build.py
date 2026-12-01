@@ -37,4 +37,5 @@ if __name__ == "__main__":
     html = (SOURCE / "page.html").read_text().replace("__CSS__", (SOURCE / "style.css").read_text())
     html = html.replace("__DATA__", embed(ref)).replace("__TRAVEL__", embed(travel))
     scripts = "\n".join((SOURCE / name).read_text() for name in ("body.js", "reader.js"))
-    args.out.write_text(html.replace("__SCRIPTS__", scripts))
+    camera = (HERE.parent / "viewer/recording-camera.js").read_text()
+    args.out.write_text(html.replace("__SCRIPTS__", camera + "\n" + scripts))
