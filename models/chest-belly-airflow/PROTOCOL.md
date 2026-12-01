@@ -68,7 +68,7 @@ The protocol follows the outline of the judge who chose this track (points P1 to
 
 ## 4. What has been seen so far, and by whom
 
-No count file, unit file, processed file, impedance file or figure of the dataset has been fetched or opened by anybody who has worked on this track: the survey reader, the designer, the judge, the protocol writer or the separate reviewer. Their saved request logs and source lists name no address of such a file.
+No count file, unit file, processed file, impedance file or figure of the dataset has been fetched or opened by anybody who has worked on this track: the survey reader, the designer, the judge, the protocol writer, the writer of the Simple edition, the separate reviewer or the separate reader of the two editions. Their saved request logs and source lists name no address of such a file.
 
 | Who | What they read before the allocation was computed |
 |---|---|
@@ -81,7 +81,7 @@ So three kinds of facts about single people were known before the order existed:
 
 The order was computed once, by `allocate.py`, on 1 December 2026 at 08:38:34 UTC, and is in `ALLOCATION.json`.
 
-Three more reads of the allowed files were made on 1 December 2026, after the order existed. In the first round of the admission review the separate reviewer made seven requests of their own for the dataset page, the licence, the manifest and the subject table, recomputed the allocation with code of their own, and ran the `pins` stage of `fetch.py` once; that run halted at its first request, on a redirect (section 20). After that round the protocol writer ran the `pins` stage once with the redirect rule of section 20: six requests, for the licence, the manifest, the subject table and the dataset page. In the second round the separate reviewer ran the `pins` stage once more: six requests, for the same four items. That reviewer also asked the public repository once for its list of branches, which is not a request to the dataset. None of these requests named a recording.
+Three more reads of the allowed files were made on 1 December 2026, after the order existed. In the first round of the admission review the separate reviewer made seven requests of their own for the dataset page, the licence, the manifest and the subject table, recomputed the allocation with code of their own, and ran the `pins` stage of `fetch.py` once; that run halted at its first request, on a redirect (section 20). After that round the protocol writer ran the `pins` stage once with the redirect rule of section 20: six requests, for the licence, the manifest, the subject table and the dataset page. In the second round the separate reviewer ran the `pins` stage once more: six requests, for the same four items. That reviewer also asked the public repository once for its list of branches. The writer of the Simple edition fetched once from the same repository to see the tip of its main branch; that request was entered in the private request log after it was made. The separate reader of the two editions made one dry-run fetch from it, which changed nothing and was not logged before it was made. These three requests went to the code host, not to the dataset. None of these requests named a recording.
 
 The designer also read the page, licence, manifest and storage listing of the second breathing set (10.13026/25q9-y416), and the judge read the page of that set and, through a mistyped address, the page of the share-alike record (10.13026/xfae-vv63). No recording of either was fetched. From this protocol on neither record is fetched at all.
 
@@ -209,7 +209,7 @@ An estimate is computed wherever its history exists. The quality rules choose wh
 
 ## 10. Quality rules
 
-The rules read counts and time stamps only. None reads a model output, and no rule that makes the target invalid reads a tape.
+The rules read counts and time stamps only. None reads a model output, and no rule that makes the target invalid reads a tape. Common-row rules 3 and 4 read the tapes alone; they decide which issue rows are fitted and scored, never which rows are target-valid.
 
 **Before a person is used.**
 
@@ -252,13 +252,14 @@ Rules 3 and 4 reach back 3,400 rows because the level block looks back 30 s and 
 | M* | The candidate chosen in section 13. | Carries V1 and V2. |
 | U1 | The rule calibrated on the person: two gains and an offset fitted on the person's own rows 1 to 6,000, which lie before any mask pressure. | Descriptive. It needs device airflow recorded from that person, so it is not available for a person never measured. |
 | C-stale | M* refitted with every tape input 4.0 s older: tape steps and level block are computed at row i-400. The size block and the target stay. | Comparator of V2. |
-| C-swap | The frozen M* fed the inputs of another test person: the next one in key order in the same cell, wrapping round. | Descriptive; flagged as "schedule leak" if it beats R0. |
+| C-swap | The frozen M* fed the complete input of another test person (tape steps, and the level and size blocks where M* uses them): the next one in key order in the same cell, wrapping round. | Descriptive; flagged as "schedule leak" if it beats R0. |
 | C-nosize | M* refitted without the size block. | Descriptive (correction 7). |
 | chest-only, belly-only | M* refitted with one tape: the other tape's steps, level values and mean length are removed. | Descriptive. |
 
 Details that complete the table:
 
 - **R1 and R1d** are fitted by least squares on the fitting people's common rows, each row weighted by 1 over its person's number of common rows.
+- **R1d** shows whether an older tape change lowers the error of two fixed gains, and so how much of a fitted model's advantage over R1 one shared delay could give (correction 8).
 - **A1** has an offset that is not penalised.
 - **A2 and A3** use the ReLU non-linearity. A3 uses no padding, so its last output sees exactly 125 steps; that output (16 values) is joined with the 11 level and size values, then a layer of 16 units, then one output. The networks give the target in L/s directly.
 - **U1** is fitted on the person's issue rows 24, 28 and so on up to 6,000, against the raw 20-row mean flow, using rows that are target-valid, free of fault zones and of splits within the last 20 rows. With fewer than 500 such rows U1 is "not available" for the person. Its estimate of the primary target uses the two gains only; its estimate of the raw form uses the gains and the offset.
@@ -389,7 +390,7 @@ A rule that has to change between C0 and C1 makes a new protocol version, which 
 | D2 | The 32 test people's files are fetched, only once the freeze commit is on the public main branch. | |
 | S3 | The quality report on the test people from the frozen rules, completed and hashed before any estimate is computed; the causality test; the estimates of every arm. | |
 | **C3 seal** | The quality report and the score lock (hashes of the estimates, the common-row tables and the report), before any error is computed. | Scoring. |
-| S4 | One scoring run; `results.json`; Technical and Simple editions; an independent replay of the scoring; a separate reader for each text. | |
+| S4 | One scoring run; `results.json`; Technical and Simple editions of the results; an independent replay of the scoring; a separate reader for each text. | |
 | **C4 seal** | Results. | |
 
 The lead pushes each seal. Any change after C1 is a numbered deviation with its reason and time, listed in `DEVIATIONS.md` in this folder. A method changed after a test result has been seen is labelled exploratory.
@@ -461,7 +462,7 @@ The steps bound by memory varied about tenfold between the runs because other wo
 
 ## 22. What will be published
 
-In this folder, at the seals of section 18: this protocol in its Technical and Simple editions (`PROTOCOL.md`, `PROTOCOL-SIMPLE.md`) and its machine-readable form, the allocation and its script, the unchanged checksum manifest (`pins/SHA256SUMS.txt`), the downloader, the timing probe and its result, the freeze, the quality report, the score lock, the results, the weights as NumPy arrays, the fold tables, per-person error tables under the dataset's own subject numbers and without groups, a predictor that needs NumPy only, invented examples, Technical and Simple editions, and `NOTICE.md`. The lead adds a row to the repository's `RIGHTS.md`.
+In this folder, at the seals of section 18: this protocol in its Technical and Simple editions (`PROTOCOL.md`, `PROTOCOL-SIMPLE.md`) and its machine-readable form, the allocation and its script, the unchanged checksum manifest (`pins/SHA256SUMS.txt`), the downloader, the timing probe and its result, the freeze, the quality report, the score lock, the results, the weights as NumPy arrays, the fold tables, per-person error tables under the dataset's own subject numbers and without groups, a predictor that needs NumPy only, invented examples, the Technical and Simple editions of the results, and `NOTICE.md`. The lead adds a row to the repository's `RIGHTS.md`.
 
 No recording, no waveform and no per-sample estimate is committed. The subject table is not committed.
 
@@ -520,11 +521,12 @@ The project's own code is under the repository's CC0 1.0 dedication. The dataset
 4. The dataset page is checked by five texts, not by a hash.
 5. `fetch.py` also refuses stage D1 until `ALLOCATION.json`, `PROTOCOL.md`, `PROTOCOL.json` and the script itself are on the public main branch, and requires `FREEZE.json` to name the allocation and the SHA-256 of the protocol's two governing files. The judge's graft asks only that test files are refused until the freeze is public.
 6. The sensor-zero default stands because the papers do not give the confirmation in words (section 6).
-7. One request was logged after it was made (section 4).
+7. Three requests were not logged before they were made: the header-only request for the licence, and two requests to the public repository on the code host (section 4).
 8. The CPU build of PyTorch came from the library's own index, not from PyPI (section 21).
 9. The timing probe was edited once after its first run, and both runs are reported. After the admission review its rule sentence was reworded without a new run (section 21).
 10. The judge's outline names `https://physionet.org/files/respiratory-dataset/1.0.0/` as the address of every download. PhysioNet answers some of those addresses with a redirect to its open storage host, so `fetch.py` follows one redirect per file, to the same file name under one fixed storage address and to nothing else (section 20).
 11. The judge's outer limit of 1,200 s for one A3 fit is not a separate rule. The slow-fit rule of section 19 stops any fit at 240 s, which keeps the outer limit.
+12. The judge's outline feeds C-swap "the tapes" of the next test person. This protocol feeds it that person's complete input, the level and size blocks included (section 11). No input of the person being scored then enters the estimate, so the estimate can follow that person only through what the two people share, such as the session's schedule.
 
 **Rules the protocol writer had to complete.** The judge's outline and the design left these open. Each is fixed above and is part of this version. The separate reviewer read all fifteen at the admission review of 1 December 2026 and accepted them with small notes on ties, the percentile method and the slow-fit rule; those notes are applied in sections 13, 15 and 19.
 
