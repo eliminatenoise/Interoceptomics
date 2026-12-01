@@ -1,13 +1,13 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "bytes": 109265630,
-  "sha256": "721cae766dda971038fbba2b78845c6ca99c408b0ce638e48478f00befe82e96",
-  "members": 1124,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-stage-models-2026-12-01/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-stage-models-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "interactive-stage-models-2026-12-01",
+  "bytes": 109273915,
+  "sha256": "65dbb398f1c545ff13f2ef87f0ef9b61fbb99acd3925e009f035c3b4e7db97c5",
+  "members": 1128,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-recording-views-2026-12-01/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-recording-views-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "interactive-recording-views-2026-12-01",
   "previous_archive": {
-    "commit": "b819285db2f500a9788de522c0f51a2ddb4282df",
-    "sha256": "893ac48a19db3a988bc5d590efe2620a621f8e7f5b557ad5c566241f3f980175"
+    "commit": "b94939705991bf437fdb727961f9978f37259314",
+    "sha256": "721cae766dda971038fbba2b78845c6ca99c408b0ce638e48478f00befe82e96"
   }
 }
