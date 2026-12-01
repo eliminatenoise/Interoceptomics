@@ -22,3 +22,5 @@ The browser can use WebGL or its 2D canvas fallback to draw the same 3D surfaces
 
 To rebuild the ZIP from the files in this directory:
   python package.py back-rotation.zip
+
+Drag the reference model or use the arrow keys to rotate it. Select Pan and drag to change the framing, or use Shift and the arrow keys. Pinch, scroll or use the zoom buttons to magnify it. Home restores the initial view. The model controls leave the recorded signals and the selected sample unchanged.

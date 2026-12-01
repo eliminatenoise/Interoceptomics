@@ -1,69 +1,42 @@
 /* Orthographic projection of laboratory coordinates in millimetres. */
 class ReachScene {
-  constructor(canvas, cameraChanged) {
+  constructor(canvas, cameraChanged, selectFrame) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.cameraChanged = cameraChanged;
+    this.camera = window.bindRecordingCamera(canvas, document.getElementById("scene-controls"), {
+      rotate: (x, y) => this.rotate(x, y),
+      rotateDrag: (dx, dy) => this.rotate(dx * 0.012, dy * 0.009),
+      resetView: () => this.setView("orbit", false),
+      pick: (x, y) => {
+        if (!this.cache) return;
+        let nearest, distance = 12;
+        this.cache.screenPath.forEach((point, index) => {
+          if (!point) return;
+          const d = Math.hypot(point[0] - x, point[1] - y);
+          if (d < distance || (d === distance && Math.abs(index - this.frame) < Math.abs(nearest - this.frame))) {
+            distance = d;
+            nearest = index;
+          }
+        });
+        if (nearest !== undefined) selectFrame(nearest);
+      },
+      draw: () => this.draw(),
+    });
     this.setView("orbit");
     new ResizeObserver(() => this.draw()).observe(canvas);
-    let drag;
-    canvas.addEventListener("pointerdown", (e) => {
-      drag = [e.clientX, e.clientY];
-      canvas.setPointerCapture(e.pointerId);
-    });
-    canvas.addEventListener("pointermove", (e) => {
-      if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
-      this.rotate((e.clientX - drag[0]) * 0.012, (e.clientY - drag[1]) * 0.009);
-      drag = [e.clientX, e.clientY];
-    });
-    canvas.addEventListener("lostpointercapture", () => {
-      drag = null;
-    });
-    canvas.addEventListener(
-      "wheel",
-      (e) => {
-        e.preventDefault();
-        this.magnify(Math.exp(-Math.sign(e.deltaY) * 0.1));
-      },
-      { passive: false },
-    );
-    canvas.addEventListener("keydown", (e) => {
-      const steps = {
-        ArrowLeft: [-0.12, 0],
-        ArrowRight: [0.12, 0],
-        ArrowUp: [0, 0.12],
-        ArrowDown: [0, -0.12],
-      };
-      if (steps[e.key]) {
-        e.preventDefault();
-        this.rotate(...steps[e.key]);
-      }
-      if (["+", "=", "-"].includes(e.key)) {
-        e.preventDefault();
-        this.magnify(e.key === "-" ? 0.9 : 1.1);
-      }
-      if (e.key === "Home") {
-        e.preventDefault();
-        this.setView("orbit");
-      }
-    });
   }
-  setView(mode) {
+  setView(mode, redraw = true) {
     this.yaw = mode === "orbit" ? 0.4 : 0;
     this.pitch = mode === "top" ? Math.PI / 2 : mode === "side" ? 0 : 0.63;
-    this.zoom = 1;
+    Object.assign(this.camera, {x: 0, y: 0, zoom: 1});
     this.cameraChanged(mode);
-    this.draw();
+    if (redraw) this.draw();
   }
   rotate(x, y) {
     this.yaw += x;
     this.pitch = Math.max(-1.45, Math.min(Math.PI / 2, this.pitch + y));
     this.cameraChanged("orbit");
-    this.draw();
-  }
-  magnify(factor) {
-    this.zoom = Math.max(0.55, Math.min(2.4, this.zoom * factor));
-    this.draw();
   }
   setTrials(trial, other) {
     this.trial = trial;
@@ -112,14 +85,14 @@ class ReachScene {
       Math.abs(si * sp) * dx + Math.abs(co * sp) * dy + Math.abs(cp) * dz;
     const scale =
       Math.min((w * 0.83) / (spanX + 66), (h * 0.82) / (spanY + 75), 2.7) *
-      this.zoom;
+      this.camera.zoom;
     const project = (p, local = false) => {
       const [x, y, z] = local ? p : p.map((v, i) => v - this.centre[i]);
       const right = x * co + y * si,
         depth = y * co - x * si;
       return [
-        w * 0.5 + right * scale,
-        h * 0.49 - (z * cp + depth * sp) * scale,
+        w * (0.5 + this.camera.x) + right * scale,
+        h * (0.49 + this.camera.y) - (z * cp + depth * sp) * scale,
         depth * cp - z * sp,
       ];
     };
@@ -163,7 +136,9 @@ class ReachScene {
       h,
       this.yaw,
       this.pitch,
-      this.zoom,
+      this.camera.zoom,
+      this.camera.x,
+      this.camera.y,
     ].join("/");
     if (!this.cache || this.cache.key !== key) {
       const bound = 400;
@@ -205,7 +180,7 @@ class ReachScene {
       base.width = canvas.width;
       base.height = canvas.height;
       base.getContext("2d").drawImage(canvas, 0, 0);
-      this.cache = { key, base };
+      this.cache = { key, base, screenPath: primary.map(p => p && project(p)) };
     } else {
       ctx.drawImage(this.cache.base, 0, 0, w, h);
     }
@@ -235,7 +210,7 @@ class ReachScene {
       ctx.fillStyle = color;
       ctx.fillText(label, 34 + dx * 1.19, h - 32 + dy * 1.19);
     }
-    const mm = scale * 50 > w * 0.28 ? 20 : 50,
+    const mm = [50, 20, 10, 5, 1].find(n => n * scale <= w * 0.28) || 1,
       bar = mm * scale;
     ctx.strokeStyle = "#39594e";
     ctx.lineWidth = 1.5;

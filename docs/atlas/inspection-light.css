@@ -1,0 +1,20 @@
+.atlas-inspection-light {
+  position: absolute;
+  z-index: 2;
+  left: .5rem;
+  bottom: .5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin: 0;
+  padding: .34rem .45rem;
+  border: 1px solid #78847e;
+  border-radius: 4px;
+  background: #fffffff2;
+  color: #293a37;
+  font: 600 12px/1.2 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+.atlas-inspection-light input { width: auto; margin: 0; accent-color: #255e60; }
+.atlas-inspection-light:hover, .atlas-inspection-light:focus-within { outline: 2px solid #255e60; }
+.hra-field > .atlas-inspection-light { inset: 5px 5px auto auto; }

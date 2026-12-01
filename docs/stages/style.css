@@ -115,3 +115,26 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 #treadmill-player a { color: #c1ebdf; }
 #treadmill-player .floor-layout { min-width: 0; }
 .treadmill-lab { margin-top: .75rem; }
+
+.scene canvas{touch-action:none;cursor:grab}.scene canvas:active{cursor:grabbing}
+.scene canvas:focus-visible{outline:3px solid #147d70;outline-offset:2px}
+.scene-tools{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
+.scene-tools button[aria-pressed=true]{background:#18594b;color:white}
+#scene-camera-help{margin:.38rem 0;color:#415a50;font-size:.85rem}
+
+.stage-drawing{position:relative;isolation:isolate}
+.stage-drawing .scene-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#scene-light{opacity:.28;mask-image:linear-gradient(111deg,transparent 27%,#000 46%,transparent 65%);mask-size:280% 100%;animation:stage-model-light 7.5s ease-in-out infinite alternate;animation-play-state:paused}
+.light-visible #scene-light{animation-play-state:running}
+@keyframes stage-model-light{from{mask-position:95% 0}to{mask-position:5% 0}}
+#scene-highlight{opacity:.42}
+.stage-drawing.has-region>canvas:first-child{cursor:crosshair}
+.stage-drawing>canvas:first-child:active{cursor:grabbing}
+#region-marker{pointer-events:none;position:absolute;transform:translate(-50%,calc(-100% - .7rem));font:600 .73rem/1.25 system-ui,sans-serif;max-width:70%;padding:.2rem .5rem;color:#eef9ef;background:#183b35ed;border:1px solid #77948b;border-radius:.32rem}
+#scene-regions{padding:.15rem 1rem .35rem;display:flex;gap:.35rem;flex-wrap:wrap}
+#scene-regions button{min-height:30px;padding:.18rem .55rem;border:1px solid #54736a;border-radius:1rem;color:#e3eee8;background:#153730;font:inherit;font-size:.78rem}
+#scene-regions button::before{content:"";display:inline-block;width:.42em;height:.42em;vertical-align:.12em;margin-right:.38em;border-radius:50%;background:var(--part-colour)}
+#scene-regions button.targeted,#scene-regions button[aria-pressed=true]{background:#36554b;border-color:var(--part-colour)}
+#scene-regions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#region-detail{min-height:1.5em;margin:0;padding:.12rem 1rem .65rem;color:#d2e6d9;font-size:.83rem}
+@media(prefers-reduced-motion:reduce){#scene-light{animation:none;mask-position:50% 0;opacity:.08}}

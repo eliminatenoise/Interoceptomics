@@ -28,3 +28,5 @@ reference/leg.js is the verified Interoceptomics extraction of the Z-Anatomy rig
 Compare rebuilt-leg.js with reference/leg.js. build_scene.py uses that mesh to produce the standalone neutral-pedal.glb and the original apparatus.js used by the reader. Run
   python build_scene.py
 Use python package.py pedal-load.zip to reproduce the simple offline package. NOTICE.txt records the authors, licences and modifications.
+
+Drag the reference model or use the arrow keys to rotate it. Select Pan and drag to change the framing, or use Shift and the arrow keys. Pinch, scroll or use the zoom buttons to magnify it. Home restores the initial view. The model controls leave the recorded signals and the selected sample unchanged.

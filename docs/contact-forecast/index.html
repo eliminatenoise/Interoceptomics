@@ -10,6 +10,7 @@
     />
     <link rel="stylesheet" href="style.css" />
     <script defer src="records.js"></script>
+    <script defer src="../viewer/recording-camera.js"></script>
     <script defer src="scene.js"></script>
     <script defer src="reader.js"></script>
   </head>
@@ -75,6 +76,14 @@
               tabindex="0"
               aria-label="Rotatable shoulder-relative arm landmarks. Drag or use the arrow keys to rotate. Numeric positions appear below."
             ></canvas>
+            <div class="camera-controls" aria-label="Arm camera">
+              <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+              <button type="button" data-camera="farther">Zoom out</button>
+              <button type="button" data-camera="closer">Zoom in</button>
+              <button type="button" data-camera="reset">Reset view</button>
+            </div>
+            <p class="caption">Drag or use arrow keys to rotate. Select Pan to move the view. Pinch or scroll to zoom. Home restores the oblique view.</p>
+
             <div class="motion-controls">
               <label
                 >View

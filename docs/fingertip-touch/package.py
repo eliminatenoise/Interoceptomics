@@ -5,6 +5,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
 FILES = (
+    "recording-camera.js",
     "index.html", "style.css", "finger.js", "shading.js", "scene.js", "viewer.js", "clock.js",
     "methods.html", "LICENSE.txt", "MAKEHUMAN-CC0.txt", "derive_finger.py",
     "BENSMAIA-DATA-CC-BY.txt", "check_recorded_bins.py",
@@ -13,7 +14,11 @@ FILES = (
 
 
 def offline_contents(name):
+    if name == 'recording-camera.js':
+        return (HERE.parent/'viewer'/name).read_bytes()
     data = (HERE / name).read_bytes()
+    if name == 'index.html':
+        data = data.replace(b'../viewer/recording-camera.js', b'recording-camera.js')
     link = (b'<a href="https://raw.githubusercontent.com/eliminatenoise/'
             b'Interoceptomics/main/downloads/fingertip-touch.zip">'
             b'Download the fingertip atlas (ZIP)</a>')

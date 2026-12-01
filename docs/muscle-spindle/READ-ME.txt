@@ -16,3 +16,5 @@ schematic with exaggerated proportions. The two photographs are observations
 from other rats. NOTICE.md credits the data and images and explains reuse.
 
 The study, external source links and the wider atlas require network access.
+
+Drag the model or use the arrow keys to rotate it. Select Pan to move the view, or hold Shift with an arrow key. Pinch, scroll or use the zoom buttons to magnify it. Home resets the camera. The selected trial and time are independent of the camera.

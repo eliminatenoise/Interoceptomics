@@ -30,7 +30,7 @@
     byId('load').textContent=windows[n-1].load.toFixed(2)+' N';
     byId('spikes').textContent=windows[n-1].count===1?'1 spike':'0 spikes';
     frame.setAttribute('aria-valuetext','Window '+n+' of 71, '+byId('load').textContent+', '+byId('spikes').textContent);
-    TouchScene.draw(byId('scene'),Number(angle.value),(n-1)/70);plot(n-1);
+    TouchScene.draw(byId('scene'),Number(angle.value),(n-1)/70,{...cameraState,tilt});plot(n-1);
   }
   function drawPatch(){
     const {ctx,w,h}=TouchScene.canvasSize(byId('patch'));
@@ -59,15 +59,15 @@
   frame.addEventListener('input',()=>{stop();setWindow();});
   byId('next').addEventListener('click',()=>{stop();frame.value=marks.find(n=>n>Number(frame.value))??marks[0];setWindow();});
   angle.addEventListener('input',setWindow);
-  byId('side').addEventListener('click',()=>{angle.value=0;setWindow();});
-  const scene=byId('scene');let drag;
-  scene.addEventListener('pointerdown',e=>{drag={x:e.clientX,angle:Number(angle.value)};scene.setPointerCapture(e.pointerId);});
-  scene.addEventListener('pointermove',e=>{
-    if(!drag)return;
-    const raw=Math.round(drag.angle+(e.clientX-drag.x)*.65);
-    angle.value=((raw+180)%360+360)%360-180;setWindow();
+  byId('side').addEventListener('click',()=>{angle.value=turn=0;tilt=.34;setWindow();});
+  const scene=byId('scene');
+  let tilt=.34,turn=Number(angle.value);
+  angle.addEventListener('input',()=>{turn=Number(angle.value);});
+  const cameraState=window.bindRecordingCamera(scene,document.querySelector('[data-camera-for="scene"]'),{
+    rotate(dx,dy){turn=((turn+dx*180/Math.PI+540)%360)-180;angle.value=Math.round(turn);tilt=Math.max(-1.4,Math.min(1.4,tilt+dy));},
+    resetView(){tilt=.34;turn=Number(angle.defaultValue);angle.value=turn;},
+    draw:setWindow
   });
-  scene.addEventListener('lostpointercapture',()=>{drag=null;});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   strain.addEventListener('input',drawPatch);
   function draw(){setWindow();drawPatch();}

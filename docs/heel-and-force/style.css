@@ -3,3 +3,10 @@
 @media(max-width:430px){.controls label{font-size:.8rem}.controls select,.jumps button{font-size:.78rem}.jumps{gap:4px}.controls{gap:6px}.jumps button{padding-inline:6px}.sceneHead{flex-wrap:wrap}.sceneHead h2{font-size:1.13rem}#scene{height:270px}.byline{font-size:.78rem}.plots section{padding-top:10px}.sourceGrid p{margin-block:8px}}
 
 @media(max-width:480px){.readings{display:block}.readings h2{margin-top:3px}.readings .big{font-size:2.8rem}.readings .explain{font-size:.9rem;margin-bottom:11px}.readings h3{margin-top:8px}.coords div{font-size:.88rem}.coords dd{white-space:nowrap}.readings .micro{margin-top:9px}}
+
+#scene-controls {display:flex;flex-wrap:wrap;gap:6px}
+#scene-controls button {min-height:34px;padding:4px 8px}
+#scene-controls [aria-pressed="true"] {background:#d4e1da;color:#12282b}
+#camera-help {flex-basis:100%;line-height:1.45}
+.marker-readout {display:flex;align-items:center;flex-wrap:wrap;gap:5px 9px}
+.marker-readout select {font-size:inherit;min-height:32px}

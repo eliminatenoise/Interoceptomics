@@ -1,3 +1,4 @@
+import {bindStudyCamera} from '../../../study-camera.mjs';
 import { readPacket } from '../read-packet.js';
 import { DEFAULT_VIEW, prepareClip } from '../spatial-recording.mjs';
 import { drawFrame } from '../spatial-view.mjs';
@@ -216,6 +217,16 @@ export function bindFloorForce(panel, expectedSha256, source = 'walking') {
     if (node.textContent !== text) node.textContent = text;
   };
 
+  const camera=bindStudyCamera(canvas,{
+    rotate(x,y){adjust(x*180/Math.PI,y*180/Math.PI);},
+    rotateDrag(x,y){adjust(x*.65,-y*.48);},
+    resetView(){yaw.value=DEFAULT_VIEW.yaw;pitch.value=DEFAULT_VIEW.pitch;},
+    draw:setView
+  });
+  function adjust(dx,dy){
+    yaw.value=((Number(yaw.value)+dx+540)%360)-180;
+    pitch.value=Math.max(-75,Math.min(75,Number(pitch.value)+dy));
+  }
   function draw() {
     if (!sample || !canDisplay()) return;
     drawFrame(canvas, sample.model, index, {
@@ -223,7 +234,7 @@ export function bindFloorForce(panel, expectedSha256, source = 'walking') {
       height,
       dpr: Math.min(2, win.devicePixelRatio || 1),
       yaw: Number(yaw.value),
-      pitch: Number(pitch.value),
+      pitch: Number(pitch.value),camera,
       follow: false,
       lines: true,
       selected: sample.selected,
@@ -289,11 +300,7 @@ export function bindFloorForce(panel, expectedSha256, source = 'walking') {
     draw();
   }
 
-  function resetView() {
-    yaw.value = String(DEFAULT_VIEW.yaw);
-    pitch.value = String(DEFAULT_VIEW.pitch);
-    setView();
-  }
+  function resetView() { camera.reset(); }
 
   function selectSample(announce) {
     stop();

@@ -23,16 +23,16 @@ const TouchScene = (() => {
     return {ctx,w,h};
   }
 
-  function draw(canvas, degrees,progress){
+  function draw(canvas, degrees,progress, controls){
     const {ctx,w,h}=canvasSize(canvas);
     if(!w||!h)return;
     const yaw=degrees*Math.PI/180, c=Math.cos(yaw), s=Math.sin(yaw);
-    const tilt=.34,ct=Math.cos(tilt),st=Math.sin(tilt);
-    const scale=Math.min(w/7.5,h/4.45);
+    const tilt=controls.tilt,ct=Math.cos(tilt),st=Math.sin(tilt);
+    const scale=Math.min(w/7.5,h/4.45)*controls.zoom;
     const project=([x,y,z])=>{
       x+=.75;y-=1.15;
       const x2=c*x+s*z,z2=-s*x+c*z;
-      return [w/2+x2*scale,h/2-(ct*y-st*z2)*scale,st*y+ct*z2];
+      return [w*(.5+controls.x)+x2*scale,h*(.5+controls.y)-(ct*y-st*z2)*scale,st*y+ct*z2];
     };
     const items=[];
     function polygon(points,fill,stroke,width=.6){
@@ -82,7 +82,7 @@ const TouchScene = (() => {
     const arrow=[[.00,0,1.19],[.86,0,1.19],[.86,0,1.34],[1.28,0,1.12],[.86,0,.90],[.86,0,1.05],[0,0,1.05]];
     glass(arrow.map(([x,y,z])=>[x+offset,y+.02,z]),'#aad8c8','#aad8c8');
     items.sort((a,b)=>a.depth-b.depth).forEach(item=>item.paint());
-    if(smooth)smooth(ctx,w,h,scale,c,s,ct,st);
+    if(smooth)smooth(ctx,w,h,scale,c,s,ct,st,controls);
     canvas.dataset.renderer=smooth?'WebGL':'Canvas 2D';
     ctx.fillStyle='rgba(29,49,43,.88)';ctx.fillRect(8,6,145,22);
     ctx.fillStyle='#e7eee6';ctx.font='500 12px system-ui,sans-serif';ctx.fillText('Right index finger · detail',14,21);

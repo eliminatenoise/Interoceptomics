@@ -14,6 +14,7 @@
     <script defer src="weights.js"></script>
     <script defer src="predict.js"></script>
     <script defer src="evaluate.js"></script>
+    <script defer src="../viewer/recording-camera.js"></script>
     <script defer src="scene.js"></script>
     <script defer src="reader.js"></script>
   </head>
@@ -55,6 +56,14 @@
               tabindex="0"
               aria-label="Rotatable ten-landmark arm recording. Drag or use arrow keys to rotate. Exact coordinates are available in the marker table."
             ></canvas>
+            <div class="camera-controls" aria-label="Arm camera">
+              <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+              <button type="button" data-camera="farther">Zoom out</button>
+              <button type="button" data-camera="closer">Zoom in</button>
+              <button type="button" data-camera="reset">Reset view</button>
+            </div>
+            <p class="caption">Drag or use arrow keys to rotate. Select Pan to move the view. Pinch or scroll to zoom. Home restores the oblique view.</p>
+
             <div class="camera">
               <label
                 >View

@@ -83,9 +83,11 @@ function mountReader(source) {
   function drawMap() {
     const plot = byId("implant");
     plot.replaceChildren();
+    const box=plot.getBoundingClientRect(), matrix=plot.getScreenCTM();
+    const shiftX=framing.x*box.width/(matrix?.a||1), shiftY=framing.y*box.height/(matrix?.d||1);
     const projected = visible.map(c => {
       const [u,v,depth] = projection(c.xyz.map((val,j) => val - midpoint[j]));
-      return {c, x:origin[0]+plotScale*u, y:origin[1]-plotScale*v, depth};
+      return {c, x:origin[0]+shiftX+framing.zoom*plotScale*u, y:origin[1]+shiftY-framing.zoom*plotScale*v, depth};
     }).sort((a,b) => a.depth-b.depth);
     const axes = [[1,0,0],[0,1,0],[0,0,1]];
     axes.forEach((axis,j) => {
@@ -127,31 +129,28 @@ function mountReader(source) {
     paint(activeIndex);
   }
   const map = byId("implant");
-  let gesture = null;
-  map.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || event.button !== 0) return;
-    const group = event.target.closest("g[data-id]");
-    gesture = {id:event.pointerId,x:event.clientX,y:event.clientY,yaw,pitch,picked:group?.dataset.id,moved:false};
-    map.setPointerCapture(event.pointerId);
+  const selectView=byId("view"), freeView=new Option("Rotated","custom");
+  freeView.disabled=true;selectView.add(freeView);
+  function rotate(dx,dy) {
+    yaw+=dx;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy));
+    selectView.value="custom";
+  }
+  const framing=window.bindRecordingCamera(map,byId("implant-controls"),{
+    rotate, rotateDrag:(dx,dy)=>rotate(dx*.012,dy*.012),
+    resetView:()=>{[yaw,pitch]=anglePresets.angled;selectView.value="angled";},
+    draw:drawMap,
+    pick:(x,y)=>{
+      const rect=map.getBoundingClientRect();
+      const group=document.elementFromPoint(rect.left+x,rect.top+y)?.closest("g[data-id]");
+      if(group&&map.contains(group)){
+        const picked=contacts.find(c=>String(c.id)===group.dataset.id);
+        if(picked)selectContact(picked.column);
+      }
+    }
   });
-  map.addEventListener("pointermove", event => {
-    if (!gesture || gesture.id !== event.pointerId) return;
-    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
-    if (!gesture.moved && Math.hypot(dx,dy) <= 3) return;
-    gesture.moved = true;
-    yaw = gesture.yaw + dx * 0.012;
-    pitch = Math.max(-Math.PI/2,Math.min(Math.PI/2,gesture.pitch + dy * 0.012));
-    byId("view").value = "custom";
-    drawMap();
+  selectView.addEventListener("change",()=>{
+    [yaw,pitch]=anglePresets[selectView.value];Object.assign(framing,{x:0,y:0,zoom:1});drawMap();
   });
-  map.addEventListener("pointerup", event => {
-    if (!gesture || gesture.id !== event.pointerId) return;
-    if (!gesture.moved && gesture.picked !== undefined) selectContact(contacts.find(c => String(c.id) === gesture.picked).column);
-    gesture = null;
-  });
-  map.addEventListener("pointercancel", () => {gesture = null;});
-  const freeView = new Option("Rotated","custom"); freeView.disabled = true; byId("view").add(freeView);
-  byId("view").addEventListener("change",() => { [yaw,pitch] = anglePresets[byId("view").value]; drawMap(); });
 
   // Fit both image axes with the same scale. The crop is derived from the current input.
   const camera = byId("camera");

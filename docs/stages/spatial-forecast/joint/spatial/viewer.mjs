@@ -1,3 +1,4 @@
+import {bindStudyCamera} from '../../../study-camera.mjs';
 import {names,forecastPose,hipCentred,visible,checkHistory} from './model.mjs';
 import {drawPose} from './draw.mjs';
 import {pairedHistory} from './stereo.mjs';
@@ -8,7 +9,13 @@ const fetchJSON=async path=>{const r=await fetch(new URL(path,import.meta.url));
 let currentUpload=null,feedback=null,frames=[],later=[],pair=null,angle=-.3,reveal=false,timer=null,version=0,center=[0,0,0],scale=.18,sourceInfo='',hasMuscles=false;
 for(const [i,label] of names.entries())get('point').add(new Option(label,String(i)));get('point').value='5';
 function stop(){if(timer!==null)clearInterval(timer);timer=null;get('play').textContent='Play recording';}
-function resetView(){angle=-.3;}
+let tilt=.14;
+function resetView(){angle=-.3;tilt=.14;}
+const camera=bindStudyCamera(get('body'),{
+  rotate(x,y){angle+=x;tilt=Math.max(-1.5,Math.min(1.5,tilt+y));},
+  rotateDrag(x,y){angle+=x*.010;tilt=Math.max(-1.5,Math.min(1.5,tilt-y*.010));},
+  resetView,draw(){safeCalculate();}
+});
 function arrange(){
   const points=frames[4]?.xyz?.filter(visible)??[];
   if(points.length){
@@ -36,7 +43,7 @@ function calculate(){
   get('reveal').disabled=!(available&&visible(truth?.[j]));get('reveal').setAttribute('aria-pressed',String(reveal&&!get('reveal').disabled));
   get('reveal').textContent=reveal?'Hide later measurement':'Reveal later measurement';
   get('measured').textContent=reveal&&available&&visible(truth?.[j])?'Later optical position · '+truth[j].map(n=>n.toFixed(1)).join(', ')+' mm. Forecast error · '+Math.hypot(...chosen.map((v,i)=>v-truth[j][i])).toFixed(1)+' mm.':'';
-  drawPose(get('body'),{current,forecast:prediction,later:reveal&&truth?truth:[],selected:j,angle,scale,origin:relative?[0,0,0]:center});
+  drawPose(get('body'),{current,forecast:prediction,later:reveal&&truth?truth:[],selected:j,angle,tilt,scale:scale*camera.zoom,panX:camera.x,panY:camera.y,origin:relative?[0,0,0]:center});
   get('info').textContent=sourceInfo;
 }
 function safeCalculate(){try{calculate();get('status').textContent='';}catch(e){stop();get('status').textContent=e.message;}}
@@ -72,7 +79,7 @@ get('frame').oninput=()=>{stop();reveal=false;safeCalculate();};
 get('space').onchange=()=>{if(get('space').value==='hips'&&get('method').value==='image_feedback')get('method').value='model';get('method').querySelector('[value="image_feedback"]').disabled=!pair||get('space').value==='hips';safeCalculate();};
 get('point').onchange=get('method').onchange=get('muscles').onchange=()=>{reveal=false;safeCalculate();};
 get('reveal').onclick=()=>{reveal=!reveal;safeCalculate();};
-get('left').onclick=()=>{angle-=Math.PI/8;safeCalculate();};get('right').onclick=()=>{angle+=Math.PI/8;safeCalculate();};get('reset').onclick=()=>{resetView();safeCalculate();};
+get('left').onclick=()=>{angle-=Math.PI/8;safeCalculate();};get('right').onclick=()=>{angle+=Math.PI/8;safeCalculate();};get('reset').onclick=camera.reset;
 get('play').onclick=()=>{if(timer!==null){stop();return;}if(+get('frame').value>=+get('frame').max)get('frame').value='4';reveal=false;get('play').textContent='Pause recording';timer=setInterval(()=>{const i=+get('frame').value;if(i>=+get('frame').max){stop();return;}get('frame').value=String(i+1);safeCalculate();},1000/30);};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
 get('upload').onchange=async e=>{try{const file=e.target.files[0];if(file)importFile(JSON.parse(await file.text()),file.name);}catch(err){get('status').textContent=err.message;}};

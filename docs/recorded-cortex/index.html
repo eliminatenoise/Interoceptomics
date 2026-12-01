@@ -1,9 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore measured changes in cortical electrical activity during finger cues, then rotate the original recording surface."><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://stacks.stanford.edu; img-src data:; form-action 'none'; base-uri 'none'"><title>The recorded cortex · Interoceptomics</title><style>:root{color-scheme:light;--bg:#f8f6f0;--ink:#1c2c2d;--muted:#4c6161;--line:#d0d6d0;--teal:#006864;--higher:#b0522a;--lower:#216d8b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,Arial,sans-serif}a{color:var(--teal);text-underline-offset:3px}header{border-bottom:1px solid var(--line)}main,.top{max-width:1120px;margin:auto;padding:0 clamp(16px,4vw,54px)}.top{display:flex;align-items:center;gap:16px;min-height:58px;font-size:14px}.top a:first-child{font-weight:750;text-decoration:none;color:var(--ink)}.top span{color:#778682}.topright{margin-left:auto}section{padding:34px 0;border-bottom:1px solid var(--line)}.intro{padding:42px 0 28px}.intro h1{font-size:clamp(36px,5.6vw,72px);line-height:1.03;max-width:19ch;letter-spacing:-.048em;margin:0 0 20px}.intro p{max-width:87ch;font-size:18px;margin:0}.filters{display:flex;gap:20px;align-items:end;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}label{font-weight:650;font-size:14px;display:grid;gap:6px}.filters label{min-width:200px}.filters p{margin:0 0 8px 0;font-size:14px;color:var(--muted)}button,select,.file{font:inherit;color:var(--ink);border:1px solid #718784;border-radius:4px;min-height:40px}select{padding:6px 28px 6px 9px;background:#fff}button,.file{cursor:pointer;background:transparent;padding:7px 12px}button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible,.file:focus-within{outline:3px solid #f0a34c;outline-offset:2px}button:hover,.file:hover{background:#e5eee6}h2,h3{line-height:1.15;margin:0;color:var(--ink)}h2{font-size:clamp(25px,3.5vw,39px);letter-spacing:-.035em}h3{font-size:20px}.sect-head{display:flex;justify-content:space-between;align-items:baseline;gap:15px;flex-wrap:wrap}.sect-head p,.small{font-size:14px;color:var(--muted)}.sect-head p{margin:0}.small,.sub{margin:10px 0;max-width:94ch}.region-list{border-top:1px solid var(--line)}.row,.chart-headers{display:grid;grid-template-columns:minmax(190px,1fr) minmax(110px,1.15fr) 65px;align-items:center;gap:18px}.chart-headers{font-size:12px;font-weight:650;color:var(--muted);margin-top:20px;padding:0 10px 5px}.chart-headers span:nth-child(2){display:flex;align-items:center;gap:8px;justify-content:space-between}.chart-headers span:last-child,.v{text-align:right}.row{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 10px;text-align:left}.row[aria-pressed="true"]{background:#e8ece3;box-shadow:inset 3px 0 var(--teal)}.rname{line-height:1.25}.n{font-size:12px;color:var(--muted);white-space:nowrap}.bar{position:relative;height:15px;background:linear-gradient(90deg,transparent 49.75%,#899b96 49.75%,#899b96 50.25%,transparent 50.25%)}.fill{position:absolute;height:9px;top:3px;border-radius:2px}.v{font-variant-numeric:tabular-nums;font-weight:650}#source-actions,.angle-controls,.legend,.check{display:flex;align-items:center;flex-wrap:wrap;gap:10px}#source-actions{margin:18px 0 9px}#load{background:#124c4c;color:white;border-color:#124c4c;font-weight:650}#load small{font-size:12px;margin-left:8px}.file{position:relative;display:inline-flex;font-size:15px;font-weight:500;align-items:center}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.viewport{margin-top:16px;position:relative;background:#192629;overflow:hidden;border-radius:4px}canvas{display:block;width:100%;height:clamp(320px,56vw,580px);touch-action:none;cursor:grab}canvas:active{cursor:grabbing}.tag,.angle-controls{position:absolute;background:#192629dd;color:#fff;border-radius:4px}.tag{top:10px;left:10px;font-size:13px;padding:4px 8px}.tag span{color:#bad1bc}.angle-controls{bottom:10px;right:10px;gap:2px;padding:2px}.angle-controls button{color:#fff;border:0;min-height:34px}.angle-controls button:hover{background:#38534f}.legend{font-size:13px;margin:10px 0}.ramp{width:95px;height:9px;background:linear-gradient(90deg,#2984b2,#f2e5ca,#c44b1f)}.legend span:last-child{color:var(--muted)}.check{display:inline-flex;margin-top:5px;font-weight:500}.site-read{display:grid;grid-template-columns:minmax(160px,240px) minmax(0,1fr);gap:24px;padding:18px 0;margin-top:14px;border-top:1px solid var(--line)}.site-read p{margin:5px 0}.site-read select{width:100%}#methods p{max-width:90ch}details{padding:12px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:680}details p{margin:12px 0}.ethics{font-size:13px}.secondary{background:transparent}[hidden]{display:none!important}code{overflow-wrap:anywhere}main{padding-bottom:45px}@media(max-width:580px){.top{gap:8px;min-height:46px;font-size:12px}.topright{font-size:11px}.filters{gap:12px;align-items:stretch}.filters label{min-width:0;flex:1 1 140px}.filters select{width:100%}.row,.chart-headers{grid-template-columns:minmax(95px,1fr) minmax(62px,.85fr) 46px;gap:7px;padding-left:5px;padding-right:5px}.row{font-size:13px}.n{display:block}.v{font-size:13px}.site-read{grid-template-columns:1fr;gap:12px}.site-read select{max-width:100%}.intro{padding-top:26px}.intro p{font-size:16px}section{padding:25px 0}}
 
-.timing{padding:24px 0}.timing h2{font-size:clamp(21px,2.7vw,29px)}.time-choice{display:flex;gap:20px;align-items:end;flex-wrap:wrap;margin:12px 0}.time-choice select{max-width:100%}#time-controls{display:grid;grid-template-columns:minmax(100px,260px) auto;gap:4px 10px;align-items:center}#time-controls label{grid-column:1 / -1;display:block}#window-text{font-weight:500;color:var(--muted)}#time-bin{width:100%;accent-color:var(--teal)}#glove-section{margin:20px 0 8px}#glove-section table{border-collapse:collapse;width:min(100%,600px);margin:9px 0;font-variant-numeric:tabular-nums}#glove-section th,#glove-section td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--line)}#glove-section th:first-child{text-align:left}#glove-section tbody th{font-weight:500}#glove-section>p{max-width:78ch}#glove-section tr[data-cued="true"]{background:#e8ece3}#source-actions button:disabled{opacity:.65}</style></head>
+.timing{padding:24px 0}.timing h2{font-size:clamp(21px,2.7vw,29px)}.time-choice{display:flex;gap:20px;align-items:end;flex-wrap:wrap;margin:12px 0}.time-choice select{max-width:100%}#time-controls{display:grid;grid-template-columns:minmax(100px,260px) auto;gap:4px 10px;align-items:center}#time-controls label{grid-column:1 / -1;display:block}#window-text{font-weight:500;color:var(--muted)}#time-bin{width:100%;accent-color:var(--teal)}#glove-section{margin:20px 0 8px}#glove-section table{border-collapse:collapse;width:min(100%,600px);margin:9px 0;font-variant-numeric:tabular-nums}#glove-section th,#glove-section td{padding:5px 10px;text-align:right;border-bottom:1px solid var(--line)}#glove-section th:first-child{text-align:left}#glove-section tbody th{font-weight:500}#glove-section>p{max-width:78ch}#glove-section tr[data-cued="true"]{background:#e8ece3}#source-actions button:disabled{opacity:.65}
+#cortex-camera-controls {flex-wrap:wrap}
+#cortex-camera-controls [aria-pressed="true"] {background:#22545a;color:white}
+#mesh {touch-action:none}
+</style></head>
 <body><header><div class="top"><a href="https://eliminatenoise.github.io/Interoceptomics/">Interoceptomics</a><span>/</span> Recorded cortex <a class="topright" href="#surface-section">3D brain</a> <a href="#methods">Methods</a></div></header>
-<main><section class="intro"><h1>What changed when the finger cue appeared?</h1><p>A person saw the name of a finger and bent and straightened it at their own pace. The word disappeared for the following interval. Small metal contacts on the surface of the brain recorded electrical activity throughout. Compare the same contacts during the cue and the following blank interval.</p></section>
+<main><section class="intro"><h1>Cortical activity during cued finger movement</h1><p>A person saw the name of a finger and bent and straightened it at their own pace. The word disappeared for the following interval. Small metal contacts on the surface of the brain recorded electrical activity throughout. Compare the same contacts during the cue and the following blank interval.</p></section>
 <div class="filters"><label>Finger named on screen<select id="cue"><option value="all">All five cues</option><option value="thumb">Thumb</option><option value="index">Index</option><option value="middle">Middle</option><option value="ring">Ring</option><option value="little">Little</option></select></label>
 <label>Frequency band<select id="band"><option value="high">70–110 cycles per second</option><option value="beta">12–20 cycles per second</option></select></label><p id="summary" aria-live="polite"></p></div>
 <section class="timing" aria-labelledby="time-heading">
@@ -11,13 +15,12 @@
 <div class="time-choice"><label>Comparison interval<select id="window-mode"><option value="middle">Middle second of each interval</option><option value="elapsed">Half-second windows after onset</option></select></label>
 <div id="time-controls" hidden><label for="time-bin">Time since the cue or blank began <output id="window-text"></output></label><input id="time-bin" type="range" min="0" max="6" value="0" step="1"><button id="play" type="button" aria-pressed="false">Play windows</button></div></div>
 <p class="small" id="time-note">The regional and contact values below compare the middle second of each finger cue with the middle second of its following blank interval.</p>
-<div id="glove-section" hidden><h3>What did the glove measure?</h3><p>Each value is the average size of a finger sensor’s change from one reading to the next, in glove counts per 40 milliseconds. The cue and blank columns use the same elapsed window on the nominal recording clock.</p>
+<div id="glove-section" hidden><h3>Finger movement from the glove sensors</h3><p>Each value is the average size of a finger sensor’s change from one reading to the next, in glove counts per 40 milliseconds. The cue and blank columns use the same elapsed window on the nominal recording clock.</p>
 <table><thead><tr><th scope="col">Finger</th><th scope="col">During the cue</th><th scope="col">During the blank</th></tr></thead><tbody id="glove"></tbody></table>
 <p class="small">The source study measured a 37 ms offset between the glove and the brain amplifier. These paired window averages cannot establish the order of individual electrical events and movements.</p></div></section>
 <section aria-labelledby="areas-title"><div class="sect-head"><h2 id="areas-title">Change by brain area</h2><p>Choose an area to see its contacts.</p></div>
 <p class="small">Zero means equal power during the cue and blank. A change of about +3 decibels (dB) means twice the power. Each row averages the contacts in that area, with each trial counted once.</p>
 <div class="chart-headers" aria-hidden="true"><span>Area · contacts</span><span>Lower <i></i> Higher</span><span>Mean dB</span></div><div id="regions" class="region-list"></div><p class="small" id="coverage"></p></section>
-<p><a href="https://eliminatenoise.github.io/Interoceptomics/human-wrist/">One wrist reach</a> pairs a rotatable contact map with the two arms in a camera image. The optional AJILE12 recording opens on your device.</p>
 <p><a href="../cortex-coverage/index.html">Compare electrode coverage across five participants</a> to see where each recording sampled the cortex.</p>
 <section aria-labelledby="surface-title" id="surface-section"><div class="sect-head"><h2 id="surface-title">On the recorded brain</h2></div>
 <p class="sub">Open the original surface to see where the 46 contacts sat. Each dot shows the measured power change at one contact. The surface between contacts provides anatomical context.</p>
@@ -26,9 +29,9 @@
 <div id="model" hidden><div class="viewport">
 <canvas id="mesh" tabindex="0" aria-label="Rotatable recorded brain and electrode contacts. Use arrow keys to rotate, plus or minus to zoom, and Home to reset."></canvas>
 <div class="tag">Original cortical surface <span>·</span> 46 left-sided contacts</div>
-<div class="angle-controls"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="reset">Original view</button></div></div>
+<div class="angle-controls" id="cortex-camera-controls" aria-label="Camera controls" role="group"><button id="left" aria-label="Rotate left">↶</button><button id="right" aria-label="Rotate right">↷</button><button data-camera="farther" id="zo" aria-label="Zoom out">−</button><button data-camera="closer" id="zi" aria-label="Zoom in">+</button><button type="button" data-camera="pan" aria-pressed="false">Pan</button><button id="reset" data-camera="reset">Original view</button></div></div>
 <div class="legend"><span>Lower power</span><span class="ramp"></span><span>Higher power</span><span>−6 to +6 dB · colours saturate at the ends</span></div>
-<p class="small">Drag to turn. Select a dot or use the contact list below. Contact positions and the surface share the original reconstruction. <label class="check"><input id="xray" type="checkbox" checked> Show contacts through the surface</label></p></div>
+<p class="small">Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the study view. Select a dot or use the contact list below. Contact positions and the surface share the original reconstruction. <label class="check"><input id="xray" type="checkbox" checked> Show contacts through the surface</label></p></div>
 <div class="site-read"><label>Recording contact<select id="contact"></select></label><div><h3 id="site-title"></h3><p id="site-result" aria-live="polite"></p><p id="site-detail" class="small"></p></div></div>
 </section>
 <section id="methods"><h2>How the comparison works</h2><p>We took the centre second of the cue and the centre second of the following blank interval in each of 88 complete trial pairs from one person. For each contact we compared the power in a chosen frequency band in those two seconds. A high value describes a change in recorded power. The time controls repeat the comparison in seven half-second windows that start 200 ms apart and overlap by 300 ms. The glove values average the size of changes between successive 40 ms readings within those same windows. The recording alone cannot tell us what this person felt, or which site caused a finger to bend.</p>
@@ -193,8 +196,255 @@ const CortexAnatomy = (() => {
   return {people,archive,loadOfficial,loadFile,original,sha};
 })();
 
+// The examination light sits over the projection. Source pixels, model time and the camera remain under the viewer's control.
+(function () {
+  const doc = document;
+  const bySurface = new WeakMap();
+  let installed = false;
+  let lightsPaused = false;
+  const lights = new Set();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  try { lightsPaused = sessionStorage.getItem('recording-inspection-paused') === 'yes'; } catch {}
+
+  function installDocument() {
+    if (installed) return;
+    installed = true;
+    const mark = doc.createElement('span');
+    mark.className = 'recording-letter';
+    Object.assign(mark.style,{position:'fixed',boxSizing:'border-box',pointerEvents:'none',zIndex:'2000',borderBottom:'2px solid #bd8243',background:'rgba(217,164,80,.11)',borderRadius:'2px'});
+    mark.setAttribute('aria-hidden', 'true');
+    mark.hidden = true;
+    doc.body.appendChild(mark);
+    let last = null, queued = false, clearAfter;
+    function positionMark(event) {
+      if (!event || event.target?.closest?.('textarea,input,[contenteditable=true]')) { mark.hidden = true; return; }
+      const x = event.clientX, y = event.clientY;
+      const hit = doc.caretPositionFromPoint?.(x, y);
+      const range = hit ? null : doc.caretRangeFromPoint?.(x, y);
+      const node = hit?.offsetNode ?? range?.startContainer;
+      if (!node || node.nodeType !== Node.TEXT_NODE || !event.target?.contains?.(node)) { mark.hidden = true; return; }
+      const offset = hit?.offset ?? range.startOffset;
+      for (const at of [offset, offset - 1]) {
+        if (at < 0 || at >= node.length || !node.data[at].trim()) continue;
+        const glyph = doc.createRange();
+        glyph.setStart(node, at); glyph.setEnd(node, at + 1);
+        const b = glyph.getBoundingClientRect();
+        if (!b.width || x < b.left || x > b.right || y < b.top || y > b.bottom) continue;
+        Object.assign(mark.style,{left:b.left+'px', top:b.top+'px', width:b.width+'px',height:b.height+'px'});
+        mark.hidden = false;
+        return;
+      }
+      mark.hidden = true;
+    }
+    doc.addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch' || e.buttons) return;
+      last = e;
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(() => { queued = false; positionMark(last); });
+      }
+    }, {passive:true});
+    doc.addEventListener('pointerdown', e => {
+      last=null; clearTimeout(clearAfter); positionMark(e); mark.dataset.pressed='';mark.style.background='rgba(217,164,80,.33)';
+    }, {passive:true});
+    const finish = e => {
+      delete mark.dataset.pressed;mark.style.background='rgba(217,164,80,.11)';
+      if (e.pointerType === 'touch') clearAfter=setTimeout(() => {mark.hidden=true;},280);
+    };
+    doc.addEventListener('pointerup',finish,{passive:true});
+    doc.addEventListener('pointercancel',finish,{passive:true});
+    function hideLetter(){ last=null;mark.hidden=true; }
+    doc.addEventListener('scroll',hideLetter,{capture:true,passive:true});
+    doc.addEventListener('pointerout',e=>{if(!e.relatedTarget)hideLetter();},{passive:true});
+    window.addEventListener('blur',hideLetter);
+    window.addEventListener('resize',hideLetter,{passive:true});
+    const updateAnimation = () => {for (const fn of lights) fn();};
+    reduce.addEventListener?.('change', updateAnimation);
+    doc.addEventListener('visibilitychange', updateAnimation);
+  }
+
+  window.bindRecordingInspection = function(surface, controls) {
+    if (bySurface.has(surface)) return;
+    installDocument();
+    const frame=doc.createElement('div');
+    frame.className='recording-light';frame.hidden=true;frame.setAttribute('aria-hidden','true');
+    const wash=doc.createElement('div'), spot=doc.createElement('div');
+    wash.className='recording-light-wash';spot.className='recording-light-spot';frame.append(wash,spot);
+    Object.assign(frame.style,{position:'fixed',overflow:'hidden',pointerEvents:'none',zIndex:'4',contain:'strict',borderRadius:'4px'});
+    Object.assign(wash.style,{position:'absolute',inset:'-45%',pointerEvents:'none',opacity:'.8',background:'linear-gradient(108deg,transparent 31%,rgba(237,206,149,.035) 43%,rgba(242,218,159,.10) 49%,rgba(250,231,176,.035) 54%,transparent 66%)'});
+    Object.assign(spot.style,{position:'absolute',display:'none',width:'clamp(50px,24%,110px)',aspectRatio:'1',transform:'translate(-50%,-50%)',borderRadius:'50%',boxSizing:'border-box',background:'radial-gradient(closest-side,rgba(255,232,165,.20),rgba(252,231,179,.065) 56%,transparent 100%)'});
+    doc.body.appendChild(frame);
+    const pass=wash.animate?.([{transform:'translate3d(-23%,0,0)'},{transform:'translate3d(23%,0,0)'}],{duration:13000,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
+    pass?.pause();
+    let visible=false, armed=false, pinned=false, contact=null, needsRect=false, touchFade;
+    let xx=.5, yy=.5;
+    function toggle(label, click) {
+      const b=doc.createElement('button');
+      b.type='button';b.textContent=label;b.dataset.inspectionControl='';
+      b.addEventListener('click',click);controls.appendChild(b);return b;
+    }
+    function drawSpot(){
+      spot.style.left=(xx*100)+'%';spot.style.top=(yy*100)+'%';
+      spot.style.display=pinned||frame.hasAttribute('data-tracking')?'block':'none';
+      spot.style.border=pinned?'1px dashed rgba(248,215,144,.75)':'none';
+    }
+    function at(e){const b=surface.getBoundingClientRect();if(b.width&&b.height){xx=Math.max(0,Math.min(1,(e.clientX-b.left)/b.width));yy=Math.max(0,Math.min(1,(e.clientY-b.top)/b.height));drawSpot();}}
+    const pin=toggle('Pin light',()=>{
+      armed=!armed;
+      pinned=armed;
+      if(!armed)delete frame.dataset.pinned;else frame.dataset.pinned='';
+      pin.setAttribute('aria-pressed',String(armed));
+      pin.textContent=armed?'Release light':'Pin light';drawSpot();
+    });
+    pin.setAttribute('aria-pressed','false');
+    const pause=toggle('Pause light',()=>{
+      lightsPaused=!lightsPaused;
+      try{sessionStorage.setItem('recording-inspection-paused',lightsPaused?'yes':'no');}catch{}
+      for(const fn of lights)fn();
+    });
+    function animation(){
+      const quiet=lightsPaused||reduce.matches;
+      const rest=quiet||doc.hidden||!visible;
+      frame.toggleAttribute('data-paused',rest);
+      if(rest){wash.style.visibility='hidden';pass?.pause();}else{wash.style.visibility='visible';pass?.play();}
+      pause.textContent=lightsPaused?'Resume light':'Pause light';
+      pause.setAttribute('aria-pressed',String(lightsPaused));
+      pause.hidden=reduce.matches;
+    }
+    lights.add(animation);animation();
+    function layout(){
+      needsRect=false;
+      const b=surface.getBoundingClientRect();
+      frame.hidden=!visible || !b.width || !b.height || getComputedStyle(surface).visibility==='hidden';
+      if(frame.hidden)return;
+      Object.assign(frame.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',height:b.height+'px'});
+    }
+    const later=()=>{if(!needsRect&&visible){needsRect=true;requestAnimationFrame(layout);}};
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;layout();animation();});
+    observer.observe(surface);
+    const resize=new ResizeObserver(later);resize.observe(surface);
+    doc.addEventListener('scroll',later,{capture:true,passive:true});
+    window.addEventListener('resize',later,{passive:true});
+    surface.addEventListener('pointermove',e=>{
+      if(e.buttons||pinned)return;
+      frame.dataset.tracking='';at(e);
+    },{passive:true});
+    surface.addEventListener('pointerleave',()=>{delete frame.dataset.tracking;drawSpot();});
+    surface.addEventListener('pointerdown',e=>{
+      clearTimeout(touchFade);
+      if(!e.isPrimary){contact=null;return;}
+      contact={id:e.pointerId,x:e.clientX,y:e.clientY};
+      if(!pinned){frame.dataset.tracking='';at(e);}
+    },{passive:true});
+    surface.addEventListener('pointerup',e=>{
+      if(!contact||e.pointerId!==contact.id)return;
+      if(Math.hypot(e.clientX-contact.x,e.clientY-contact.y)<6){at(e);if(armed)frame.dataset.pinned='';}
+      if(e.pointerType==='touch')touchFade=setTimeout(()=>{delete frame.dataset.tracking;drawSpot();},650);
+      contact=null;
+    },{passive:true});
+    surface.addEventListener('pointercancel',()=>{contact=null;delete frame.dataset.tracking;drawSpot();},{passive:true});
+    surface.addEventListener('focus',()=>{frame.dataset.tracking='';drawSpot();});
+    surface.addEventListener('blur',()=>{delete frame.dataset.tracking;drawSpot();});
+    // Some stage routes replace a surface in place after a recording changes.
+    const detach = new MutationObserver(()=>{
+      if(surface.isConnected)return;
+      detach.disconnect();observer.disconnect();resize.disconnect();clearTimeout(touchFade);
+      doc.removeEventListener('scroll',later,true);window.removeEventListener('resize',later);
+      lights.delete(animation);pass?.cancel();frame.remove();pin.remove();pause.remove();bySurface.delete(surface);
+    });
+    detach.observe(doc.body,{childList:true,subtree:true});
+    bySurface.set(surface,frame);
+  };
+}());
+/* Camera controls for orthographic recording viewers. Pan is a fraction of the
+   current plotting area; neither pan nor zoom changes the recorded coordinates. */
+window.bindRecordingCamera = function (canvas, controls, {rotate, rotateDrag, resetView, draw, pick}) {
+  window.bindRecordingInspection(canvas, controls);
+  const state={zoom:1,x:0,y:0};
+  const pointers=new Map();
+  const panButton=controls.querySelector('[data-camera="pan"]');
+  const clamp=(value,low,high)=>Math.min(high,Math.max(low,value));
+  let panMode=false, tap=null;
+  function zoom(ratio){state.zoom=clamp(state.zoom*ratio,.3,6);}
+  function pan(x,y){
+    state.x=clamp(state.x+x/canvas.clientWidth,-1.5,1.5);
+    state.y=clamp(state.y+y/canvas.clientHeight,-1.5,1.5);
+  }
+  function reset(){
+    Object.assign(state,{zoom:1,x:0,y:0});resetView();
+  }
+  controls.addEventListener('click',e=>{
+    const cmd=e.target.closest('[data-camera]')?.dataset.camera;
+    if(cmd==='pan'){
+      panMode=!panMode;panButton.setAttribute('aria-pressed',String(panMode));return;
+    }
+    if(cmd==='closer')zoom(1.25);
+    else if(cmd==='farther')zoom(0.8);
+    else if(cmd==='reset')reset();
+    else return;
+    draw();
+  });
+  canvas.addEventListener('keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey)return;
+    const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if(delta){
+      if(e.shiftKey||panMode)pan(delta[0]*18,delta[1]*18);
+      else rotate(delta[0]*.12,-delta[1]*.12);
+    }else if(e.key==='+'||e.key==='=')zoom(1.2);
+    else if(e.key==='-')zoom(1/1.2);
+    else if(e.key==='Home')reset();
+    else return;
+    e.preventDefault();draw();
+  });
+  canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-160,160)*.003));draw();},{passive:false});
+  canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  canvas.addEventListener('pointerdown',e=>{
+    if(e.button!==0&&e.button!==2)return;
+    tap=!pointers.size && e.button===0 ? {id:e.pointerId,x:e.clientX,y:e.clientY} : null;
+    canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId,[e.clientX,e.clientY]);
+  });
+  function pair(){
+    const [a,b]=pointers.values();
+    return [(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])];
+  }
+  canvas.addEventListener('pointermove',e=>{
+    const old=pointers.get(e.pointerId);if(!old)return;
+    if(tap&&Math.hypot(tap.x-e.clientX,tap.y-e.clientY)>5)tap=null;
+    const before=pointers.size===2?pair():null;
+    pointers.set(e.pointerId,[e.clientX,e.clientY]);
+    if(before){
+      const after=pair();pan(after[0]-before[0],after[1]-before[1]);
+      if(before[2]>1&&after[2]>1)zoom(after[2]/before[2]);
+    }else if(pointers.size===1){
+      const dx=e.clientX-old[0],dy=e.clientY-old[1];
+      if(panMode||e.shiftKey||e.buttons===2)pan(dx,dy);else if(rotateDrag)rotateDrag(dx,dy);else rotate(dx*.009,-dy*.009);
+    }
+    draw();
+  });
+  canvas.addEventListener('pointerup',e=>{
+    if(tap?.id===e.pointerId&&pick){
+      const rect=canvas.getBoundingClientRect();pick(e.clientX-rect.left,e.clientY-rect.top);
+    }
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(event,e=>{
+    pointers.delete(e.pointerId);if(tap?.id===e.pointerId)tap=null;
+  });
+  state.reset=()=>{reset();draw();};
+  return state;
+};
+
 // Render the contributor's original surface and contact positions in the same frame.
-function cortexSurface(canvas, anatomy, selectSite) {
+function bindCortexCamera(canvas, controls, currentSurface) {
+  return window.bindRecordingCamera(canvas, controls, {
+    rotate: (dx,dy) => currentSurface()?.rotate(dx*100,dy*100),
+    rotateDrag: (dx,dy) => currentSurface()?.rotate(-dx*.6,dy*.6),
+    resetView: () => currentSurface()?.reset(),
+    draw: () => currentSurface()?.schedule(),
+    pick: (x,y) => currentSurface()?.pick(x,y),
+  });
+}
+function cortexSurface(canvas, anatomy, selectSite, camera) {
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
   const ctx=gl?null:canvas.getContext('2d');
   if (!gl && !ctx) throw Error('Your browser could not open a 3D or software canvas.');
@@ -222,25 +472,26 @@ function cortexSurface(canvas, anatomy, selectSite) {
     const length=Math.hypot(normal[i],normal[i+1],normal[i+2])||1;
     normal[i]/=length;normal[i+1]/=length;normal[i+2]/=length;
   }
-  let az=initialAz,el=initialEl,zoom=1,through=true,selected=0,drag=null,frame=0,lastView,disposed=false;
+  Object.assign(camera,{x:0,y:0,zoom:1});
+  let az=initialAz,el=initialEl,through=true,selected=0,frame=0,lastView,disposed=false;
   let colors=new Float32Array(contactCount*3).fill(.5), active=new Float32Array(contactCount).fill(1);
   const rad=Math.PI/180, ids=Array.from({length:contactCount},(_,i)=>i+1);
   function view() {
     const w=canvas.width,h=canvas.height, a=(az-90)*rad,e=el*rad;
     const direction=[Math.cos(a)*Math.cos(e),Math.sin(a)*Math.cos(e),Math.sin(e)];
     const right=[-Math.sin(a),Math.cos(a),0],up=[-Math.cos(a)*Math.sin(e),-Math.sin(a)*Math.sin(e),Math.cos(e)];
-    const sx=.84*zoom*Math.min(1,h/w),sy=.84*zoom*Math.min(1,w/h);
+    const sx=.84*camera.zoom*Math.min(1,h/w),sy=.84*camera.zoom*Math.min(1,w/h);
     const mat=new Float32Array([right[0]*sx,up[0]*sy,-direction[0]*.46,right[1]*sx,up[1]*sy,-direction[1]*.46,right[2]*sx,up[2]*sy,-direction[2]*.46]);
     const light=direction.map((v,i)=>v*.82+up[i]*.42-right[i]*.25);
-    return {mat,light,w,h};
+    return {mat,light,w,h,shift:[2*camera.x,-2*camera.y]};
   }
   let drawGpu,release,readSite;
   if(gl) {
     const vs=`#version 300 es
     in vec3 aPosition;in vec3 aNormal;in vec3 aColor;in float aFlag;in float aId;
-    uniform mat3 uView;uniform vec3 uLight;uniform float uMarker;uniform float uPixel;uniform float uSelected;
+    uniform mat3 uView;uniform vec2 uShift;uniform vec3 uLight;uniform float uMarker;uniform float uPixel;uniform float uSelected;
     out vec3 vColor;flat out float vId;flat out float vSelected;
-    void main(){gl_Position=vec4(uView*aPosition,1.);vId=aId;vSelected=float(abs(aId-uSelected)<.1 && uSelected>0.);
+    void main(){gl_Position=vec4(uView*aPosition,1.);gl_Position.xy+=uShift;vId=aId;vSelected=float(abs(aId-uSelected)<.1 && uSelected>0.);
       float shade=.42+.55*max(dot(aNormal,uLight),0.);vColor=mix(vec3(.83,.78,.72)*shade,aColor,uMarker);
       gl_PointSize=(aFlag>.5?10.:6.)*uPixel+vSelected*5.*uPixel;}`;
     const fs=`#version 300 es
@@ -257,7 +508,7 @@ function cortexSurface(canvas, anatomy, selectSite) {
     }
     gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     const attrib=Object.fromEntries(['aPosition','aNormal','aColor','aFlag','aId'].map(n=>[n,gl.getAttribLocation(program,n)]));
-    const uni=Object.fromEntries(['uView','uLight','uMarker','uPixel','uSelected','uPicking'].map(n=>[n,gl.getUniformLocation(program,n)]));
+    const uni=Object.fromEntries(['uView','uShift','uLight','uMarker','uPixel','uSelected','uPicking'].map(n=>[n,gl.getUniformLocation(program,n)]));
     const buffers=[],vaos=[];
     function attribute(name,array,size) {
       const buf=gl.createBuffer();buffers.push(buf);gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
@@ -271,7 +522,7 @@ function cortexSurface(canvas, anatomy, selectSite) {
     drawGpu=(v,pick)=>{
       gl.viewport(0,0,v.w,v.h);gl.clearColor(...(pick?[0,0,0,1]:[.10,.15,.16,1]));gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       gl.disable(gl.DITHER);gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
-      gl.uniformMatrix3fv(uni.uView,false,v.mat);gl.uniform3fv(uni.uLight,v.light);gl.uniform1f(uni.uPixel,canvas.width/canvas.clientWidth);
+      gl.uniformMatrix3fv(uni.uView,false,v.mat);gl.uniform2fv(uni.uShift,v.shift);gl.uniform3fv(uni.uLight,v.light);gl.uniform1f(uni.uPixel,canvas.width/canvas.clientWidth);
       gl.uniform1f(uni.uSelected,selected);gl.uniform1f(uni.uPicking,pick?1:0);gl.uniform1f(uni.uMarker,0);
       gl.bindVertexArray(surface);gl.drawElements(gl.TRIANGLES,tri.length,gl.UNSIGNED_INT,0);
       if(through)gl.disable(gl.DEPTH_TEST);
@@ -306,7 +557,7 @@ function cortexSurface(canvas, anatomy, selectSite) {
     const m=v.mat,out=new Float32Array(array.length);
     for(let i=0;i<array.length;i+=3) {
       const x=array[i],y=array[i+1],z=array[i+2];
-      out[i]=(1+m[0]*x+m[3]*y+m[6]*z)*v.w/2;out[i+1]=(1-m[1]*x-m[4]*y-m[7]*z)*v.h/2;out[i+2]=m[2]*x+m[5]*y+m[8]*z;
+      out[i]=(1+v.shift[0]+m[0]*x+m[3]*y+m[6]*z)*v.w/2;out[i+1]=(1-v.shift[1]-m[1]*x-m[4]*y-m[7]*z)*v.h/2;out[i+2]=m[2]*x+m[5]*y+m[8]*z;
     }
     return out;
   }
@@ -338,26 +589,19 @@ function cortexSurface(canvas, anatomy, selectSite) {
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
   function rotate(dx,dy){az+=dx;el=Math.max(-85,Math.min(85,el+dy));schedule();}
-  function magnify(by){zoom=Math.max(.55,Math.min(2.4,zoom*by));schedule();}
-  function reset(){az=initialAz;el=initialEl;zoom=1;schedule();}
-  function pick(event) {
+  function reset(){az=initialAz;el=initialEl;schedule();}
+  function pick(localX,localY) {
     if(!lastView)return;
-    const r=canvas.getBoundingClientRect(), x=(event.clientX-r.left)*canvas.width/r.width,y=(event.clientY-r.top)*canvas.height/r.height;
+    const r=canvas.getBoundingClientRect(), x=localX*canvas.width/r.width,y=localY*canvas.height/r.height;
     let id=0;
     if(gl){id=readSite(lastView,x,y);}
     else if(projectedContacts){let best=13;for(let i=0;i<contactCount;i++){const k=i*3,d=Math.hypot(x-projectedContacts[k],y-projectedContacts[k+1]);if(d<best){best=d;id=i+1;}}}
     if(id>0 && id<=contactCount)selectSite(id);
   }
-  const ctl=new AbortController(), opt={signal:ctl.signal};
-  canvas.addEventListener('pointerdown',e=>{drag={id:e.pointerId,x:e.clientX,y:e.clientY,d:0};canvas.setPointerCapture(e.pointerId);},opt);
-  canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.d+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;rotate(-dx*.6,dy*.6);},opt);
-  canvas.addEventListener('pointerup',e=>{if(drag?.id===e.pointerId && drag.d<4)pick(e);drag=null;},opt);
-  canvas.addEventListener('pointercancel',()=>{drag=null;},opt);
-  canvas.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,12],ArrowDown:[0,-12]}[e.key];if(d){e.preventDefault();rotate(...d);}else if(e.key==='Home'){e.preventDefault();reset();}else if(e.key==='+'||e.key==='='){e.preventDefault();magnify(1.15);}else if(e.key==='-'){e.preventDefault();magnify(1/1.15);}},opt);
   const resize=new ResizeObserver(schedule);resize.observe(canvas);schedule();
-  return {gpu:!!gl,rotate,magnify,reset,
+  return {gpu:!!gl,rotate,reset,pick,schedule,
     update(rgb,flags,id,xray){colors=Float32Array.from(rgb);active=Float32Array.from(flags);selected=id;through=xray;schedule();},
-    dispose(){disposed=true;ctl.abort();resize.disconnect();cancelAnimationFrame(frame);if(release)release();}
+    dispose(){disposed=true;resize.disconnect();cancelAnimationFrame(frame);if(release)release();}
   };
 }
 
@@ -371,6 +615,7 @@ function cortexSurface(canvas, anatomy, selectSite) {
   const fmt=n=>(n>0?'+':'')+n.toFixed(2).replace('-','−');
   let band=$('band').value,cue=$('cue').value,area=1,id=markers.find(r=>r.region_code===1).index1;
   let viewer=null,job=0,controller=null;
+  const camera=bindCortexCamera($('mesh'),$('cortex-camera-controls'),()=>viewer);
   let timer=0;
   function timeMode(){return $('window-mode').value==='elapsed';}
   function windowRow(){return timing.by_cue[cue].windows[Number($('time-bin').value)];}
@@ -459,7 +704,7 @@ function cortexSurface(canvas, anatomy, selectSite) {
       if(ticket!==job)return;
       if(a.regions.length!==46||!markers.every((r,i)=>r.region_code===a.regions[i]))throw Error('The source regions do not match the recorded signal table.');
       if(viewer)viewer.dispose();
-      $('model').hidden=false;viewer=cortexSurface($('mesh'),a,selectContact);
+      $('model').hidden=false;viewer=cortexSurface($('mesh'),a,selectContact,camera);
       $('xray').checked=true;$('xray').disabled=!viewer.gpu;
       $('load-status').textContent='Verified original surface · 45,180 vertices · 46 recording contacts. '+(viewer.gpu?'WebGL 2 rendering.':'Software rendering shows every contact through the surface.');
       refresh();$('mesh').focus({preventScroll:true});
@@ -471,7 +716,6 @@ function cortexSurface(canvas, anatomy, selectSite) {
   $('file').addEventListener('change',()=>{if($('file').files[0])load($('file').files[0]);});
   $('cancel').addEventListener('click',()=>{++job;controller?.abort();controller=null;pending(false);$('load-status').textContent='Loading cancelled.';});
   $('left').onclick=()=>viewer?.rotate(-18,0);$('right').onclick=()=>viewer?.rotate(18,0);
-  $('zi').onclick=()=>viewer?.magnify(1.18);$('zo').onclick=()=>viewer?.magnify(1/1.18);$('reset').onclick=()=>viewer?.reset();
   if($('bundled-anatomy')){
     $('load').textContent='Open the bundled 3D brain';$('load-status').textContent='The original anatomy is included in this local copy. It opens without an internet connection.';
   }

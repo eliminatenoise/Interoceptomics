@@ -1,3 +1,4 @@
+import {bindAngleCamera} from '../study-camera.mjs';
 import {edges} from './inference.mjs';
 const e=id=>document.getElementById(id),past='#65d5d5',predicted='#ffc47b',measured='#b6a1ff',grid='#3b535f';
 const worker=new Worker(new URL('worker.mjs',import.meta.url),{type:'module'});
@@ -12,6 +13,7 @@ options(e('band'),edges.slice(0,-1).map((x,i)=>[String(i),x+'–'+edges[i+1]+' H
 options(e('channel'),Array.from({length:85},(_,i)=>[String(i),'Channel '+(i+1)]));
 function record(){return uploaded||clip?.frames[frame]?.input;}
 function gold(){return !uploaded&&revealed?clip?.frames[frame]?.observed:null;}
+const camera=bindAngleCamera(e('spectrum'),e('angle'),Math.asin(.36),draw);
 function canvas(id){
   const node=e(id),rect=node.getBoundingClientRect(),w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height)),r=Math.min(devicePixelRatio||1,2);
   if(node.width!==Math.round(w*r)||node.height!==Math.round(h*r)){node.width=Math.round(w*r);node.height=Math.round(h*r);}
@@ -21,18 +23,24 @@ function line(c,points,ink,width=1){if(!points.length)return;c.beginPath();point
 function dot(c,[x,y],ink,ring=false){c.beginPath();c.arc(x,y,ring?6:4,0,Math.PI*2);if(ring){c.lineWidth=2;c.strokeStyle=ink;c.stroke();}else{c.fillStyle=ink;c.fill();}}
 function spectrum(r){
   const {c,w,h}=canvas('spectrum'),a=Number(e('angle').value)*Math.PI/180;
-  const scale=Math.min(w*.64,h*1.5),origin=[w*.48,h*.79];
+  const scale=Math.min(w*.64,h*1.5),origin=[w*(.48+camera.x),h*(.79+camera.y)];
   const project=(t,b,v)=>{
     const x=(t-.5)*scale,y=(b-.5)*scale*.47;
-    return [origin[0]+x*Math.cos(a)-y*Math.sin(a),origin[1]+.36*(x*Math.sin(a)+y*Math.cos(a))-Math.max(-1,Math.min(v,18))*h*.036];
+    const depth=x*Math.sin(a)+y*Math.cos(a),energy=Math.max(-1,Math.min(v,18))*h*.036/Math.sqrt(1-.36*.36);
+    return [origin[0]+camera.zoom*(x*Math.cos(a)-y*Math.sin(a)),origin[1]+camera.zoom*(Math.sin(camera.tilt)*depth-Math.cos(camera.tilt)*energy),depth*Math.cos(camera.tilt)+energy*Math.sin(camera.tilt)];
   };
   for(let j=0;j<8;j++)line(c,[project(0,j/7,0),project(1,j/7,0)],grid);
   for(const j of [0,.25,.5,.75,1])line(c,[project(j,0,0),project(j,1,0)],grid);
   const history=r.band_energy||(uploaded?savedUpload?.pastBands:null);
   if(history){
+    const patches=[];
     for(let b=6;b>=0;b--)for(let t=0;t<7;t++){
       const corners=[[t,b],[t+1,b],[t+1,b+1],[t,b+1]];
       const points=corners.map(([i,j])=>project(i/9,j/7,history[i][j]));
+      patches.push({b,t,points,depth:points.reduce((sum,p)=>sum+p[2],0)/4});
+    }
+    patches.sort((a,b)=>a.depth-b.depth);
+    for(const {b,t,points} of patches){
       c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();
       c.fillStyle='hsla(182,56%,'+(21+Math.min(20,history[t][b]*1.6))+'%,.72)';c.fill();line(c,[...points,points[0]],'rgba(110,215,212,.5)',.8);
     }

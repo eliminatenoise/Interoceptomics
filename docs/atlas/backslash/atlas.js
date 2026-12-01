@@ -1,4 +1,6 @@
 import {sources, brain, organs, routes} from './data.js';
+import {loadAtlasLabels} from '../atlas-label-runs.js';
+import {arrowSteps, voxelLabel} from '../section-coordinates.js';
 const $=id=>document.getElementById(id);
 const plates=await (await fetch('plates.json')).json();
 const locations=(await (await fetch('../assets/atlas-region-locations.json')).json()).regions;
@@ -42,6 +44,23 @@ window.addEventListener('message',e=>{
 frame.addEventListener('load',()=>{
   if(frame.contentDocument?.body?.dataset.ready==='1'||frame.contentWindow.renderMetrics)readyBrain();
 });
+function showOrganCaption(key){
+  const caption=$('view-caption');
+  const text=organs[key][1];
+  const destinations={
+    cord:['spinal sections','#scene=plate&plate=cord'],
+    heart:['medulla','#scene=brain&landmark=medulla'],
+    colon:['separate tissue preparation','#scene=plate&plate=enteric'],
+  };
+  const destination=destinations[key];
+  if(!destination){caption.textContent=text;return;}
+  const [words,href]=destination;
+  const at=text.indexOf(words);
+  if(at<0){caption.textContent=text;return;}
+  const link=document.createElement('a');
+  link.href=href;link.textContent=words;
+  caption.replaceChildren(text.slice(0,at),link,text.slice(at+words.length));
+}
 function sourceCaption(key){
   if(current==='brain'){
     const [title,,id,caption,source]=brain[key];
@@ -50,7 +69,7 @@ function sourceCaption(key){
     if(id)$('view-source').append(document.createTextNode(' · Allen parcel '+id));
     if(source!=='allen'){const a=document.createElement('a');a.href=sources[source][1];a.textContent='Independent reference';$('view-source').append(' · ',a);}
   }else if(current==='body'){
-    $('view-title').textContent=organs[key][0];$('view-caption').textContent=organs[key][1];sourceLink($('view-source'),sources.hra);
+    $('view-title').textContent=organs[key][0];showOrganCaption(key);sourceLink($('view-source'),sources.hra);
   }else{
     const p=plates[key];$('view-title').textContent=p.name;
     $('view-caption').textContent=p.read+(current==='stem'?' These transverse sections are from a different human donor, a 61-year-old woman. The right half includes the midline. The authors cut parallel to the pontomesencephalic junction.':'');
@@ -60,7 +79,10 @@ function sourceCaption(key){
 }
 function refreshHash(write=true){
   const q=new URLSearchParams({scene:current,[{brain:'landmark',stem:'plate',body:'organ',plate:'plate'}[current]]:landmark});
-  if(cut&&current==='brain')q.set('cut',['caudal','central','rostral'][cutIndex]);
+  if(cut&&current==='brain'){
+    q.set('cut',['caudal','central','rostral'][cutIndex]);
+    if(pickedPoint)q.set('voxel',pickedPoint.join(','));
+  }
   if(routeId){q.set('route',routeId);q.set('step',stepIndex);}
   const fragment='#'+q;
   if(onlineSelection)onlineSelection.href=onlineAtlas+fragment;
@@ -68,8 +90,64 @@ function refreshHash(write=true){
   if(write)history.replaceState(null,'',fragment);
 }
 let cutRequest;
+let cutPoint,pickedPoint,press;
+const picker=$('cut-picker');
+function clearPoint(){
+  cutPoint=pickedPoint=press=undefined;
+  picker.setAttribute('hidden','');
+  $('cut-inspection').hidden=true;
+  $('cut-readout').textContent='';
+}
+function validCutPoint(point,j){
+  return point?.length===3 && point.every(Number.isInteger) && point[1]===j
+    && point[0]>=0 && point[0]<cuts.width && point[2]>=0 && point[2]<cuts.height;
+}
+function selectPoint(point,info,manual,write=true){
+  cutPoint=point;
+  pickedPoint=manual?point:undefined;
+  const [i,,k]=point;
+  $('cut-mark').setAttribute('transform','translate('+(i+.5)+' '+(cuts.height-k-.5)+')');
+  setNativePoint(point);
+  const affine=cuts.qform.voxelToRASmm;
+  const position=voxelLabel((axis,value)=>affine[axis][3]+affine[axis][axis]*value,point);
+  const report=label=>{$('cut-readout').textContent=label+' · '+position;};
+  if(!manual){report(info.name+' ('+info.acronym+', '+info.labelId+')');return;}
+  if(write)refreshHash();
+  report('Reading atlas label…');
+  loadAtlasLabels().then(source=>{
+    if(cutPoint!==point)return;
+    const id=source.label(point);
+    report(id===0?'Unlabelled atlas voxel (0)':source.describe(id));
+  }).catch(()=>{
+    if(cutPoint===point)report('Label unavailable. Select the point again to retry.');
+  });
+}
+picker.addEventListener('pointerdown',event=>{
+  if(event.isPrimary && event.button===0)press={id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+picker.addEventListener('pointercancel',()=>{press=undefined;});
+picker.addEventListener('pointerup',event=>{
+  const start=press;
+  press=undefined;
+  if(!cutPoint || !start || start.id!==event.pointerId || Math.hypot(event.clientX-start.x,event.clientY-start.y)>5)return;
+  // The SVG and the verified image share the same aspect-preserving grid cell.
+  const screen=picker.getScreenCTM();
+  if(!screen)return;
+  const pixel=new DOMPoint(event.clientX,event.clientY).matrixTransform(screen.inverse());
+  const point=[Math.floor(pixel.x),cutPoint[1],cuts.height-1-Math.floor(pixel.y)];
+  if(validCutPoint(point,cutPoint[1]))selectPoint(point,cuts.landmarks[landmark],true);
+});
+picker.addEventListener('keydown',event=>{
+  const step=arrowSteps[event.key];
+  if(!cutPoint||!step||event.altKey||event.ctrlKey||event.metaKey)return;
+  event.preventDefault();
+  const point=[Math.max(0,Math.min(cuts.width-1,cutPoint[0]+step[0])),cutPoint[1],
+    Math.max(0,Math.min(cuts.height-1,cutPoint[2]+step[1]))];
+  selectPoint(point,cuts.landmarks[landmark],true);
+});
 let displayedCutURL;
 function resetCutImage(){
+  clearPoint();
   cutRequest?.abort();
   cutRequest=undefined;
   const image=$('cut-image');
@@ -84,7 +162,7 @@ function setNativePoint(xyz){
   if(xyz)$('native-point').href='../index.html#atlas-labels-v2/be23763c15386f2f211105f1e8144a6887e7615571229090e209b1c78355d378/-98,-134,-72/0.5/'+xyz.join(',')+'/highlight';
   else $('native-point').removeAttribute('href');
 }
-async function loadCut(info,slice,retry=false){
+async function loadCut(info,slice,retry=false,savedPoint){
   const request=new AbortController();
   cutRequest=request;
   $('cut-position').textContent='Loading section…';
@@ -111,7 +189,12 @@ async function loadCut(info,slice,retry=false){
     image.hidden=false;
     $('cut-position').textContent=(slice.direction||slice.position)+' · j '+slice.j+' · A '+slice.apMm+' mm';
     $('view-caption').textContent='Coronal section of the Allen atlas annotation. Orange marks '+slice.selectedVoxels+' source-left voxels with label '+info.labelId+' on this slice. Each pixel represents 0.5 mm along each displayed axis. L and R are anatomical left and right in the reference atlas.'+(info.labelId===10467?' Here 10467 is the residual parent label. Its orange voxels cover only part of the hypothalamus; several subregions have separate labels.':'');
-    setNativePoint(slice.inspectIJK);
+    picker.setAttribute('viewBox','0 0 '+cuts.width+' '+cuts.height);
+    picker.removeAttribute('hidden');
+    $('cut-inspection').hidden=false;
+    const restore=validCutPoint(savedPoint,slice.j);
+    selectPoint(restore?savedPoint:slice.inspectIJK,info,restore,false);
+    refreshHash(false);
   }catch(error){
     if(request.signal.aborted)return;
     $('cut-image').removeAttribute('src');
@@ -121,7 +204,7 @@ async function loadCut(info,slice,retry=false){
     if(imageURL)URL.revokeObjectURL(imageURL);
   }
 }
-function show(scene,key,write=true,retryCut=false){
+function show(scene,key,write=true,retryCut=false,savedPoint){
   resetCutImage();
   const entries=scene==='brain'?Object.entries(brain).map(([k,v])=>[k,v[0]]):scene==='body'?Object.entries(organs).map(([k,v])=>[k,v[0]]):(scene==='stem'?stemKeys:tissueKeys).map(k=>[k,plates[k].name]);
   current=scene;landmark=entries.some(([k])=>k===key)?key:first[scene];prefs[scene]=landmark;
@@ -145,7 +228,7 @@ function show(scene,key,write=true,retryCut=false){
   }else if(scene==='body'){
     if(!bodyPromise){
       $('body-status').textContent='Loading the four organ surfaces…';
-      bodyPromise=import('./body.js').then(m=>m.createBody($('organ-canvas'))).catch(()=>{
+      bodyPromise=import('./body.js').then(m=>m.createBody($('organ-canvas'),key=>{leaveRoute();show('body',key);})).catch(()=>{
         $('body-status').textContent='Interactive graphics unavailable. Open the static organ view in the atlas.';return null;
       });
     }
@@ -158,20 +241,20 @@ function show(scene,key,write=true,retryCut=false){
   }
   sourceCaption(landmark);
   const parcel=scene==='brain'?brain[landmark][2]:null;
-  $('native-point').textContent=showCut?'Inspect a highlighted voxel from this slice in all three planes':'Inspect this atlas voxel in all three planes';
+  $('native-point').textContent=showCut?'Open the marked voxel in all three planes':'Inspect this atlas voxel in all three planes';
   if(showCut){
     const info=cuts.landmarks[landmark];
-    loadCut(info,info.slices[cutIndex],retryCut);
+    loadCut(info,info.slices[cutIndex],retryCut,savedPoint);
   }else setNativePoint(locations[parcel]?.left);
   refreshHash(write);
 }
-$('cut-retry').onclick=()=>show('brain',landmark,true,true);
+$('cut-retry').onclick=()=>readFragment(true);
 $('section').onclick=()=>{cut=true;cutIndex=1;show('brain',landmark);};
 $('surface').onclick=()=>{cut=false;show('brain',landmark);};
 $('cut-back').onclick=()=>{cutIndex--;show('brain',landmark);};$('cut-forward').onclick=()=>{cutIndex++;show('brain',landmark);};
-function routeRender(openPlace=true){
+function routeRender(openPlace=true,write=true){
   const route=routes[routeId];$('route').value=routeId;$('route-content').hidden=!route;$('route-intro').hidden=Boolean(route);
-  if(!route){refreshHash();return;}
+  if(!route){refreshHash(write);return;}
   const step=route.stops[stepIndex];
   $('family').textContent=route.family+' · '+step.kind;$('step-title').textContent=step.name;$('step-copy').textContent=step.text;
   sourceLink($('step-source'),sources[step.source]);$('progress').textContent=(stepIndex+1)+' of '+route.stops.length;
@@ -201,15 +284,17 @@ $('roll').onclick=()=>{rotation=!rotation;frame.classList.toggle('rolled',rotati
 $('left').onclick=async()=>(await bodyPromise)?.orbit(-Math.PI/8);$('right').onclick=async()=>(await bodyPromise)?.orbit(Math.PI/8);
 $('reset-body').onclick=async()=>(await bodyPromise)?.reset();
 $('plate-prev').onclick=()=>{leaveRoute();show('stem',stemKeys[stemKeys.indexOf(landmark)-1]);};$('plate-next').onclick=()=>{leaveRoute();show('stem',stemKeys[stemKeys.indexOf(landmark)+1]);};
-function readFragment(){
+function readFragment(retryCut=false){
   const q=new URLSearchParams(location.hash.slice(1));
   routeId=Object.hasOwn(routes,q.get('route'))?q.get('route'):'';
   stepIndex=routeId?Math.max(0,Math.min(routes[routeId].stops.length-1,parseInt(q.get('step'),10)||0)):0;
   const scene=q.get('scene');
   const cp=['caudal','central','rostral'].indexOf(q.get('cut'));cut=cp>=0;cutIndex=cp>=0?cp:1;
   if(routeId&&!Object.hasOwn(first,scene)){routeRender();return;}
-  if(Object.hasOwn(first,scene))show(scene,q.get({brain:'landmark',stem:'plate',body:'organ',plate:'plate'}[scene])||first[scene],false);
+  const raw=q.get('voxel')||'';
+  const savedPoint=/^\d{1,3},\d{1,3},\d{1,3}$/.test(raw)?raw.split(',').map(Number):undefined;
+  if(Object.hasOwn(first,scene))show(scene,q.get({brain:'landmark',stem:'plate',body:'organ',plate:'plate'}[scene])||first[scene],false,retryCut,savedPoint);
   else show('brain','medial',false);
-  routeRender(false);
+  routeRender(false,false);
 }
-readFragment();window.addEventListener('hashchange',readFragment);
+readFragment();window.addEventListener('hashchange',()=>readFragment());

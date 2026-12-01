@@ -64,7 +64,7 @@ Save the atlas or experiment guide with its desktop launcher.
 
 [Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
 
-[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-verified-atlas-sections-2026-12-01/Interoceptomics-Stage-Guide.zip)
+[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-anatomy-and-stage-2026-12-01/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 
@@ -76,7 +76,7 @@ The [experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/)
 
 ## Open an atlas or read the proposal
 
-[Read the Brain2Body proposal](https://github.com/eliminatenoise/Papers-and-Publications#brain2body) in Technical or Simple.
+Read [NeuroTranslation](https://github.com/eliminatenoise/Papers-and-Publications#neurotranslation) for the movement forecasts and [Brain2Body](https://github.com/eliminatenoise/Papers-and-Publications#brain2body) for the proposed skill-retention experiments. Each paper has a Technical and a Simple edition.
 
 - **[Backslash of the Brain](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/)** lets you trace pathways from muscles and organs through the brain and spinal cord. Turn the anatomical models or open a slice. [About this atlas](#backslash-of-the-brain)
 - **[Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/)** lets you turn, cut and measure a 3D model of the left half of a reference brain. The regions come from the Allen Institute's published atlas. [About this viewer](#the-atlas-viewer-a-brain-map-you-can-turn-cut-and-measure)

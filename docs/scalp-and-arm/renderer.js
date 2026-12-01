@@ -185,7 +185,11 @@ function camera(canvas, options) {
       [sn * ct, cs * ct, st],
     ];
     scale = Math.min(w / options.span[0], h / options.span[1]);
+    origin=options.center;
     if (options.fitPose) fitPose();
+    scale*=cameraState.zoom;
+    const shift=V.add(V.scale(axes[0],-cameraState.x*w/scale),V.scale(axes[1],cameraState.y*h/scale));
+    origin=V.add(origin,shift);
     if (gl) {
       gl.viewport(0, 0, ww, hh);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -224,43 +228,19 @@ function camera(canvas, options) {
     tilt = Math.max(-30, Math.min(89, b));
     queue();
   }
-  let drag = null;
-  canvas.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return;
-    drag = [e.clientX, e.clientY, yaw, tilt];
-    canvas.setPointerCapture(e.pointerId);
+  const cameraState=window.bindRecordingCamera(canvas,document.querySelector('[data-camera-for="'+canvas.id+'"]'),{
+    rotate(dx,dy){setAngle(yaw+dx*100,tilt+dy*100);},
+    rotateDrag(dx,dy){setAngle(yaw-dx*.65,tilt+dy*.5);},
+    resetView(){setAngle(options.yaw,options.tilt);},
+    pick:options.pick,
+    draw:queue
   });
-  canvas.addEventListener('pointermove', (e) => {
-    if (drag) setAngle(drag[2] - (e.clientX - drag[0]) * 0.65, drag[3] + (e.clientY - drag[1]) * 0.5);
-  });
-  canvas.addEventListener('pointercancel', () => {
-    drag = null;
-  });
-  canvas.addEventListener('pointerup', (e) => {
-    if (!drag) return;
-    const r = canvas.getBoundingClientRect();
-    if (Math.hypot(e.clientX - drag[0], e.clientY - drag[1]) < 5)
-      options.pick?.(e.clientX - r.left, e.clientY - r.top);
-    drag = null;
-  });
-  canvas.addEventListener('keydown', (e) => {
-    const delta = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowDown: [0, -12], ArrowUp: [0, 12] }[
-      e.key
-    ];
-    if (delta) {
-      e.preventDefault();
-      setAngle(yaw + delta[0], tilt + delta[1]);
-    }
-    if (e.key === 'Home') {
-      e.preventDefault();
-      setAngle(options.yaw, options.tilt);
-    }
-  });
+  canvas.setAttribute('aria-label',canvas.getAttribute('aria-label')+' Shift and arrows pan, plus and minus zoom, and Home resets the view.');
   new ResizeObserver(queue).observe(canvas);
   return {
     setParts,
     setAngle,
     rotate: (a, b) => setAngle(yaw + a, tilt + b),
-    reset: () => setAngle(options.yaw, options.tilt),
+    reset: () => cameraState.reset(),
   };
 }

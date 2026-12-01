@@ -55,8 +55,6 @@
   window.cylinderScene = function (canvas) {
     let yaw = -0.52,
       pitch = 0.4,
-      zoom = 1,
-      drag = null,
       last = null;
     const ctx = canvas.getContext("2d");
     // Keep a per-pixel depth buffer. The case, marker mounts and cylinder intersect.
@@ -66,44 +64,20 @@
     function reset() {
       yaw = -0.52;
       pitch = 0.4;
-      zoom = 1;
-      refresh();
     }
     function orbit(dx, dy) {
       yaw += dx;
       pitch = Math.max(-1.35, Math.min(1.4, pitch + dy));
-      refresh();
     }
     function refresh() {
       if (last) draw(...last);
     }
-    canvas.addEventListener("keydown", (e) => {
-      const d = {
-        ArrowLeft: [-0.12, 0],
-        ArrowRight: [0.12, 0],
-        ArrowUp: [0, 0.12],
-        ArrowDown: [0, -0.12],
-      }[e.key];
-      if (d) {
-        e.preventDefault();
-        orbit(...d);
-      }
-      if (e.key === "Home") {
-        e.preventDefault();
-        reset();
-      }
+    const camera = window.bindRecordingCamera(canvas, document.getElementById("scene-controls"), {
+      rotate: orbit,
+      rotateDrag: (dx, dy) => orbit(-dx * 0.011, dy * 0.009),
+      resetView: reset,
+      draw: refresh,
     });
-    canvas.addEventListener("pointerdown", (e) => {
-      canvas.setPointerCapture(e.pointerId);
-      drag = [e.clientX, e.clientY];
-    });
-    canvas.addEventListener("pointermove", (e) => {
-      if (!drag) return;
-      const [x, y] = drag;
-      drag = [e.clientX, e.clientY];
-      orbit((x - e.clientX) * 0.011, (e.clientY - y) * 0.009);
-    });
-    canvas.addEventListener("lostpointercapture", () => (drag = null));
     function draw(row, first, channel, axes) {
       last = [row, first, channel, axes];
       const width = canvas.clientWidth,
@@ -131,9 +105,9 @@
         Math.sin(pitch),
         Math.cos(pitch) * Math.cos(yaw),
       ];
-      const scale = Math.min(width / 111, height / 90) * zoom,
-        ox = width * 0.49,
-        oy = height * 0.51;
+      const scale = Math.min(width / 111, height / 90) * camera.zoom,
+        ox = width * (0.49 + camera.x),
+        oy = height * (0.51 + camera.y);
       const project = (p) => [
         ox + scale * dot(right, p),
         oy - scale * dot(up, p),
@@ -189,67 +163,70 @@
           ymin = Math.min(ymin, p[1]);
           ymax = Math.max(ymax, p[1]);
         }
-      xmin = Math.floor(xmin) - 1;
-      ymin = Math.floor(ymin) - 1;
-      const rw = Math.ceil(xmax - xmin) + 2,
-        rh = Math.ceil(ymax - ymin) + 2;
+      // At high magnification only the visible portion needs a depth buffer.
+      xmin = Math.max(0, Math.floor(xmin) - 1);
+      ymin = Math.max(0, Math.floor(ymin) - 1);
+      const rw = Math.max(0, Math.min(width, Math.ceil(xmax) + 2) - xmin),
+        rh = Math.max(0, Math.min(height, Math.ceil(ymax) + 2) - ymin);
       const density = Math.min(ratio, 1.5);
       const bw = Math.ceil(rw * density),
         bh = Math.ceil(rh * density);
-      if (!pixels || raster.width !== bw || raster.height !== bh) {
-        raster.width = bw;
-        raster.height = bh;
-        pixels = surface.createImageData(bw, bh);
-        depth = new Float32Array(bw * bh);
-      }
-      pixels.data.fill(0);
-      depth.fill(-Infinity);
-      parts.forEach((part, index) => {
-        const points = bounds[index].map(([x, y, z]) => [
-          (x - xmin) * density,
-          (y - ymin) * density,
-          z,
-        ]);
-        for (const f of part.faces) {
-          if (dot(f.normal, localEyes) < 0.00001) continue;
-          const [a, b, c] = f.ids.map((i) => points[i]);
-          const ex = b[0] - a[0],
-            ey = b[1] - a[1],
-            fx = c[0] - a[0],
-            fy = c[1] - a[1];
-          const det = ex * fy - ey * fx;
-          if (Math.abs(det) < 1e-7) continue;
-          const light = 0.62 + 0.53 * Math.max(0, dot(f.normal, localLamp));
-          const highlight =
-            Math.pow(Math.max(0, dot(f.normal, localShine)), 18) * part.shine;
-          const rgb = part.color.map((v) =>
-            Math.round(Math.min(255, v * light + highlight)),
-          );
-          const x0 = Math.max(0, Math.ceil(Math.min(a[0], b[0], c[0]) - 0.5)),
-            x1 = Math.min(bw - 1, Math.floor(Math.max(a[0], b[0], c[0]) - 0.5));
-          const y0 = Math.max(0, Math.ceil(Math.min(a[1], b[1], c[1]) - 0.5)),
-            y1 = Math.min(bh - 1, Math.floor(Math.max(a[1], b[1], c[1]) - 0.5));
-          for (let py = y0; py <= y1; py++) {
-            const dy = py + 0.5 - a[1];
-            let u = ((x0 + 0.5 - a[0]) * fy - dy * fx) / det;
-            let v = (ex * dy - ey * (x0 + 0.5 - a[0])) / det;
-            for (let px = x0; px <= x1; px++, u += fy / det, v -= ey / det) {
-              if (u < -0.0000001 || v < -0.0000001 || u + v > 1.0000001)
-                continue;
-              const z = a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]),
-                i = py * bw + px;
-              if (z < depth[i]) continue;
-              depth[i] = z;
-              pixels.data[4 * i] = rgb[0];
-              pixels.data[4 * i + 1] = rgb[1];
-              pixels.data[4 * i + 2] = rgb[2];
-              pixels.data[4 * i + 3] = 255;
+      if (bw && bh) {
+        if (!pixels || raster.width !== bw || raster.height !== bh) {
+          raster.width = bw;
+          raster.height = bh;
+          pixels = surface.createImageData(bw, bh);
+          depth = new Float32Array(bw * bh);
+        }
+        pixels.data.fill(0);
+        depth.fill(-Infinity);
+        parts.forEach((part, index) => {
+          const points = bounds[index].map(([x, y, z]) => [
+            (x - xmin) * density,
+            (y - ymin) * density,
+            z,
+          ]);
+          for (const f of part.faces) {
+            if (dot(f.normal, localEyes) < 0.00001) continue;
+            const [a, b, c] = f.ids.map((i) => points[i]);
+            const ex = b[0] - a[0],
+              ey = b[1] - a[1],
+              fx = c[0] - a[0],
+              fy = c[1] - a[1];
+            const det = ex * fy - ey * fx;
+            if (Math.abs(det) < 1e-7) continue;
+            const light = 0.62 + 0.53 * Math.max(0, dot(f.normal, localLamp));
+            const highlight =
+              Math.pow(Math.max(0, dot(f.normal, localShine)), 18) * part.shine;
+            const rgb = part.color.map((v) =>
+              Math.round(Math.min(255, v * light + highlight)),
+            );
+            const x0 = Math.max(0, Math.ceil(Math.min(a[0], b[0], c[0]) - 0.5)),
+              x1 = Math.min(bw - 1, Math.floor(Math.max(a[0], b[0], c[0]) - 0.5));
+            const y0 = Math.max(0, Math.ceil(Math.min(a[1], b[1], c[1]) - 0.5)),
+              y1 = Math.min(bh - 1, Math.floor(Math.max(a[1], b[1], c[1]) - 0.5));
+            for (let py = y0; py <= y1; py++) {
+              const dy = py + 0.5 - a[1];
+              let u = ((x0 + 0.5 - a[0]) * fy - dy * fx) / det;
+              let v = (ex * dy - ey * (x0 + 0.5 - a[0])) / det;
+              for (let px = x0; px <= x1; px++, u += fy / det, v -= ey / det) {
+                if (u < -0.0000001 || v < -0.0000001 || u + v > 1.0000001)
+                  continue;
+                const z = a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2]),
+                  i = py * bw + px;
+                if (z < depth[i]) continue;
+                depth[i] = z;
+                pixels.data[4 * i] = rgb[0];
+                pixels.data[4 * i + 1] = rgb[1];
+                pixels.data[4 * i + 2] = rgb[2];
+                pixels.data[4 * i + 3] = 255;
+              }
             }
           }
-        }
-      });
-      surface.putImageData(pixels, 0, 0);
-      ctx.drawImage(raster, xmin, ymin, bw / density, bh / density);
+        });
+        surface.putImageData(pixels, 0, 0);
+        ctx.drawImage(raster, xmin, ymin, bw / density, bh / density);
+      }
       function arrow(start, end, color, label) {
         const a = project(start),
           b = project(end),
@@ -312,7 +289,7 @@
       return q;
     }
     new ResizeObserver(refresh).observe(canvas);
-    return { draw, reset };
+    return { draw };
   };
   window.cylinderMath = { relative, basis, matrix, times };
 })();

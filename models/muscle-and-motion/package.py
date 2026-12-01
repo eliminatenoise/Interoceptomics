@@ -23,6 +23,7 @@ inventory = {
 }
 inventory.update(
     {
+        "recording-camera.js": repo / "docs/viewer/recording-camera.js",
         "source/build.py": src / "build.py",
         "source/inputs.json": src / "inputs.json",
         "LICENSE": repo / "LICENSE",
@@ -36,4 +37,6 @@ with ZipFile(out, "w") as archive:
         entry.create_system = 3
         mode = 0o100755 if name.endswith((".command", ".sh")) else 0o100644
         entry.external_attr = mode << 16
-        archive.writestr(entry, source.read_bytes(), ZIP_DEFLATED, compresslevel=9)
+        data = source.read_bytes()
+        if name=="index.html": data=data.replace(b"../viewer/recording-camera.js",b"recording-camera.js")
+        archive.writestr(entry, data, ZIP_DEFLATED, compresslevel=9)

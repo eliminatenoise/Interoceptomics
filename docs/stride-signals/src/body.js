@@ -8,7 +8,7 @@ function makeStrideBody(canvas, data, onPick) {
   const unit=v=>{const l=Math.hypot(...v);return l?v.map(x=>x/l):[0,0,1];};
   const rgb=c=>'rgb('+c.map(x=>Math.round(x)).join(',')+')';
   const right=[240,159,86],left=[91,185,194],mid=[224,225,207];
-  let angle=-53,elevation=10,zoom=1,phase=0,selected='R_FCC',follow=false,guides=true,showTrail=true,drag=null,hit=[],raf=0,emgRegion=null,travel=null;
+  let angle=-53,elevation=10,phase=0,selected='R_FCC',follow=false,guides=true,showTrail=true,hit=[],raf=0,emgRegion=null,travel=null;
   const all=data.markers.flatMap(m=>m.mean.filter(p=>p && p.length===3 && p.every(Number.isFinite)));
   if(!all.length)throw Error('No supported marker positions.');
   const mins=[0,1,2].map(k=>all.reduce((m,p)=>Math.min(m,p[k]),Infinity)),maxs=[0,1,2].map(k=>all.reduce((m,p)=>Math.max(m,p[k]),-Infinity));
@@ -28,8 +28,8 @@ function makeStrideBody(canvas, data, onPick) {
     const vx=[-Math.sin(a),Math.cos(a),0],vy=cross(view,vx);
     const c=center.slice(),pelvis=average('R_IAS','L_IAS','R_IPS','L_IPS');
     if(follow&&pelvis){c[0]=pelvis[0];c[1]=pelvis[1];}
-    const scale=Math.min((w-40)/(follow?1.5:span),(h-90)/Math.max(maxs[2]-mins[2],1.55))*zoom;
-    const project=p=>{const d=sub(p,c);return [w/2+scale*dot(d,vx),h*.49-scale*dot(d,vy),dot(d,view)];};
+    const scale=Math.min((w-40)/(follow?1.5:span),(h-90)/Math.max(maxs[2]-mins[2],1.55))*cameraState.zoom;
+    const project=p=>{const d=sub(p,c);return [w*(.5+cameraState.x)+scale*dot(d,vx),h*(.49+cameraState.y)-scale*dot(d,vy),dot(d,view)];};
     const colour=c=>rgb(c);
     ctx.fillStyle='#182b2f';ctx.fillRect(0,0,w,h);
     function line(x,y,col,sw=1){ctx.beginPath();ctx.moveTo(x[0],x[1]);ctx.lineTo(y[0],y[1]);ctx.strokeStyle=col;ctx.lineWidth=sw;ctx.stroke();}
@@ -130,14 +130,19 @@ function makeStrideBody(canvas, data, onPick) {
   }
   function schedule(){if(!raf)raf=requestAnimationFrame(draw);}
   function rotation(dx,dy){angle+=dx;elevation=Math.max(-10,Math.min(78,elevation+dy));schedule();}
-  function magnify(f){zoom=Math.min(2.4,Math.max(.65,zoom*f));schedule();}
-  function reset(){angle=-53;elevation=10;zoom=1;schedule();}
-  canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,range:0,id:e.pointerId};canvas.setPointerCapture(e.pointerId);});
-  canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const x=e.clientX-drag.x,y=e.clientY-drag.y;drag.range+=Math.abs(x)+Math.abs(y);drag.x=e.clientX;drag.y=e.clientY;rotation(-x*.52,y*.44);});
-  canvas.addEventListener('pointerup',e=>{if(drag?.id===e.pointerId&&drag.range<4){
-    const rect=canvas.getBoundingClientRect();let best=null,min=14;for(const [p,id] of hit){const d=Math.hypot(p[0]-(e.clientX-rect.left),p[1]-(e.clientY-rect.top));if(d<min){min=d;best=id;}}if(best)onPick(best);
-  }drag=null;});canvas.addEventListener('pointercancel',()=>{drag=null;});
-  canvas.addEventListener('keydown',e=>{const d={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(d){e.preventDefault();rotation(...d);}else if(e.key==='Home'){e.preventDefault();reset();}else if(e.key==='+'||e.key==='='){e.preventDefault();magnify(1.16);}else if(e.key==='-'){e.preventDefault();magnify(1/1.16);}});
+  const cameraState=window.bindRecordingCamera(canvas,document.querySelector('[data-camera-for="body"]'),{
+    rotate(dx,dy){rotation(dx*100,dy*66.6667);},
+    rotateDrag(dx,dy){rotation(-dx*.52,dy*.44);},
+    resetView(){angle=-53;elevation=10;},
+    pick(x,y){
+      let best=null,limit=14;
+      for(const [p,id] of hit){const distance=Math.hypot(p[0]-x,p[1]-y);if(distance<limit){limit=distance;best=id;}}
+      if(best)onPick(best);
+    },
+    draw:schedule
+  });
+  function magnify(f){cameraState.zoom=Math.min(6,Math.max(.3,cameraState.zoom*f));schedule();}
+  const reset=cameraState.reset;
   const resize=new ResizeObserver(schedule);resize.observe(canvas);schedule();
   return {rotation,magnify,reset,pose(az,el){angle=az;elevation=el;schedule();},update(i,id,style,lock,trail,region,arrow){phase=i;selected=id;guides=style;follow=lock;showTrail=trail;emgRegion=region;travel=arrow;schedule();}};
 }

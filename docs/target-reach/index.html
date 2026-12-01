@@ -35,14 +35,20 @@
             <canvas
               id="scene"
               tabindex="0"
-              aria-label="Three-dimensional optical trajectory. Drag or use the arrow keys to rotate. Use plus and minus to zoom."
+              aria-label="Object trajectory in the camera’s three-dimensional coordinate system"
+              aria-describedby="camera-help"
               >The timeline below gives the same recorded positions in
               millimetres.</canvas
             >
           </div>
           <div class="viewfoot">
-            <span>Drag to turn · scroll to zoom</span
-            ><button type="button" id="reset">Reset view</button>
+            <div id="scene-controls" role="group" aria-label="Camera controls">
+  <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+  <button type="button" data-camera="farther">Zoom out</button>
+  <button type="button" data-camera="closer">Zoom in</button>
+  <button type="button" data-camera="reset" id="reset">Reset view</button>
+</div>
+            <span id="camera-help">Drag or use the arrow keys to turn. Hold Shift while dragging or pressing an arrow key to pan. With two fingers, slide to pan or pinch to zoom. Scroll or press + and − to zoom. Home resets the view. Tap the green path to inspect the nearest recorded sample in this view.</span>
           </div>
           <div class="timeline">
             <div class="timehead">
@@ -222,6 +228,7 @@
       </section>
     </main>
     <script src="records.js"></script>
+    <script src="../viewer/recording-camera.js"></script>
     <script src="scene.js"></script>
     <script src="reader.js"></script>
   </body>

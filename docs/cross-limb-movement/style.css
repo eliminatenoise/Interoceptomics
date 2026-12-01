@@ -498,3 +498,7 @@ canvas:focus-visible {
   .scalp-map { margin: 0 auto; }
   .forecast-control > div { min-width: 0; max-width: 100%; }
 }
+
+.recording-camera-controls {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}
+.recording-camera-controls button {min-height:32px}
+.recording-camera-controls [aria-pressed="true"] {outline:2px solid currentColor}

@@ -22,10 +22,10 @@ function drawBody(canvas, walk, frame, axisMode, camera, anchorFoot) {
   const horizontal=[Math.cos(a),Math.sin(a),0];
   const vertical=[-Math.sin(a)*Math.sin(e),Math.cos(a)*Math.sin(e),Math.cos(e)];
   const toward=[Math.sin(a)*Math.cos(e),-Math.cos(a)*Math.cos(e),Math.sin(e)];
-  const scale=Math.min((h-31)/1.67,w/1.72), center=[pelvis[0],pelvis[1],.79];
+  const scale=camera.zoom*Math.min((h-31)/1.67,w/1.72), center=[pelvis[0],pelvis[1],.79];
   const project=p=>{
     const d=sub(p,center);
-    return [w*.5+dot(d,horizontal)*scale,h*.49-dot(d,vertical)*scale,dot(d,toward)];
+    return [w*(.5+camera.x)+dot(d,horizontal)*scale,h*(.49+camera.y)-dot(d,vertical)*scale,dot(d,toward)];
   };
   const backdrop=ctx.createLinearGradient(0,0,0,h);
   backdrop.addColorStop(0,'#152d36'); backdrop.addColorStop(1,'#203a40');

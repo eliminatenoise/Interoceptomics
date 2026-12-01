@@ -1,5 +1,19 @@
+import {bindStudyCamera} from '../study-camera.mjs';
 import {edges,recordingFormat,sources} from './inference.mjs';
 const el=id=>document.getElementById(id);
+const wristCanvas=el('wrist-scene');
+let tilt=Math.atan2(.34,.94),yaw=Number(el('angle').value);
+el('angle').addEventListener('input',()=>{yaw=Number(el('angle').value);});
+function rotateWrist(dx,dy){
+  yaw=((yaw+dx+540)%360)-180;el('angle').value=Math.round(yaw);
+  tilt=Math.max(-1.45,Math.min(1.45,tilt+dy));
+}
+const camera=bindStudyCamera(wristCanvas,{
+  rotate(x,y){rotateWrist(x*180/Math.PI,y);},rotateDrag(x,y){rotateWrist(x*.7,-y*.012);},
+  resetView(){yaw=Number(el('angle').defaultValue);el('angle').value=yaw;tilt=Math.atan2(.34,.94);},
+  draw(){display();}
+});
+camera.visible(false);
 const worker=new Worker(new URL('worker.mjs',import.meta.url),{type:'module'});
 const names=['Macaque A · grasp','Macaque B · grasp','Human · lifting an object','Zebra finch · song electrodes','Zebra finch · other bird'];
 const muscles=['APL','BCPs','DLTa','DLTp','ECRB','ECU','EDC','FCR','FCU','FDI','FDPr','FDPu','Hypoth','PECmaj','TCPlat','Thenar','Brachioradialis','Flexor digitorum'];
@@ -40,7 +54,10 @@ function line(ctx,pts,color,width=2){
 }
 function point(c,x,y,color,r=4,outline=false){c.beginPath();c.arc(x,y,r,0,2*Math.PI);if(outline){c.strokeStyle=color;c.lineWidth=2;c.stroke();}else{c.fillStyle=color;c.fill();}}
 function chart(){
-  const canvas=el('trace'),rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,rect.width),h=Math.max(1,rect.height);
+  const wrist=group()==='wrist';
+  el('trace').style.display=wrist?'none':'';
+  wristCanvas.hidden=!wrist;wristCanvas.style.display=wrist?'':'none';camera.visible(wrist);
+  const canvas=wrist?wristCanvas:el('trace'),rect=canvas.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,rect.width),h=Math.max(1,rect.height);
   canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const c=canvas.getContext('2d');c.scale(dpr,dpr);c.fillStyle='#18322d';c.fillRect(0,0,w,h);c.font='12px system-ui';c.fillStyle='#c8dfd4';
   const r=row();if(!r)return;
   const pred=forecast,truth=revealed?r.measured:null,left=48,right=w-18,top=24,bottom=h-37;
@@ -51,8 +68,8 @@ function chart(){
     const pv=pred?.slice(19,22),tv=truth?.slice(19,22),angle=Number(el('angle').value)*Math.PI/180;
     const select=a=>a?.length===3&&a.every(Number.isFinite);
     const scale=Math.max(3,...[...past,pv,tv].filter(select).map(p=>Math.hypot(...p)));
-    const gain=Math.min(w*.38,h*.40)/scale,ox=w*.5,oy=h*.50;
-    function project(p){const x=Math.cos(angle)*p[0]-Math.sin(angle)*p[2],z=Math.sin(angle)*p[0]+Math.cos(angle)*p[2];return [ox+gain*x,oy+gain*(.34*z-.94*p[1])];}
+    const gain=Math.min(w*.38,h*.40)*camera.zoom/scale,ox=w*(.5+camera.x),oy=h*(.5+camera.y);
+    function project(p){const x=Math.cos(angle)*p[0]-Math.sin(angle)*p[2],z=Math.sin(angle)*p[0]+Math.cos(angle)*p[2];return [ox+gain*x,oy+gain*(Math.sin(tilt)*z-Math.cos(tilt)*p[1])];}
     for(const [i,letter] of ['X','Y','Z'].entries()){const axis=[0,0,0];axis[i]=.65*scale;const dst=project(axis);line(c,[[ox,oy],dst],'#59776d',1);c.fillStyle='#c8dfd4';c.fillText(letter,dst[0]+2,dst[1]-3);}
     if(found)line(c,past.map(project),'#75d2c0',3);
     if(select(pv)){const p=project(pv);line(c,[[ox,oy],p],'#ffc480',3);point(c,...p,'#ffc480',4);}

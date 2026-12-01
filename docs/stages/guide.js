@@ -1,6 +1,8 @@
 import {backslashDownload,bindCompanions,cameraRestart,neuroSurgeUrl} from './companions.js';
 import {allSteps,groups,visions,technicalPage} from './roadmap.js';
 import {sceneInfo,showScene} from './scene.js';
+import {bindSceneCamera} from './scene-camera.js';
+import {bindInspection} from './scene-inspect.js';
 import {selectWalkingLimb} from './recording/view.js';
 import {mountWTrack} from './recording/wtrack/view.js';
 import {showMazeRecording} from './recording/maze.js';
@@ -24,9 +26,12 @@ const publicGuide='https://eliminatenoise.github.io/Interoceptomics/stages/';
 const readerLinks=document.querySelectorAll('[data-stage-reader]');
 const manualLink=$('manual-stage-link'), shareFeedback=$('share-feedback');
 const referenceOptions=['matched','delayed','off'];
-const shareFields=['time','angle','reference','limb','wrist-row','wrist-cutoff','wrist-inputs'];
+const shareFields=['time','angle','tilt','zoom','x','y','reference','limb','wrist-row','wrist-cutoff','wrist-inputs'];
 const showCompanions=bindCompanions($('companions'), $('walk-reader'),selectCompanion);
 const canvas=document.querySelector('.scene canvas');
+const inspectScene=bindInspection(canvas);
+const sceneCamera=bindSceneCamera(canvas,$('angle'),renderScene);
+canvas.addEventListener('performerready',renderScene);
 const orientation=mountOrientation($('orientation-player'),'277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557');
 let current,localOrigin,wtrackMounted = false,copyAttempt=0;
 
@@ -63,6 +68,7 @@ function readInteger(params,name,minimum,maximum){
 }
 function captureView(keepPendingWrist=false){
   const view=new URLSearchParams({time:$('moment').value,angle:$('angle').value});
+  sceneCamera.write(view);
   if(!$('mode-wrap').hidden)view.set('reference',$('mode').value);
   if(!$('limb-wrap').hidden)view.set('limb',$('limb').value);
   for(const [name,value] of Object.entries(wristView(keepPendingWrist)))view.set(name,value);
@@ -129,8 +135,11 @@ function updateReaderLinks(){
 function renderScene(){
   const t=Number($('moment').value),angle=Number($('angle').value);
   $('moment-out').textContent=t+'%';$('angle-out').textContent=angle+'°';
-  const state=showScene(canvas,current,$('limb').value,t/100,angle,$('mode').value);
+  const regions=[];
+  const state=showScene(canvas,current,$('limb').value,t/100,angle,$('mode').value,sceneCamera.state,regions);
+  inspectScene(current.id,regions);
   $('scene-caption').textContent=state;
+  $('figure-source').hidden=!canvas.dataset.performer;
   updateReaderLinks();
 }
 function row(name,description,source){
@@ -232,7 +241,8 @@ function render(directionFocus=false){
   $('limb-wrap').hidden=!small && current.scene!=='body';
   $('mode-wrap').hidden=!(current.scene.includes('replay')||current.scene==='guide');
   $('moment').value=readInteger(view,'time',0,100)??'35';
-  $('angle').value=readInteger(view,'angle',-160,160)??'0';
+  $('angle').value=readInteger(view,'angle',-180,180)??'0';
+  sceneCamera.read(view);
   const reference=view.get('reference');
   $('mode').value=!$('mode-wrap').hidden && referenceOptions.includes(reference)?reference:'matched';
   if(!$('limb-wrap').hidden && Object.hasOwn(limbs,view.get('limb')))$('limb').value=view.get('limb');

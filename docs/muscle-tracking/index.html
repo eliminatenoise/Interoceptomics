@@ -15,6 +15,12 @@
 <h2 id="where">Find the muscle</h2>
 <div class="scene">
 <div class="scene-top"><span>Right lower leg</span><span>Reference anatomy</span></div>
+<div class="reference-camera-controls" aria-label="Reference model camera">
+  <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+  <button type="button" data-camera="farther">Zoom out</button>
+  <button type="button" data-camera="closer">Zoom in</button>
+  <button type="button" data-camera="reset">Reset view</button>
+</div>
 <div class="viewport"><canvas id="leg" tabindex="0" aria-label="Rotatable reference anatomy of the right tibialis anterior and lower-leg bones. Drag or use the arrow keys. Home resets the camera.">Right tibialis anterior, from shin to the inner foot.</canvas><svg id="markers" aria-hidden="true"><g id="m-belly"><path/><circle r="2.2"/><text>Muscle belly</text></g><g id="m-tendon"><path/><circle r="2.2"/><text>Tendon</text></g></svg></div>
 <div class="scale"><span id="scale-bar"></span>50 mm</div>
 <div class="legend"><span><i class="muscle"></i>Muscle</span><span><i class="tendon"></i>Tendon</span><span><i class="bone"></i>Bone</span></div>
@@ -46,5 +52,5 @@
 <div class="download"><a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/muscle-tracking.zip">Download the offline reader</a><button id="csv">Save selected trial as CSV</button></div>
 <p class="fine">Windows, macOS and Linux launchers are included in the ZIP. Extract it first. <a href="NOTICE.txt">Credits and licences</a> · <a href="README.txt">Methods and controls</a> · <a href="sources.json">Source files and checksums</a></p>
 </section></main>
-<script src="measurements.js"></script><script src="reference/leg.js"></script><script src="reference/renderer.js"></script><script src="leg-view.js"></script><script src="reader.js"></script>
+<script src="measurements.js"></script><script src="reference/leg.js"></script><script src="../viewer/recording-camera.js"></script><script src="reference/renderer.js"></script><script src="leg-view.js"></script><script src="reader.js"></script>
 </body></html>

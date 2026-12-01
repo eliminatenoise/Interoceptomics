@@ -6,7 +6,27 @@
   const pelvic=['L_IAS','L_IPS','R_IAS','R_IPS'].map(id=>RECORDINGS.markers.indexOf(id));
   const colors=['#17655b','#a5481b'],shortNames=['Usual','Fast'];
   const cameras={angle:[-.39,.18],side:[0,.06],front:[Math.PI/2,.08]};
-  let camera={yaw:cameras.angle[0],tilt:cameras.angle[1]},playing=false,tick=0,lastTick=null,drag=null;
+  const camera={yaw:cameras.angle[0],tilt:cameras.angle[1],x:0,y:0,zoom:1};
+  const linkedCameras=[];
+  let playing=false,tick=0,lastTick=null;
+  function setCamera(preset) {
+    [camera.yaw,camera.tilt]=cameras[preset];
+    Object.assign(camera,{x:0,y:0,zoom:1});
+    for(const linked of linkedCameras) Object.assign(linked,{x:0,y:0,zoom:1});
+    $('camera').value=preset;
+  }
+  function rotateCamera(dx,dy) {
+    camera.yaw+=dx;
+    camera.tilt=Math.max(-.85,Math.min(1.15,camera.tilt+dy));
+    $('camera').value='custom';
+  }
+  function shareCamera(changed) {
+    const pose={x:changed.x,y:changed.y,zoom:changed.zoom};
+    Object.assign(camera,pose);
+    for(const linked of linkedCameras) Object.assign(linked,pose);
+    const value=Number(range.value),axis=$('axes').value,f=foot();
+    walks.forEach((walk,i)=>drawBody(cards[i].querySelector('canvas'),walk,frameAt(walk,value),axis,camera,f));
+  }
   function unpack(value) {
     const b=atob(value),bytes=Uint8Array.from(b,c=>c.charCodeAt(0));
     return new Float32Array(bytes.buffer);
@@ -38,17 +58,13 @@
     card.querySelector('.speed b').textContent=walk.speed.toFixed(2);
     const surface=card.querySelector('.body');
     surface.setAttribute('aria-label',walk.title+' walking markers in 3D');
-    surface.addEventListener('pointerdown',event=>{
-      drag={x:event.clientX,y:event.clientY,yaw:camera.yaw,tilt:camera.tilt};
-      surface.setPointerCapture(event.pointerId);
+    const controls=card.querySelector('.walk-camera');
+    controls.setAttribute('aria-label',shortNames[i]+' walk camera controls');
+    const linked=window.bindRecordingCamera(surface,controls,{
+      rotate:rotateCamera,rotateDrag:(dx,dy)=>rotateCamera(dx*.011,-dy*.008),
+      resetView:()=>setCamera('angle'),draw:()=>shareCamera(linked)
     });
-    surface.addEventListener('pointermove',event=>{
-      if (!drag) return;
-      camera={yaw:drag.yaw+(event.clientX-drag.x)*.011,tilt:Math.max(-.85,Math.min(1.15,drag.tilt-(event.clientY-drag.y)*.008))};
-      if (!$('camera').querySelector('[value="custom"]')) $('camera').add(new Option('Turned by hand','custom'));
-      $('camera').value='custom';render();
-    });
-    surface.addEventListener('lostpointercapture',()=>drag=null);
+    linkedCameras.push(linked);
     $('bodies').append(frag);
     const b=document.createElement('div');
     b.className='bar';b.innerHTML='<span></span><div class="track"><div class="fill"></div></div><b></b>';
@@ -146,7 +162,7 @@
   range.addEventListener('input',()=>{stop();render()});
   alignment.addEventListener('change',()=>{stop();configure();render()});
   $('axes').addEventListener('change',render);muscle.addEventListener('change',render);
-  $('camera').addEventListener('change',()=>{const a=cameras[$('camera').value];if(a)camera={yaw:a[0],tilt:a[1]};render()});
+  $('camera').addEventListener('change',()=>{setCamera($('camera').value);render();});
   document.querySelectorAll('[data-foot]').forEach(b=>b.addEventListener('click',()=>{
     stop();alignment.value=b.dataset.foot;configure();range.value=10;render();$('bodies').scrollIntoView({block:'start'});
   }));

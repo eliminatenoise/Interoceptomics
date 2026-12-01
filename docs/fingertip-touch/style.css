@@ -60,3 +60,5 @@ button{border:1px solid #b7beb2;border-radius:4px;background:#f5f6ee;color:#263c
 @media (max-width: 400px) {
   .replay-history th span { display: block; }
 }
+
+.reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}[tabindex="0"]{touch-action:none}

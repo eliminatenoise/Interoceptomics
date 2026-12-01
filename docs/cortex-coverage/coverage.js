@@ -11,6 +11,8 @@
   const buttons = [...document.querySelectorAll('table button')];
   let key = 'bp', region = null, picked = 0, model = null, anatomy = null, job = 0, controller = null;
 
+  const camera=bindCortexCamera(byId('mesh'),byId('cortex-camera-controls'),()=>model);
+
   function refreshControls() {
     const person = people[key];
     byId('participant').value = key;
@@ -119,7 +121,7 @@
       model = null;
       anatomy = null;
       byId('model').hidden = false;
-      model = cortexSurface(byId('mesh'), loaded, pick);
+      model = cortexSurface(byId('mesh'), loaded, pick, camera);
       anatomy = loaded;
       byId('through').checked = true;
       byId('through').disabled = !model.gpu;
@@ -154,8 +156,5 @@
   byId('through').onchange = refreshControls;
   byId('left').onclick = () => model?.rotate(-18,0);
   byId('right').onclick = () => model?.rotate(18,0);
-  byId('out').onclick = () => model?.magnify(1/1.18);
-  byId('in').onclick = () => model?.magnify(1.18);
-  byId('reset').onclick = () => model?.reset();
   changePerson(key,null);
 })();

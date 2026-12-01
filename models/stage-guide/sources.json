@@ -10,47 +10,52 @@
   },
   "companion_archives": {
     "backslash": {
-      "git_blob": "eb4c775a035e506af83110e9e8a803748a66f103",
+      "git_blob": "33e87fc94c30ec57a45a5c2aa753765afabd1e3d",
       "path": "downloads/backslash/Backslash-Atlas.zip",
       "routes": {
         "/atlas/": "Backslash-Atlas/viewer/"
       },
-      "sha256": "9698c57e6e3dec98b71e390f283b55dbbce5f0ffa798e181c44fd15cb548a16d"
+      "sha256": "0247862111b99a46d7fbcfb857207785fea630bd5d628e81dd8b79ecec49f48a"
     },
     "contact-forecast": {
       "path": "downloads/contact-forecast/Interoceptomics-Contact-Forecast.zip",
       "routes": {
         "/contact-forecast/": "Contact Forecast/"
       },
-      "sha256": "2c5a9bf32e6710acd9225a69b902440f3273acc6ff806d4fc8f27f81a9f511db"
+      "sha256": "0ee2186db14c586427d2128e14d7f008d8b4f000a69f96978b7531d6d4feb093",
+      "git_blob": "8f6c905dec446ca18519cabaf23e34e1d47a04c1"
     },
     "cortical-reach": {
       "path": "downloads/cortical-reach/Interoceptomics-Cortical-Reach.zip",
       "routes": {
         "/cortical-reach/": "Cortical Reach/"
       },
-      "sha256": "8daff897c3f11038050692a904a192c7220c84e2b43062763d5f501cde883f3d"
+      "sha256": "041ab3adf2cc0eba252a29160d012b7133263470e46b20b2ccf59cb72dfc9d33",
+      "git_blob": "df634051719dcc5f23d7c6312cbb32b4a120e6ac"
     },
     "cross-limb-movement": {
       "path": "downloads/cross-limb-movement.zip",
       "routes": {
         "/cross-limb-movement/": "Grasping and balancing/"
       },
-      "sha256": "3cce4681d4b6fda4b695fb29ddd62b0db1c889eb0fc7a3cb49310469a86e0d22"
+      "sha256": "3e9c694d4ec35f3df86e22804ecc40f9108d0f36ffe18907ee598bafb5d70f82",
+      "git_blob": "db51006f06374d67f28d134a36c3ae322a125c7c"
     },
     "cross-person-wrist": {
       "path": "downloads/cross-person-wrist.zip",
       "routes": {
         "/cross-person-wrist/": "cross-person-wrist/"
       },
-      "sha256": "adedc29fea20b77dc8585d3706f857af7251ff3e585b9ad995146bc893704de8"
+      "sha256": "e405f7107997122cb65a5523f5ae60d3fb374725a96614ef39a08fa81598868a",
+      "git_blob": "818b711d1e239fa324c414ba9976f56e942c08c1"
     },
     "cylinder-rotation": {
       "path": "downloads/cylinder-rotation.zip",
       "routes": {
         "/cylinder-rotation/": "cylinder-rotation/"
       },
-      "sha256": "ea9ac232b11f7a4cac5b66741ee3f0c2442d46178da7e7491fbf04b991fd7cd9"
+      "sha256": "6a3717a63f69cda47b01fc83f5112f62500c8953fb098e177d45832412387354",
+      "git_blob": "e57cd62447fe91796317810c0211a1ec7b44ee3e"
     },
     "finger-angle-forecast": {
       "archive_url": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/22065435c14fea1447d83fd9d4b76e736920174c/docs/finger-angle-forecast-offline.zip",
@@ -71,49 +76,56 @@
       "routes": {
         "/fingertip-touch/": "fingertip-touch/"
       },
-      "sha256": "51ffcaeacb54d82ee4b8e25778d828cc2b577410eb70a8fae53f078729084229"
+      "sha256": "c158f56731009dfd0e88c92c5ddc5a6547e4c68ae67ac869df09db81a1ae973c",
+      "git_blob": "fa941dcf883b9bd4f3d3005f3c5801fe67a67608"
     },
     "human-wrist": {
       "path": "downloads/human-wrist.zip",
       "routes": {
         "/human-wrist/": "human-wrist/"
       },
-      "sha256": "9ec583e129433ccbe58407895348b95e3e551bb73375c1008bfc41e5d4ad26f8"
+      "sha256": "e53d8a468a59212be967bff18adfa94832586a6467bb0c9f19429b8829be0be9",
+      "git_blob": "e30b7f8d25f944929c42f588a0a3bd8fea395c3b"
     },
     "muscle-and-motion": {
       "path": "downloads/muscle-and-motion.zip",
       "routes": {
         "/muscle-and-motion/": "Muscle and motion/"
       },
-      "sha256": "bb75238bde7bfb26c7f9a40576652363888ff80c507bf5ba914ae191f77ea3e1"
+      "sha256": "d40f4c61447719e2c51f8eee5de0717af7e88d09d4678f3f4398787ca3ac6d3f",
+      "git_blob": "7b4f7861339e8b3eb3469dda2d172701e91790d4"
     },
     "muscle-spindle": {
       "path": "downloads/muscle-spindle/Interoceptomics-Muscle-Spindle.zip",
       "routes": {
         "/muscle-spindle/": "Muscle Spindle/"
       },
-      "sha256": "56b6efd596ec44cd2195dab2a6090d8cd1c76a127816184f50bbd56c5495ddba"
+      "sha256": "83e30028cfa4676036bc875068adc82af00be123e8d4cfb54b8d8a9209a51242",
+      "git_blob": "c43351479c008727146bc7e58f0c89b064d28474"
     },
     "pedal-load": {
       "path": "downloads/pedal-load.zip",
       "routes": {
         "/pedal-load/": ""
       },
-      "sha256": "a49b582bd54ec4dce35f9ced21bdd259daa4fe0f7d6a42e7cd7b848d0ef70ed2"
+      "sha256": "ae13572ca222dd6e2d25bf491332c52ca4f5760cbc30b48db74ae92afd58fe87",
+      "git_blob": "ce7f8abadb4ce21739f5eb5671282aa288fe0d31"
     },
     "reach-feedback": {
       "path": "downloads/reach-feedback.zip",
       "routes": {
         "/reach-feedback/": "Reach feedback/"
       },
-      "sha256": "ec054615dc8d6411e264c93e730f8ae91eb90fd7951c51e2e7555ccfb51c7963"
+      "sha256": "dad04c42ee7ce328943ac32c0edb2f5018478a0aafd55c78da3b7bccc51d0c0d",
+      "git_blob": "d00796c3dcce71cc42f9fa2c8fb462f53f55f3a7"
     },
     "reach-feedback-one-week": {
       "path": "downloads/reach-feedback-one-week.zip",
       "routes": {
         "/reach-feedback/one-week/": "One week later/one-week/"
       },
-      "sha256": "d004658fc57ca198440e88a9dc1d6f54367271cc5e6fb9f1fc9de06d53405f96"
+      "sha256": "a7c715714d84db36a2ba651c80212b5b7efbfbadb0c50a7f9a90e6b7c79dbdb5",
+      "git_blob": "fe89d82cfb88ec2fa434c9c3f720b028eab7007e"
     },
     "recorded-cortex": {
       "path": "downloads/recorded-cortex.zip",
@@ -121,28 +133,32 @@
         "/cortex-coverage/": "docs/cortex-coverage/",
         "/recorded-cortex/": "docs/recorded-cortex/"
       },
-      "sha256": "5120d878165cb5fcbf260691dda57ef7c70e167e5976dd51fa846dc5818723f9"
+      "sha256": "439a4a425d7e520b800b4ad333d52932d55f1eab71d874146056db36b9b473ff",
+      "git_blob": "e7f40a2bec44ca5662f7210ba69988b2b99ca1c5"
     },
     "scalp-and-arm": {
       "path": "downloads/scalp-and-arm.zip",
       "routes": {
         "/scalp-and-arm/": ""
       },
-      "sha256": "4a45df9447278b01d61ef5a255d734287d73c6e3e28203bedad43e01a190725e"
+      "sha256": "5ef2c249f8095dec3a7151559a26a86148585cc0445739f4173d980965385dc2",
+      "git_blob": "bf09658e6d36234771895c1a32d8edf3d2586952"
     },
     "stride-signals": {
       "path": "downloads/stride-signals.zip",
       "routes": {
         "/stride-signals/": "docs/stride-signals/"
       },
-      "sha256": "5c6671f4f1acda27db577bb5566b5132d4b18239e688a6f30cbcc4aabf06e907"
+      "sha256": "d6c0929fd22d6929b36d46587e4c556623c7b9d1696bf976eaa975fa269761ab",
+      "git_blob": "50bd039895156871a022489220b30be15c32423d"
     },
     "target-reach": {
       "path": "downloads/target-reach.zip",
       "routes": {
         "/target-reach/": "target-reach/"
       },
-      "sha256": "2ba42e0e5de3b376791066cfc6b3d16f91bdff4b16ee1aefd2de5b0386fd34cf"
+      "sha256": "72e2af7520bd42c447ea7d475fba098b5936ec0e9dc2d39a22d19603b66adcb3",
+      "git_blob": "8bd048f0b23adddeda6e09938df5b7c73364052a"
     },
     "visceral-clock": {
       "path": "downloads/visceral-clock.zip",
@@ -156,7 +172,8 @@
       "routes": {
         "/visual-balance/": "Visual Balance/"
       },
-      "sha256": "28c3ad556f7b0098d26d0669ccf4bdec3fc2e7216787d3e48d1be5af7bfaec87"
+      "sha256": "009728532498dd770e0ca69536d3783d6807a0e53ab3a97cb7568e4c72d86673",
+      "git_blob": "6b299a53c2f6bf6d9b1b3df07c619093abc0f9eb"
     },
     "walking-force": {
       "path": "downloads/walking-force.zip",
@@ -170,7 +187,8 @@
       "routes": {
         "/walking-instructions/": ""
       },
-      "sha256": "64eecd4331d52d3e835e9b8234a40c730ff68a4bfbdde64125f56660f7c08f17"
+      "sha256": "39d935da1bdff3513d353b243deff9323b45dbb8bc6be44d7dedeea3d9a92bbd",
+      "git_blob": "a96e79c6e07d18a3c77f480bbae5fffd6c97c951"
     }
   },
   "file_blobs": {
@@ -207,7 +225,7 @@
     "docs/stages/force-waist/index.html": "f629f5050556972919cc533173dd3d0fca5f0cbd",
     "docs/stages/force-waist/results.json": "e405ffa0a92018e8c0c9d05e211b7508c87a76a4",
     "docs/stages/force-waist/technical.html": "769a4f9b0db8fb145e90070f81bf6f4bb2d10c25",
-    "docs/stages/guide.js": "3cfdd481ab7525b4764aa114a155dae7f653ec3a",
+    "docs/stages/guide.js": "4feb394ea567a27e0739d30c4ff23cae82ea9ae8",
     "docs/stages/hand-forecasts/compare.js": "af14a5800f14a18f74fde03db767b6c527392b2b",
     "docs/stages/hand-forecasts/index.html": "2ad3d4606757ecfc51f7ad18139182c05c6309f3",
     "docs/stages/hand-forecasts/results.json": "574c33c4ed1c6b3906747c743b823d9133e21039",
@@ -219,7 +237,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "168194d2b38dacc490dd49c112e6fd73bc61a326",
+    "docs/stages/index.html": "28e438bf274b51e29e7601b205834d82c3d3dba2",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -251,9 +269,9 @@
     "docs/stages/recording/ramp-summary.js": "f07dda0639fd1f099f6ddbb2c7993123b4c88f46",
     "docs/stages/recording/wrist.js": "999886a9fffbf441543890d416bad1062fc9ba1f",
     "docs/stages/roadmap.js": "8e718bee732843265071f5736c64ab469d7b03df",
-    "docs/stages/simple.html": "c36f2492aa59d02ff7bf863e019a1d4759d7cc93",
-    "docs/stages/style.css": "7e91e6cddc7faef8c390d22afb01b2237e42e311",
-    "docs/stages/technical.html": "168660eba07ff109fea020a2772b4ba333bfff0e",
+    "docs/stages/simple.html": "1300b592b6289385796af2a4400f23dc4557b1f7",
+    "docs/stages/style.css": "bb6b04345633dcf37defba3dc01a0fabddc6274e",
+    "docs/stages/technical.html": "fae48594eb4925464eb34c59ddac520ff5c294fd",
     "docs/stages/walking-force-forecast.html": "34306a02261402878d473d3232aaad5d15af7f52",
     "docs/stages/walking-pass-count/compare.js": "490791b84bd6f9e91f148f02cfcabaea8af63d25",
     "docs/stages/walking-pass-count/index.html": "4d9373e263011b60a83508674f54fe8365651cf2",
@@ -265,28 +283,28 @@
     "docs/stages/birdsong/audio/20210705.wav": "31fba487546bec98013ebcece884f5f56bd80b87",
     "docs/stages/birdsong/example-microphone.json": "9bc2ce96793c57a7a393162773d1c9ab624c7f81",
     "docs/stages/birdsong/example.json": "57ff510fdefaf26037dbd5b6a8bca4a92cb965b6",
-    "docs/stages/birdsong/index.html": "07481dbdf37baedce95d563e5c721740427c1772",
+    "docs/stages/birdsong/index.html": "117467169249311b0f203dff3eb4903ae29b3367",
     "docs/stages/birdsong/inference.mjs": "39ed578fc8c148c6cfd75a9b00dec5ef70bf6521",
     "docs/stages/birdsong/recordings.json": "ef8c36f54a3977e4a23040828ecae91c8fd8f149",
     "docs/stages/birdsong/results.json": "22025000f5d375d5fb0c123bea3c0c219367fb68",
     "docs/stages/birdsong/simple.html": "7b12342bce26966e9c0dc9cde465dc9d28453d1b",
     "docs/stages/birdsong/style.css": "f44e2ce55decaf061b26f5971b8853cddc929500",
     "docs/stages/birdsong/technical.html": "55f9b2245a0b41508dcc8752467db966582b6f15",
-    "docs/stages/birdsong/viewer.mjs": "303fc744af066c35f0c33d945f7df528be51e391",
+    "docs/stages/birdsong/viewer.mjs": "f23de3c053b55cbc648e6e96b0dd8adfc799499f",
     "docs/stages/birdsong/weights.bin": "590f3c5e36c24ecd6e8f505d73aec49661413dc6",
     "docs/stages/birdsong/weights.json": "285fe3f56fc2450e62cdbe94c2a32cf025b9929b",
     "docs/stages/birdsong/worker.mjs": "c82e56b45785142952c75a0c2f4a36bbbb349d0f",
     "docs/stages/grasp-forecasts/NOTICE.md": "bbd977fa20d05d881be5347c51ca3e47911ed9e7",
     "docs/stages/grasp-forecasts/grasp.css": "9f864777d0e9ca8736488e2f1a70870774e01c54",
-    "docs/stages/grasp-forecasts/index.html": "8f835556f7915ca6e1d7ec4f3aca7b279ab17b5d",
+    "docs/stages/grasp-forecasts/index.html": "92303fa6ee8db275ddaf140d77e2c9be903701f7",
     "docs/stages/grasp-forecasts/recordings.json": "58fbfc468413f7b083897f8e09e2ce76275e9377",
     "docs/stages/grasp-forecasts/results.json": "e38f5a504b7bd6346fdbb1895c5158b4392beafd",
     "docs/stages/grasp-forecasts/simple.html": "666b218ecf256a81c9d752c4c2eb083db10912de",
     "docs/stages/grasp-forecasts/technical.html": "9e8768d9c0b4471c507fb9437073dcfc67252d32",
-    "docs/stages/grasp-forecasts/viewer.mjs": "4d74051811f31a83b72ce765f9ceb0c4aca280fa",
+    "docs/stages/grasp-forecasts/viewer.mjs": "e341e63dd9b84f7fdd0d816abda1d26e595a528b",
     "docs/stages/grip-signals/anatomy.bin": "70d0781acb4a57f39cd7086d89f5704e560e51ac",
     "docs/stages/grip-signals/anatomy.json": "7e767f7d7d19c0695e9db0fb0dc8e94ad8d4c374",
-    "docs/stages/grip-signals/anatomy.mjs": "669222efa0433d4a25aee2dd5011d486192d6471",
+    "docs/stages/grip-signals/anatomy.mjs": "c87c4e364f1719a2deac98638b148db63661d024",
     "docs/stages/grip-signals/app.mjs": "8da12d337ec2fb090c52f1d9f12b65693e0eff94",
     "docs/stages/grip-signals/credits.html": "ff8cfc3a46d37724f5265ac8bc4d2d33b90fec77",
     "docs/stages/grip-signals/examples.json": "1de6bf0c28a88c973a86c8acab4012fabc1b05f6",
@@ -321,7 +339,7 @@
     "docs/stages/joint-movement/bends/cases/walk.json": "14606905dafaf349644a4e41b9039e9188665ad4",
     "docs/stages/joint-movement/bends/clips.json": "387a3431c5826bc9b04e94140719052835e01cc5",
     "docs/stages/joint-movement/bends/credits.html": "e62821fcbd68ad38d321d92b571848d61b552db4",
-    "docs/stages/joint-movement/bends/draw-bend.mjs": "d323508948171dc75d3b1d5d1279146cb52deadf",
+    "docs/stages/joint-movement/bends/draw-bend.mjs": "978dc8ce96565eb761b8645f627e1edff60a88b3",
     "docs/stages/joint-movement/bends/index.html": "94e61b50298f1e39402ea76bf0f0c5e8363ed632",
     "docs/stages/joint-movement/bends/live-bends.mjs": "648b490649bd3c076c37388f9cc9a70af5b8ce65",
     "docs/stages/joint-movement/bends/math.mjs": "6deafb8da8d6384e0d3918a4c12ad3e59e047a83",
@@ -329,13 +347,13 @@
     "docs/stages/joint-movement/bends/simple.html": "83804f92d36d85a5a228b782d17e2c398a9e04fd",
     "docs/stages/joint-movement/bends/style.css": "2db80b5f8f4251386faed7e88fa4979363975f95",
     "docs/stages/joint-movement/bends/technical.html": "4787d27f933374c9bb0258cc34473cd8a7e24e62",
-    "docs/stages/joint-movement/bends/viewer.mjs": "d531e6b72af3a9e10ee2a7c05fec06d0af6aa175",
+    "docs/stages/joint-movement/bends/viewer.mjs": "cddbe13896705a9a0bed7c5284c95744b32faf1c",
     "docs/stages/joint-movement/examples/B1.json": "ff788d4d9ee2237b16799cba9d98c9f68fd2d4d0",
     "docs/stages/joint-movement/examples/HVC.json": "cfb18cd757d3b4268602ea7ec6853dce46972d3b",
     "docs/stages/joint-movement/examples/M1-A.json": "0ad1cce4b9153b1b7721ed6c4bf74fbc70d7ecad",
     "docs/stages/joint-movement/examples/M1-B.json": "7799e4746638afe5c36404e251540dd388693b6a",
     "docs/stages/joint-movement/examples/WAY.json": "e742cf7cf2b7c92a2ec483f719cd62bffdbf3ddd",
-    "docs/stages/joint-movement/index.html": "0ff4af8c7aa1074899113ff589bcc0553a07935d",
+    "docs/stages/joint-movement/index.html": "c727ce825289200d8b3d97153e4d9566dbb3c2b7",
     "docs/stages/joint-movement/inference.mjs": "fee790e8a717ec9d1680b2618a6b0b9d59e6acd5",
     "docs/stages/joint-movement/math.mjs": "6deafb8da8d6384e0d3918a4c12ad3e59e047a83",
     "docs/stages/joint-movement/phone/cases/case-1.bin": "f985270033a37fb0000f4cb5a1a96237daa11721",
@@ -350,7 +368,7 @@
     "docs/stages/joint-movement/phone/cases/case-5.json": "5c8aca39d171672ae96944725325571711daf703",
     "docs/stages/joint-movement/phone/catalog.json": "e6125072bb5b313b2504c0c3dd1be456e56ad651",
     "docs/stages/joint-movement/phone/credits.html": "1de04be7180cafc77c95ad7375d6842e35d97d1d",
-    "docs/stages/joint-movement/phone/draw.mjs": "90734b81290df29e4262659e86cf8187911492fb",
+    "docs/stages/joint-movement/phone/draw.mjs": "ab6d5d22e03625b7d832f5f98bd74029aa32dbcb",
     "docs/stages/joint-movement/phone/forecast.mjs": "a69ebe56146bf2b51390d41397271c4e8ba4e2bd",
     "docs/stages/joint-movement/phone/index.html": "c828688a463076c417d0fe3432a626326f063e90",
     "docs/stages/joint-movement/phone/math.mjs": "6deafb8da8d6384e0d3918a4c12ad3e59e047a83",
@@ -359,7 +377,7 @@
     "docs/stages/joint-movement/phone/simple.html": "3cce5495076fe76bb3c262974bf19e3ae6df67e6",
     "docs/stages/joint-movement/phone/style.css": "8f0740ea32f74f262a939241471b6c633c9f4558",
     "docs/stages/joint-movement/phone/technical.html": "659c049cbc9a368d50b7b6d6b3d1fbc4dd51cfbe",
-    "docs/stages/joint-movement/phone/viewer.mjs": "f399ed82cc8513cfabd280f41c280efe29b39eb0",
+    "docs/stages/joint-movement/phone/viewer.mjs": "f82bfcda577acc7ee53fc8a53607d4ae85839050",
     "docs/stages/joint-movement/phone/weights.bin": "d71526736328e4459ffbc9b07e43d93356126b06",
     "docs/stages/joint-movement/phone/weights.json": "baf22ebd86bebf28a6ba78a1676a4413d87728e5",
     "docs/stages/joint-movement/recordings.json": "d98006e740ec8bb26c1cdcc16ad236e7a261ba40",
@@ -367,7 +385,7 @@
     "docs/stages/joint-movement/simple.html": "5bf57a0b287441d26c5b8c1309dba3272a0880d7",
     "docs/stages/joint-movement/style.css": "c39392bc009c6fd89338e8152820586dcac51f91",
     "docs/stages/joint-movement/technical.html": "911f8fe7d9091037a339c449400ac989923d2bfa",
-    "docs/stages/joint-movement/viewer.mjs": "764521df112318286fce73574b614991d8b25e7f",
+    "docs/stages/joint-movement/viewer.mjs": "ccc0787f3edad4c4e3b62174731bd48c350fb95d",
     "docs/stages/joint-movement/weights.bin": "c6c6c7501fdbd3b79bac37623d6285bd717c8357",
     "docs/stages/joint-movement/weights.json": "6337db64e148dc38561d43ac988ca8589c76b99b",
     "docs/stages/joint-movement/worker.mjs": "631134ff03532f857501768da80d7bfb50d10123",
@@ -389,7 +407,7 @@
     "docs/stages/recording/wtrack/ridge.js": "ac40785210fd4262869a64b20786f900ea123745",
     "docs/stages/recording/wtrack/style.css": "30474ae5c2585ca5ad7eb36e73ca0686507eea47",
     "docs/stages/recording/wtrack/view.js": "83cb4ef3002aa4e04ce6d84fc74d4e99ea4982b0",
-    "docs/stages/scene.js": "bd20a60287717c994a1436da05fc5baf336cb794",
+    "docs/stages/scene.js": "8e6ca9dcf4d266bfa89281cc44a330aff7960cfe",
     "docs/stages/spatial-forecast/joint/adaptive-motion.mjs": "acbb17c15af3390b60aae31b310c5242a74851a9",
     "docs/stages/spatial-forecast/joint/browser-forecast.mjs": "ff9fc6b9263fbe5db78c9ff070bf3f9ebcb15a2f",
     "docs/stages/spatial-forecast/joint/forecast-controls.mjs": "8d125331c8ad927da9df3527b34d63fb8a3fd246",
@@ -403,7 +421,7 @@
     "docs/stages/spatial-forecast/joint/model/weights.mjs": "c6a9864726f9a4f83f96db358c1f76df6351f462",
     "docs/stages/spatial-forecast/joint/spatial/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/spatial-forecast/joint/spatial/NOTICE.md": "c6de35899ba2c9bf63ecdd6b2dc0920a25444fcb",
-    "docs/stages/spatial-forecast/joint/spatial/draw.mjs": "b1a169e8a7a296d9d5cf6ced5d7c86da7fffb968",
+    "docs/stages/spatial-forecast/joint/spatial/draw.mjs": "4b28667141ae298c260a74c3412a1f49c0d0a8f8",
     "docs/stages/spatial-forecast/joint/spatial/example-mm.json": "78ed58b5e1cd4fcdd337ddd34033a8f57bcc10cb",
     "docs/stages/spatial-forecast/joint/spatial/example-pair.json": "c9a25478a4a1a9c7ee29e72490fcbd322495a553",
     "docs/stages/spatial-forecast/joint/spatial/forecast.mjs": "2b542afbb037a4e00b17c39cdcbe241143dba09e",
@@ -422,7 +440,7 @@
     "docs/stages/spatial-forecast/joint/spatial/stereo.mjs": "162e2c180da4704f7d1cf5c01d5de772b3778040",
     "docs/stages/spatial-forecast/joint/spatial/style.css": "0402c7cdeea5bbc1100ca03cf9509adc95dfa9c6",
     "docs/stages/spatial-forecast/joint/spatial/technical.html": "5ec7165b81cb3cf6be0921df8ea471ce1b8d5753",
-    "docs/stages/spatial-forecast/joint/spatial/viewer.mjs": "e2de74e64171248b105696775c7cb3e3a233318a",
+    "docs/stages/spatial-forecast/joint/spatial/viewer.mjs": "52050f1346997bfd13b5c8d55d89af2b89f5b3fa",
     "docs/stages/spatial-forecast/joint/spatial/weights.mjs": "81d1d509136e865f5260504ebddef1ddf259325e",
     "docs/stages/finger-feedback/app.mjs": "92c6c512e4e7fc08b195eb8a592b0912b7b2ab22",
     "docs/stages/finger-feedback/attention.safetensors": "2d6e8052e4a44fb9b5ae6af96bd2eb05e85defb5",
@@ -462,7 +480,7 @@
     "docs/stages/limb-paths/examples.json": "cbf793815a0cb23a20a3ab48c7fb505d92b804d4",
     "docs/stages/limb-paths/index.html": "990e1910f8f813bacd07181e7636208c67a399e2",
     "docs/stages/limb-paths/style.css": "1b0c761836bea87ad43172d5b6f00a21ce5a662c",
-    "docs/stages/limb-paths/viewer.mjs": "dbb622c6ff7218388950c6703b4b62841b9e8107",
+    "docs/stages/limb-paths/viewer.mjs": "093f5f95ed5107aad14b7f5b88586dcf0031a505",
     "docs/stages/limb-paths/simple.html": "0bd62f179969e664af225e2435c8650d48a841b7",
     "docs/stages/limb-paths/technical.html": "7a2aa13adc5de146cbfc57120bd709c29f8dba62",
     "docs/stages/limb-paths/credits.html": "f6f2031f991847d3f0e74d1f7bc48cd6046ec906",
@@ -509,7 +527,7 @@
     "docs/stages/grasp-load/recording.mjs": "d32e13307caad238a047f31009b12491bef6360d",
     "docs/stages/grasp-load/index.html": "3b0cf78e0b0e06a6e8cf6667a485a65056622a96",
     "docs/stages/grasp-load/style.css": "efa8906475d21659cc14fd52f80e48c1203cb605",
-    "docs/stages/grasp-load/markers.mjs": "d99981d01838f004154bacff4fb16f42b71b8b2b",
+    "docs/stages/grasp-load/markers.mjs": "32bc46a33806c68450694d895baf3d690986e9e0",
     "docs/stages/grasp-load/viewer.mjs": "83b9037a6540057b07b5eb05196b6b862256ba1e",
     "docs/stages/grasp-load/simple.html": "0fd3240c85355c3496e5b908346cf66ba273220d",
     "docs/stages/grasp-load/technical.html": "02c7695e018376219de1e860062346948b1590e3",
@@ -525,7 +543,7 @@
     "docs/stages/grasp-load/case-5.bin": "9000c57d5774b9c7e2b6089c483714eb69526988",
     "docs/stages/grasp-load/case-6.bin": "241169f36ed064aef67013065f4a18c7782bc555",
     "docs/stages/grasp-load/recordings.json": "bbaefa4b976bb26f38e03b5de703e2ff8ac1bbe0",
-    "docs/stages/camera-contact/rig-view.mjs": "e7aa5f157aa3b59edb3ff3f0979874fe77f77c38",
+    "docs/stages/camera-contact/rig-view.mjs": "1ea8fc7936a1b432132424fa6e32fa33d7d5f0ea",
     "docs/stages/camera-contact/index.html": "7a052d5fb6a45d8b86551eb67f866acff02464a8",
     "docs/stages/camera-contact/style.css": "c4c97b88deadcdc22d5f97d12060078d2d0b43db",
     "docs/stages/camera-contact/viewer.mjs": "8ffd8a9e4ab569e7d66fd0d7c9ec4f3af26e168d",
@@ -541,7 +559,7 @@
     "docs/stages/camera-contact/point-track.mjs": "292a4d89967dcf895fb8d95d5f90a4d4058af08c",
     "docs/stages/pressure-pad/index.html": "c002c9d5b4d5815336625ea84cce7cc4b2514818",
     "docs/stages/pressure-pad/style.css": "5ba6c5273e23e318501707d6a0d5a59fb7662627",
-    "docs/stages/pressure-pad/rig.mjs": "6fed52e4b8d68b13856ccc1432cbba6523a45311",
+    "docs/stages/pressure-pad/rig.mjs": "a0696262feb48eba48c1ccff4c5051d949eeed6e",
     "docs/stages/pressure-pad/viewer.mjs": "a38210abb550a4c2ac566af96195a2d8999f4eaa",
     "docs/stages/pressure-pad/simple.html": "ab5f8d3b299c7d5f5c6896e488e2c381fa26b751",
     "docs/stages/pressure-pad/technical.html": "9c625120f2fe5c06d73effce2b5b0b59a2d3d16a",
@@ -569,20 +587,20 @@
     "docs/stages/wrist-lab-forecasts/style.css": "d4c025d2e8256694c2b287d78fa4267ea86af318",
     "docs/stages/wrist-lab-forecasts/technical.html": "71f1a51439cf8a6ba84d24997b2a7968f42857ba",
     "docs/stages/wrist-lab-forecasts/view.js": "b2a240d7e76a036e00e5df469fab1ff5bf4efc4b",
-    "RIGHTS.md": "744e155646b1c3658c4bccc6e8f487f40024813e",
+    "RIGHTS.md": "190f959d770fe3efe4504266224bf2ff23bd15f8",
     "docs/stages/recording/orientation/NOTICE.md": "adf69ff2fa3eeb98c06d61e61fcbfe4945548c36",
     "docs/stages/recording/orientation/build-packet.py": "f67d6ec916e576e475a8e9e8a0f344ddb6e4bab6",
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "af18aef6903c241edbdff4d04c48c542043df54e",
+    "docs/START.html": "b98b98bdc59e24d4888df9834b280f2847940db8",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
-    "docs/stages/recording/treadmill/floor-force/panel.mjs": "f4bb1e71498f31d4e7f03cf5cbbe4687eac7e4ed",
+    "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
     "docs/stages/recording/treadmill/floor-force/style.css": "6f08e2c8d0572b04fb616feba004a5fa76fa25e5",
     "docs/stages/recording/treadmill/read-packet.js": "07cf677980c0db85f089ad1767f641b56f5dbca9",
-    "docs/stages/recording/treadmill/spatial-recording.mjs": "c06749b6d41f389766343015c216978d4f001de1",
-    "docs/stages/recording/treadmill/spatial-view.mjs": "7ec7fc981b0d96bd34030279be19e48b9053e481",
+    "docs/stages/recording/treadmill/spatial-recording.mjs": "f218ec8b20ebe3d31f2d90d8fcd549995750c013",
+    "docs/stages/recording/treadmill/spatial-view.mjs": "d7c04013393942b67f51582420f3b22e04dc1226",
     "docs/stages/recording/treadmill/treadmill-switch/data.json": "8563ad1ae1feb36e4fb52cf56b25248f9e52cc47",
     "docs/stages/recording/treadmill/treadmill-switch/prepare.mjs": "8608dcefa17027b9f67ac42c28281c0ec6cd118e",
     "docs/stages/recording/treadmill/treadmill-switch/recurrent-mixed-weights.js": "ce0baf4bd480f1e36c0d64bea04d94fe38a50645",
@@ -593,11 +611,20 @@
     "docs/stages/walking-force-gaps/compare.js": "6d0d0544e3b5579fab431bc8b7a85cf2eee2997b",
     "docs/stages/walking-force-gaps/index.html": "f4f42af197deb2b99eb75e8448a335d5aad0eb39",
     "docs/stages/walking-force-gaps/style.css": "9842f72931235fbcc7b4c196763d1bab36c94101",
-    "docs/stages/motor-cues/motor-cues.safetensors": "f4c9da5236ab94bb6b344266e729ca990f17e8d2"
+    "docs/stages/motor-cues/motor-cues.safetensors": "f4c9da5236ab94bb6b344266e729ca990f17e8d2",
+    "docs/stages/scene-camera.js": "f5b576815cdd9787a2b3ae12fd5241b324d16b82",
+    "docs/stages/figure/performer.js": "df7db5d569a2492a09e1928a0939c1c36402fef9",
+    "docs/stages/figure/surface.js": "fc27afa7b9b0052f8b48c53029f67aaa33b2774d",
+    "docs/stages/figure/sources.html": "0f703785f22fbbef0d2fd89bebcd2100f0a39244",
+    "docs/stages/study-camera.mjs": "9776e9121322f7bcb52a397e1906e42b35050c86",
+    "docs/viewer/recording-camera.js": "eb70fc44bdc0ee9eac40e2257db172c608dde221",
+    "docs/stages/scene-inspect.js": "5e4a3c5fc8b0776f8b20326e949955fb2a43ab49",
+    "docs/stages/reading-feedback.css": "a6fd92a521bd6d4d03150ccd5c7c7cc05fa26282",
+    "docs/stages/reading-feedback.js": "2e3ef24120723e1dc77dde0b784a3f2c25b47d3c"
   },
   "files": {
     "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
-    "RIGHTS.md": "fbfc93b887b48755915f626aba462e6a54376caaeb22989c7db045fd75f55011",
+    "RIGHTS.md": "37a1b514797cd963d23d7a7b8fae6aa77ab4bd30575a33d99225c26a68e3c0d5",
     "docs/current/FONT-LICENSE-Liberation.txt": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b",
     "docs/current/FONT-LICENSE-Microsoft-CoreFonts.txt": "2f4ddfab76725b733505a55821db32152189cde34b65beb1c8500f047c049ea7",
     "docs/current/Interoceptomics-Script-Simple.pdf": "cce180133187d6a4796546a49b9beaeba3900e5e9a9566b919b43f41d01b78b9",
@@ -647,7 +674,7 @@
     "docs/stages/force-waist/index.html": "345a42c67cb16f85d8d00b8a2354bce3f75bb0a1f669cde72dd24f77a09ab9fb",
     "docs/stages/force-waist/results.json": "b0f843390529e9ace80321d9b1dfb8a26f2352a133283d48831395370f809825",
     "docs/stages/force-waist/technical.html": "da66f2d750c3e4b8f11ec80f6613fd3871bf43920b37019c6c648654aca70e0e",
-    "docs/stages/guide.js": "8f64dff880cb23587bb42ec5ec3f3daa6bf4dd4db08ce0bf5a779228242b088b",
+    "docs/stages/guide.js": "6593fd20e6503d24a6c305e0971b4819efb3616633fe0df1806eb7bc687fa9de",
     "docs/stages/hand-forecasts/compare.js": "0c788784a4bb0e542da14d85213f1f719fa1427bcc2bb0095be3cef6e1146661",
     "docs/stages/hand-forecasts/index.html": "d5f482ca23e7e63ae8ed57bb50082f66e7d85abbbf5da1601af9ba916a4f425d",
     "docs/stages/hand-forecasts/results.json": "a2fc567bc520a900cdfe0905fcc26b5d174e6e42af91141fd274b1a90c918848",
@@ -659,7 +686,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "97cdfd1504978676ed45b7631fa375f77c3d5702bccfaf1521f462a564385cdf",
+    "docs/stages/index.html": "50c949e44e2f1b4fa5273771ac6ac2233dec6232b666fe6dfdfd427cdd862270",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -709,10 +736,10 @@
     "docs/stages/recording/wtrack/style.css": "81340c0657566a208fe47e963f13c702f1f5d47d6aec8bbd84437dcb9522a100",
     "docs/stages/recording/wtrack/view.js": "44d8c9eb8fba02911c83432ec4ffa21f29afa91b37bcebd3f4b0aba48da18314",
     "docs/stages/roadmap.js": "f28402881c248fc7cf18942f576fef0281f4d12acf0114efa59c417d7953a9e3",
-    "docs/stages/scene.js": "94fd9a88d7b1322dbc8100c6c93cc0693f4c1bd7439210ce308bfc93bbbfc7aa",
-    "docs/stages/simple.html": "fcc9f58c5a3682e2b48030e722b4656479ddd71ddc76068eb9acf61152fa72a1",
-    "docs/stages/style.css": "0f4c1555a357cdfee584f0e8b158aeace13ae40e754d360bd0d370ad8f1fd934",
-    "docs/stages/technical.html": "eb67fbeb085256d115944114940ac8ab75d572a49388dc1836c06a4f95d894a8",
+    "docs/stages/scene.js": "e688992d7faea7690a83f54442db84b4570fe32e842bfae80ab0fcb7f60d240f",
+    "docs/stages/simple.html": "d6a3dce1c916b704909e8a068ad28e5eb5e6491f80f4832fbe372b37561144d0",
+    "docs/stages/style.css": "220ce51cb1daed0b37a1191e26acd087dbf6cad75e0bf5ac2f3ca927412379dd",
+    "docs/stages/technical.html": "b516d4a787fa2b9010da1107a974b23126efd6cc715942127f6b7fec348e1b1b",
     "docs/stages/walking-force-forecast.html": "41bc5a3993a5d366b8cc76ba2f09fc9374651d9061b70b6e32c648b1e4aa512c",
     "docs/stages/walking-pass-count/compare.js": "6c63bb0644d5c50611914c0fb7d6b723ff3a3771ce74d861305f6ba0bca9a740",
     "docs/stages/walking-pass-count/index.html": "500b3e5f30c60013bcbd623974b6f86f00f0c33b3c0a38b7a8bc3c2dd2f020ee",
@@ -724,28 +751,28 @@
     "docs/stages/birdsong/audio/20210705.wav": "d4d43e4769ada96d67a29f35543e1c613c9a42dc166417ccf1ee3652d31e6343",
     "docs/stages/birdsong/example-microphone.json": "f44e2c2633d433705eced6e45d85148aa4abafc83b32ad1d2ad0132a77245f2d",
     "docs/stages/birdsong/example.json": "eae8503f3440327255539b6d58c1614dcd6ae2070e6986f998faf6a5c10d913b",
-    "docs/stages/birdsong/index.html": "a67ebe46d6b3f77d94099a2670f3d01cf1f9da5cdf07adb87f49a9071a2197a1",
+    "docs/stages/birdsong/index.html": "87ec2dea87315ae9c3b03496afe850dc8fd0bb150aba5bd0977f82fb209f386a",
     "docs/stages/birdsong/inference.mjs": "1c38cfe68a8b75db4ccdb0fbb1b43b8b39be2d3477636b6586775b7818ab8bd6",
     "docs/stages/birdsong/recordings.json": "acd7e298412ba67af760551ae980925fe49cccb9ae14a0ca5c3c7ef45afcbe84",
     "docs/stages/birdsong/results.json": "40c236cc7155018f02ddb5626cb4dc0af4aa24cbb8d46dbaac2ed0f179a6dee0",
     "docs/stages/birdsong/simple.html": "ce4d82b21e6ebfa8d163a7e35296956776dbbb07d36e7aa15a7e0a1befc7e1c3",
     "docs/stages/birdsong/style.css": "b263c9f01e4f436a05b153fc8b3d1826efae158393e8ce73f7a4d76687378c65",
     "docs/stages/birdsong/technical.html": "3b6fe9b0c0148819130fbc40397460eea5d2c14c74b5a1a70d89fe2a52aa7553",
-    "docs/stages/birdsong/viewer.mjs": "57596cc098bf4679c31934d5cffbc629fd3cc7646088f9dce034679516951b02",
+    "docs/stages/birdsong/viewer.mjs": "65705c622528859f0268d59d11a540c1af80884d52ee3e5379a793d0fd19b9af",
     "docs/stages/birdsong/weights.bin": "a674b3fbbfda95a8beebe534b69b8429ca1bf2905cc9b6aad9c0fb629075f911",
     "docs/stages/birdsong/weights.json": "388293994b18f606b4d64db41290f190866fd0aaabaa485222c0c02a51e9dce4",
     "docs/stages/birdsong/worker.mjs": "c7f1eb5a47058b671657391a3ea832e8f43fb74c5793aa50c7c63c7ac72a6754",
     "docs/stages/grasp-forecasts/NOTICE.md": "666dd7a8abf32b25658c10743ca63e2c1b6da58a7dc64eda5b9e0a3dac88ca23",
     "docs/stages/grasp-forecasts/grasp.css": "2e6bbc5345b3a8b5b74a75395455b7984420bc710674a97abe83e7cf55785bbb",
-    "docs/stages/grasp-forecasts/index.html": "648f6ccc6b92ef3244ab370acb1782196d43ba036c34c13c38a48dd3d6d47a65",
+    "docs/stages/grasp-forecasts/index.html": "4b6ca23f18ae8e3a24f2146e525ff7770a4d38bffe981b871c75765e61befd12",
     "docs/stages/grasp-forecasts/recordings.json": "83fce8481098240d6e218299d5380f6595863580ad478d02ee2ddd308458df7d",
     "docs/stages/grasp-forecasts/results.json": "fb46e59e5884685287cd67366f214d56087ee595eb15899574c50055e2664f0d",
     "docs/stages/grasp-forecasts/simple.html": "c2fb3f168afdaccd6fa794cd4940a438ca58ed50ebfcd609e743ea1b57e1aa66",
     "docs/stages/grasp-forecasts/technical.html": "1f4910db38758a2498b0632e2f26b6ab255fb00d75de519d3ce7e7e46b1f69b6",
-    "docs/stages/grasp-forecasts/viewer.mjs": "26ca3662b2b1fe1cb540e19e99f36483082e91511d3c028f0bc94e91a3ceae0d",
+    "docs/stages/grasp-forecasts/viewer.mjs": "c33d73579d01ca58f9a2a4b5a0ed511c602234e58290fdce8fc79d5ca7b481b5",
     "docs/stages/grip-signals/anatomy.bin": "0cc4877afb159e7d2a63deafefdfaf5951a6c0ad5aaf93386319bcece59d47e5",
     "docs/stages/grip-signals/anatomy.json": "70e2dbf51c72949eb82277a01790ceba379b51055d45bd776ad264bf0486cf9b",
-    "docs/stages/grip-signals/anatomy.mjs": "c823197809237c27e98726fb2980bff70cfd34fded88174893625041f68392ef",
+    "docs/stages/grip-signals/anatomy.mjs": "9bbdd14f188520f5c1bf11bd1d9236bdaa5d877f7ab51b95aaed524611013b10",
     "docs/stages/grip-signals/app.mjs": "9553350b879372cc742fa81035cbceb9d5325ca2ab9c38266c9b58d012db4a4a",
     "docs/stages/grip-signals/credits.html": "7dfd52afc6ef1c00184fa0b12f90331f0ce9b3d14edcb01b3dec2b53e68df6dc",
     "docs/stages/grip-signals/examples.json": "ab475da6ad3277aea11f53be8f0c61833dfe2e04516bc6472adf85a10c0624a3",
@@ -780,7 +807,7 @@
     "docs/stages/joint-movement/bends/cases/walk.json": "4379ca0c8a25787c66fa5e71f9a9688b582a54085df37b86ed8e068d17fad5d3",
     "docs/stages/joint-movement/bends/clips.json": "b7883d83e12703fd52828c9612c544081e975c4dc5ca7f23f8728cff1c2b232a",
     "docs/stages/joint-movement/bends/credits.html": "00cf6a65dbc7be7f9f97e57ce76aedcf8f22ea1a61950b051595bba3da5130cd",
-    "docs/stages/joint-movement/bends/draw-bend.mjs": "2495fb7ee76feb0ec50bb939a7966b333c06734e3fbb4f2fc442dff33b75046c",
+    "docs/stages/joint-movement/bends/draw-bend.mjs": "3f91356942b14ac8a2b70ae109888e5e47003790b504dba1b28fa65ad21b6b7d",
     "docs/stages/joint-movement/bends/index.html": "9738d1d6c3d30a328c4dd6ad66363fa128f0433db47a0dbe2010e1bd7a92ce4c",
     "docs/stages/joint-movement/bends/live-bends.mjs": "f5bf479a062467631000477e723ed0fe4d223b14e533a2e2c80e9ad9695e8deb",
     "docs/stages/joint-movement/bends/math.mjs": "9bf954c10a469bdf0fa14bfad7896f9e985577a0ff06a6b0a42a63aa7b8addf9",
@@ -788,13 +815,13 @@
     "docs/stages/joint-movement/bends/simple.html": "23accb7200b7e147d5de18e3769409b04fa098cf2d71760448b297641dcb8d91",
     "docs/stages/joint-movement/bends/style.css": "91e12ea3e90d3b71523bce152cc9701ae2c62d4778225915ef835cbff75452c0",
     "docs/stages/joint-movement/bends/technical.html": "d3c84cd3d3dcdc749be96038f1b505b1e792d8840027cad277475d29eb11d187",
-    "docs/stages/joint-movement/bends/viewer.mjs": "a80225d325565eef21cfb7cd9eb8ca3b54a252bda0b9069c0a9495e7dae15440",
+    "docs/stages/joint-movement/bends/viewer.mjs": "b07e2f3ca465def132996b9c9336b6b72032a33f7b18ba4737b06c45ff50a7c5",
     "docs/stages/joint-movement/examples/B1.json": "759c3254026db2241855dcc42b9fca92ecf7fa543a2f66f5269b08012312ccae",
     "docs/stages/joint-movement/examples/HVC.json": "3995136bb4e7a79111808fa70a271419ed5be883a8d08fedc7fb7e54a4d83ba8",
     "docs/stages/joint-movement/examples/M1-A.json": "a090c646f1b8570f482566809eb4940ea41a24ba3ecd8e27c193ace1b850e37e",
     "docs/stages/joint-movement/examples/M1-B.json": "cfa758646d838761c1724dba8ec21a2eacf6888ff15e4562800d62dd6fa5bc6b",
     "docs/stages/joint-movement/examples/WAY.json": "9295d56b8647d45488f62bc0b01b11a5294c72c0802e0089dfe304ec8797def1",
-    "docs/stages/joint-movement/index.html": "c2cc4476d6bcfc2f9ed6477066c86207729066ce3ae925eba7bd64696302ea6a",
+    "docs/stages/joint-movement/index.html": "886a4db10fcfa7d3b14b43bd0f375afd40eb4b8ee73642b4b8fe3ea6e69ce22e",
     "docs/stages/joint-movement/inference.mjs": "db9e2874212778fc895f15f116a1337f178c9de25493cd73f35e6e192272a301",
     "docs/stages/joint-movement/math.mjs": "9bf954c10a469bdf0fa14bfad7896f9e985577a0ff06a6b0a42a63aa7b8addf9",
     "docs/stages/joint-movement/phone/cases/case-1.bin": "9aa1e28c8ba5e56733af8496804d97ff5c64981677dd714d163b31681d99088a",
@@ -809,7 +836,7 @@
     "docs/stages/joint-movement/phone/cases/case-5.json": "3c79eb65dff142aabcab38ce217f1b3fa14875a15fdfc708c6cdc9c676fc232c",
     "docs/stages/joint-movement/phone/catalog.json": "634e99cfd58000643fabb253dfaeb95d4d010b1c43b8705b487b9d46d3f93675",
     "docs/stages/joint-movement/phone/credits.html": "d20f8eb2901db68314d3ae8a4ae0c7ed38fae25e41304d228001d44b2345adb6",
-    "docs/stages/joint-movement/phone/draw.mjs": "fba3687c92fd3241fea9efc407bc52eef623daac66b448918aee17bd918ff667",
+    "docs/stages/joint-movement/phone/draw.mjs": "6f691dd3a43b858263e9180b04023c77c4fbc401be304facec479582765e0f3b",
     "docs/stages/joint-movement/phone/forecast.mjs": "ab7caefbba24489d653ff616df2884db59e2276287571881ef70a06bbe050d48",
     "docs/stages/joint-movement/phone/index.html": "7983c55711deaeebac7591f118f9a503cf80553a1a96bc7cfc0c80a166d1d62e",
     "docs/stages/joint-movement/phone/math.mjs": "9bf954c10a469bdf0fa14bfad7896f9e985577a0ff06a6b0a42a63aa7b8addf9",
@@ -818,7 +845,7 @@
     "docs/stages/joint-movement/phone/simple.html": "7fe515b02f8bf390f0731ebba28c1fb34603f72fa09c6a0fd0cf8c8023b1c317",
     "docs/stages/joint-movement/phone/style.css": "c1d8b0dbd1d976fb810ad10f6fd4da7f8fd38f3265a21557fe3457b0338a7071",
     "docs/stages/joint-movement/phone/technical.html": "b28d773ce97ae3ee26bca9071df047855e2349b824a65819e37b263707c04c78",
-    "docs/stages/joint-movement/phone/viewer.mjs": "6c4aae467d3e37d1657ee7debe3f95a46ca04931952cb0000404af77a845751b",
+    "docs/stages/joint-movement/phone/viewer.mjs": "5123a8c812ffe28ed7d196241d0f15f0d9b53ebef168fae0d0225e1da1baa25e",
     "docs/stages/joint-movement/phone/weights.bin": "9da5d5fe8cd7eeedfd6114fe2bc50abb47420c93ea6876daa35ae21eb5d94411",
     "docs/stages/joint-movement/phone/weights.json": "d68f2582db8c75b95080af17ef49fa1da8559546cb4753bbebb2f52219300721",
     "docs/stages/joint-movement/recordings.json": "24c72fb8133df6f613644df38291eb8dd221cf5fe0b4f7cc74c7ceb41339f671",
@@ -826,7 +853,7 @@
     "docs/stages/joint-movement/simple.html": "5ad540471f781091c81613f0e74088cdeede3c40c66106ad6b62bba1c7779824",
     "docs/stages/joint-movement/style.css": "e2493891bbe17f527e9476d6e9ff2d999e318970f23e731d97523b238241e9a5",
     "docs/stages/joint-movement/technical.html": "d1e64bb4f8edbca5e6ce5f0ecaa63905facc994bf2904094a645db45c270fdf1",
-    "docs/stages/joint-movement/viewer.mjs": "04b1deea917a6e365c6617357da14b71a3644524adc6404e7326db4a38e286f5",
+    "docs/stages/joint-movement/viewer.mjs": "fc6406b86bb07f750af0f316395917b70cea5b2b64dc9f4656370cc99064e1d9",
     "docs/stages/joint-movement/weights.bin": "d9ac8fb97cf3dac75ad8874eef77b6629aa18896000e8fe4725048ff79ffb7f9",
     "docs/stages/joint-movement/weights.json": "0ad202706b7a90de70db3a82972317651878eb2931034349b3cb7de95d23f0fd",
     "docs/stages/joint-movement/worker.mjs": "f32ff9bb7ff9ab3db954e38c04d4431cf0b063e10e605914379b18da75e55185",
@@ -843,7 +870,7 @@
     "docs/stages/spatial-forecast/joint/model/weights.mjs": "fa832c625a3a9c70364753c1b056071b50c5216c4c2c268a93d3fbec0e11fdd1",
     "docs/stages/spatial-forecast/joint/spatial/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/spatial-forecast/joint/spatial/NOTICE.md": "eed74fe5359977d28b79625283810fe3651958288533791fab751950f0534b75",
-    "docs/stages/spatial-forecast/joint/spatial/draw.mjs": "8ef87b72477c4c0ab89ccfd603490fcfe6d3b165ac5e9a3ab4cf1ab9a413c3c3",
+    "docs/stages/spatial-forecast/joint/spatial/draw.mjs": "29cfa8a27f69f6abe3981c8ce7fc4fe306df3adb4d8759a406b3e778f1d40ceb",
     "docs/stages/spatial-forecast/joint/spatial/example-mm.json": "e282375a6b7b603d2932562c0395a5346b26e7caa63ff976c85d0472dd2fdc3d",
     "docs/stages/spatial-forecast/joint/spatial/example-pair.json": "c3b9d27abbaf3e7e38dc0fba3edc9e68208fabbe26fe64eb319dc0dbc7c909a8",
     "docs/stages/spatial-forecast/joint/spatial/forecast.mjs": "a1fdf5f4e05c139443e9061d5ee01286e8c33521a88919b9a44d4cdc9c73a3e2",
@@ -862,7 +889,7 @@
     "docs/stages/spatial-forecast/joint/spatial/stereo.mjs": "0bfc4808d433a90a686af97e5908c1702ac2dbe264ae8a65bc5027af648f9d17",
     "docs/stages/spatial-forecast/joint/spatial/style.css": "95cd1c940439945be0c94f2f61afe7799107b64c4c5dd7eefea8a584d7ec1399",
     "docs/stages/spatial-forecast/joint/spatial/technical.html": "7237fcbc6f3cce6ea9b17199f99f9b6d0a84601794b76453be0bec4443555405",
-    "docs/stages/spatial-forecast/joint/spatial/viewer.mjs": "abed0fbbfbc78661fec4b612ca726c3df1a18a1cb1c42ef3daeb19089d3aa621",
+    "docs/stages/spatial-forecast/joint/spatial/viewer.mjs": "1401befc39e43f7f6a5a17c22809769cb980912454dbb2d45f0dd5c39d1c1c1f",
     "docs/stages/spatial-forecast/joint/spatial/weights.mjs": "506c1aa4ee51dad6b4d380ccae5c6d6d999b917950ba4e545ba4c0eacd48fe11",
     "docs/stages/finger-feedback/app.mjs": "10cda4aa0df47a80e53c2046b7e648afeaa0c91a29f767a3f1e7569de60258b5",
     "docs/stages/finger-feedback/attention.safetensors": "4460d010b10e6a4f7612aecf7cb55182120d96928beb13e2d7689f30655fb09e",
@@ -902,7 +929,7 @@
     "docs/stages/limb-paths/examples.json": "70264502bd639edbf828bce0805f96dacf4b66b833c45112461231c584c3922e",
     "docs/stages/limb-paths/index.html": "63d120d12efa26414d24bf666682eacf0269d10204c365cd2a78238e6139948b",
     "docs/stages/limb-paths/style.css": "c58003a2b5d925c98edaf4efb7040b46798ad654dd7b40e9af9234706f38c9ca",
-    "docs/stages/limb-paths/viewer.mjs": "c86aa58c00093e32488cb0729ff72a531485e58e19396a54f04c1d64122ae097",
+    "docs/stages/limb-paths/viewer.mjs": "0e63c1943e6991caa5db04b3ec007931bcf4a5cbde62f4d01274c2047e7aaef5",
     "docs/stages/limb-paths/simple.html": "8af0b5045f7e60177d367282db756c430df156a26b51f9536feded38d5d08f83",
     "docs/stages/limb-paths/technical.html": "25738858f636033d766da3934ff7094eb7cb9d155d083bd3c31d734d769feec4",
     "docs/stages/limb-paths/credits.html": "55ea4388d8aad8cb0e5659080158877cdc481bbdd64c0148ef54559e91ad1fad",
@@ -949,7 +976,7 @@
     "docs/stages/grasp-load/recording.mjs": "9873252aab52d07aecf04d4041659b15cf9227d4d39e99d8bc1e624df1b227d7",
     "docs/stages/grasp-load/index.html": "2e47155f68e72788d93a627951481fa39af9e9f5702347fd286e7229a42a7578",
     "docs/stages/grasp-load/style.css": "84acee258a8b996b061bbebc7e36882788a901e59d2901e19fa608c0d31c617f",
-    "docs/stages/grasp-load/markers.mjs": "ec004052f395e124580ca0de30b85dbe85998bf4e721f62d100df4a8b91e3a65",
+    "docs/stages/grasp-load/markers.mjs": "0ec15c1d9edcbbc1880ec36e8e43b335f495c21ad15a0c8ecba08b01fc1e99bc",
     "docs/stages/grasp-load/viewer.mjs": "dca5b0a090de2a2d08e2ebc16e0c2e63d95c15130edbf4524b420300d88cb287",
     "docs/stages/grasp-load/simple.html": "5e4d05198166a582720d0b24cf0075fa0cc3b68f1863f1e433c0b20d1f444380",
     "docs/stages/grasp-load/technical.html": "7b73e841a2e642af86c7522585f05eb8a3778ad0415d9d1217bd191f688bdb8e",
@@ -965,7 +992,7 @@
     "docs/stages/grasp-load/case-5.bin": "88ff9755efd6b043eef6fa9f44cf852fc4c00a1bd51ffa79500bccb6ebe4dcfc",
     "docs/stages/grasp-load/case-6.bin": "82ce361c686a8dcee6e3352e439899eb5073de07b2a63618c413bc8020d99df1",
     "docs/stages/grasp-load/recordings.json": "afbdeebf21e3ad3308a7b038d4617d0e4e92f8bfe90a7f7f5a348d454072901c",
-    "docs/stages/camera-contact/rig-view.mjs": "c2447175b7a8a4118f259731893a0c82b29c73724cc09e3afea2b31f3279a403",
+    "docs/stages/camera-contact/rig-view.mjs": "4a715aa3501fc3de7f37bc5c5b5deccb96af2e56986e4c96b8c03880cce571a9",
     "docs/stages/camera-contact/index.html": "2b7d50cac3fdd4ce402ce21447a690b23ee866d5850a453289b59160b8ad1558",
     "docs/stages/camera-contact/style.css": "1083b32414b04b42246382846a38d337ce2ad9b13aaede05f9c74623b45c643f",
     "docs/stages/camera-contact/viewer.mjs": "e55164fec78aec386aabb48882d4f52b6398dd40232e19477f4e2d10c50f7ba3",
@@ -981,7 +1008,7 @@
     "docs/stages/camera-contact/point-track.mjs": "553b2d27071af10d21f48909fc4373669fb5226a01c43174cb1ee9b2544864e9",
     "docs/stages/pressure-pad/index.html": "7e4dcdf95d5eef6f158565d26f149c345fdd23fd1f414d68aece0196574baefb",
     "docs/stages/pressure-pad/style.css": "c24c340c2886bcfe9f52935194258a0e75d63dc8d111eb99469dcd6abe71343e",
-    "docs/stages/pressure-pad/rig.mjs": "72aa04ae329c802bdfe3602585bd73c582be2cb2a6238020da0af3b5316284c3",
+    "docs/stages/pressure-pad/rig.mjs": "aa421735e432001ad5266e60579717e0ba370101d6e7ce3bd724f2e5fcf61cb3",
     "docs/stages/pressure-pad/viewer.mjs": "a5831fdc608fc7d91064c4a35dfdeab5f30fe78322d053315ee600beed5be5b3",
     "docs/stages/pressure-pad/simple.html": "40d028ac546228fbec982dcd316b4b00298aa7e4fdb69c1a5f7e6a989603cbd0",
     "docs/stages/pressure-pad/technical.html": "4e1244af5ff5b93399cb1ce20cb208e4dbe36a9492b88eb1b0c2448087589777",
@@ -1014,14 +1041,14 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "d3d666891305de32f4a31b924b11a2dff60c94ae6c8ceb7604d0f3d26caf7109",
+    "docs/START.html": "2a0494da9f10b92e8968c0849102d748d40821c255f25b28ec9846b6362bdfa9",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
-    "docs/stages/recording/treadmill/floor-force/panel.mjs": "2f6d0dc838627b791b864d0f27afe6d0658030eecc67aae22656c1731f1b4f9f",
+    "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
     "docs/stages/recording/treadmill/floor-force/style.css": "88aa7b8fc92d28000ec27f598ff34a557f603ac64fdce0f73ae43075c9670f91",
     "docs/stages/recording/treadmill/read-packet.js": "b30038401fb44744ca8ea122e24b46f9e81a8c4d0b704cca66a732b5727e7ab9",
-    "docs/stages/recording/treadmill/spatial-recording.mjs": "8c243dab32fd8006024037d0c4c61079a261427a2756e8089a25b68d90de3ea6",
-    "docs/stages/recording/treadmill/spatial-view.mjs": "94d495bb3c98988a2783bba689f4bff81966b36310ff9b9552aa1f06036d4a8d",
+    "docs/stages/recording/treadmill/spatial-recording.mjs": "3967fa4ba6d2b529de03df0ab54f234f9925ebee9b5f7da432f73bd1af450238",
+    "docs/stages/recording/treadmill/spatial-view.mjs": "b9d38a40511029411d7cbeb285a813ecbd81157dce43fb4b90503ecc1601e045",
     "docs/stages/recording/treadmill/treadmill-switch/data.json": "07b15c924390f7e1022e5f011b6c69df2cf1454bf5452ad89dc44d13f7fb65c0",
     "docs/stages/recording/treadmill/treadmill-switch/prepare.mjs": "f8e639222b530e10c9121afa83c342ac8c66affb30cc6022041a3598cead2279",
     "docs/stages/recording/treadmill/treadmill-switch/recurrent-mixed-weights.js": "b622cd81989ebb3fcd624951b5ac446541f53a511072cb260e22a5652822a373",
@@ -1032,7 +1059,16 @@
     "docs/stages/walking-force-gaps/compare.js": "e78f034c6c2fd5d271fe3cfaa0b5476f182badab228627d16aa085b162730263",
     "docs/stages/walking-force-gaps/index.html": "a2eb247ada5e63951200bf5fd17c5627b1a6f2ff11760aa3bb14e0fd0d056464",
     "docs/stages/walking-force-gaps/style.css": "c44a8d48efa2029d3dc179550e9c228e7fc37d0bb5e083e1d5df7e681fd9ad27",
-    "docs/stages/motor-cues/motor-cues.safetensors": "43efd1a5944de80f0c71e77561c29c8e1e93674b60d062b7fbfe9dd0c63bfba6"
+    "docs/stages/motor-cues/motor-cues.safetensors": "43efd1a5944de80f0c71e77561c29c8e1e93674b60d062b7fbfe9dd0c63bfba6",
+    "docs/stages/scene-camera.js": "c3b010b713835215beed65f7fe70611e00d4f3dc4b5b1073d793e47efe9dc5a9",
+    "docs/stages/figure/performer.js": "37ec34813b42d08fc55fe1bf9cff7d9a39a4af1bc3c5dd0e45465dbc66e9e6f4",
+    "docs/stages/figure/surface.js": "863abfb174ad321c636a25ddbc83082734199ae0d2bcf2810ff4717f3d0733dc",
+    "docs/stages/figure/sources.html": "c9d4b6b82552703b4fdccbbf9dd59a8b2056c57ae920be0ffc31051cfffb4bf6",
+    "docs/stages/study-camera.mjs": "d089af7d22eeff7f3f67f6751b9be5d09fb63bd94c41168eb3e5273cfc052ef2",
+    "docs/viewer/recording-camera.js": "378114ffe537f76fc63226ea578b218fbed0b71389b82cbfc431e14271817aba",
+    "docs/stages/scene-inspect.js": "064046548bed6647c8b433cac5b9089284afbc962b72cbeca6eb5bfb410656bf",
+    "docs/stages/reading-feedback.css": "e1f53844adb830b43ff6b205450c5d972fb933faaae4891c4a4bf938a786f698",
+    "docs/stages/reading-feedback.js": "373749ca57ab7cc6ebf4e86fadfbae280f991be46312b440f1874afea7f86a13"
   },
   "finger_angle_two_person_test": {
     "horizon_milliseconds": 320,
@@ -1472,8 +1508,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "stage-guide-verified-atlas-sections-2026-12-01",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-verified-atlas-sections-2026-12-01/Interoceptomics-Stage-Guide.zip"
+    "tag": "interactive-anatomy-and-stage-2026-12-01",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-anatomy-and-stage-2026-12-01/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",

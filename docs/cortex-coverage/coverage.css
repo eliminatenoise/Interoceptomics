@@ -49,3 +49,7 @@ code{font-family:ui-monospace,monospace;font-size:.87em;overflow-wrap:anywhere}
 [hidden]{display:none!important}
 @media(max-width:890px){.columns{grid-template-columns:1fr}.reader-head{justify-content:flex-start;gap:16px}#mesh{height:clamp(250px,65vw,440px)}}
 @media(max-width:460px){nav{gap:6px;font-size:.75rem;min-height:45px}.columns{padding-top:18px}table{font-size:.83rem}table button{min-width:27px;min-height:32px}th,td{padding:1px}.swatch{margin-right:.28em}.selectors select{font-size:.88rem;min-width:5em}}
+
+#cortex-camera-controls {flex-wrap:wrap}
+#cortex-camera-controls [aria-pressed="true"] {background:#22545a;color:white}
+#mesh {touch-action:none}

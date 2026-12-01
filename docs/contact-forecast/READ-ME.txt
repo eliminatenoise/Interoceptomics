@@ -8,3 +8,5 @@ Choose a date and an electrode. Choose a forecast start to compare the recorded 
 Open either arm-2017-09-*.glb in a glTF 2 viewer that supports animation. The dot positions come from the deposited camera coordinates in metres. The two GLBs omit physiological values. Read NOTICE.md for the coordinate transform, source data, licences and limits.
 
 For file integrity run sha256sum -c SHA256SUMS from this folder where available.
+
+In the tracked-arm view, drag or use the arrow keys to rotate. Select Pan and drag, or hold Shift with an arrow key, to move the view. Pinch, scroll or use the zoom buttons to magnify it. Reset view or Home restores the original oblique framing. Camera movements leave sample time, marker coordinates, and measured or forecast values unchanged.

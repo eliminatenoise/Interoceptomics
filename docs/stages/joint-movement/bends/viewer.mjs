@@ -1,3 +1,4 @@
+import {bindAngleCamera} from '../../study-camera.mjs';
 import {cameraFrame,loadModel,prepareHistory} from './bend-model.mjs';
 import {anatomy,body,phone,viewBounds} from './draw-bend.mjs';
 import {clipIds,jointNames,limbChoices,loadClip,rigPose} from './recorded-motion.mjs';
@@ -24,7 +25,7 @@ function render(){
     return {...saved,[method]:[saved[method]?.[0],estimate]};
   })};
   phone(el('phone'),source,selected.camera_bounds,joint);
-  body(el('body'),display,bounds,Number(el('rotate').value),joint,method,revealed,el('bones').checked?bones:[]);
+  body(el('body'),display,bounds,Number(el('rotate').value),joint,method,revealed,el('bones').checked?bones:[],camera);
   el('angle-out').textContent=format(estimate);
   el('measured').textContent=revealed?format(measured):'Hidden';
   el('difference').textContent=revealed && Number.isFinite(measured) && Number.isFinite(estimate)?format(Math.abs(measured-estimate)):'—';
@@ -112,18 +113,7 @@ el('export').addEventListener('click',()=>{
 });
 el('take-method').addEventListener('change',updateAvailable);
 el('limbs').addEventListener('change',updateAvailable);
-let drag=null;
-el('body').addEventListener('pointerdown',e=>{
-  if(e.button!==0)return;
-  drag={id:e.pointerId,x:e.clientX,value:Number(el('rotate').value)};
-  el('body').setPointerCapture(e.pointerId);
-});
-el('body').addEventListener('pointermove',e=>{
-  if(drag?.id!==e.pointerId)return;
-  el('rotate').value=String(Math.max(-180,Math.min(180,drag.value+(e.clientX-drag.x)*.55)));
-  render();
-});
-el('body').addEventListener('lostpointercapture',()=>{drag=null;});
+const camera=bindAngleCamera(el('body'),el('rotate'),Math.atan(.09),render);
 if(embedded){
   window.addEventListener('message',e=>{
     if(e.source!==window.parent || e.origin!==location.origin)return;

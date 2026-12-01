@@ -5,13 +5,13 @@ function fingerRenderer(surface,normals){
   if(!gl)return null;
   const vs=`
     attribute vec3 vertex,normal;
-    uniform vec4 camera; uniform vec2 extent;
+    uniform vec4 camera; uniform vec2 extent, pan;
     varying vec3 pos,nrm;
     void main(){
       vec3 p=vertex+vec3(.75,-1.15,0.);
       vec2 xz=mat2(camera.x,-camera.y,camera.y,camera.x)*p.xz;
       vec2 yz=mat2(camera.z,camera.w,-camera.w,camera.z)*vec2(p.y,xz.y);
-      gl_Position=vec4(xz.x*extent.x,yz.x*extent.y,-yz.y/15.,1.);
+      gl_Position=vec4(xz.x*extent.x+pan.x,yz.x*extent.y+pan.y,-yz.y/15.,1.);
       pos=vertex;nrm=normal;
     }`;
   const fs=`
@@ -52,11 +52,12 @@ function fingerRenderer(surface,normals){
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(index),gl.STATIC_DRAW);
   const angles=gl.getUniformLocation(program,'camera'),extent=gl.getUniformLocation(program,'extent');
   gl.clearColor(0,0,0,0);gl.enable(gl.DEPTH_TEST);
-  return (ctx,w,h,scale,c,s,ct,st)=>{
+  const pan=gl.getUniformLocation(program,'pan');
+  return (ctx,w,h,scale,c,s,ct,st,controls)=>{
     const ratio=Math.min(window.devicePixelRatio||1,2),bw=Math.round(w*ratio),bh=Math.round(h*ratio);
     if(buffer.width!==bw||buffer.height!==bh){buffer.width=bw;buffer.height=bh;}
     gl.viewport(0,0,bw,bh);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-    gl.uniform4f(angles,c,s,ct,st);gl.uniform2f(extent,2*scale/w,2*scale/h);
+    gl.uniform2f(pan,2*controls.x,-2*controls.y);gl.uniform4f(angles,c,s,ct,st);gl.uniform2f(extent,2*scale/w,2*scale/h);
     gl.drawElements(gl.TRIANGLES,index.length,gl.UNSIGNED_SHORT,0);
     ctx.drawImage(buffer,0,0,w,h);
   };

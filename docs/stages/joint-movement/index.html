@@ -8,8 +8,9 @@
 </section>
 <p id="context" class="context"></p>
 <section class="plot" aria-label="Recorded history and forecast">
-<div class="plot-head"><label>Measurement<select id="group"></select></label><label>Channel or direction<select id="channel"></select></label><label id="angle-wrap" hidden>Rotate wrist view<input id="angle" type="range" min="-135" max="135" value="28" step="1"></label></div>
+<div class="plot-head"><label>Measurement<select id="group"></select></label><label>Channel or direction<select id="channel"></select></label><label id="angle-wrap" hidden>Rotate wrist view<input id="angle" type="range" min="-180" max="180" value="28" step="1"></label></div>
 <canvas id="trace" width="960" height="270" role="img" aria-label="Recent measurements and the forecast"></canvas>
+<canvas id="wrist-scene" hidden style="display:none" width="960" height="270" tabindex="0" aria-label="Wrist movement and forecast in three dimensions"></canvas>
 <p id="caption"></p><div class="key"><span class="history">Earlier measurement</span><span class="prediction">Forecast</span><span id="later-key" class="later" hidden>Later measurement</span></div>
 </section>
 <div class="numbers"><div><span>Forecast</span><strong id="forecast">—</strong></div><div><span>Later measurement</span><strong id="measured">Hidden</strong></div><div><span>Absolute error</span><strong id="error">—</strong></div></div>

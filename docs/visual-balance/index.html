@@ -7,6 +7,7 @@
     <title>When the room tilts · Interoceptomics</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="excerpt.js"></script>
+    <script defer src="../viewer/recording-camera.js"></script>
     <script defer src="viewer.js"></script>
   </head>
   <body>
@@ -70,7 +71,7 @@
             <canvas
               id="cap"
               tabindex="0"
-              aria-label="3D scalp electrodes. Drag or use arrow keys to turn. Use the scalp site menu for readings."
+              aria-label="Digitized scalp electrode positions" aria-describedby="cap-help"
             ></canvas>
             <div class="watermark">Digitized sites · individual head</div>
           </div>
@@ -80,7 +81,14 @@
               <option>Oblique</option>
               <option>Top</option>
               <option>Side</option></select
-            ><span>Drag or use arrow keys to turn</span>
+            >
+            <div id="cap-controls" class="camera-controls" role="group" aria-label="Camera controls for scalp">
+              <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+              <button type="button" data-camera="farther">Zoom out</button>
+              <button type="button" data-camera="closer">Zoom in</button>
+              <button type="button" data-camera="reset">Reset view</button>
+            </div>
+            <p id="cap-help" class="camera-help">Drag or press the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or press + and − to zoom. Home resets the view. Tap an electrode or choose a scalp site to read its voltage.</p>
           </div>
           <div class="panelbody">
             <div class="legend">
@@ -115,7 +123,7 @@
             <canvas
               id="paths"
               tabindex="0"
-              aria-label="3D recorded head and sacrum displacement paths. Drag or use arrow keys to turn. Numeric coordinates follow."
+              aria-label="3D head and sacrum displacement paths" aria-describedby="paths-help"
             ></canvas>
             <div class="watermark">Grid spacing 20 mm</div>
           </div>
@@ -126,7 +134,14 @@
               <option>ML × SI</option>
               <option>ML × AP</option>
               <option>AP × SI</option></select
-            ><span>Drag or use arrow keys to turn</span>
+            >
+            <div id="paths-controls" class="camera-controls" role="group" aria-label="Camera controls for movement">
+              <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+              <button type="button" data-camera="farther">Zoom out</button>
+              <button type="button" data-camera="closer">Zoom in</button>
+              <button type="button" data-camera="reset">Reset view</button>
+            </div>
+            <p id="paths-help" class="camera-help">Drag or press the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or press + and − to zoom. Home resets the view. Tap either visible path to inspect its nearest recorded sample.</p>
           </div>
           <div class="panelbody">
             <div class="keys">

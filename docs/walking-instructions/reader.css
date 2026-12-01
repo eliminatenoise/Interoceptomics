@@ -17,3 +17,8 @@ section+section{border-top:1px solid var(--rule);margin-top:1.7rem;padding-top:1
 .coordinates{width:100%;color:#d5ded7;letter-spacing:.007em}.card-foot{row-gap:2px}.downloads [hidden]{display:none}
 
 @media(max-width:650px){.card-head{height:100px}}
+
+.walk-camera {display:flex;flex-wrap:wrap;gap:5px;padding:4px 10px 7px;background:#11232b}
+.walk-camera button {min-height:32px;font-size:.79rem;padding:4px 7px}
+.walk-camera [aria-pressed="true"] {background:#c1e9d5;color:#16312b}
+.body:focus-visible {outline:3px solid #80c6cf;outline-offset:-3px}

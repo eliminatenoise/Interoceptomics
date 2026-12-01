@@ -487,3 +487,10 @@ footer a {
   font-size: 0.8rem;
   margin: 5px 0 0;
 }
+
+.tools {flex-wrap:wrap}
+.camera-controls {display:flex;flex-wrap:wrap;gap:5px}
+.camera-controls button {min-height:32px}
+.camera-controls [aria-pressed="true"] {background:#244951;color:white}
+.tools .camera-help {flex-basis:100%;margin:0;font-size:.82rem;line-height:1.45}
+.watermark {pointer-events:none}

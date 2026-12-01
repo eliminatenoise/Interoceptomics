@@ -1,6 +1,7 @@
+import {bindStudyCamera} from '../study-camera.mjs';
 export function cameraRig(canvas) {
   const ctx=canvas.getContext('2d');
-  let rig=null,active=0,yaw=-.52,pitch=-.37,drag=null;
+  let rig=null,active=0,yaw=-.52,pitch=-.37;
   function draw(){
     if(!rig||!canvas.clientWidth||!ctx)return;
     const w=canvas.clientWidth,h=canvas.clientHeight,ratio=Math.min(2,devicePixelRatio||1);
@@ -9,14 +10,14 @@ export function cameraRig(canvas) {
     const points=[...rig.pad,...rig.cameras.flatMap(c=>[c.origin,...c.cone])];
     const lo=[0,1,2].map(k=>Math.min(...points.map(p=>p[k]))),hi=[0,1,2].map(k=>Math.max(...points.map(p=>p[k])));
     const centre=lo.map((v,i)=>(v+hi[i])/2),span=Math.max(.01,Math.hypot(...hi.map((v,i)=>v-lo[i])));
-    const scale=Math.min(w-60,h-45)/span;
+    const scale=Math.min(w-60,h-45)/span*camera.zoom;
     function xy(p){
       const [x,y,z]=p.map((v,i)=>v-centre[i]);const u=Math.cos(yaw)*x+Math.sin(yaw)*z,v=-Math.sin(yaw)*x+Math.cos(yaw)*z;
-      return [w/2+u*scale,h/2-(Math.cos(pitch)*y-Math.sin(pitch)*v)*scale];
+      return [w*(.5+camera.x)+u*scale,h*(.5+camera.y)-(Math.cos(pitch)*y-Math.sin(pitch)*v)*scale];
     }
     function line(p,q,col,width=1){ctx.beginPath();ctx.moveTo(...xy(p));ctx.lineTo(...xy(q));ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke();}
-    const camera=rig.cameras.find(c=>c.id===active);
-    ctx.setLineDash([3,5]);for(const p of rig.pad)line(camera.origin,p,'#69868b');ctx.setLineDash([]);
+    const activeCamera=rig.cameras.find(c=>c.id===active);
+    ctx.setLineDash([3,5]);for(const p of rig.pad)line(activeCamera.origin,p,'#69868b');ctx.setLineDash([]);
     ctx.beginPath();rig.pad.forEach((p,i)=>ctx[i?'lineTo':'moveTo'](...xy(p)));ctx.closePath();ctx.fillStyle='#77b9ab';ctx.fill();ctx.strokeStyle='#b5e5d8';ctx.stroke();
     for(const c of rig.cameras){
       const color=c.id===active?'#ffd283':c.id===3?'#f29c57':'#81b7dc';
@@ -26,10 +27,12 @@ export function cameraRig(canvas) {
     }
     canvas.dataset.camera=String(active);
   }
-  canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);};
-  canvas.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.011;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag[1])*.011));drag=[e.clientX,e.clientY];draw();};
-  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{drag=null;};
-  canvas.onkeydown=e=>{const d={ArrowLeft:[-.10,0],ArrowRight:[.10,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]}[e.key];if(d){e.preventDefault();yaw+=d[0];pitch=Math.max(-1.45,Math.min(1.45,pitch+d[1]));draw();}};
+  const camera=bindStudyCamera(canvas,{
+    rotate(x,y){yaw+=x;pitch=Math.max(-1.45,Math.min(1.45,pitch+-1*y));},
+    rotateDrag(x,y){yaw+=x*0.011;pitch=Math.max(-1.45,Math.min(1.45,pitch+0.011*y));},
+    resetView(){yaw=-.52;pitch=-.37;},
+    draw(){draw();}
+  });
   const observer=new ResizeObserver(draw);observer.observe(canvas);
   return {set(data,view){rig=data;active=view;draw();},dispose(){observer.disconnect();}};
 }

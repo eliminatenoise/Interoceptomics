@@ -8,6 +8,7 @@
     document
       .querySelectorAll("[data-view]")
       .forEach((b) => b.setAttribute("aria-pressed", b.dataset.view === mode)),
+    index => {stop(); sample(index);},
   );
   const first =
     trials.find((t) => t.hand === "R" && t.target === 5) || trials[0];
@@ -154,7 +155,6 @@
     sample(frame + 1);
   };
   $("compare").onchange = changeOverlay;
-  $("reset").onclick = () => scene.setView("orbit");
   document
     .querySelectorAll("[data-view]")
     .forEach((b) => (b.onclick = () => scene.setView(b.dataset.view)));

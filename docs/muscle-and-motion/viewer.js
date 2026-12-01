@@ -32,6 +32,8 @@ const colors = {
   future: "#ffa168",
   text: "#c1dce5",
 };
+const matchedFrame = {x:0,y:0,zoom:1};
+const cameraInputs = [];
 const paths = Object.fromEntries(
   postures.map((key) => {
     const s = sessions[key],
@@ -62,7 +64,8 @@ for (const key of postures) {
       key +
       '" tabindex="0" role="img" aria-label="' +
       names[key] +
-      ' sacrum path, rotate with arrow keys"></canvas>' +
+      ' sacrum path" aria-describedby="path-camera-help"></canvas>' +
+      `<div class="recording-camera-controls" id="camera-${key}" role="group" aria-label="${names[key]} camera"><button type="button" data-camera="pan" aria-pressed="false">Pan</button><button type="button" data-camera="farther">Zoom out</button><button type="button" data-camera="closer">Zoom in</button><button type="button" data-camera="reset">Reset view</button></div>` +
       '<div class="stats"><strong data-displacement></strong><span data-source></span><span class="time" data-time></span></div></article>',
   );
   $("traces").insertAdjacentHTML(
@@ -170,14 +173,14 @@ function paintPaths() {
   const canvases = postures.map((key) => $("path-" + key));
   const commonWidth = Math.min(...canvases.map((el) => el.clientWidth));
   const commonHeight = Math.min(...canvases.map((el) => el.clientHeight));
-  const scale = Math.min(
+  const scale = matchedFrame.zoom * Math.min(
     (commonWidth - 88) / Math.max(1, xmax - xmin),
     (commonHeight - 50) / Math.max(1, ymax - ymin),
   );
   for (const key of postures) {
     const { ctx, w, h } = surface($("path-" + key));
-    const ox = w / 2 - ((xmin + xmax) / 2) * scale,
-      oy = (h - 18) / 2 - ((ymin + ymax) / 2) * scale;
+    const ox = w * (.5+matchedFrame.x) - ((xmin + xmax) / 2) * scale,
+      oy = (h - 18) / 2 + h*matchedFrame.y - ((ymin + ymax) / 2) * scale;
     const pts = projected[key].map(([a, b]) => [
       ox + a * scale,
       oy + b * scale,
@@ -452,6 +455,8 @@ $("goForm").onsubmit = (e) => {
   jump(Number($("absolute").value) - sessions[$("source").value].start);
 };
 $("view").onchange = () => {
+  Object.assign(matchedFrame,{x:0,y:0,zoom:1});
+  for(const input of cameraInputs) Object.assign(input,matchedFrame);
   if ($("view").value === "orbit") {
     yaw = -0.68;
     pitch = 0.32;
@@ -470,36 +475,18 @@ function rotate(dx, dy) {
   }
   yaw += dx;
   pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, pitch + dy));
-  paintPaths();
 }
 for (const key of postures) {
-  const c = $("path-" + key);
-  let drag = null;
-  c.onpointerdown = (e) => {
-    if (!e.isPrimary) return;
-    drag = [e.clientX, e.clientY];
-    c.setPointerCapture(e.pointerId);
-  };
-  c.onpointermove = (e) => {
-    if (!drag || !e.isPrimary) return;
-    rotate((e.clientX - drag[0]) * 0.008, (e.clientY - drag[1]) * 0.008);
-    drag = [e.clientX, e.clientY];
-  };
-  c.onlostpointercapture = () => {
-    drag = null;
-  };
-  c.onkeydown = (e) => {
-    const d = {
-      ArrowLeft: [-0.12, 0],
-      ArrowRight: [0.12, 0],
-      ArrowUp: [0, -0.12],
-      ArrowDown: [0, 0.12],
-    }[e.key];
-    if (d) {
-      e.preventDefault();
-      rotate(...d);
+  const input=window.bindRecordingCamera($("path-"+key),$("camera-"+key),{
+    rotate:(dx,dy)=>rotate(dx,-dy),rotateDrag:(dx,dy)=>rotate(dx*.008,dy*.008),
+    resetView:()=>{yaw=-.68;pitch=.32;$("view").value="orbit";},
+    draw:()=>{
+      Object.assign(matchedFrame,{x:input.x,y:input.y,zoom:input.zoom});
+      for(const other of cameraInputs) Object.assign(other,matchedFrame);
+      paintPaths();
     }
-  };
+  });
+  cameraInputs.push(input);
 }
 if (location.protocol === "file:") $("bundle").hidden = true;
 new ResizeObserver(refresh).observe($("paths"));

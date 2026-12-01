@@ -1,12 +1,32 @@
 'use strict';
-function makeScene(canvas, view, reset) {
+function makeScene(canvas, view, controls) {
   const ctx = canvas.getContext('2d');
   const names = recording.markerLabels;
   const indices = new Map(names.map((name, i) => [name, i]));
   const hues = structure.colours;
   const presets = {legs:[-.36,.34],foot:[-.42,.58],body:[-.38,.23],top:[0,Math.PI/2]};
-  let yaw, pitch, last, pointer, queued = false;
-  function setCamera() { [yaw,pitch] = presets[view.value]; schedule(); }
+  const marker = document.getElementById('marker');
+  const coordinates = document.getElementById('marker-coordinates');
+  let yaw, pitch, last, queued = false, hits = [];
+  function pick(x,y) {
+    let best, distance=12;
+    for (const hit of hits) {
+      const d=Math.hypot(x-hit.x,y-hit.y);
+      if (d<distance || (d===distance && hit.depth<best?.depth)) {best=hit;distance=d;}
+    }
+    if (best) {marker.value=best.label;schedule();}
+  }
+  function updateMarkers() {
+    const current = marker.value;
+    const available = names.filter(name=>visible(name,view.value));
+    marker.replaceChildren(...available.map(name=>new Option(name,name)));
+    marker.value = available.includes(current) ? current : 'R_FCC';
+  }
+  function setCamera() {
+    [yaw,pitch] = presets[view.value];
+    Object.assign(camera, {zoom:1, x:0, y:0});
+    schedule();
+  }
   function schedule() {
     if (queued) return;
     queued = true;
@@ -15,21 +35,12 @@ function makeScene(canvas, view, reset) {
   function rotate(dx,dy) {
     yaw += dx;
     pitch = Math.max(.03,Math.min(Math.PI / 2,pitch + dy));
-    schedule();
   }
-  canvas.addEventListener('pointerdown', e => { pointer = {id:e.pointerId,x:e.clientX,y:e.clientY}; canvas.setPointerCapture(e.pointerId); });
-  canvas.addEventListener('pointermove', e => {
-    if (!pointer || pointer.id !== e.pointerId) return;
-    rotate((e.clientX-pointer.x)*.011,(e.clientY-pointer.y)*.009);
-    pointer.x = e.clientX; pointer.y = e.clientY;
+  const camera = window.bindRecordingCamera(canvas, controls, {
+    rotate, rotateDrag:(dx,dy)=>rotate(dx*.011,dy*.009), resetView:setCamera, draw:schedule, pick
   });
-  canvas.addEventListener('lostpointercapture', () => { pointer=null; });
-  canvas.addEventListener('keydown', e => {
-    const keys={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowDown:[0,-.09],ArrowUp:[0,.09]};
-    if (keys[e.key]) { e.preventDefault(); rotate(...keys[e.key]); }
-    if (e.key==='Home') {e.preventDefault();setCamera();}
-  });
-  view.addEventListener('change',setCamera); reset.addEventListener('click',setCamera);
+  view.addEventListener('change',()=>{updateMarkers();setCamera();});
+  marker.addEventListener('change',schedule);
   new ResizeObserver(schedule).observe(canvas); setCamera();
   const chains=[];
   for (const side of ['L','R']) {
@@ -46,6 +57,7 @@ function makeScene(canvas, view, reset) {
     if (mode==='top') return feet.has(part);
     return legs.has(part) && part!=='FTC';
   }
+  updateMarkers();
   function paint(index,cutoff) {
     const mode=view.value, first=recording.firstIndex;
     const frame=recording.labXYZmm[index-first];
@@ -68,8 +80,8 @@ function makeScene(canvas, view, reset) {
     function include(p){const [x,y]=orient(p);minX=Math.min(minX,x);maxX=Math.max(maxX,x);minY=Math.min(minY,y);maxY=Math.max(maxY,y);}
     for (const row of recording.labXYZmm) row.forEach((p,i)=>{if(p&&selected[i])include(p);});
     (mode==='foot'?[corners[0]]:corners).flat().forEach(include);
-    const scale=Math.min((w-42)/(maxX-minX||1),(h-58)/(maxY-minY||1));
-    function project(p){const [x,y,d]=orient(p);return [w/2+(x-(minX+maxX)/2)*scale,h/2+(y-(minY+maxY)/2)*scale+2,d];}
+    const scale=camera.zoom*Math.min((w-42)/(maxX-minX||1),(h-58)/(maxY-minY||1));
+    function project(p){const [x,y,d]=orient(p);return [w*(.5+camera.x)+(x-(minX+maxX)/2)*scale,h*(.5+camera.y)+(y-(minY+maxY)/2)*scale+2,d];}
     function stroke(a,b,color,width,dash=[]){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
     function word(label,x,y,colour='#d8e8db',align='left'){ctx.font='600 11px system-ui,sans-serif';ctx.fillStyle=colour;ctx.textAlign=align;ctx.fillText(label,x,y);ctx.textAlign='left';}
     for (const [k,plate] of corners.entries()) {
@@ -81,6 +93,7 @@ function makeScene(canvas, view, reset) {
       const label=project([b-90,35,-2]);word('P'+(k+1),label[0],label[1],k===0?'#c9e0cb':'#acbbbf','center');
     }
     const shapes=[];
+    hits=[];
     const enqueueLine=(p,q,color,width,dash=[])=>{const a=project(p),b=project(q);shapes.push({depth:(a[2]+b[2])/2,draw:()=>stroke(a,b,color,width,dash)});};
     for(const chain of chains){for(let j=1;j<chain.length;j++){
       const a=indices.get(chain[j-1]),b=indices.get(chain[j]);
@@ -98,6 +111,7 @@ function makeScene(canvas, view, reset) {
     frame.forEach((p,i)=>{
       if(!p||!selected[i])return;
       const label=names[i],[x,y,depth]=project(p); const heel=label==='R_FCC',fore=label==='R_FM2';
+      hits.push({x,y,depth,label});
       const radius=mode==='foot'?4.2:mode==='body'?2.4:3.2;
       const hue=heel?hues.heel:fore?hues.fore:hues[label[0]]||hues.mid;
       shapes.push({depth,draw:()=>{
@@ -113,13 +127,21 @@ function makeScene(canvas, view, reset) {
         stroke([x,y-3],[tx,ty+3],col,.9);word(label,tx,ty,col,dx<0?'right':'left');
       }
     }
+    const point=frame[indices.get(marker.value)];
+    coordinates.value=point
+      ? point.map((value,i)=>['X','Y','Z'][i]+' '+value.toFixed(2)+' mm').join(' · ')
+      : 'Missing at this frame';
+    if (point && marker.value!=='R_FCC') {
+      const [x,y]=project(point);
+      ctx.beginPath();ctx.arc(x,y,8,0,2*Math.PI);ctx.lineWidth=1.8;ctx.strokeStyle='#fff';ctx.stroke();
+    }
     const axisBase=[34,36];
     for(const [p,label] of [[[1,0,0],'X'],[[0,1,0],'Y'],[[0,0,1],'Z']]){
       const [vx,vy]=orient(p);if(Math.hypot(vx,vy)<.15)continue;
       const end=[axisBase[0]+vx*19,axisBase[1]+vy*19];stroke(axisBase,end,'#a2c5c2',1.2);
       word(label,axisBase[0]+vx*26,axisBase[1]+vy*26+3,'#daebe7','center');
     }
-    const unit=mode==='foot'?50:100, sx=16, y=h-12;
+    const unit=[100,50,20,10,5,1].find(mm=>mm<=(mode==='foot'?50:100)&&mm*scale<=w*.3)||1, sx=16, y=h-12;
     stroke([sx,y],[sx+unit*scale,y],'#dae7dc',2);for(const x of [sx,sx+unit*scale])stroke([x,y-4],[x,y+1],'#dae7dc',1);
     word(unit+' mm',sx+unit*scale+6,y+2);
   }

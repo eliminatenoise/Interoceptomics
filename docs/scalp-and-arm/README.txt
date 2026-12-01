@@ -49,3 +49,5 @@ Build a byte-stable ZIP with:
 Inside an extracted ZIP run “python3 build.py” to regenerate the anatomical data.
 SHA256SUMS lists the files in the distribution. The site generator and archive
 use only the Python standard library.
+
+Drag the model or use the arrow keys to rotate it. Select Pan to move the view, or hold Shift with an arrow key. Pinch, scroll or use the zoom buttons to magnify it. Home resets the camera. The selected trial and time are independent of the camera.

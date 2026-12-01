@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>When glass slips under a fingertip · Interoceptomics</title>
 <link rel="stylesheet" href="style.css">
-<script defer src="finger.js"></script><script defer src="shading.js"></script><script defer src="scene.js"></script><script defer src="viewer.js"></script><script defer src="clock.js"></script>
+<script defer src="finger.js"></script><script defer src="shading.js"></script><script defer src="scene.js"></script><script defer src="../viewer/recording-camera.js"></script><script defer src="viewer.js"></script><script defer src="clock.js"></script>
 </head>
 <body>
 <header><a href="https://eliminatenoise.github.io/Interoceptomics/">Interoceptomics</a><a href="#sources">Sources &amp; methods ↓</a></header>
@@ -15,7 +15,7 @@
 <section class="pair" aria-label="Passive touch illustration">
 <article class="scene panel">
 <div class="heading"><h2>At the glass</h2><span>3D illustration</span></div>
-<canvas id="scene" width="640" height="356" aria-label="Rotatable right index finger resting at an angle on a transparent glass plate">Right index finger above the moving glass. The finger pad faces the glass and the finger stays still.</canvas>
+<div class="reference-camera-controls" data-camera-for="scene" aria-label="Model camera"><button type="button" data-camera="pan" aria-pressed="false">Pan</button> <button type="button" data-camera="farther">Zoom out</button> <button type="button" data-camera="closer">Zoom in</button> <button type="button" data-camera="reset">Reset view</button></div><canvas tabindex="0" id="scene" width="640" height="356" aria-label="Rotatable right index finger resting at an angle on a transparent glass plate">Right index finger above the moving glass. The finger pad faces the glass and the finger stays still.</canvas>
 <div class="scene-tools"><label for="angle">Rotate</label><input type="range" id="angle" min="-180" max="180" value="-13"><button id="side" type="button">Side view</button></div>
 <p>The robot pressed the glass against the finger with a target of <strong>4 N</strong>, then slid it along the skin. The illustration shows where contact occurs. The study located each fibre’s sensitive patch by testing the skin.</p>
 </article>

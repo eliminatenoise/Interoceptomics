@@ -35,13 +35,13 @@ function background(canvas) {
   ctx.fillStyle='#142b34'; ctx.fillRect(0,0,w,h);
   return ctx;
 }
-function project(center, angle, w, h) {
+function project(center, angle, w, h, camera) {
   const q=angle*Math.PI/180, c=Math.cos(q), s=Math.sin(q);
-  const scale=Math.min(w/1400,h/1760);
+  const scale=Math.min(w/1400,h/1760)*camera.zoom;
   return p => {
     const x=p[0]-center[0], y=p[1]-center[1], z=p[2]-center[2];
     const depth=-s*x+c*z;
-    return [w*.5+(c*x+s*z)*scale,h*.48+(-y*.99+.12*depth)*scale,depth];
+    return [w*(.5+camera.x)+(c*x+s*z)*scale,h*(.48+camera.y)+(-y*Math.cos(camera.tilt)+Math.sin(camera.tilt)*depth)*scale,depth];
   };
 }
 function surface(ctx, mesh, points, k, draw) {
@@ -81,9 +81,9 @@ function surface(ctx, mesh, points, k, draw) {
   }
 }
 
-export function optical(canvas, row, center, angle, knee, forecast, revealed, bones) {
+export function optical(canvas, row, center, angle, knee, forecast, revealed, bones, camera={x:0,y:0,zoom:1,tilt:Math.atan2(.12,.99)}) {
   const ctx=background(canvas),w=canvas.width,h=canvas.height,points=row.marker;
-  const draw=project(center,angle,w,h);
+  const draw=project(center,angle,w,h,camera);
   for(let v=-800;v<=800;v+=200){
     for(const pair of [[[v,-800],[v,800]],[[-800,v],[800,v]]]){
       const [a,b]=pair.map(([x,z])=>draw([center[0]+x,0,center[2]+z]));

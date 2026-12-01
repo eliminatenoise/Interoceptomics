@@ -166,10 +166,10 @@
     const extent = (k) => Math.max(...rotated.map((p) => Math.abs(p[k]))) * 2 || 0.1;
     // Keep data and landmark captions above the full sweep of the direction key and scale.
     const plotBottom = h - keySpace;
-    const scale = Math.min((w - 58) / Math.max(0.105, extent(0)), (plotBottom - 60) / Math.max(0.16, extent(1)));
+    const scale = cameraState.zoom * Math.min((w - 58) / Math.max(0.105, extent(0)), (plotBottom - 60) / Math.max(0.16, extent(1)));
     function project(p) {
       const [u, v, z] = rotate(p);
-      return [w / 2 + u * scale, plotBottom / 2 - v * scale, z];
+      return [w*(0.5+cameraState.x)+u*scale, plotBottom*0.5+h*cameraState.y-v*scale,z];
     }
     // Three source-frame coordinates at equidistant 50-mm intervals.
     const floor = bounds[2][0] - 0.015;
@@ -222,7 +222,13 @@
             const q = (j + 1) % 16,
               poly = [rings[i - 1][j], rings[i - 1][q], rings[i][q], rings[i][j]];
             const z = poly.reduce((acc, p) => acc + p[2], 0) / 4;
-            const shade = 0.5 + 0.5 * Math.cos(((j + 0.5) * Math.PI) / 8 - 0.85);
+            const angle=(j+.5)*Math.PI/8;
+            const ds=profile[i][0]-profile[i-1][0], dr=profile[i][1]-profile[i-1][1];
+            const length=Math.hypot(...b.map((x,k)=>x-a[k]));
+            const normal=norm(u.map((x,k)=>x*Math.cos(angle)+v[k]*Math.sin(angle)/flat-axis[k]*dr/Math.max(.0001,ds*length)));
+            const depth=-sy*normal[0]+cy*normal[1];
+            const nx=cy*normal[0]+sy*normal[1],ny=st*depth+ct*normal[2],nz=ct*depth-st*normal[2];
+            const shade=Math.max(0,-.48*nx+.62*ny+.62*nz);
             faces.push({
               z,
               poly,
@@ -395,34 +401,14 @@
     c.fillText('0.05 m', w - 12, h - 25);
     c.textAlign = 'left';
   }
-  let pointer = null;
-  function custom(dx, dy) {
-    yaw += dx;
-    tilt = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, tilt + dy));
-    document.querySelector('#view').value = 'custom';
-    window.renderContact();
-  }
-  arm.addEventListener('pointerdown', (e) => {
-    pointer = [e.clientX, e.clientY];
-    arm.setPointerCapture(e.pointerId);
-  });
-  arm.addEventListener('pointermove', (e) => {
-    if (!pointer) return;
-    custom((e.clientX - pointer[0]) * 0.009, (pointer[1] - e.clientY) * 0.009);
-    pointer = [e.clientX, e.clientY];
-  });
-  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
-    arm.addEventListener(event, () => {
-      pointer = null;
-    });
-  arm.addEventListener('keydown', (e) => {
-    const delta = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.12], ArrowDown: [0, -0.12] }[
-      e.key
-    ];
-    if (delta) {
-      e.preventDefault();
-      custom(...delta);
-    }
+  const cameraState=window.bindRecordingCamera(arm,document.querySelector('.camera-controls'),{
+    rotate(dx,dy){
+      yaw+=dx;
+      tilt=clamp(tilt+dy,-Math.PI/2,Math.PI/2);
+      document.querySelector('#view').value='custom';
+    },
+    resetView(){[yaw,tilt]=presets.oblique;document.querySelector('#view').value='oblique';},
+    draw(){window.renderContact();}
   });
   document.querySelector('#view').addEventListener('change', (e) => {
     [yaw, tilt] = presets[e.target.value];

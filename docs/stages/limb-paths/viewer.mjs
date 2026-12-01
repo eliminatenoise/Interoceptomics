@@ -1,10 +1,11 @@
+import {bindStudyCamera} from '../study-camera.mjs';
 import {loadPathModel,predictPath,accumulate} from './trajectory.mjs';
 const id=k=>document.getElementById(k);
 const el=Object.fromEntries(['record','joint','method','time','lead','reset','clock','distance','interval','endpoint','play','scene','scope','status'].map(k=>[k,id(k)]));
 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 const delta=(a,b)=>a.map((v,i)=>v-b[i]);
 const edges=[[0,1],[0,2],[2,4],[1,3],[3,5],[0,6],[1,7],[6,7],[6,8],[8,10],[7,9],[9,11]];
-let yaw=-.55,pitch=.20,drag=null,timer=null;
+let yaw=-.55,pitch=.20,timer=null;
 function resetView(){yaw=-.55;pitch=.20;}
 
 function paths(w,x,limb,method) {
@@ -18,17 +19,17 @@ function paths(w,x,limb,method) {
   return [0,1,2].map(h=>[0,1,2].map(k=>x.reduce((sum,row,i)=>sum+row[k]*w.ridge[offset+h*8+i],0)));
 }
 
-export function drawPath(canvas,body,past,forecast,observed,lead,span) {
+export function drawPath(canvas,body,past,forecast,observed,lead,span,camera={x:0,y:0,zoom:1}) {
   const dpr=Math.min(2,window.devicePixelRatio||1),width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight);
   if(canvas.width!==Math.round(width*dpr)||canvas.height!==Math.round(height*dpr)){
     canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
   }
   const ctx=canvas.getContext('2d');if(!ctx)return false;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
-  const scale=.80*Math.min(width,height)/Math.max(1,span);
+  const scale=.80*camera.zoom*Math.min(width,height)/Math.max(1,span);
   const project=([x,y,z])=>{
     const u=Math.cos(yaw)*x-Math.sin(yaw)*y,depth=Math.sin(yaw)*x+Math.cos(yaw)*y;
-    return [width/2+scale*u,height/2-scale*(Math.cos(pitch)*z+Math.sin(pitch)*depth)];
+    return [width*(.5+camera.x)+scale*u,height*(.5+camera.y)-scale*(Math.cos(pitch)*z+Math.sin(pitch)*depth)];
   };
   function line(points,color,weight,dash=[]){
     if(points.length<2)return;
@@ -73,7 +74,7 @@ async function start(){
     el.endpoint.textContent=revealed?fmt(distance(observed[h],forecast[h])):'Hidden';
     id('later-key').hidden=!revealed;
     el.clock.textContent=sample.t.toFixed(2)+' s · '+(index+1)+' of '+current.samples.length;
-    const ok=drawPath(el.scene,sample.body,past,forecast,revealed?observed:[],h,current.span);
+    const ok=drawPath(el.scene,sample.body,past,forecast,revealed?observed:[],h,current.span,camera);
     el.status.textContent=ok?'':'The 3D view is unavailable. Select Show later measurements to read the numerical comparison.';
     document.body.dataset.frame=String(index);
   }
@@ -91,12 +92,12 @@ async function start(){
   el.time.oninput=()=>{stop();draw();};el.reset.onclick=()=>{resetView();draw();};
   el.play.onclick=()=>{if(timer){stop();return;}if(el.time.value===el.time.max)el.time.value='0';draw();el.play.textContent='Pause';
     timer=setInterval(()=>{if(el.time.value===el.time.max){stop();return;}el.time.value=String(+el.time.value+1);draw();},400);};
-  el.scene.onpointerdown=e=>{drag=[e.clientX,e.clientY];el.scene.setPointerCapture(e.pointerId);};
-  el.scene.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.012;pitch=Math.max(-1.4,Math.min(1.4,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw();};
-  el.scene.onpointerup=el.scene.onpointercancel=el.scene.onlostpointercapture=()=>{drag=null;};
-  el.scene.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();
-    if(e.key==='ArrowLeft')yaw-=.14;if(e.key==='ArrowRight')yaw+=.14;
-    if(e.key==='ArrowUp')pitch=Math.min(1.4,pitch+.12);if(e.key==='ArrowDown')pitch=Math.max(-1.4,pitch-.12);draw();};
+  const camera=bindStudyCamera(el.scene,{
+    rotate(x,y){yaw+=x;pitch=Math.max(-1.4,Math.min(1.4,pitch+y));},
+    rotateDrag(x,y){yaw+=x*.012;pitch=Math.max(-1.4,Math.min(1.4,pitch+y*.01));},
+    resetView,draw
+  });
+  el.reset.onclick=()=>camera.reset();
   window.addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   select();document.body.dataset.ready='1';
 }

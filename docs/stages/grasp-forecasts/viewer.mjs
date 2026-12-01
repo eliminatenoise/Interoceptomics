@@ -1,3 +1,4 @@
+import {bindAngleCamera} from '../study-camera.mjs';
 const el = id => document.getElementById(id);
 const labels = {
   selected:'Chosen on tuning recordings', compact:'Compact attention model', adapted:'Adapted Research Edition',
@@ -60,11 +61,14 @@ function scalarPlot(id,history,prediction,later,lead) {
     if(Number.isFinite(later)&&(later<low||later>high))c.fillText('Later reading beyond scale',l+6,t+10);
   }
 }
+const wristView=el('wrist-view');
+const camera=bindAngleCamera(wristView,el('angle'),Math.atan2(.4,.86),draw);
+camera.visible(false);
 function wristPlot(history,prediction,later) {
-  const {c,w,h}=canvas('forecast-plot'),angle=Number(el('angle').value)*Math.PI/180;
-  const span=Number(el('span').value),s=(h*.40)/span;
-  const project=([x,y,z])=>[w*.51+s*(x*Math.cos(angle)-y*Math.sin(angle)),
-    h*.55-s*(z*.86+(x*Math.sin(angle)+y*Math.cos(angle))*.4)];
+  const {c,w,h}=canvas('wrist-view'),angle=Number(el('angle').value)*Math.PI/180;
+  const span=Number(el('span').value),s=camera.zoom*(h*.40)/span;
+  const project=([x,y,z])=>[w*(.51+camera.x)+s*(x*Math.cos(angle)-y*Math.sin(angle)),
+    h*(.55+camera.y)-s*Math.hypot(.86,.4)*(z*Math.cos(camera.tilt)+(x*Math.sin(angle)+y*Math.cos(angle))*Math.sin(camera.tilt))];
   const origin=project([0,0,0]);
   for(const [j,tip] of [[0,'X'],[1,'Y'],[2,'Z']]){
     const pos=[0,0,0],neg=[0,0,0];pos[j]=span;neg[j]=-span;
@@ -120,7 +124,9 @@ function draw() {
   el('reveal').textContent=revealed?'Hide measurement':'Reveal measurement';el('reveal-key').hidden=!revealed;
   const data=f.forecasts[mode][method],get=v=>kind==='counts'||kind==='muscle'?v[kind][slot]:v[kind];
   const p=get(data),gold=get(f.measured),m=revealed?gold:null;
-  el('orbit').hidden=kind!=='wrist';
+  const wrist=kind==='wrist';
+  el('orbit').hidden=!wrist;el('forecast-plot').style.display=wrist?'none':'';
+  wristView.hidden=!wrist;wristView.style.display=wrist?'':'none';camera.visible(wrist);
   if(kind==='wrist')wristPlot(f.earlier_wrist,p,m);
   else {
     const history=kind==='grip'?f.earlier_grip:kind==='muscle'?f.earlier_muscle.map(v=>v[slot]):
