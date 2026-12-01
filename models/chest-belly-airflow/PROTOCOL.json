@@ -16,11 +16,11 @@
   },
   "companion_files": {
     "PROTOCOL.md": {
-      "sha256": "820478f754c76acfa68fb1f44a598e4e3f9b7e92e3121d3392d50ea3d8a8d2d2",
+      "sha256": "a2252aa03f739e1bc978ec5a1a3b9c19e10f418a93befd842990be6772867b2f",
       "role": "Technical edition of this protocol."
     },
     "PROTOCOL-SIMPLE.md": {
-      "sha256": "b268aaf40d8f33190f652b393ea0145d378dda3e6f8bea83ce312e6ec608569b",
+      "sha256": "17847082f644758f592d0104275b03beb34f9f2537fa6d970e9777f4c0e1204e",
       "role": "Simple edition of this protocol."
     },
     "allocate.py": {
@@ -156,8 +156,9 @@
     "allocation_computed": "Once, by allocate.py, on 2026-12-01 at 08:38:34 UTC.",
     "reads_after_the_allocation_was_computed": {
       "date": "2026-12-01",
-      "separate_reviewer": "Seven requests of their own for the dataset page, the licence, the manifest and the subject table; the allocation recomputed with code of their own; one run of the pins stage of fetch.py, which halted at its first request, on a redirect.",
-      "protocol_writer": "After the review, one run of the pins stage with the redirect rule of download.redirects: six requests, for the licence, the manifest, the subject table and the dataset page.",
+      "separate_reviewer": "In the first round of the admission review: seven requests of their own for the dataset page, the licence, the manifest and the subject table; the allocation recomputed with code of their own; one run of the pins stage of fetch.py, which halted at its first request, on a redirect.",
+      "protocol_writer": "After that round, one run of the pins stage with the redirect rule of download.redirects: six requests, for the licence, the manifest, the subject table and the dataset page.",
+      "separate_reviewer_second_round": "In the second round of the admission review: one more run of the pins stage, six requests, for the same four items; and one request to the public repository for its list of branches, which is not a request to the dataset.",
       "recordings": "None of these requests named a recording."
     },
     "other_records": "The designer read the page, licence, manifest and storage listing of the second breathing set (10.13026/25q9-y416). The judge read the page of that set and, through a mistyped address, the page of the share-alike record (10.13026/xfae-vv63). No recording of either was fetched. From this protocol on neither record is fetched at all.",
@@ -215,7 +216,8 @@
           "10.13026/d767-e709",
           "Creative Commons Attribution 4.0 International Public License",
           "Anyone can access the files, as long as they conform to the terms of the specified license."
-        ]
+        ],
+        "observed": "On the page as fetched on 2026-12-01, 'Version: 1.0.0' stands inside a comment of the page's source text; the visible header reads 'Version 1.0.0', without the colon. If PhysioNet changes the page's template, the check can fail on this text alone. The stage then halts before any recording is requested."
       },
       "files_used": {
         "count_files": "PQ_rawData/Subject{n}_raw.csv for n = 1 to 80 (inputs and target)",
@@ -862,6 +864,7 @@
     },
     "detectable_effect": {
       "formula": "0.545 * s for V1 (80% power, two tests)",
+      "recorded": "in the freeze",
       "limit": 0.2,
       "above": "Return to the lead."
     },
@@ -1151,7 +1154,7 @@
     {
       "name": "C2",
       "kind": "seal",
-      "what": "The freeze, FREEZE.json: the SHA-256 of the allocation and of the protocol's two governing files (PROTOCOL.md, PROTOCOL.json) as they stand at the freeze; hashes of the code, weights, fold tables and environment; the expected half-widths; the Simple sentence for each outcome. A separate reviewer checks the freeze.",
+      "what": "The freeze, FREEZE.json: the SHA-256 of the allocation and of the protocol's two governing files (PROTOCOL.md, PROTOCOL.json) as they stand at the freeze; hashes of the code, weights, fold tables and environment; M* and every chosen setting; the expected half-widths and the detectable effect for V1; the Simple sentence for each outcome. A separate reviewer checks the freeze.",
       "opens": "the 64 files of the test people"
     },
     {
@@ -1308,7 +1311,7 @@
       "followed_per_file_at_most": 1,
       "logging_and_pace": "The request to the storage host has its own two log lines and waits its 2.5 s like every other request.",
       "check": "The SHA-256 check is the same whichever host sent the file, and the receipt names the address that sent it.",
-      "observed": "On 2026-12-01 the pins stage ran once with this rule and made six requests. PhysioNet answered the licence and the subject table with a redirect (status 302) to the storage address and sent the manifest and the dataset page directly; every file equalled its pin. No recording address has been requested, so how PhysioNet answers those is not known before D1."
+      "observed": "On 2026-12-01 the pins stage ran twice with this rule, once by the protocol writer and once by the separate reviewer, with six requests each time. Both times PhysioNet answered the licence and the subject table with a redirect (status 302) to the storage address and sent the manifest and the dataset page directly; every file equalled its pin. No recording address has been requested, so how PhysioNet answers those is not known before D1."
     },
     "requests_per_file_at_most": 3,
     "request_counts": "With no retry, D1 makes at least 100 requests (4 for the licence, the manifest, the subject table and the page, and 96 for the files) and at most 199, when each of the 99 file addresses redirects once. D2 makes at least 68 and at most 135. One file never takes more than three requests: the first, one redirect and one retry.",
