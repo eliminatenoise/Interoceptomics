@@ -19,7 +19,7 @@ export function bindInspectionLight(canvas, host, illuminate) {
 
   const events = new AbortController();
   const options = {signal: events.signal};
-  let visible = false, pointer = null, frame = 0, timer = 0, phase = 0;
+  let visible = false, contextLost = false, pointer = null, frame = 0, timer = 0, phase = 0;
   let previous = 0;
   function clear() {
     clearTimeout(timer);
@@ -28,11 +28,11 @@ export function bindInspectionLight(canvas, host, illuminate) {
   }
   function requestDraw() {
     clearTimeout(timer);
-    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw);
+    if (!frame && visible && !contextLost && !document.hidden) frame = requestAnimationFrame(draw);
   }
   function draw(now) {
     frame = 0;
-    if (!visible || document.hidden) return;
+    if (!visible || contextLost || document.hidden) return;
     if (pointer) {
       illuminate(pointer[0], pointer[1]);
       return;
@@ -80,5 +80,15 @@ export function bindInspectionLight(canvas, host, illuminate) {
     events.abort();
     label.remove();
   }
-  canvas.addEventListener('webglcontextlost', dispose, options);
+  canvas.addEventListener('webglcontextlost', () => {
+    contextLost = true;
+    clear();
+  }, options);
+  canvas.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    resume();
+  }, options);
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) dispose();
+  }, options);
 }
