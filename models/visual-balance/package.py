@@ -20,6 +20,7 @@ files = {
         "Open on Linux.sh",
     ]
 }
+files["recording-camera.js"] = root / "docs/viewer/recording-camera.js"
 files["source/build.py"] = Path(__file__).with_name("build.py")
 files["LICENSE"] = root / "LICENSE"
 destination = root / "downloads/visual-balance.zip"
@@ -31,4 +32,7 @@ with ZipFile(destination, "w") as out:
         entry.external_attr = (
             0o100755 if name.endswith((".sh", ".command")) else 0o100644
         ) << 16
-        out.writestr(entry, src.read_bytes(), ZIP_DEFLATED, compresslevel=9)
+        data = src.read_bytes()
+        if name == "index.html":
+            data = data.replace(b"../viewer/recording-camera.js", b"recording-camera.js")
+        out.writestr(entry, data, ZIP_DEFLATED, compresslevel=9)

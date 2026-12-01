@@ -10,7 +10,7 @@ let cursor = cutoff;
 let playing = false;
 let startTime = 0;
 let firstFrame = 0;
-let hits = [];
+let hits = [], pathHits = [];
 const fmt = (n, digits) =>
   Math.abs(n) < 0.5 * 10 ** -digits
     ? (0).toFixed(digits)
@@ -115,7 +115,7 @@ function drawCap() {
   const { ctx, w, h } = surface($("cap")),
     view = views.cap,
     auxiliary = $("auxSites").checked;
-  const z = Math.min(w / 0.235, (h - 34) / (auxiliary ? 0.275 : 0.185));
+  const z = view.camera.zoom * Math.min(w / 0.235, (h - 34) / (auxiliary ? 0.275 : 0.185));
   const sitePoint = (site) => {
     const q = project(
       [
@@ -125,7 +125,7 @@ function drawCap() {
       ],
       view,
     );
-    return { p: [w * 0.48 + q[0] * z, h * 0.48 + q[1] * z], depth: q[2] };
+    return { p: [w * (0.48 + view.camera.x) + q[0] * z, h * (0.48 + view.camera.y) + q[1] * z], depth: q[2] };
   };
   const selected = Number(scalp.value),
     available = cursor <= cutoff;
@@ -191,14 +191,14 @@ function drawPaths() {
     ys = all.map((p) => p[1]);
   const lo = [Math.min(...xs), Math.min(...ys)],
     hi = [Math.max(...xs), Math.max(...ys)];
-  const z = Math.min(
+  const z = view.camera.zoom * Math.min(
     (w - 65) / (hi[0] - lo[0] + 25),
     (h - 45) / (hi[1] - lo[1] + 18),
     3.6,
   );
   const origin = [
-    w * 0.48 - (z * (hi[0] + lo[0])) / 2,
-    h * 0.47 - (z * (hi[1] + lo[1])) / 2,
+    w * (0.48 + view.camera.x) - (z * (hi[0] + lo[0])) / 2,
+    h * (0.47 + view.camera.y) - (z * (hi[1] + lo[1])) / 2,
   ];
   const screen = (v) => {
     const [x, y] = p3(v);
@@ -210,11 +210,13 @@ function drawPaths() {
       stroke(ctx, [screen([-80, 0, d]), screen([40, 0, d])], "#24464e");
   }
   dot(ctx, origin, 7, null, "#d9e2d7");
+  pathHits = [];
   for (const [i, color] of [
     [0, "#f3c36a"],
     [1, "#a0d1ef"],
   ]) {
     const history = moves.slice(0, cursor + 1).map((row) => screen(row[i]));
+    pathHits.push(history);
     stroke(ctx, history, color, 2.3, i === 0 ? [5, 3] : []);
     dot(
       ctx,
@@ -450,64 +452,35 @@ for (const [key, select, draw] of [
     view = views[key];
   option(select, "custom", "Rotated");
   select.options[select.length - 1].disabled = true;
-  select.onchange = () => {
+  function preset() {
     [view.yaw, view.pitch] = presets[key][select.selectedIndex];
-    draw();
-  };
-  const orbit = (x, y) => {
+    Object.assign(view.camera, {x: 0, y: 0, zoom: 1});
+  }
+  select.onchange = () => {preset(); draw();};
+  function rotate(dx, dy) {
     select.value = "custom";
-    view.yaw += x;
-    view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, view.pitch + y));
-    draw();
-  };
-  let drag = null;
-  canvas.onkeydown = (e) => {
-    const d = {
-      ArrowLeft: [-0.12, 0],
-      ArrowRight: [0.12, 0],
-      ArrowUp: [0, 0.12],
-      ArrowDown: [0, -0.12],
-    }[e.key];
-    if (d) {
-      e.preventDefault();
-      orbit(...d);
+    view.yaw += dx;
+    view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, view.pitch + dy));
+  }
+  function pick(x, y) {
+    if (key === "cap") {
+      const hit = hits.slice().reverse().find(s => Math.hypot(x - s.p[0], y - s.p[1]) < 10);
+      if (hit) {scalp.value = hit.i;render();}
+      return;
     }
-  };
-  canvas.onpointerdown = (e) => {
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: 0 };
-    canvas.setPointerCapture(e.pointerId);
-  };
-  canvas.onpointermove = (e) => {
-    if (!drag || drag.id !== e.pointerId) return;
-    const dx = e.clientX - drag.x,
-      dy = e.clientY - drag.y;
-    if (dx || dy) {
-      drag.moved += Math.hypot(dx, dy);
-      orbit(-dx * 0.009, dy * 0.009);
-      drag.x = e.clientX;
-      drag.y = e.clientY;
+    let nearest, distance = 12;
+    for (const path of pathHits) {
+      path.forEach(([px, py], index) => {
+        const d = Math.hypot(x - px, y - py);
+        if (d < distance || (d === distance && index > nearest)) {distance = d;nearest = index;}
+      });
     }
-  };
-  canvas.onpointerup = (e) => {
-    if (drag?.id !== e.pointerId) return;
-    if (key === "cap" && drag.moved < 5) {
-      const box = canvas.getBoundingClientRect(),
-        x = e.clientX - box.left,
-        y = e.clientY - box.top;
-      const hit = hits
-        .slice()
-        .reverse()
-        .find((s) => Math.hypot(x - s.p[0], y - s.p[1]) < 10);
-      if (hit) {
-        scalp.value = hit.i;
-        render();
-      }
-    }
-    drag = null;
-  };
-  canvas.onpointercancel = () => {
-    drag = null;
-  };
+    if (nearest !== undefined) move(nearest);
+  }
+  view.camera = window.bindRecordingCamera(canvas, $(key + "-controls"), {
+    rotate, rotateDrag: (dx, dy) => rotate(-dx * 0.009, dy * 0.009), pick, draw,
+    resetView: () => {select.selectedIndex = 0;preset();},
+  });
 }
 if (location.protocol === "file:") {
   $("home").href = "https://eliminatenoise.github.io/Interoceptomics/";

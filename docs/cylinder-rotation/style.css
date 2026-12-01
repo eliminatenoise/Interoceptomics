@@ -151,17 +151,12 @@ a:focus-visible {
 .sceneWrap canvas:active {
   cursor: grabbing;
 }
-.camera {
-  position: absolute;
-  right: 15px;
-  top: 7px;
-  background: #1c2929;
-  color: #d8e4df;
-  border-color: #465653;
-  font-size: 12px;
-  padding: 5px 9px;
-}
+#scene-controls {display:flex;flex-wrap:wrap;gap:6px}
+#scene-controls button {min-height:34px;background:#1c2929;color:#d8e4df;border-color:#465653;padding:4px 8px}
+#scene-controls [aria-pressed="true"] {background:#d8e4df;color:#1c2929}
+#camera-help {flex-basis:100%;line-height:1.45}
 .stagefoot {
+  flex-wrap:wrap;
   background: #182325;
   padding: 8px 20px 13px;
 }
@@ -528,9 +523,6 @@ footer p {
   .traceStrip {
     margin: 13px 0 18px;
     padding: 12px 8px 4px;
-  }
-  .camera {
-    right: 8px;
   }
   .instrument-head span {
     font-size: 11px;

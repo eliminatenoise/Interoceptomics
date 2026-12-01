@@ -272,7 +272,6 @@
   hand.onchange = target.onchange = changeClip;
   channel.onchange = changeChannel;
   cutoff.onchange = () => forecast(true);
-  el("resetView").onclick = scene.reset;
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) stop();
   });

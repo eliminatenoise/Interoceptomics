@@ -6,7 +6,7 @@ A person walked along a treadmill-mounted beam at 0.22 m/s. The researchers turn
 
 Extract the whole ZIP. Double-click Open on Windows.cmd, open Open on macOS.command or run `sh "Open on Linux.sh"`. Opening index.html directly also works. The reader, measurements and two glTF models use local files. The links to the source papers and dataset use the internet.
 
-Drag a view or focus it with Tab and press the arrow keys. The view menus give repeatable projections. Use the clock slider or the one-sample controls to inspect the traces. A scalp site can be selected with the menu or by clicking its dot. The clock starts at the observation cutoff. Use “Measured endpoint” to read the subsequent change.
+Drag or focus either view and press the arrow keys to turn it. Select Pan or hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Use the wheel, zoom buttons or + and − keys to magnify a view. Home and Reset view restore its starting camera. Each view has its own camera and preset menu. Tap either visible marker path to go to its nearest sample in the current projection. The clock slider also reaches samples beyond the displayed path. Use the clock slider or the one-sample controls to inspect the traces. A scalp site can be selected with the menu or by clicking its dot. The clock starts at the observation cutoff. Use “Measured endpoint” to read the subsequent change.
 
 ## Source and rights
 
