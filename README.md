@@ -64,7 +64,7 @@ Save the atlas or experiment guide with its desktop launcher.
 
 [Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
 
-[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-offline-motor-cues-2026-12-01/Interoceptomics-Stage-Guide.zip)
+[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-verified-atlas-sections-2026-12-01/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 

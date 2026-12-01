@@ -67,7 +67,62 @@ function refreshHash(write=true){
   if(current==='body')$('organ-gallery').querySelector('a').href='organ/index.html'+fragment;
   if(write)history.replaceState(null,'',fragment);
 }
-function show(scene,key,write=true){
+let cutRequest;
+let displayedCutURL;
+function resetCutImage(){
+  cutRequest?.abort();
+  cutRequest=undefined;
+  const image=$('cut-image');
+  image.hidden=true;
+  image.removeAttribute('src');
+  if(displayedCutURL)URL.revokeObjectURL(displayedCutURL);
+  displayedCutURL=undefined;
+  $('cut-retry').hidden=true;
+}
+function setNativePoint(xyz){
+  $('native-link').hidden=!xyz;
+  if(xyz)$('native-point').href='../index.html#atlas-labels-v2/be23763c15386f2f211105f1e8144a6887e7615571229090e209b1c78355d378/-98,-134,-72/0.5/'+xyz.join(',')+'/highlight';
+  else $('native-point').removeAttribute('href');
+}
+async function loadCut(info,slice,retry=false){
+  const request=new AbortController();
+  cutRequest=request;
+  $('cut-position').textContent='Loading section…';
+  $('view-caption').textContent='';
+  setNativePoint(null);
+  let imageURL;
+  try{
+    const response=await fetch(slice.image,{signal:request.signal,cache:retry?'reload':'default'});
+    if(!response.ok)throw Error('Section request failed');
+    const bytes=await response.arrayBuffer();
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    const hash=Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');
+    if(hash!==slice.sha256)throw Error('Section differs from the atlas index');
+    if(request.signal.aborted)return;
+    const image=$('cut-image');
+    imageURL=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+    image.src=imageURL;
+    await image.decode();
+    if(request.signal.aborted)return;
+    if(image.naturalWidth!==cuts.width||image.naturalHeight!==cuts.height)throw Error('Section dimensions differ from the atlas grid');
+    displayedCutURL=imageURL;
+    imageURL=undefined;
+    image.alt=brain[landmark][0]+', coronal atlas slice '+slice.j+', '+slice.selectedVoxels+' source-left highlighted voxels.';
+    image.hidden=false;
+    $('cut-position').textContent=(slice.direction||slice.position)+' · j '+slice.j+' · A '+slice.apMm+' mm';
+    $('view-caption').textContent='Coronal section of the Allen atlas annotation. Orange marks '+slice.selectedVoxels+' source-left voxels with label '+info.labelId+' on this slice. Each pixel represents 0.5 mm along each displayed axis. L and R are anatomical left and right in the reference atlas.'+(info.labelId===10467?' Here 10467 is the residual parent label. Its orange voxels cover only part of the hypothalamus; several subregions have separate labels.':'');
+    setNativePoint(slice.inspectIJK);
+  }catch(error){
+    if(request.signal.aborted)return;
+    $('cut-image').removeAttribute('src');
+    $('cut-position').textContent='This section could not be verified.';
+    $('cut-retry').hidden=false;
+  }finally{
+    if(imageURL)URL.revokeObjectURL(imageURL);
+  }
+}
+function show(scene,key,write=true,retryCut=false){
+  resetCutImage();
   const entries=scene==='brain'?Object.entries(brain).map(([k,v])=>[k,v[0]]):scene==='body'?Object.entries(organs).map(([k,v])=>[k,v[0]]):(scene==='stem'?stemKeys:tissueKeys).map(k=>[k,plates[k].name]);
   current=scene;landmark=entries.some(([k])=>k===key)?key:first[scene];prefs[scene]=landmark;
   $('landmark').replaceChildren(...entries.map(([k,name])=>new Option(name,k)));$('landmark').value=landmark;
@@ -83,9 +138,6 @@ function show(scene,key,write=true){
   $('surface').setAttribute('aria-pressed',String(!showCut));$('section').setAttribute('aria-pressed',String(showCut));
   if(showCut){
     $('brain-pane').hidden=true;$('brain-controls').hidden=true;
-    const slice=cuts.landmarks[landmark].slices[cutIndex];
-    $('cut-image').src=slice.image;$('cut-image').alt=brain[landmark][0]+', coronal atlas slice '+slice.j+', '+slice.selectedVoxels+' source-left highlighted voxels.';
-    $('cut-position').textContent=(slice.direction||slice.position)+' · j '+slice.j+' · A '+slice.apMm+' mm';
     $('cut-back').disabled=cutIndex===0;$('cut-forward').disabled=cutIndex===2;
   }else if(scene==='brain'){
     const still=$('brain-start').querySelector('img');still.src='brain/'+landmark+'.webp';still.alt=brain[landmark][0]+' · rendered atlas reference';
@@ -106,16 +158,14 @@ function show(scene,key,write=true){
   }
   sourceCaption(landmark);
   const parcel=scene==='brain'?brain[landmark][2]:null;
-  const xyz=showCut?cuts.landmarks[landmark].slices[cutIndex].inspectIJK:locations[parcel]?.left;
   $('native-point').textContent=showCut?'Inspect a highlighted voxel from this slice in all three planes':'Inspect this atlas voxel in all three planes';
-  $('native-link').hidden=!xyz;
-  if(xyz)$('native-point').href='../index.html#atlas-labels-v2/be23763c15386f2f211105f1e8144a6887e7615571229090e209b1c78355d378/-98,-134,-72/0.5/'+xyz.join(',')+'/highlight';
   if(showCut){
-    const info=cuts.landmarks[landmark],slice=info.slices[cutIndex];
-    $('view-caption').textContent='Coronal section of the Allen atlas annotation. Orange marks '+slice.selectedVoxels+' source-left voxels with label '+info.labelId+' on this slice. Each pixel represents 0.5 mm along each displayed axis. L and R are anatomical left and right in the reference atlas.'+(info.labelId===10467?' Here 10467 is the residual parent label. Its orange voxels cover only part of the hypothalamus; several subregions have separate labels.':'');
-  }
+    const info=cuts.landmarks[landmark];
+    loadCut(info,info.slices[cutIndex],retryCut);
+  }else setNativePoint(locations[parcel]?.left);
   refreshHash(write);
 }
+$('cut-retry').onclick=()=>show('brain',landmark,true,true);
 $('section').onclick=()=>{cut=true;cutIndex=1;show('brain',landmark);};
 $('surface').onclick=()=>{cut=false;show('brain',landmark);};
 $('cut-back').onclick=()=>{cutIndex--;show('brain',landmark);};$('cut-forward').onclick=()=>{cutIndex++;show('brain',landmark);};
