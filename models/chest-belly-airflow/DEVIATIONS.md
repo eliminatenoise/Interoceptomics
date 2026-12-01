@@ -4,15 +4,15 @@ Technical edition. [Simple edition](DEVIATIONS-SIMPLE.md) · [Outcome](OUTCOME.m
 
 Section 18 of the protocol requires every change after seal C1 to be listed here as a numbered deviation with its reason and time. Seal C1 is commit 2691f44 on the public main branch. Times are in UTC.
 
-`PROTOCOL.md`, `PROTOCOL-SIMPLE.md` and `PROTOCOL.json` are unchanged since C1. Neither deviation below changes a rule, a number or the code. Deviation 1 records a run condition that was not met; deviation 2 records how the counts of people in a fit, in sections 12 and 13, were read.
+`PROTOCOL.md`, `PROTOCOL-SIMPLE.md` and `PROTOCOL.json` are unchanged since C1, and each of the ten files whose SHA-256 `PROTOCOL.json` lists under `companion_files` still has that SHA-256. One of them, the data credit `NOTICE.md`, was given a paragraph on the outcome in commit 4df28b9; the commit after it restored its C1 bytes, before either commit was published. Neither deviation below changes a rule, a number or the code. Deviation 1 records a run condition that was not met; deviation 2 records how the counts of people in a fit, in sections 12 and 13, were read.
 
 ## State of the study
 
-Stage S2 ran on 1 December 2026 from 16:48 to 17:27, on the fitting people only, with the code of seal C1 and the S2 runner `run_s2.py` (commit 7d5bd64). It stopped at the gates of section 14:
+Stage S2 ran on 1 December 2026 from 16:48 to 17:27, on the fitting people only, with the code of seal C1 and the S2 runner `run_s2.py` (commit 7d5bd64). It stopped at the gates of section 14. The values below are gate results on the fitting people, not test results:
 
 - **Sensitivity gate: failed.** R1, estimated by the folds, had lower error than R0 in 38 of the 48 fitting people; 40 are needed. U1 did so in 41. The 7 people with fewer than 15,000 common rows count as not beating R0.
 - **Detectable effect for V1: above the limit.** With s = 0.519, the sample standard deviation of d over the 41 people with at least 15,000 common rows (d from the fold estimates of M* and R1), the detectable effect is 0.545 x s = 0.283, above the limit of 0.20.
-- The causality test passed, and no fit passed its time limit.
+- The causality test passed, and no fit exceeded its time limit.
 
 Sections 14 and 19 therefore applied: the track returned to the lead, no `FREEZE.json` exists, seal C2 has not been made, and the test people's files have not been fetched. A separate reviewer recomputed the gates with code of their own and found the same results. The lead then decided that this stop is the outcome of protocol version 1: no rule is changed and S2 is not run again. The 32 test people stay unopened and are reserved; any later use of them needs a new protocol version, sealed before any of their files is fetched. [OUTCOME.md](OUTCOME.md) reports the outcome.
 
@@ -22,7 +22,7 @@ Sections 14 and 19 therefore applied: the track returned to the lead, no `FREEZE
 
 - **Time.** 1 December 2026, throughout stage S2, 16:48:40 to 17:27:13. Other work was measured on these CPUs at 16:48:30, before the stage `folds`, and in every sample from 16:56:30 to 17:27:13.
 - **Rule.** Section 17, item 12, S1 completion (2 December 2026): "Stage S2 runs with CPUs 8 to 15 kept free of other work."
-- **What happened.** `run_s2.py` runs S2 in three stages: `folds` (16:48:40 to 16:55:40), `final` (16:57:00 to 17:07:43) and `gates` (17:08:29 to 17:27:13). The runner measured the load of CPUs 8 to 15 three times for 10 s before each stage and once for 10 s after it, while no stage was running: the share of time each CPU was busy, read from `/proc/stat`, averaged over the eight CPUs. It logged these samples and did not wait for the load to fall, so no stage of S2 waited for a quiet machine. (The second timing run of S1, section 17 item 12, had waited for three consecutive samples below 15%.)
+- **What happened.** `run_s2.py` runs S2 in three stages: `folds` (16:48:40 to 16:55:40), `final` (16:57:00 to 17:07:43) and `gates` (17:08:29 to 17:27:13). Each stage was started by a private helper script, `run_stage.sh`, which is kept in the private records and not in this folder; `run_s2.py` itself does not measure the load. The helper measured the load of CPUs 8 to 15 three times for 10 s before each stage and once for 10 s after it, while no stage was running: the share of time each CPU was busy, read from `/proc/stat`, averaged over the eight CPUs. It logged these samples and did not wait for the load to fall, so no stage of S2 waited for a quiet machine. (The second timing run of S1, section 17 item 12, had waited for three consecutive samples below 15%.)
 
   | Stage | Before (three samples) | After |
   |---|---|---|
@@ -30,8 +30,8 @@ Sections 14 and 19 therefore applied: the track returned to the lead, no `FREEZE
   | `final` | 9.8%, 11.2%, 7.9% | 19.8% |
   | `gates` | 15.4%, 15.7%, 19.9% | 9.4% |
 
-  Other work was therefore already using these CPUs 10 s before the stage `folds` started, and it used them from before the stage `final` until after the stage `gates`. No sample was taken during a stage, so whether other work ran during the stage `folds` is not known.
-- **Reason.** Other work on the shared machine, not part of stage S2, ran on CPUs 8 to 15 while S2 ran, and the runner logged the load without waiting for it to fall.
+  Other work was therefore already using these CPUs in the 10 s just before the stage `folds` started, and it used them from before the stage `final` until after the stage `gates`. No sample was taken during a stage, so whether other work ran during the stage `folds` is not known.
+- **Reason.** Other work on the shared machine, not part of stage S2, ran on CPUs 8 to 15 while S2 ran, and the helper that started each stage logged the load without waiting for it to fall.
 - **Effect.** None was found. The only rule whose outcome depends on how busy the machine is, is the slow-fit rule of section 19, which concerns wall-clock time, and no fit came near its limit. All 36 network fits of S2 took 10.9 to 27.8 s: the A2 fits 10.9 to 14.7 s against a limit of 120 s, and the fits of A3 and of its four twins 16.9 to 27.8 s against a limit of 240 s. The longest fit of each kind took less than one eighth of its limit. The 18 network fits of the stage `final` (6 final fits and 12 twin fits) took 12.8 to 26.7 s. No fit was stopped and no number of updates changed. The stage `gates` made no fit. The separate reviewer's NumPy forward passes from the written weights give the same fold and in-sample errors as the run, within 1.1e-16 L/s. Whether the load changed the last bits of any network weight was not checked; a check would need fits beyond the budget of 36.
 - **Later runs.** None: the lead decided that S2 is not run again under protocol version 1 ([OUTCOME.md](OUTCOME.md)).
 
