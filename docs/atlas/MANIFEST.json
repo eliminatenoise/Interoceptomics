@@ -28,9 +28,9 @@
     "linux": "Linux.sh",
     "needs": "Python 3.10 or newer and a browser with WebGL"
   },
-  "files_total_including_manifest": 100,
+  "files_total_including_manifest": 102,
   "manifest_self_excluded_from_entries": true,
-  "entry_count": 99,
+  "entry_count": 101,
   "entries": [
     {
       "path": "Linux.sh",
@@ -483,6 +483,18 @@
       "mode_octal": "0644"
     },
     {
+      "path": "viewer/inspection-light.css",
+      "bytes": 608,
+      "sha256": "e598fb6de2932a2285bdf89e687d95e2a97cfc934a23f4138e58582938c1e7e7",
+      "mode_octal": "0644"
+    },
+    {
+      "path": "viewer/inspection-light.js",
+      "bytes": 3051,
+      "sha256": "393b3c918656139675ab6447de99af5d9c840fac1ff07089c2f2a5f567516244",
+      "mode_octal": "0644"
+    },
+    {
       "path": "viewer/location-comparison.js",
       "bytes": 7059,
       "sha256": "062d3e7729fb56b32f1defdde19c0e6c35c025dbaebc2937cedfb6791ad5a896",
@@ -622,8 +634,8 @@
     },
     {
       "path": "viewer/viewer.js",
-      "bytes": 40463,
-      "sha256": "ab4513a140509ba994a8304e9b94d510aa6c98dba0b747e52567a50194fe44c6",
+      "bytes": 40832,
+      "sha256": "469a45d0ad2990c04e502a8347b346145f775393d35482876773f5d25a615fae",
       "mode_octal": "0644"
     }
   ],

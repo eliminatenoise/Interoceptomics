@@ -51,8 +51,10 @@ export function bindSceneCamera(canvas, angle, render) {
   }
   canvas.addEventListener('pointermove',e=>{
     const old=points.get(e.pointerId);if(!old)return;
+    // A slightly unsteady tap can inspect a part without orbiting its camera.
+    if(points.size===1&&!old.dragging&&Math.hypot(e.clientX-old.x,e.clientY-old.y)<=4)return;
     const two=points.size===2?pair():null;
-    points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    points.set(e.pointerId,{x:e.clientX,y:e.clientY,dragging:true});
     if(two){
       const next=pair();pan(next.x-two.x,next.y-two.y);if(two.d>1&&next.d>1)zoom(next.d/two.d);
     }else if(points.size===1){

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from './vendor/three/examples/jsm/controls-OrbitControls.js';
+import {bindInspectionLight} from './inspection-light.js';
 import {pointColours} from './location-comparison.js';
 const query=new URLSearchParams(location.search),start=performance.now();
 const interactive=query.get('interactive')==='1';
@@ -597,6 +598,14 @@ try{
  if(state.isolate&&!selectedMeshes().length)state.isolate=false;
  updateFrame();colours();visible();resetCamera(state.isolate);draw();
  window.brain={renderer,scene,camera,controls,registry,state,frameRoot,variantSpec,apply,draw,measureVisibility,metrics,async isolatedVisibility(){const save={...state};const result=[];for(const r of registry.labels.filter(r=>r.state==='new_per_label_mesh')){state.view=r.family==='insula'?'InsulaDissection':'Deep';state.selection=String(r.id);state.isolate=true;visible();resetCamera(true);draw();const counts=measureVisibility();result.push({id:r.id,name:r.name,camera_zoom:camera.zoom,visible_pixels:counts.find(x=>x.kind==='new'&&x.source_ids[0]===r.id)?.pixel_samples||0,all_other_meshes_hidden:true,overview_and_axes:'UI retains corrected source-left medial overview and proper anatomical axes; source positions unchanged'});}Object.assign(state,save);visible();resetCamera(false);draw();publish();return result;}};
+ if(interactive){
+  const sideOffset=new THREE.Vector3();
+  bindInspectionLight(canvas,document.body,(x,y)=>{
+   sideOffset.set(.4*x,.32*y,0).applyQuaternion(camera.quaternion);
+   rigs[0].light.position.copy(overviewTarget).add(offsetInWorld(rigs[0].offset)).add(sideOffset);
+   renderInteractive();
+  });
+ }
  window.renderMetrics=metrics(query.get('measure')==='1');document.body.dataset.ready='true';publish();if(query.get('measure')==='1')window.renderMetrics=metrics(true);
  loading.remove();document.querySelector('#start')?.remove();
  const separateLabelIds=meshes.filter(o=>o.userData.info.kind==='new').map(o=>o.userData.info.native_id);

@@ -51,7 +51,7 @@ export function sceneInfo(scene) {
   const [title,keys]=models[k];
   return {title, keys:scene.endsWith('-replay')?[...keys,[paper,'Replay position']]:keys};
 }
-export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
+export function showScene(canvas, step, limb, t, angle, mode, camera={}, regions=[]) {
   const {width,height}=canvas.getBoundingClientRect();
   if(!width || !height) return '';
   const dpr=Math.min(devicePixelRatio || 1,2);
@@ -59,7 +59,8 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
   if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
   const ctx=canvas.getContext('2d');
   if(!ctx) return 'The interactive canvas is unavailable. Use the step description and evidence below.';
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
   delete canvas.dataset.performer;
   const panX=(camera.x||0)/100,panY=(camera.y||0)/100;
   ctx.translate(width*panX,height*panY);
@@ -70,6 +71,17 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
   function project([x,y,z]){
     const u=x*Math.cos(az)-z*Math.sin(az), v=x*Math.sin(az)+z*Math.cos(az);
     return [width*.5+u*scale,height*.5-((y-lift)*Math.cos(el)-v*Math.sin(el))*scale];
+  }
+  // Keep picking and lighting on the same projected geometry as the drawing.
+  // Width is the size of the illustrated feature in world units. Small points
+  // receive an enlarged touch target separately in the inspection controls.
+  function region(name, color, detail, points, radius, key=name) {
+    let entry=regions.find(item=>item.key===key);
+    if(!entry){entry={key,name,color,detail,parts:[]};regions.push(entry);}
+    entry.parts.push({points:points.map(p=>{
+      const [x,y]=project(p);
+      return [x+width*panX,y+height*panY];
+    }),radius:Math.max(2,radius*scale)});
   }
   function stroke(points,color,weight=1,dash=[]){
     ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=weight;ctx.setLineDash(dash);
@@ -131,8 +143,17 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
     stroke(path.map(([x,z])=>[x,.02,z]),'#91b5adad',1.4,[3,5]);
     for(const [p,color] of [[path[0],blue],[path.at(-1),amber]])circle(p[0],.015,p[1],.23,color);
     const [x,z]=atDistance(path,t);orb([x,.17,z],.17,mint);
+    region('Route position',mint,'The dot marks the selected time on the programmed route.',[[x,.17,z]],.17);
+    region('Entrance',blue,'The course begins at this ring.',[pt(path[0],.015)],.23);
+    region('Exit',amber,'The course ends at this ring.',[pt(path.at(-1),.015)],.23);
+    for(const side of sides){
+      region('Corridor walls','#b5d7d6','The low, transparent walls follow the sides of the course.',
+        side.map(p=>pt(p,.15)),.105);
+    }
     if(step.scene.endsWith('-replay')&&mode!=='off'){
       const [rx,rz]=atDistance(path,ref);circle(rx,.11,rz,.25,paper);
+      region('Replay position',paper,'The pale ring shows the programmed reference time.',
+        Array.from({length:25},(_,i)=>[rx+.25*Math.cos(i*Math.PI/12),.11,rz+.25*Math.sin(i*Math.PI/12)]),.035);
     }
     if(step.id==='0.2')return 'The dot is '+pct+'% along the programmed corridor. Use the Camera frame slider above to follow the rat’s measured position on the W-track.';
     if(step.id==='0.4')return 'The schematic marker is '+pct+'% along the programmed winding course.';
@@ -175,13 +196,24 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
     } else {
       circle(ends[limb][0],ends[limb][1],ends[limb][2],.12,mint);
     }
+    for(const [name,chain] of Object.entries(chains)){
+      region(limbNames[name],name===limb?mint:paper,
+        name===limb?'This limb is selected for the programmed movement.':'The joint chain shows this limb in the programmed pose.',
+        chain,name.endsWith('arm')?.12:.16);
+    }
+    region('Torso',paper,'The torso connects the shoulder and hip joints.',[pelvis,neck],.29);
+    region('Head',paper,'The head is part of the illustrated body.',[[0,2.97,0]],.21);
     if(base==='juggle'){
-      const x=(t-.5)*2.2;orb([x,2.15+1.08*Math.sin(Math.PI*t),.55],.13,amber);
+      const x=(t-.5)*2.2, object=[x,2.15+1.08*Math.sin(Math.PI*t),.55];orb(object,.13,amber);
+      region('Programmed object',amber,'The object follows a preset hand-to-hand path.',[object],.13);
     }
     if(base==='box'||base==='target'){
       const x=base==='box'?1.55:-1.48,color=amber;
       const pts=Array.from({length:49},(_,i)=>[x+.3*Math.cos(i*Math.PI/24),2.04+.3*Math.sin(i*Math.PI/24),.75]);
       stroke(pts,color,2);
+      region(base==='box'?'Screen cue':'Virtual target',amber,
+        base==='box'?'The ring marks the cue for the virtual action.':'The ring marks the target for the two-hand task.',
+        pts,.035);
       if(base==='target')stroke([ends[limb],[x,2.04,.75]],'#ffc87899',1,[3,5]);
     }
     return limbNames[limb]+' selected. The programmed pose is at '+pct+'% of the task. The sketch runs without a camera, trained model or participant recording.';
@@ -192,7 +224,18 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
     stroke(nodes,mint,3);
     const back=[[2.8,.75,0],[2.8,.25,1.4],[-2.8,.25,1.4],nodes[0]];
     stroke(back,amber,2,[5,4]);label([0,.1,1.5],'Sensory feedback',amber);
-    nodes.forEach((p,i)=>{orb(p,.13,paper);label([p[0],p[1]+.35,p[2]],names[i]);});
+    nodes.forEach((p,i)=>{
+      const caption=[p[0],p[1]+.35,p[2]];
+      orb(p,.13,paper);label(caption,names[i]);
+      const details=['The motor path starts here.', 'This link represents spinal signalling.',
+        'This link represents the peripheral nerves.', 'This link represents the muscle.',
+        'This endpoint represents the resulting movement.'];
+      region(names[i],paper,details[i],[p],.14);
+      region(names[i],paper,details[i],[caption],.20);
+    });
+    region('Motor path',mint,'The line links the motor stages in order.',nodes,.04);
+    region('Sensory return',amber,'The dashed path leads from movement back toward the brain.',back,.04);
+    region('Sensory return',amber,'The dashed path leads from movement back toward the brain.',[[0,.1,1.5]],.25);
     const locations=[...nodes,...back.slice(1)], dist=t*(locations.length-1);
     const n=Math.min(locations.length-2,Math.floor(dist));
     const point=locations[n].map((v,i)=>v+(locations[n+1][i]-v)*(dist-n));
@@ -206,8 +249,12 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
       for(let n=0;n<4;n++){
         const x=x0+.4*(n%2?1:-1), z=n<2?-.32:.32;
         const p=[x,.36,z];stroke([[x,0,z],p],color,2);orb(p,n===sample?.22:.125,color);
+        region(i?'Comparison group':'Reference group',color,
+          'Four schematic markers stand for observations in this group.',[[x,0,z],p],n===sample?.22:.125);
       }
       label([x0,1.1,0],i?'Comparison':'Reference');
+      region(i?'Comparison group':'Reference group',color,
+        'Four schematic markers stand for observations in this group.',[[x0,1.1,0]],.24);
     }
     return 'Comparison item '+(sample+1)+' of four highlighted in each group. These are placeholders for paired observations. No biological effect size is assigned.';
   }
@@ -235,12 +282,22 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}) {
       face(cap(z,.09),'#455b64');stroke(cap(z,.075),'#81a5b3',1);
     }
     orb(end,.115,mint);
+    region('Endpoint',mint,'The outer tip follows the arc as task time changes.',[end],.14);
+    region('Pivot','#a4bec4','Both segments meet at this hinge.',[pivot],.205);
+    region('Linked segments',paper,'One segment stays fixed while the other turns about the pivot.',[[-2,.45,0],pivot,end],.105);
+    region('Available arc',amber,'The dashed curve shows the endpoint positions allowed in the drawing.',
+      Array.from({length:33},(_,i)=>{const a=.18+1.55*i/32;return [2.1*Math.cos(a),.45+2.1*Math.sin(a),0];}),.035);
     return 'Geometric hinge angle '+Math.round(theta*180/Math.PI)+'°. The arc shows the allowed positions in this drawing. It contains no measured torque, force or muscle activation.';
   }
   function trace(u,z){return [(u-.5)*5.7,.7+.4*Math.sin(2*Math.PI*u),z];}
   for(const [z,c,name] of [[-.7,mint,'Task'],[.9,amber,'Guide']]){
     const off=z>0&&mode==='off';stroke(Array.from({length:41},(_,i)=>trace(i/40,z)),off?'#718680':c,2,off?[3,6]:[]);
     if(!off)orb(trace(z>0?ref:t,z),.17,c);
+    const title=name+' position', detail=z<0?'The green trace shows the programmed task.':
+      off?'The guide is switched off. Its path is shown as a dashed line.':'The amber trace shows the timed reference.';
+    if(!off)region(title,c,detail,[trace(z>0?ref:t,z)],.17);
+    region(title,c,detail,Array.from({length:41},(_,i)=>trace(i/40,z)),.035);
+    region(title,c,detail,[[-2.4,1.22,z]],.16);
     label([-2.4,1.22,z],name,c);
   }
   return 'Task marker '+pct+'%. Guide '+(mode==='off'?'off':Math.round(ref*100)+'%')+'. The two prescribed timelines illustrate a comparison. Neither is a recording or a learning result.';

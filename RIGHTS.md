@@ -221,3 +221,5 @@ The separate macaque replay groups one 100 ms segment of a Bensmaia Lab nerve re
 ## Between two pressure readings
 
 Brierley and Brizuela deposited the pressure and pelvic nerve recording from mouse R481 in SPARC dataset 659, version 1. The reader converts two nerve-mark times and four pressure-sample times to seconds and shows the intervals between them. It converts the four stored pressure counts to mmHg using the scale and offset in the recording. The counts, times and converted readings retain CC BY 4.0. Interoceptomics dedicates its original reader text, diagram, code and launchers to the public domain under CC0 to the extent of its rights. [Dataset](https://doi.org/10.26275/UZOC-EOK4) · [File coordinates and credits](docs/visceral-clock/SOURCE.txt) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The inspection light changes how the brain and organ surfaces are shaded. The reader selects a voxel on an Allen section to find its label and atlas coordinates in three planes. The section images, source coordinates and organ geometry retain their original values.

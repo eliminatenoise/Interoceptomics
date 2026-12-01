@@ -1,3 +1,4 @@
+import {bindInspectionLight} from '../inspection-light.js';
 import {organs, tint} from './organ/appearance.js';
 
 const local = path => new URL(path, import.meta.url).href;
@@ -74,7 +75,7 @@ function stills(ui, initial = 'all') {
   };
 }
 
-export async function createBody(host) {
+export async function createBody(host, onSelect) {
   const ui = shell(host);
   let engine;
   try {
@@ -158,7 +159,10 @@ export async function createBody(host) {
       const pos = bounds.get(anchor).getCenter(new THREE.Vector3());
       const line = element('i', 'hra-line', ui.callouts);
       const dot = element('i', 'hra-dot', ui.callouts);
-      const tag = element('span', 'hra-label', ui.callouts, organs[key].name);
+      const tag = element('button', 'hra-label', ui.callouts, organs[key].name);
+      tag.type = 'button';
+      tag.setAttribute('aria-label', 'Inspect ' + organs[key].name);
+      tag.addEventListener('click', () => onSelect(key));
       line.style.color = dot.style.color = organs[key].color;
       labels[key] = {pos, line, dot, tag, side: organs[key].side};
     }
@@ -312,6 +316,10 @@ export async function createBody(host) {
       e.preventDefault(); lost = true; observer.disconnect(); controls.dispose();
       window.setTimeout(() => { engine = stills(ui, selected); }, 0);
     }, {once:true});
+    bindInspectionLight(canvas,ui.field,(x,y)=>{
+      keyLight.position.set(-2+2.8*x,3.4+2.2*y,3);
+      renderer.render(world,camera);
+    });
     select('all');
     return {select, orbit, reset() { frame(Number(ui.parts.value)); }, resize};
   }

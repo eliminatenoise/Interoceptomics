@@ -2,6 +2,7 @@ import {backslashDownload,bindCompanions,cameraRestart,neuroSurgeUrl} from './co
 import {allSteps,groups,visions,technicalPage} from './roadmap.js';
 import {sceneInfo,showScene} from './scene.js';
 import {bindSceneCamera} from './scene-camera.js';
+import {bindInspection} from './scene-inspect.js';
 import {selectWalkingLimb} from './recording/view.js';
 import {mountWTrack} from './recording/wtrack/view.js';
 import {showMazeRecording} from './recording/maze.js';
@@ -28,6 +29,7 @@ const referenceOptions=['matched','delayed','off'];
 const shareFields=['time','angle','tilt','zoom','x','y','reference','limb','wrist-row','wrist-cutoff','wrist-inputs'];
 const showCompanions=bindCompanions($('companions'), $('walk-reader'),selectCompanion);
 const canvas=document.querySelector('.scene canvas');
+const inspectScene=bindInspection(canvas);
 const sceneCamera=bindSceneCamera(canvas,$('angle'),renderScene);
 canvas.addEventListener('performerready',renderScene);
 const orientation=mountOrientation($('orientation-player'),'277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557');
@@ -133,7 +135,9 @@ function updateReaderLinks(){
 function renderScene(){
   const t=Number($('moment').value),angle=Number($('angle').value);
   $('moment-out').textContent=t+'%';$('angle-out').textContent=angle+'°';
-  const state=showScene(canvas,current,$('limb').value,t/100,angle,$('mode').value,sceneCamera.state);
+  const regions=[];
+  const state=showScene(canvas,current,$('limb').value,t/100,angle,$('mode').value,sceneCamera.state,regions);
+  inspectScene(current.id,regions);
   $('scene-caption').textContent=state;
   $('figure-source').hidden=!canvas.dataset.performer;
   updateReaderLinks();
