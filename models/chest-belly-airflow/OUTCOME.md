@@ -12,14 +12,14 @@ Times are in UTC, and in UTC every stage below took place on 1 December 2026. Th
 
 Section 1 asks how well a chest tape and a belly tape, which read circumference in mm, tell the airflow in the breathing device at the face mask at the same moment, for a seated adult whom the model has never seen and with no calibration on that person.
 
-The data are the 80 adults of the "Respiratory dataset from PEEP study with expiratory occlusion", version 1.0.0, on PhysioNet (CC BY 4.0). Each was recorded once while a CPAP machine raised the mask pressure in steps. The allocation of section 7 made 48 people fitting people and 32 test people.
+The data are the 80 adults of the "Respiratory dataset from PEEP study with expiratory occlusion", version 1.0.0, on PhysioNet (CC BY 4.0). Each sat with a full-face mask for one recording of nominally 1,200 s while a CPAP machine raised the mask pressure in steps. The allocation of section 7 made 48 people fitting people and 32 test people, whose files were to be fetched once, after the freeze, and used only for scoring.
 
 Two comparisons were to carry verdicts, both scored once on the 32 test people:
 
 - **V1 (primary).** The chosen model M* against R1, two fixed gains applied to each tape's change over 20 rows (0.2 s), the same two gains for everybody. Threshold: 10% lower error.
 - **V2.** M* against C-stale, the same model refitted with every tape input 4.0 s older. Threshold: 30% lower error. V2 asks whether the skill comes from the present breath or from rhythm alone.
 
-The error of an arm for one person is the mean absolute error on that person's common rows, the issue rows that pass every quality rule for every arm (section 10), in L/s. The effect for one person is d = 1 - E(M*) / E(R1). M* was to be chosen in the folds from three candidates: A1, a linear model with a ridge penalty; A2, a small network; A3, a sequence network. Before any freeze, section 14 runs gates on the fitting people: a causality test, a sensitivity gate, the expected half-widths, the detectable effect for V1 and the fit times.
+The error of an arm for one person is the mean absolute error on that person's common rows, the issue rows that pass every quality rule for every arm (section 10), in L/s. The effect for one person is d = 1 - E(M*) / E(R1). M* was to be chosen in the folds from three candidates: A1, a linear model with a ridge penalty; A2, a small network; A3, a sequence network over the tape steps of the last 5.0 s in their order in time. Before any freeze, section 14 runs gates on the fitting people: a causality test, a sensitivity gate, the expected half-widths, the detectable effect for V1 and the fit times.
 
 ## 2. What was done
 
@@ -72,7 +72,7 @@ Each fitting person's fold error comes from models fitted on the other five fold
 | A2 | 50 tape steps (2.0 s) | 0.3261 |
 | A3 | one setting | 0.2998 |
 
-Each setting was chosen by the lowest fold error (section 13).
+Each setting was chosen by the lowest fold error (section 13, item 1), and M* by the rule of item 2.
 
 - **A1's k.** k sets the strength of A1's ridge penalty (section 12). k = 0.1, 1, 10, 100 and 1000 gave fold errors of 0.3500, 0.3568, 0.4091, 0.5243 and 0.5614 L/s; 0.1 is the lowest.
 - **A2's history.** 50 tape steps gave 0.3261 L/s and 25 gave 0.3470 L/s.
@@ -103,7 +103,7 @@ Section 23 of version 1 ("No reserve") says that after this track the 80 people 
 
 **The data credit.** [NOTICE.md](NOTICE.md) stays as sealed at C1, because `PROTOCOL.json` lists its SHA-256 among its companion files and a change would make that value fail. Its list of our changes names the steps that the protocol fixes, among them estimates and error summaries for the 32 test people; under version 1 none was computed for any test person. It also says that it is brought up to date with the results; for version 1, this page and the deviations pages take the place of that update. The values on these pages were computed from the recordings of the 48 fitting people, and the dataset's CC BY 4.0 attribution in `NOTICE.md` applies to them.
 
-**In the track's private records, outside the repository.** `S2-STOP.json` (the stop and the deviations); `S2-RECORD.json` (every S2 number with its command and source file); `FOLD-TABLES.json`; the run outputs `run/FOLDS.json`, `run/FINAL.json` and `run/GATES.json`; the CPU-load log and the command log, with the helper script `run_stage.sh` that started each stage and wrote both; the notes and code of both rounds of the freeze review.
+**In the track's private records, outside the repository.** `S2-STOP.json` (the stop and the deviations); `S2-RECORD.json` (every S2 number with its command and source file); `FOLD-TABLES.json`; the run outputs `run/FOLDS.json`, `run/FINAL.json` and `run/GATES.json`; the CPU-load log and the command log, with the helper script `run_stage.sh` that started each stage, wrote the CPU-load log and entered each stage's command and exit status in the command log; the notes and code of both rounds of the freeze review.
 
 **Not published.** The fitted weights, 513 files of NumPy arrays (246 from the fold fits, 267 from the final fits), and the fold tables stay private. Section 22 lists both among the files published at the seals of section 18 and names no seal for them before C2, which was not made. The SHA-256 of every weight file is in the private records. The files that hold the fold tables, the gate results and those weight hashes have these SHA-256 values, so that any later publication can be checked against this page:
 
