@@ -1,0 +1,1473 @@
+{
+  "schema": "interoceptomics-protocol/1",
+  "name": "Chest and belly tape measures and device airflow: how well two tape measures tell the airflow in the breathing device at the face mask at the same moment, for a seated adult never seen; fitted on 48 people and tested once on 32",
+  "study": "chest-belly-airflow",
+  "folder": "models/chest-belly-airflow",
+  "protocol_version": 1,
+  "date": "2026-12-01",
+  "written_at_seal": "C0",
+  "status": "Written at seal C0, before anybody on this track fetched or opened a byte of any recording. Binding once a separate reviewer has admitted it and recomputed the allocation with code of their own, and the commit that adds it is on the public main branch. Stage S1 may fill in the values of s1_numbers and nothing else; at seal C1 the protocol is re-issued with those values and the text of the rules unchanged.",
+  "governing_document": "This file governs where PROTOCOL.md differs. A rule that has to change between seals C0 and C1 makes a new protocol version, admitted again by a separate reviewer while the test people stay unopened. Any change after seal C1 is a numbered deviation in DEVIATIONS.md with its reason and time.",
+  "editions": {
+    "technical": "PROTOCOL.md",
+    "simple": "Written separately by another writer. Each edition is read by somebody who did not write it."
+  },
+  "companion_files": {
+    "PROTOCOL.md": {
+      "sha256": "eac5bd3be78acd9dce17849755f9afbc1a7e43b96b68859bf8f80f3d26627a2b",
+      "role": "Technical edition of this protocol."
+    },
+    "allocate.py": {
+      "sha256": "1b7414895abe216f194bfd95aae51bbeac2d17f6d212fee299b1c8da73a4fb87",
+      "role": "Recomputes ALLOCATION.json from the pinned manifest and the pinned subject table. Standard library only. Run once."
+    },
+    "ALLOCATION.json": {
+      "sha256": "046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65",
+      "people_sha256": "b8592699a3bc280554fd5bddd753354cf7741b5b6c315c3b3b3b3e4c58a82288",
+      "role": "Output of allocate.py: role, fold, key and file hashes of each of the 80 people."
+    },
+    "pins/SHA256SUMS.txt": {
+      "sha256": "6f31eb21dad19e24d6f036aa3fe685ed7dde31f11593862abed9b935c7660319",
+      "role": "Unchanged copy of the release's checksum manifest (329 entries)."
+    },
+    "fetch.py": {
+      "sha256": "c08eaa1c65afeffed3ea26ceeb578460be88bff48f94bbda8ffdedc7c9909651",
+      "role": "Downloader with gates. Takes its list from ALLOCATION.json and refuses a stage whose seal is not on the public main branch. Standard library only."
+    },
+    "timing_probe.py": {
+      "sha256": "a0d061d5a6dfa09749eb6d117c2e722f4f6d7f95d5e01643fc5b9ec61e211a46",
+      "role": "Times one fit of each arm on invented arrays. Reads no recording and no dataset file."
+    },
+    "TIMING-PROBE.json": {
+      "sha256": "81600b0ba95fec62ba607f295aa351d9a8121f4d459eb8f05a1026b7e6484021",
+      "role": "Result of the second run of timing_probe.py."
+    },
+    "NOTICE.md": {
+      "sha256": "af16c0c67ed5b668bb8fdb95bca18d63d98defc40cb3f6a5a918e511c95658f7",
+      "role": "Data credit, licence terms and list of our changes."
+    },
+    ".gitattributes": {
+      "sha256": "7ecc96e513528a2cbcd62734db4c0651e76e7b9101d54d6da9e73422c696fc63",
+      "role": "Keeps the bytes of every file in this folder identical on every operating system."
+    }
+  },
+  "question": {
+    "summary": "For a seated adult whom the model has never seen, with no calibration on that person: how well do two tape measures (chest and belly circumference, mm) tell the airflow in the breathing device at the face mask (L/s) at the same moment, and does a model fitted on other people do better than two fixed gains?",
+    "horizon": "Zero. An estimate is for the same moment as its inputs. It is not a forecast.",
+    "people": {
+      "all": 80,
+      "fitting": 48,
+      "test": 32,
+      "reserve": 0
+    },
+    "verdicts": {
+      "V1": {
+        "role": "primary",
+        "arm": "M*",
+        "against": "R1",
+        "threshold": 0.1,
+        "asks": "Whether the chosen model fitted on other people has at least 10% lower error than two fixed gains."
+      },
+      "V2": {
+        "role": "second",
+        "arm": "M*",
+        "against": "C-stale",
+        "threshold": 0.3,
+        "stale_delay_rows": 400,
+        "stale_delay_nominal_seconds": 4.0,
+        "asks": "Whether the skill comes from the present breath: the same model with every tape input 400 rows older must be at least 30% worse."
+      }
+    },
+    "family": "Holm correction over V1 and V2 at family level 0.05.",
+    "removed": "V3 (the size block) carries no verdict. The refit without the size block is a descriptive row.",
+    "coupling_rule": "If V2 is not Supported, no statement about coupling in the present breath is made, whatever V1 says."
+  },
+  "claim_limits": [
+    "A tape reads circumference, in mm. It is not airflow and it is not lung volume.",
+    "The target is airflow in the device at the face mask, leak included, in L/s. It is not flow in the airways.",
+    "Horizon zero is an estimate at the same moment, not a forecast. The word forecast is used only for the descriptive horizon ladder, whose target window ends later.",
+    "U1 is the rule calibrated on the person. It is not an upper reference: it is calibrated without mask pressure and applied under it.",
+    "Nothing here is a medical device or a diagnosis.",
+    "No statement is made about flow inside the airways, lung volume, asthma, smoking or vaping, use in care, other postures, speech, sleep, children, patients, elastic bands or other devices.",
+    "Mask pressure always rises in the same order, so pressure and time in session cannot be told apart.",
+    "Results carry the labels Supported, Harmed, Practically no change, Inconclusive or not assessable. Never 'validated' or 'proves'."
+  ],
+  "terms": {
+    "row": "One line of a recording, numbered from 1. The device was meant to write 100 rows per second; the true rate is measured at stage S1. Every window is a number of rows; a duration in seconds beside it is the nominal one at 100 rows per second.",
+    "count": "The whole number a sensor's converter or a tape's encoder wrote into the count file.",
+    "issue row": "A row at which an estimate is made: rows 9,000, 9,004, 9,008 and so on up to the end row E.",
+    "C(r), B(r)": "Chest and belly tape length at row r, in mm.",
+    "P(r)": "Gauge pressure at row r: the pressure at the face mask side of the device relative to room air, in cmH2O.",
+    "F(r)": "Device airflow at row r, as the device's flow meter gives it, in L/s, breathing in positive.",
+    "limb": "One of the device's two branches. The inspiratory limb leads from the CPAP machine to the person; the expiratory limb leads from the person to room air.",
+    "CPAP machine": "A machine that holds a set air pressure in the face mask.",
+    "fitting people, test people": "The 48 people whose recordings may be used to set numbers and fit models, and the 32 people opened once, after the freeze, for scoring.",
+    "cell": "One of the eight groups formed by the dataset's 'Trial Classification' column. Cells balance the split and the resampling. They are never a model input.",
+    "arm": "One rule or model that produces estimates.",
+    "twin": "A refit of the chosen model with one thing changed.",
+    "common rows": "The issue rows of a person that pass every quality rule for every arm. All fitting and scoring uses common rows only.",
+    "seal": "A commit on the public main branch that fixes something before the next stage begins.",
+    "return to the lead": "Work stops, the facts are reported, nothing changes without a decision, and the test people stay unopened."
+  },
+  "state_at_writing": {
+    "recording_bytes": "No count file, unit file, processed file, impedance file or figure of the dataset has been fetched or opened by the designer, the judge or the protocol writer. Their saved request logs list no such address.",
+    "seen_before_the_allocation_was_computed": {
+      "designer": [
+        "dataset page",
+        "README",
+        "licence",
+        "checksum manifest",
+        "subject table (all rows)",
+        "public storage listings of the count and unit files and of the processed files (names and sizes)",
+        "the authors' collection, conversion and processing scripts; the processing script holds a number of seconds per person that aligns the two recording systems"
+      ],
+      "judge": [
+        "dataset page",
+        "licence",
+        "checksum manifest",
+        "public storage listing of the count and unit files (names and sizes)",
+        "from the designer's saved copies: the subject table, the README and the three scripts"
+      ],
+      "protocol_writer": [
+        "checksum manifest",
+        "public storage listing (names and sizes)",
+        "dataset page, README, licence and the three scripts, from saved copies whose hashes equal the pins",
+        "of the subject table: its layout, its column names and the count of people per cell; allocate.py read the subject number and the 'Trial Classification' column",
+        "both device papers in full"
+      ]
+    },
+    "per_person_facts_known_before_the_order_existed": [
+      "the subject table",
+      "the file sizes",
+      "the authors' alignment seconds"
+    ],
+    "who_wrote_the_salt": "The designer, after seeing those three kinds of facts. The key of a person depends on the salt, the subject number and the manifest's hash of that person's count file; none of the three kinds of facts enters it.",
+    "allocation_computed": "Once, by allocate.py, on 2026-12-01 at 08:38:34 UTC.",
+    "other_records": "The designer read the page, licence, manifest and storage listing of the second breathing set (10.13026/25q9-y416). The judge read the page of that set and, through a mistyped address, the page of the share-alike record (10.13026/xfae-vv63). No recording of either was fetched. From this protocol on neither record is fetched at all.",
+    "request_logged_after_the_fact": "One header-only request for LICENSE.txt by the protocol writer on 2026-12-01, with no body received, was not logged before it was made. It was entered in the private request log afterwards and is marked there."
+  },
+  "data_sources": [
+    {
+      "name": "Respiratory dataset from PEEP study with expiratory occlusion, version 1.0.0",
+      "publisher": "PhysioNet",
+      "published": "2023-11-10",
+      "doi": "10.13026/d767-e709",
+      "landing_page": "https://physionet.org/content/respiratory-dataset/1.0.0/",
+      "files_url": "https://physionet.org/files/respiratory-dataset/1.0.0/",
+      "licence": "Creative Commons Attribution 4.0 International Public License (CC BY 4.0)",
+      "licence_url": "https://physionet.org/content/respiratory-dataset/view-license/1.0.0/",
+      "contributors": "Ella Frances Sophia Guy, Jaimey Anne Clifton, Trudy Caljé-van der Klei, Rongqing Chen, Jennifer Knopp, Knut Moeller, James Geoffrey Chase",
+      "citations": [
+        "Guy, E. F. S., Clifton, J. A., Caljé-van der Klei, T., Chen, R., Knopp, J., Moeller, K., & Chase, J. G. (2023). Respiratory dataset from PEEP study with expiratory occlusion (version 1.0.0). PhysioNet. RRID:SCR_007345. https://doi.org/10.13026/d767-e709",
+        "Pollard, T., Moody, B. E., Lehman, L., Gow, B., Fernandes, C., Xie, C., Johnson, A., Mark, R. G., & Heldt, T. (2026). PhysioNet as a global platform for biomedical research. Nature Health. https://doi.org/10.1038/s44360-026-00096-z"
+      ],
+      "people": "80 adults, 40 women and 40 men, aged 21 to 58 (median 23), ten per cell; each seated, one recording of nominally 1,200 s",
+      "ethics": "University of Canterbury Human Research Ethics Committee, HREC 2023/04/LR-PS",
+      "pins": {
+        "SHA256SUMS.txt": {
+          "sha256": "6f31eb21dad19e24d6f036aa3fe685ed7dde31f11593862abed9b935c7660319",
+          "bytes": 31949,
+          "entries": 329
+        },
+        "subject-info.csv": {
+          "sha256": "21e1aa69f102c343894b8b72de4e036202c60f1f28d6b50d725f1846b30135b8",
+          "bytes": 80700
+        },
+        "LICENSE.txt": {
+          "sha256": "9a78e7f22742dde9f66ae235ec793ba2212019dc4d0ced75c4da09ced0b35fb2",
+          "bytes": 14842
+        },
+        "README.txt": {
+          "sha256": "c73e2fed77c6c81857e0d02224df978a9c4e4c6876fea70c7a23872bb6147f54"
+        },
+        "Code/DataCollection_30MAR23.m": {
+          "sha256": "09e3ce14202255f717701fc598f6efcedb11153c95df86641574db21d638aa51"
+        },
+        "Code/DataConversion_07AUG23.m": {
+          "sha256": "b42aa266a85a3dfb8c3809768ccb3f06b1179d7b7c5a2e7053aa540e4ae1488d"
+        },
+        "Code/DataProcessing_29AUG23.m": {
+          "sha256": "d1e66f2aefad4688c4dc69406701dbbbb71749f3ba334f1de7a1178831ecbbb5"
+        }
+      },
+      "page_check": {
+        "rule": "The dataset page carries counters that change, so it is not pinned by a hash. Each of these texts must be present.",
+        "texts": [
+          "Respiratory dataset from PEEP study with expiratory occlusion",
+          "Version: 1.0.0",
+          "10.13026/d767-e709",
+          "Creative Commons Attribution 4.0 International Public License",
+          "Anyone can access the files, as long as they conform to the terms of the specified license."
+        ]
+      },
+      "files_used": {
+        "count_files": "PQ_rawData/Subject{n}_raw.csv for n = 1 to 80 (inputs and target)",
+        "unit_files": "PQ_rawData/Subject{n}.csv for n = 1 to 80 (a check of our conversion)",
+        "file_hashes": "Each of the 160 files is pinned by SHA-256 in ALLOCATION.json.",
+        "subject_table": "Subject number, cell, and the five size values: sex, height, weight, chest depth, chest width."
+      },
+      "files_not_used_and_never_fetched": [
+        "EIT_rawData/ (impedance files)",
+        "Processed_Dataset/ (processed files)",
+        "figures"
+      ],
+      "health_details": "The subject table holds self-reported health details. It is not copied into the repository. ALLOCATION.json gives the cells as counts only. Results by group are reported for groups; per-person tables carry the subject number and the scores and do not repeat the person's group. Code that needs a person's cell reads it from the pinned subject table at run time."
+    }
+  ],
+  "records_never_fetched": [
+    {
+      "doi": "10.13026/25q9-y416",
+      "what": "the second breathing set (30 adults, CC BY 4.0)",
+      "rule": "Not fetched or opened. Kept for a later outside check. Nobody writes to the authors."
+    },
+    {
+      "doi": "10.13026/xfae-vv63",
+      "what": "the share-alike record",
+      "rule": "Never used."
+    }
+  ],
+  "device_papers": {
+    "read": "Both papers are open access and were read in full on 2026-11-28 from the full text at Europe PMC; the four requests are in the private request log.",
+    "papers": [
+      {
+        "what": "The device used for this dataset.",
+        "citation": "Guy EFS, Clifton JA, Knopp JL, Holder-Pearson LR, Chase JG. Respiratory pressure and split flow data collection device with rapid occlusion attachment. HardwareX 16, e00489 (2023).",
+        "doi": "10.1016/j.ohx.2023.e00489",
+        "pmc": "PMC10696101",
+        "full_text_sha256": "3b6e7379b08471feb4850d1da8a589be8fa4690c455c047c038724b18202efe9"
+      },
+      {
+        "what": "The earlier one-tube device and the two tapes.",
+        "citation": "Guy EFS, Chase JG, Holder-Pearson LR. Respiratory bi-directional pressure and flow data collection device with thoracic and abdominal circumferential monitoring. HardwareX 12, e00354 (2022).",
+        "doi": "10.1016/j.ohx.2022.e00354",
+        "pmc": "PMC9445388",
+        "full_text_sha256": "1d36bcbb20ffec3180603ba2b1e0a7f13ae6f21e419cf9892a1e2058a18b4263"
+      }
+    ],
+    "findings": {
+      "where_the_flow_meter_sits": {
+        "papers_say": "The 2023 device has two limbs joined by one-way valves into a Y. Each limb holds its own venturi (15 mm narrowing to 10 mm) with its own differential pressure sensor. The inspiratory limb's inlet is connected to the CPAP machine's tubing, or left open without CPAP. The expiratory limb's outlet opens to room air through the shutter housing. The third port goes to the filter and the face mask. The paper does not say whether air passes through both limbs at once while the machine holds pressure; the layout permits it.",
+        "rule": "The target keeps the name 'device airflow at the face mask, leak included'. Steady flow under mask pressure is measured on fitting people at S1 (s1_numbers item 9) and named in the limits. The lead is asked whether a flow value formed limb by limb should be added as a descriptive row."
+      },
+      "accuracy_of_the_flow_value": {
+        "papers_say": "2023: against a reference flow meter the inspiratory venturi read flow 8.95% high on average (5.95% to 10.20%) and gauge pressure 1.69% low. 2022: the earlier device read flow with a steady offset of 8.6% on average, and the correction for it is not included in the attached code.",
+        "rule": "No correction is applied. The target is the device's flow as the authors' formula gives it."
+      },
+      "sensor_zero_and_noise": {
+        "papers_say": "2023 names the sensor part (range plus or minus 1 psi, 5 V supply). Neither paper gives a zero reading or a noise figure, and neither says in words that a sensor reads its zero when its limb carries no flow. The two offsets in the dataset's processing script (-0.150 and -0.064 cmH2O) come without an account of how they were found.",
+        "rule": "Correction 5 needs the papers to confirm the idle-limb zero, and they do not in words. The authors' two fixed offsets are used. Each person's own zero is a descriptive row. Noise is measured on fitting people at S1 (item 3)."
+      },
+      "sampling_loop": {
+        "papers_say": "Neither paper prints the loop of the device's firmware. 2022 says the collection code records at a frequency of 100 Hz. The dataset's collection script reads one line from the device per pass and stamps it with the host computer's clock.",
+        "rule": "Only the nominal rate is documented, so correction 2 applies: rows are the time base and each person's rate is measured at S1 (item 1). The firmware lies in a design-file record (10.17632/7mshy2kcf3.3) that is not on this track's list of allowed sources; it was not fetched."
+      },
+      "when_the_shutter_closes": {
+        "papers_say": "2023: a camera shutter in a housing on the expiratory limb; open when not powered, closed when powered; closures shorter than 100 ms. Neither the paper nor the dataset page says when or how often it closes.",
+        "rule": "Closures are found at S1 by a rule fixed on fitting people (item 10). They are flagged, never removed, and errors are reported inside and outside the flag."
+      },
+      "tapes": {
+        "papers_say": "2022: a fibreglass dressmaker's tape on a spring-loaded barrel with a rotary encoder; 108 mm reads as fully wound; checked at 100 mm steps over 200 to 1,500 mm with a mean error of 0.5 mm (chest) and 0.4 mm (belly). The dataset page says the impedance belt sat around the chest below the chest tape. 2023: the authors treat a jump above 1 mm in 0.01 s as slippage.",
+        "rule": "The tape-fault rule uses the same 1 mm in one row."
+      }
+    }
+  },
+  "allocation": {
+    "salt": "interoceptomics|chest-belly-airflow|v1|10.13026/d767-e709|6f31eb21dad19e24d6f036aa3fe685ed7dde31f11593862abed9b935c7660319",
+    "key": "key(n) = lowercase hex SHA-256 of the UTF-8 text SALT + '|' + n + '|' + h(n); n is the subject number in decimal without leading zeros; h(n) is the SHA-256 the pinned manifest lists for PQ_rawData/Subject{n}_raw.csv.",
+    "cell": "The 'Trial Classification' text of person n in the pinned subject table.",
+    "rule": "Person 1 is a fitting person by declaration, because the dataset page plots that person. In each of the eight cells the other people are ordered by ascending key: the first four are test people, the rest are fitting people with fold numbers 1 to 6 in that order. Person 1 is fold 1 of its cell.",
+    "script": "allocate.py reads only the pinned manifest and the pinned subject table, has a self-test on invented tables, and refuses to overwrite its output. It was run once, on 2026-12-01 at 08:38:34 UTC.",
+    "result": {
+      "file": "ALLOCATION.json",
+      "sha256": "046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65",
+      "people_sha256": "b8592699a3bc280554fd5bddd753354cf7741b5b6c315c3b3b3b3e4c58a82288",
+      "test": [
+        3,
+        4,
+        5,
+        7,
+        9,
+        10,
+        18,
+        20,
+        21,
+        22,
+        25,
+        27,
+        28,
+        30,
+        35,
+        38,
+        48,
+        49,
+        50,
+        55,
+        56,
+        59,
+        60,
+        61,
+        65,
+        66,
+        67,
+        70,
+        75,
+        76,
+        78,
+        80
+      ],
+      "fitting": [
+        1,
+        2,
+        6,
+        8,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        23,
+        24,
+        26,
+        29,
+        31,
+        32,
+        33,
+        34,
+        36,
+        37,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        51,
+        52,
+        53,
+        54,
+        57,
+        58,
+        62,
+        63,
+        64,
+        68,
+        69,
+        71,
+        72,
+        73,
+        74,
+        77,
+        79
+      ],
+      "folds": {
+        "1": [
+          1,
+          12,
+          13,
+          31,
+          51,
+          57,
+          63,
+          64
+        ],
+        "2": [
+          14,
+          15,
+          33,
+          40,
+          42,
+          47,
+          68,
+          74
+        ],
+        "3": [
+          17,
+          24,
+          37,
+          41,
+          45,
+          53,
+          69,
+          73
+        ],
+        "4": [
+          11,
+          23,
+          29,
+          32,
+          36,
+          62,
+          71,
+          72
+        ],
+        "5": [
+          6,
+          19,
+          43,
+          46,
+          54,
+          58,
+          77,
+          79
+        ],
+        "6": [
+          2,
+          8,
+          16,
+          26,
+          34,
+          39,
+          44,
+          52
+        ]
+      },
+      "cells": [
+        {
+          "cell": "Normal Female",
+          "people": 10,
+          "test": 4,
+          "fitting": 6
+        },
+        {
+          "cell": "Asthmatic Female",
+          "people": 10,
+          "test": 4,
+          "fitting": 6
+        },
+        {
+          "cell": "Normal Male",
+          "people": 10,
+          "test": 4,
+          "fitting": 6
+        },
+        {
+          "cell": "Smoker Male",
+          "people": 10,
+          "test": 4,
+          "fitting": 6
+        },
+        {
+          "cell": "Asthmatic Male",
+          "people": 10,
+          "test": 4,
+          "fitting": 6
+        },
+        {
+          "cell": "Vaper Female",
+          "people": 10,
+          "test": 4,
+          "fitting": 6
+        },
+        {
+          "cell": "Smoker Female",
+          "people": 10,
+          "test": 4,
+          "fitting": 6
+        },
+        {
+          "cell": "Vaper Male",
+          "people": 10,
+          "test": 4,
+          "fitting": 6
+        }
+      ],
+      "each_fold": "eight people, one from each cell"
+    },
+    "check": "python3 -I allocate.py --check --subject-table PATH recomputes the order and compares it byte for byte. A separate reviewer recomputes it with code of their own before C0 is pushed.",
+    "weights": "People weigh equally everywhere.",
+    "special_cases": "Person 69 is used like everybody else. Persons 43 and 44 get no special rule; the rule of 15,000 common rows applies to everyone."
+  },
+  "reading_a_recording": {
+    "columns": "Eight columns, read by position: 1 time stamp (s), 2 gauge pressure, 3 inspiratory-limb differential pressure, 4 expiratory-limb differential pressure, 5 chest tape, 6 belly tape, 7 chest depth, 8 chest width. Columns 7 and 8 hold a value in the first row only.",
+    "header": "If the first line does not parse as numbers it is taken as the header and skipped.",
+    "unreadable": "Any later line whose first six fields are not numbers makes the file unreadable: the person is excluded and listed.",
+    "cut": "The recording is cut before the first row with a negative time stamp, before any other rule (correction 1). T is the last row kept.",
+    "time_base": "Rows. A person's rate = (T - 1) / (time stamp of row T - time stamp of row 1).",
+    "pressure": {
+      "formula": "cmH2O = (count - 8192) * cmH2O_per_count",
+      "cmH2O_per_count": 0.010727990391484985,
+      "source": "The authors' constant: a 14-bit converter, a sensor range of -1 to +1 psi over 10% to 90% of the counts, 70.306957829636 cmH2O per psi."
+    },
+    "limb_pressure_drops": {
+      "a": "inspiratory-limb pressure + 0.150 cmH2O",
+      "b": "expiratory-limb pressure + 0.064 cmH2O",
+      "offsets_cmH2O": {
+        "inspiratory": -0.15,
+        "expiratory": -0.064
+      },
+      "idle_readings_counts": {
+        "inspiratory": 8178.02,
+        "expiratory": 8186.03
+      },
+      "source": "The authors' two fixed offsets, subtracted."
+    },
+    "flow": {
+      "formula": "D = b - a. F = +K * sqrt(-D) if D < 0, otherwise F = -K * sqrt(D). L/s, breathing in positive.",
+      "K_litres_per_second_per_sqrt_cmH2O": 1.0761052198330656,
+      "source": "The authors' discharge coefficient 0.97, air density 1.225 kg/m3, bore 15 mm narrowing to 10 mm, 98.0665 Pa per cmH2O.",
+      "one_count_near_zero_L_per_s": 0.1115
+    },
+    "tape_length": {
+      "formula": "t = counts / 4096. L = 108 + 2 * pi * (22 * t - 0.075 * t^2) mm (spiral formula).",
+      "authors_formula": "r = 22 - 0.15 * floor(t) mm; L = 108 + 2 * pi * r * t mm. It jumps at each full turn; the spiral formula is the same radius law without the jump.",
+      "mm_per_count_about": 0.034
+    },
+    "scored_span": "Issue rows from row 9,000 to one end row E, the same for everybody, fixed at C1 from the fitting people's gauge pressure (s1_numbers item 4), never above 100,000. Neither E nor any other reading rule uses a tape or a model output.",
+    "schedule_on_the_page": "60 s without CPAP, 30 s to connect, pressure steps of 0.5 cmH2O held for 30 s with 20 s between them, 30 s to disconnect, a closing 60 s without CPAP. The abstract says 4 to 12 cmH2O and the methods say 4 to 20; the collection script and the nominal length fit 4 to 12 (17 steps). The highest step present is reported at S1."
+  },
+  "task": {
+    "first_issue_row": 9000,
+    "step_rows": 4,
+    "causal_rule": "Every input at issue row i uses rows up to and including i and nothing later.",
+    "tape_steps": "sC(i, k) = C(i - 4k) - C(i - 4k - 4), and the same for the belly, for k = 0, 1, 2 and so on.",
+    "history": {
+      "A1": {
+        "steps_per_tape": 50,
+        "rows": 200,
+        "nominal_seconds": 2.0
+      },
+      "A2": {
+        "steps_per_tape": [
+          25,
+          50
+        ],
+        "rows": [
+          100,
+          200
+        ],
+        "nominal_seconds": [
+          1.0,
+          2.0
+        ],
+        "chosen": "in the folds"
+      },
+      "A3": {
+        "steps_per_tape": 125,
+        "rows": 500,
+        "nominal_seconds": 5.0
+      }
+    },
+    "level_block": "Four values. For each tape: its length at row i minus its mean over rows i-2,999 to i, and its highest minus its lowest length over those rows.",
+    "size_block": [
+      "chest tape mean length over rows 1 to 500 (mm)",
+      "belly tape mean length over rows 1 to 500 (mm)",
+      "height (cm)",
+      "weight (kg)",
+      "sex (0 for a woman, 1 for a man)",
+      "chest depth (cm)",
+      "chest width (cm)"
+    ],
+    "size_block_source": "The last five come from the pinned subject table. Its two chest columns are headed '[mm]' but hold centimetres, as the collection script's own comment says. A missing or non-numeric value is replaced by the person-weighted mean over the people of the fit, and the person is listed.",
+    "never_an_input": [
+      "gauge pressure",
+      "any flow value",
+      "any differential pressure",
+      "age",
+      "cell or group",
+      "anything from the health history"
+    ],
+    "target": {
+      "primary": "y(i) = mean of F over rows i-19 to i, minus the mean of F over the target-valid rows among rows i-5,999 to i. L/s, breathing in positive.",
+      "target_window_rows": 20,
+      "running_mean_rows": 6000,
+      "switch": "None. This form is the primary form for every person (correction 6).",
+      "raw_form": "Mean of F over rows i-19 to i without the running mean taken away. Reported beside the primary form; no verdict.",
+      "later_windows_rows": [
+        20,
+        50,
+        100
+      ],
+      "later_windows": "Target windows ending 20, 50 and 100 rows after the issue row are descriptive (the horizon ladder)."
+    },
+    "if_rates_differ": "If s1_numbers item 1 finds that the fitting people's rates are not all within 2% of their median, every tape step is divided by the time it spans (the person's own row period measured on rows 1 to 6,000, times the number of rows), giving mm per second. The level block and the target do not change.",
+    "estimates_and_validity": "An estimate is computed wherever its history exists. The quality rules choose which rows are fitted and scored. They never change an estimate."
+  },
+  "quality_rules": {
+    "principle": "The rules read counts and time stamps only. None reads a model output, and no rule that makes the target invalid reads a tape.",
+    "file_hash": "Each file's SHA-256 equals its value in ALLOCATION.json.",
+    "counts_agree_with_unit_file": {
+      "pressures": "Pressures rebuilt from the count file equal the unit file's within 0.0001 cmH2O on at least 99.9% of rows.",
+      "tapes": "For consecutive rows in the same turn of the barrel, the unit file's tape step equals 2 * pi * (22 - 0.15 * floor(t)) * (change in counts) / 4096 within 0.001 mm on at least 99.9% of such rows.",
+      "tolerance_cmH2O": 0.0001,
+      "tolerance_mm": 0.001,
+      "share_of_rows": 0.999,
+      "failure": "The person is excluded as 'source mismatch'.",
+      "fixed": "The tolerances are fixed here and are not S1 numbers."
+    },
+    "split": {
+      "rule": "A split lies between two rows whose time stamps differ by more than G or go backwards. No window may span a split.",
+      "G_seconds": 0.1,
+      "confirmed_at": "S1 item 2"
+    },
+    "rail": {
+      "rule": "A row is at a rail if any of its three pressure counts is at or below 1,638 or at or above 14,746.",
+      "low_count": 1638,
+      "high_count": 14746
+    },
+    "device_not_breathed_through": {
+      "rule": "A row is marked if it lies in a window of 1,501 consecutive rows in which the gauge count and both differential counts each stay inside their noise band.",
+      "window_rows": 1501,
+      "bands": "S1 item 3"
+    },
+    "target_valid_row": "A row that is neither at a rail nor marked 'device not breathed through'.",
+    "tape_fault": {
+      "rule": "A row at which either tape changes by more than 1 mm from the row before. Its fault zone is that row and the next 100 rows.",
+      "jump_mm": 1.0,
+      "zone_rows_after": 100
+    },
+    "common_rows": {
+      "rule": "An issue row i is a common row if all four conditions hold.",
+      "conditions": [
+        "Rows i-19 to i are all target-valid.",
+        "Rows i-5,999 to i hold no split, and at least 3,000 of them are target-valid.",
+        "Rows i-3,399 to i hold no row of a fault zone.",
+        "Each tape's highest minus lowest length is at least 1 mm over rows i-2,999 to i, and also over rows i-3,399 to i-400."
+      ],
+      "minimum_target_valid_rows_in_running_mean": 3000,
+      "lookback_rows": 3400,
+      "smallest_tape_range_mm": 1.0,
+      "smallest_tape_range_confirmed_at": "S1 item 6",
+      "one_set": "One set of common rows serves every arm, both verdicts and every twin (graft 2, correction 15). This is stricter than a set per verdict."
+    },
+    "people": {
+      "minimum_common_rows": 15000,
+      "applies_to": "fitting people and test people",
+      "nominal_seconds": 600,
+      "verdict_needs_test_people": 26,
+      "otherwise": "not assessable"
+    },
+    "flags": "Shutter closures and gross movement are flagged (S1 items 10 and 11), never removed. Errors are also reported inside and outside each flag.",
+    "chest_depth_and_width_in_the_count_file": "The values in row 1, columns 7 and 8 are compared with the subject table at S1 and differences are listed. The subject table is the source."
+  },
+  "arms": {
+    "R0": {
+      "what": "Always 0 L/s.",
+      "role": "floor"
+    },
+    "R1": {
+      "what": "gC * (C(i) - C(i-20)) + gB * (B(i) - B(i-20)); two gains in L/s per mm of change over 20 rows; no offset.",
+      "fit": "Least squares on the fitting people's common rows, each row weighted by 1 over its person's number of common rows, against the primary target.",
+      "role": "baseline of V1"
+    },
+    "R1d": {
+      "what": "R1 with one delay D shared by both tapes: the change is taken between rows i-D-20 and i-D.",
+      "delays_rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "choice": "D by lowest fold error; gains refitted on all 48.",
+      "role": "descriptive (correction 8)"
+    },
+    "A1": {
+      "what": "Linear model with a ridge penalty on the 100 tape steps of the last 200 rows; an offset that is not penalised.",
+      "inputs": 100,
+      "penalties_k": [
+        0.1,
+        1,
+        10,
+        100,
+        1000
+      ],
+      "objective": "(1/N) * sum over people of (1/n_p) * sum over the person's common rows of (y - b - w.z)^2 + k * v * (sum of squared weights); N people in the fit, n_p the person's common rows, v the mean person-weighted variance of the scaled inputs.",
+      "role": "candidate"
+    },
+    "A2": {
+      "what": "Small network: tape steps of the last 200 rows (or 100), level block and size block; two hidden layers of 64 units with ReLU; one output in L/s.",
+      "inputs": {
+        "50_steps": 111,
+        "25_steps": 61
+      },
+      "weights_with_50_steps": 11393,
+      "role": "candidate"
+    },
+    "A3": {
+      "what": "Sequence network: five causal one-dimensional convolutions over the 125 tape steps of each tape (2 input channels, 16 channels, kernel 5, dilations 1, 2, 4, 8, 16, ReLU, no padding, so the last output sees exactly 125 steps); that output (16 values) joined with the 11 level and size values; a layer of 16 units with ReLU; one output in L/s.",
+      "weights": 5825,
+      "role": "candidate"
+    },
+    "M*": {
+      "what": "The candidate chosen by model_selection.",
+      "role": "carries V1 and V2"
+    },
+    "U1": {
+      "what": "The rule calibrated on the person: two gains and an offset fitted by least squares on the person's own issue rows 24, 28 and so on up to 6,000, against the raw 20-row mean flow.",
+      "rows_used": "Rows that are target-valid, free of fault zones and of splits within the last 20 rows.",
+      "minimum_rows": 500,
+      "otherwise": "U1 is 'not available' for the person.",
+      "estimates": "Of the primary target: the two gains only. Of the raw form: the gains and the offset.",
+      "role": "descriptive; it needs the person's own airflow, so it is not available for a person never measured"
+    },
+    "C-stale": {
+      "what": "M* refitted with every tape input 400 rows older: tape steps and level block are computed at row i-400. The size block and the target stay.",
+      "delay_rows": 400,
+      "role": "comparator of V2"
+    },
+    "C-swap": {
+      "what": "The frozen M* fed the complete input of another test person: the next one in key order in the same cell, wrapping round. Scored against the person's own target on rows that are common rows for both people.",
+      "flag": "'schedule leak' if the 95% interval of mean d against R0 lies wholly above zero.",
+      "role": "descriptive"
+    },
+    "C-nosize": {
+      "what": "M* refitted without the size block. Does not apply if M* is A1.",
+      "role": "descriptive (correction 7)"
+    },
+    "chest-only": {
+      "what": "M* refitted with the chest tape only: the belly tape's steps, level values and mean length are removed.",
+      "role": "descriptive"
+    },
+    "belly-only": {
+      "what": "M* refitted with the belly tape only: the chest tape's steps, level values and mean length are removed.",
+      "role": "descriptive"
+    }
+  },
+  "fitting": {
+    "person_weights": "People weigh equally. In closed-form fits each row has weight 1 over its person's number of common rows. In network fits a batch draws a person with equal chance among the people of the fit, then one of that person's common rows with equal chance, with replacement; the loss is the plain mean of the absolute error over the batch.",
+    "loss": {
+      "R1, R1d, U1, A1": "squared error",
+      "A2, A3": "absolute error"
+    },
+    "scaling": "Tape steps: one person-weighted mean and standard deviation per tape, the same pair for every step back. Each level and size value: its own person-weighted mean and standard deviation. Statistics come from the people of the fit: 40 in a fold fit, 48 in a final fit.",
+    "optimiser": {
+      "name": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001
+    },
+    "schedule": "torch.optim.lr_scheduler.OneCycleLR with max_lr 0.001 and total_steps equal to the updates; other settings as the pinned version ships them.",
+    "A2": {
+      "batch": 1024,
+      "updates": 20000,
+      "settings_compared": "25 or 50 tape steps per tape; the lower fold error wins; a tie goes to 25"
+    },
+    "A3": {
+      "batch": 256,
+      "updates": 10000,
+      "settings_compared": "one"
+    },
+    "early_stopping": "None. Every fit runs its full number of updates.",
+    "seeding": "torch.manual_seed(seed) before the model is built; a generator with the same seed draws the batches.",
+    "fold_fits": "seed 20261128",
+    "final_fits": "Three fits, seeds 20261128, 20261129, 20261130; the arm's estimate is the mean of the three outputs.",
+    "twins": "The settings, updates and seeds of M* (for A1, the same k).",
+    "final_models": "Every arm is fitted on all 48 fitting people.",
+    "export": "Final weights are written as NumPy arrays. Scoring uses a forward pass in NumPy alone, checked against the library within 0.00001 L/s before the freeze."
+  },
+  "model_selection": {
+    "where": "Only inside the 48 fitting people, with the six folds of ALLOCATION.json: fit on five folds, estimate the sixth.",
+    "fold_error": "The mean over fitting people of the per-person mean absolute error on common rows, from the fold in which the person was held out.",
+    "choices_by_lowest_fold_error": [
+      "A1's k",
+      "A2's history setting",
+      "R1d's delay D"
+    ],
+    "M*": "The simplest candidate, in the order A1, A2, A3, whose fold error is at most 1.01 times the lowest fold error among the three.",
+    "tolerance": 1.01,
+    "labelling": "Fold tables are published. Fold errors are labelled as fold errors on fitting people. They are not test results."
+  },
+  "budgets": {
+    "network_fits_at_most": 36,
+    "breakdown": {
+      "A2_fold_fits": 12,
+      "A3_fold_fits": 6,
+      "final_fits": 6,
+      "twin_fits_at_most": 12
+    },
+    "other_tuning": "None.",
+    "time_at_the_measured_fit_times": "Under 15 minutes for the 36 network fits."
+  },
+  "seeds": {
+    "networks": [
+      20261128,
+      20261129,
+      20261130
+    ],
+    "bootstrap": 20261128,
+    "sign_flips": 20261129,
+    "causality_rows": "numpy.random.default_rng([20261128, subject number]) draws 200 of the person's common rows.",
+    "causality_noise": "numpy.random.default_rng([20261128, subject number, issue row]) draws a whole number from 0 to 16,383 for each of the six count columns of each later row.",
+    "other": "The closed-form fits have no random element."
+  },
+  "gates_before_the_freeze": {
+    "rule": "Each gate is run on fitting people. If one fails, the test people stay unopened.",
+    "causality_test": {
+      "rows_per_person": 200,
+      "changes": [
+        "every later row replaced by noise (time stamps kept)",
+        "every later row cut off"
+      ],
+      "tolerance_inputs": 1e-09,
+      "tolerance_outputs_L_per_s": 1e-06,
+      "arms": "every arm",
+      "when": "On fitting people before the freeze; again on test people at stage S3, before any error is computed."
+    },
+    "sensitivity_gate": {
+      "rule": "R1, estimated by the folds, and U1 must each have lower error than R0 on the primary target in at least 40 of the 48 fitting people. A fitting person who is excluded, or for whom U1 is not available, counts as not beating R0.",
+      "needed": 40,
+      "of": 48,
+      "if_it_fails": "The pipeline is at fault, not the question. Return to the lead."
+    },
+    "expected_half_width": {
+      "formula": "1.96 * s / sqrt(32), s = standard deviation over fitting people of d",
+      "V1": "d from the fold estimates of M* and R1.",
+      "V2": "d from the final M* and the final C-stale on the fitting people; labelled in-sample.",
+      "rule": "Recorded in the freeze, not in the protocol (correction 10). If an expected half-width is above the verdict's threshold, the freeze says in advance that the verdict is unlikely to separate its threshold from no difference."
+    },
+    "detectable_effect": {
+      "formula": "0.545 * s for V1 (80% power, two tests)",
+      "limit": 0.2,
+      "above": "Return to the lead."
+    },
+    "fit_time": "One A3 fit above 1,200 s when timed: its updates are cut or the arm is dropped before C1.",
+    "simple_sentences": "The freeze holds the Simple sentence for each possible outcome of each verdict, written by the writer of the Simple edition from outcome_meanings."
+  },
+  "scoring": {
+    "error": "E(a, p) = mean absolute error of arm a for person p over that person's common rows, against the primary target, in L/s.",
+    "effect": "d(p) = 1 - E(a, p) / E(b, p). The statistic is the mean of d(p) over the assessable test people, reported with the count of people whose d(p) is above zero.",
+    "order_of_people": "Cells in the order ALLOCATION.json lists them; inside a cell, ascending subject number.",
+    "interval": {
+      "method": "Paired bootstrap that resamples people inside each of the eight cells (correction 16).",
+      "matrix": "U = numpy.random.default_rng(20261128).random((10000, 8, 4))",
+      "draw": "In resample b, cell c with m assessable people draws the people at positions floor(U[b, c, j] * m) for j = 0 to m-1. The statistic is the mean over all people drawn.",
+      "resamples": 10000,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "reuse": "The same U serves every comparison.",
+      "empty_cell": "A cell with no assessable person adds nothing, and the write-up says so."
+    },
+    "p_value": {
+      "method": "Two-sided sign-flip test.",
+      "matrix": "S = numpy.random.default_rng(20261129).integers(0, 2, size=(100000, 32)) * 2 - 1; one column per test person in the order above; the column of a person who is not assessable is dropped.",
+      "formula": "p = (1 + the number of rows of S for which |mean(S * d)| >= |mean(d)|) / 100001",
+      "flips": 100000,
+      "reuse": "The same S serves both tests.",
+      "arithmetic": "64-bit floats"
+    },
+    "holm": "Over V1 and V2 at family level 0.05: the smaller p is doubled; the larger becomes the larger of itself and the doubled smaller; both are capped at 1.",
+    "one_run": "One scoring run. results.json is written once and never re-issued. Scoring is replayed independently before the results are written up."
+  },
+  "labels": {
+    "order": [
+      "Supported",
+      "Harmed",
+      "Practically no change",
+      "Inconclusive"
+    ],
+    "thresholds": {
+      "V1": 0.1,
+      "V2": 0.3
+    },
+    "Supported": "Mean d at or above the threshold, adjusted p below 0.05, and d(p) above zero in at least 22 of 32 people (with fewer assessable people, two thirds of them, rounded up).",
+    "people_with_positive_d_needed": {
+      "32": 22,
+      "31": 21,
+      "30": 20,
+      "29": 20,
+      "28": 19,
+      "27": 18,
+      "26": 18
+    },
+    "Harmed": "Mean d at or below minus the threshold and adjusted p below 0.05.",
+    "Practically no change": "The whole 95% interval lies inside minus the threshold to plus the threshold.",
+    "Inconclusive": "Anything else.",
+    "not assessable": "Fewer than 26 assessable test people.",
+    "wording": "Never 'validated' or 'proves'."
+  },
+  "outcome_meanings": {
+    "V1 Supported": "For seated adults like these, on this device, a model fitted on other people tells device airflow from two tapes with at least 10% less error than two fixed gains.",
+    "V1 Practically no change": "Two fixed gains are as good as the fitted model. R1's error in L/s is then the result.",
+    "V1 Harmed": "The fitted model learned its fitting people and does worse on new people than two fixed gains.",
+    "V1 Inconclusive": "These 32 people do not settle it, and the write-up says so.",
+    "V2 Supported": "Tape readings from the present breath carry the skill: the same model with readings 400 rows (4.0 s) old is at least 30% worse.",
+    "V2 not Supported": "Most of the skill may be rhythm. No statement about coupling in the present breath is made."
+  },
+  "descriptive_analyses": {
+    "rule": "Intervals from the same resampling; no label.",
+    "items": [
+      "The error in L/s of every arm: R0, R1, R1d, A1, A2, A3, U1, M*, C-stale, C-swap, C-nosize, chest-only, belly-only.",
+      "The share of the gap between R1 and U1 that M* closes: (E(R1) - E(M*)) / (E(R1) - E(U1)), from the mean errors over people; 'not defined' if U1 is not better than R1.",
+      "Errors by pressure step. The step of an issue row is the median gauge pressure over the 500 rows ending at it: below 2.0 cmH2O is 'no mask pressure', otherwise the nearest 0.5 cmH2O.",
+      "Errors inside and outside the shutter flag and the movement flag.",
+      "Errors by sex and by group, as group means only. No per-person value is placed beside a group.",
+      "The raw target form: R0, R1, A1 and U1 refitted in closed form; the frozen M* scored without a refit and labelled so.",
+      "Each person's own sensor zero (correction 5): the same four closed-form arms on a target in which each differential sensor's zero is the person's most frequent count in rows 1 to 6,000.",
+      "The horizon ladder: R0, R1 and A1 refitted in closed form for target windows ending 20, 50 and 100 rows after the issue row. These rows are forecasts and are called so. No network is fitted for them.",
+      "The facts measured at S1 and the count of rows each quality rule removes."
+    ],
+    "not_added": [
+      "own-past table",
+      "volume per breath",
+      "root-mean-square error and correlation",
+      "an outside set"
+    ],
+    "exploratory": "A method tried after a test result has been seen is a new method and is labelled exploratory (graft 6)."
+  },
+  "s1_rule": "Each number is set on the 48 fitting people only, by its rule, and frozen at C1. Stage S1 may fill in the values below and nothing else. Where a guard trips, the track returns to the lead before C1. Per-person values are published with the C1 seal under the dataset's subject numbers, without groups.",
+  "s1_numbers": [
+    {
+      "item": 1,
+      "name": "Each person's last row T and rate; the fitting median rate; the measured duration of the windows",
+      "rule": "Rate = (T - 1) / (last time stamp - first time stamp). If every fitting person's rate is within 2% of the fitting median, rows are used as they are. If not, tape steps are divided by the person's own row period measured on rows 1 to 6,000. Durations in the write-up are the measured ones.",
+      "people": "the 48 fitting people only",
+      "guard": "A rate 'changes inside a recording' if any full block of 6,000 consecutive rows has a rate more than 2% from the recording's overall rate. More than 4 of 48 such people: return to the lead.",
+      "values": {
+        "fitting_median_rate_rows_per_second": null,
+        "every_rate_within_2_percent_of_the_median": null,
+        "tape_steps_divided_by_row_period": null,
+        "people_whose_rate_changes_inside_the_recording": null,
+        "measured_seconds_of_rows": {
+          "4": null,
+          "20": null,
+          "100": null,
+          "200": null,
+          "400": null,
+          "500": null,
+          "3000": null,
+          "6000": null
+        }
+      }
+    },
+    {
+      "item": 2,
+      "name": "Time-stamp gap G that splits a recording",
+      "rule": "0.1 s.",
+      "people": "the 48 fitting people only",
+      "guard": "Confirmed if splits remove at most 2% of issue rows (9,000 to E) in the median fitting person; otherwise return to the lead.",
+      "values": {
+        "G_seconds": 0.1,
+        "confirmed": null,
+        "share_of_issue_rows_removed_in_the_median_person": null
+      }
+    },
+    {
+      "item": 3,
+      "name": "Noise of the three pressure counts, and the three noise bands",
+      "rule": "For each series and person: the standard deviation of row-to-row count differences over rows 1 to 6,000, divided by the square root of 2. The noise n is the median over people. The band is the larger of 2 counts and 8 * n rounded up to a whole count. A row is 'device not breathed through' if it lies in 1,501 consecutive rows in which each series' highest minus lowest count is within its band.",
+      "people": "the 48 fitting people only",
+      "guard": "The rule marks more than 5% of rows 9,000 to E in the median fitting person: return to the lead.",
+      "values": {
+        "noise_counts": {
+          "gauge": null,
+          "inspiratory": null,
+          "expiratory": null
+        },
+        "band_counts": {
+          "gauge": null,
+          "inspiratory": null,
+          "expiratory": null
+        },
+        "share_of_rows_marked_in_the_median_person": null
+      }
+    },
+    {
+      "item": 4,
+      "name": "End row E",
+      "rule": "For each person: L = the last row at which the median gauge pressure over the 500 rows ending there is above 2.0 cmH2O; Z = the first row of the last 'device not breathed through' run of the cut recording, if that run starts after L, otherwise T. E = the smallest Z over fitting people, rounded down to a thousand, and at most 100,000. A person with no row above 2.0 cmH2O is listed and left out of this rule.",
+      "people": "the 48 fitting people only",
+      "guard": "E below 80,000: return to the lead.",
+      "values": {
+        "E": null,
+        "people_left_out_of_this_rule": null
+      }
+    },
+    {
+      "item": 5,
+      "name": "Sensor-zero facts",
+      "rule": "For each differential sensor: the share of fitting people whose most frequent count in rows 1 to 6,000 is more than one count from the authors' idle reading (8,178.02 and 8,186.03).",
+      "people": "the 48 fitting people only",
+      "guard": "None. The authors' offsets stand; the shares are reported.",
+      "values": {
+        "share_more_than_one_count_away": {
+          "inspiratory": null,
+          "expiratory": null
+        }
+      }
+    },
+    {
+      "item": 6,
+      "name": "Smallest tape range that counts as moving",
+      "rule": "1 mm over 3,000 rows.",
+      "people": "the 48 fitting people only",
+      "guard": "Confirmed if this rule removes at most 2% of issue rows in the median fitting person; otherwise return to the lead.",
+      "values": {
+        "range_mm": 1.0,
+        "confirmed": null,
+        "share_of_issue_rows_removed_in_the_median_person": null
+      }
+    },
+    {
+      "item": 7,
+      "name": "Tape faults per person; the number of fitting people with at least 15,000 common rows",
+      "rule": "Counted with the quality rules.",
+      "people": "the 48 fitting people only",
+      "guard": "Fewer than 40 of 48 fitting people: return to the lead.",
+      "values": {
+        "fitting_people_with_15000_common_rows": null,
+        "median_tape_faults_per_person": null
+      }
+    },
+    {
+      "item": 8,
+      "name": "Noise of the target with nobody breathing",
+      "rule": "For each person: the standard deviation of the raw 20-row mean flow over rows marked 'device not breathed through' anywhere in the cut recording. The number is the median over people who have at least 1,500 such rows.",
+      "people": "the 48 fitting people only",
+      "guard": "Above 0.05 L/s, or fewer than 24 people have such rows (then reported as not measurable): return to the lead.",
+      "values": {
+        "noise_L_per_s": null,
+        "people_with_1500_such_rows": null
+      }
+    },
+    {
+      "item": 9,
+      "name": "Steady flow under mask pressure; the highest pressure step present",
+      "rule": "For each pressure step: the mean raw flow and each limb's mean pressure drop, as the median over people.",
+      "people": "the 48 fitting people only",
+      "guard": "None; descriptive.",
+      "values": {
+        "by_pressure_step": null,
+        "highest_pressure_step_cmH2O": null
+      }
+    },
+    {
+      "item": 10,
+      "name": "Shutter flag",
+      "rule": "A candidate row r has F(r-10) at or below -0.3 L/s and F(r) within 0.1115 L/s of zero. Its pressure rise is P(r) - P(r-10). The rises of all candidates form a histogram with bins of 0.25 cmH2O from 0 to 10, each person weighing equally. R is the middle of the widest run of empty bins that starts above 0.5 cmH2O and is at least 1 cmH2O wide. A closure starts at a candidate row whose rise is at or above R. The flag covers that row and the next 100.",
+      "people": "the 48 fitting people only",
+      "guard": "No such run: R = 1.0 cmH2O and the flag is reported as uncertain. Flags cover more than 10% of scored rows in the median fitting person: the flag is dropped and the write-up says so. Neither returns to the lead; a flag never removes a row.",
+      "values": {
+        "R_cmH2O": null,
+        "uncertain": null,
+        "dropped": null,
+        "share_of_scored_rows_flagged_in_the_median_person": null
+      }
+    },
+    {
+      "item": 11,
+      "name": "Movement flag",
+      "rule": "For each tape: the median over fitting people of each person's 99th percentile of the absolute change over 100 rows, on issue rows 9,000 to E. A row is flagged if either tape exceeded its value at any issue row in the last 500 rows.",
+      "people": "the 48 fitting people only",
+      "guard": "None; descriptive.",
+      "values": {
+        "chest_mm_per_100_rows": null,
+        "belly_mm_per_100_rows": null
+      }
+    },
+    {
+      "item": 12,
+      "name": "Time of one fit of each arm with the real pipeline and the measured E",
+      "rule": "Wall-clock seconds on CPUs 8 to 15 with 8 threads.",
+      "people": "the 48 fitting people only",
+      "guard": "One A3 fit above 1,200 s: its updates are cut or the arm is dropped before C1. The fit-time estimates of the stop rules do not change.",
+      "values": {
+        "seconds": {
+          "R1": null,
+          "R1d": null,
+          "U1": null,
+          "A1": null,
+          "A2": null,
+          "A3": null
+        }
+      }
+    }
+  ],
+  "stages_and_seals": [
+    {
+      "name": "C0",
+      "kind": "seal",
+      "what": "The allocation rule, allocate.py, the pins, ALLOCATION.json, this protocol with every fixed choice and the S1 rules, and the refusing downloader are on the public main branch. A separate reviewer has admitted the protocol and recomputed the allocation.",
+      "opens": "the 96 files of the fitting people"
+    },
+    {
+      "name": "D1",
+      "kind": "download",
+      "what": "The 48 fitting people's count and unit files are fetched."
+    },
+    {
+      "name": "S1",
+      "kind": "stage",
+      "what": "Facts on fitting people (s1_numbers); the numbers are filled in; pipeline code and its tests on invented data are written; fit times are measured; a separate reviewer admits."
+    },
+    {
+      "name": "C1",
+      "kind": "seal",
+      "what": "The protocol with the S1 numbers, re-issued.",
+      "opens": "fitting"
+    },
+    {
+      "name": "S2",
+      "kind": "stage",
+      "what": "Folds, the choice of M*, final fits, twin fits, the gates before the freeze."
+    },
+    {
+      "name": "C2",
+      "kind": "seal",
+      "what": "The freeze, FREEZE.json: hashes of the code, weights, fold tables and environment; the expected half-widths; the Simple sentence for each outcome. A separate reviewer checks the freeze.",
+      "opens": "the 64 files of the test people"
+    },
+    {
+      "name": "D2",
+      "kind": "download",
+      "what": "The 32 test people's files are fetched, only once the freeze commit is on the public main branch."
+    },
+    {
+      "name": "S3",
+      "kind": "stage",
+      "what": "The quality report on the test people from the frozen rules, completed and hashed before any estimate is computed; the causality test; the estimates of every arm."
+    },
+    {
+      "name": "C3",
+      "kind": "seal",
+      "what": "The quality report and the score lock (hashes of the estimates, the common-row tables and the report), before any error is computed.",
+      "opens": "scoring"
+    },
+    {
+      "name": "S4",
+      "kind": "stage",
+      "what": "One scoring run; results.json; Technical and Simple editions; an independent replay of the scoring; a separate reader for each text."
+    },
+    {
+      "name": "C4",
+      "kind": "seal",
+      "what": "Results."
+    }
+  ],
+  "who_pushes": "The lead pushes each seal.",
+  "stop_rules": [
+    {
+      "if": "The licence, the manifest, the subject table or one of the page texts differs from its pin at a download.",
+      "then": "The stage stops and the difference is reported."
+    },
+    {
+      "if": "Counts and unit files disagree in 5 or more of the 48 fitting people.",
+      "then": "Stop before C1."
+    },
+    {
+      "if": "A guard of s1_numbers trips (items 1, 2, 3, 4, 6, 7, 8).",
+      "then": "Return to the lead before C1."
+    },
+    {
+      "if": "The sensitivity gate fails.",
+      "then": "The pipeline is at fault; test people stay unopened; return to the lead."
+    },
+    {
+      "if": "The detectable effect for V1 is above 20%.",
+      "then": "Return to the lead; test people stay unopened."
+    },
+    {
+      "if": "The causality test fails.",
+      "then": "Before D2: the code is corrected and the freeze is made again. After D2: a numbered deviation, and the results are labelled."
+    },
+    {
+      "if": "A fit runs more than twice its estimate (estimates: 60 s for one A2 fit, 120 s for one A3 fit).",
+      "then": "We stop our own process. The updates of that arm are halved once, for every fit of the arm (A2 to 10,000, A3 to 5,000), as a numbered deviation. If a fit is still over, the arm leaves the candidates. All of this happens before the freeze."
+    },
+    {
+      "if": "One A3 fit takes more than 1,200 s when timed.",
+      "then": "Its updates are cut or the arm is dropped before C1."
+    },
+    {
+      "if": "Fewer than 26 test people are assessable.",
+      "then": "The verdicts are 'not assessable'."
+    },
+    {
+      "if": "A download returns status 429 or a 5xx status.",
+      "then": "One retry after 60 s, then halt and report."
+    },
+    {
+      "if": "Somebody views a test person's data before the freeze is public.",
+      "then": "That person is dropped and the event is recorded."
+    },
+    {
+      "if": "C-swap beats R0 (the 95% interval of mean d against R0 lies wholly above zero).",
+      "then": "The write-up flags 'schedule leak' beside every result."
+    }
+  ],
+  "fit_time_estimates_seconds": {
+    "A2_one_fit": 60,
+    "A3_one_fit": 120,
+    "stop_above": {
+      "A2": 120,
+      "A3": 240
+    },
+    "updates_after_the_cut": {
+      "A2": 10000,
+      "A3": 5000
+    },
+    "A3_limit_at_the_probe": 1200
+  },
+  "deviations": "Any change after C1 is a numbered deviation with its reason and time, listed in DEVIATIONS.md in this folder. A method changed after a test result has been seen is labelled exploratory.",
+  "freeze": {
+    "file": "FREEZE.json in this folder.",
+    "fields_the_downloader_requires": {
+      "schema": "interoceptomics-freeze/1",
+      "study": "chest-belly-airflow",
+      "allocation_sha256": "046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65"
+    },
+    "contents": [
+      "hashes of the code, the weights, the fold tables and the environment",
+      "M* and every chosen setting",
+      "the expected half-width of each verdict's interval and the detectable effect for V1",
+      "the Simple sentence for each possible outcome of each verdict"
+    ],
+    "review": "A separate reviewer checks the freeze before any test file is fetched."
+  },
+  "download": {
+    "script": "fetch.py is the only route to the dataset's files. Standard library only.",
+    "list": "The list of files comes from ALLOCATION.json and from nowhere else (graft 5). No other file of the dataset can be requested through the script.",
+    "stages": {
+      "pins": {
+        "files": "licence, manifest, subject table, dataset page (no recording)",
+        "opens": "always"
+      },
+      "D1": {
+        "files": 96,
+        "bytes": 789114719,
+        "requests_to_the_data_host": 100,
+        "opens": "ALLOCATION.json, byte for byte as in this folder, is on the public main branch."
+      },
+      "D2": {
+        "files": 64,
+        "bytes": 530384910,
+        "requests_to_the_data_host": 68,
+        "opens": "In addition, FREEZE.json is in this folder, is byte for byte on the public main branch, and names this allocation."
+      }
+    },
+    "public_repository": "https://github.com/eliminatenoise/Interoceptomics",
+    "gate_check": "A real run asks the public repository for the tip of its main branch. A dry run (--dry-run) makes no request and judges the gate from the local copy of that branch.",
+    "pace_seconds_at_least": 2.5,
+    "connections": 1,
+    "redirects": "not followed",
+    "archive_download": "none",
+    "retry": "On status 429 or 5xx: one retry after 60 s, then halt.",
+    "log": "A line is written to the private request log before every request (address, byte range, time) and one after it (status, bytes, SHA-256).",
+    "pins_re_read": "The licence, manifest, subject table and page are read again and compared with the pins before D1 and before D2. Any difference stops the stage.",
+    "storage": "Each file goes into its own new directory outside the repository, is kept only if its SHA-256 equals the value in ALLOCATION.json, and gets a receipt. Code that reads the files lives elsewhere and runs with python -I.",
+    "largest_file_bytes": 12290780,
+    "all_bytes": 1319499629,
+    "minimum_free_disk_bytes": 3000000000,
+    "limits_of_the_gates": "The gates guard against mistakes. They do not stop a person who edits the script. The reviews named in stages_and_seals are the check on that."
+  },
+  "environment": {
+    "interpreter": "CPython 3.14.8",
+    "packages": [
+      "filelock==4.2.4",
+      "fsspec==2026.9.0",
+      "jinja2==3.1.6",
+      "markupsafe==3.0.3",
+      "mpmath==1.3.0",
+      "networkx==3.7",
+      "numpy==2.5.5",
+      "pip==26.2.1",
+      "setuptools==78.1.0",
+      "sympy==1.14.0",
+      "torch==2.15.0+cpu",
+      "typing-extensions==4.16.0"
+    ],
+    "package_list_sha256": "6bd4184809472e6a647e2de67306146da1e5c731fd1d85d98f29c2a74d4a7675",
+    "package_list_rule": "SHA-256 of the lines above, each followed by a line feed, as ASCII.",
+    "sources": {
+      "numpy": "PyPI",
+      "torch": "the library's own index of CPU builds, https://download.pytorch.org/whl/cpu, because PyPI's build for this system is the one with graphics-processor support"
+    },
+    "system": "Linux, x86_64",
+    "cpu_set": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "cpu_set_by": "taskset",
+    "threads": 8,
+    "thread_settings": "torch.set_num_threads(8); torch.set_num_interop_threads(1); OMP_NUM_THREADS, OPENBLAS_NUM_THREADS, MKL_NUM_THREADS and NUMEXPR_NUM_THREADS set to 8",
+    "graphics_processor": "none; CUDA_VISIBLE_DEVICES is set to the empty text"
+  },
+  "timing_probe": {
+    "what": "timing_probe.py times one fit of each arm on invented arrays with the shape this protocol expects. It reads no recording and no file of the dataset.",
+    "shape": {
+      "people": 48,
+      "rows_per_person": 100000,
+      "estimates_per_person": 22750,
+      "estimates_in_all": 1092000,
+      "small_network_inputs": 111,
+      "small_network_weights": 11393,
+      "sequence_network_steps": 125,
+      "sequence_network_weights": 5825
+    },
+    "runs": "Run twice on 2026-12-01 on a shared machine. After the first run the loss line of the network fits was simplified to the rule in fitting.person_weights; the second run is the one in TIMING-PROBE.json.",
+    "seconds_first_run": {
+      "invent_arrays": 0.27,
+      "build_inputs_and_target": 4.52,
+      "R1_two_gains_one_fit": 0.03,
+      "R1d_two_gains_26_delays": 0.74,
+      "U1_person_calibrated_all_people": 0.03,
+      "A1_ridge_five_penalties_one_fit": 1.38,
+      "A2_small_network_one_fit": 14.25,
+      "A3_sequence_network_one_fit": 22.78
+    },
+    "seconds_second_run": {
+      "invent_arrays": 0.25,
+      "build_inputs_and_target": 45.8,
+      "R1_two_gains_one_fit": 0.15,
+      "R1d_two_gains_26_delays": 1.98,
+      "U1_person_calibrated_all_people": 0.21,
+      "A1_ridge_five_penalties_one_fit": 7.4,
+      "A2_small_network_one_fit": 12.38,
+      "A3_sequence_network_one_fit": 19.44
+    },
+    "reading": "The steps bound by memory varied about tenfold between the runs because other work shared the machine. The network fits were steady. One A3 fit took about 20 s, far inside the limit of 1,200 s."
+  },
+  "publication": {
+    "where": "This folder (models/chest-belly-airflow) of the Interoceptomics repository. The lead pushes.",
+    "this_commit": [
+      "PROTOCOL.md",
+      "PROTOCOL.json",
+      "allocate.py",
+      "ALLOCATION.json",
+      "pins/SHA256SUMS.txt",
+      "fetch.py",
+      "timing_probe.py",
+      "TIMING-PROBE.json",
+      "NOTICE.md",
+      ".gitattributes"
+    ],
+    "later_seals": [
+      "the protocol with the S1 numbers",
+      "the freeze",
+      "the quality report",
+      "the score lock",
+      "the results",
+      "the weights as NumPy arrays",
+      "the fold tables",
+      "per-person error tables under the dataset's own subject numbers and without groups",
+      "a predictor that needs NumPy only",
+      "invented examples",
+      "Technical and Simple editions"
+    ],
+    "never_committed": [
+      "a recording",
+      "a waveform",
+      "a per-sample estimate",
+      "the subject table"
+    ],
+    "rights_table": "The lead adds a row to the repository's RIGHTS.md."
+  },
+  "rights": {
+    "data": "The dataset under CC BY 4.0. NOTICE.md credits the contributors, gives the dataset citation and the platform citation the page asks for, links the licence and lists our changes. The attribution stays with the allocation, the weights and the results derived from the dataset.",
+    "code": "CC0 1.0, the repository's LICENSE.",
+    "other_sources": "None. The second breathing set and the share-alike record are never fetched.",
+    "lease": "The owner's instruction of 27 November 2026, with the admission, covers fetching the 48 fitting people's files once C0 is on the public main branch and the 32 test people's files once the freeze commit is on the public main branch, and nothing else."
+  },
+  "limits": [
+    "One laboratory, one device, one session each. Nothing shows how the result carries over to another device, another tape or another laboratory.",
+    "Young adults: ages 21 to 58 with a median of 23. All sat upright with a full-face mask and a CPAP machine, with an impedance belt around the chest below the chest tape.",
+    "Pressure order is tied to time. The mask pressure always rises in the same order, so the effect of pressure and the effect of time in the session cannot be told apart.",
+    "The target is the device's own flow value. In the authors' own test the device read flow about 9% high against a reference meter, and no correction is applied. The value includes any leak at the face mask.",
+    "Flow through both limbs. If air passes through both limbs at once while the machine holds pressure, the authors' formula, which takes one square root of the difference of the two pressure drops, is not the difference of the two limb flows. Whether this happens is measured at S1. The primary target takes away the running mean, which removes a steady part of such a flow but not its change within a breath.",
+    "Near zero flow one count of pressure is 0.11 L/s, and the two sensor offsets are fixed values from the authors' script.",
+    "32 test people. People are the unit. Rows within a person follow one another and are not independent. A cell holds four test people, so results by group are rough.",
+    "The size block rests on self-report and hand measurement.",
+    "The designer who wrote the salt had seen the subject table, the file sizes and the authors' alignment seconds.",
+    "The dataset page gives the top pressure as 12 cmH2O in one place and 20 in another.",
+    "No reserve. After this track the 80 people are spent for confirmatory tests. Any later method tried on them is exploratory."
+  ],
+  "where_each_item_is_applied": {
+    "correction 1, cut at the first negative time stamp": "reading_a_recording.cut",
+    "correction 2, rows as time base and measured rate": "reading_a_recording.time_base; task.if_rates_differ; s1_numbers item 1",
+    "correction 3, one end row E and 'device not breathed through'": "reading_a_recording.scored_span; quality_rules; s1_numbers items 3 and 4",
+    "correction 4, device papers read before C1": "device_papers",
+    "correction 5, sensor-zero rule": "device_papers.findings.sensor_zero_and_noise; reading_a_recording.limb_pressure_drops; descriptive_analyses; s1_numbers item 5",
+    "correction 6, target relative to its running mean, no switch": "task.target",
+    "correction 7, V3 removed; Holm over V1 and V2": "question; arms.C-nosize; scoring.holm",
+    "correction 8, R1d": "arms.R1d",
+    "correction 9, second set removed and unopened": "records_never_fetched",
+    "correction 10, expected half-width at the freeze": "gates_before_the_freeze.expected_half_width",
+    "correction 11, wording": "claim_limits; arms.U1; task.size_block_source",
+    "correction 12, what was seen before allocation": "state_at_writing",
+    "correction 13, person 69 used; no special rule for 43 and 44": "allocation.special_cases",
+    "correction 14, environment pinned and checked on invented arrays": "environment; timing_probe",
+    "correction 15, common rows and sensitivity gate": "quality_rules.common_rows; gates_before_the_freeze.sensitivity_gate",
+    "correction 16, resampling inside the eight cells": "scoring.interval",
+    "graft 1, more sealed at C0": "this file; s1_numbers",
+    "graft 2, common rows": "quality_rules.common_rows",
+    "graft 3, sensitivity gate": "gates_before_the_freeze.sensitivity_gate",
+    "graft 4, expected half-width and Simple sentences in the freeze": "gates_before_the_freeze; freeze",
+    "graft 5, downloader takes its list from the allocation and refuses test files": "download",
+    "graft 6, a changed method is a new method": "descriptive_analyses.exploratory; deviations",
+    "lead: no reserve; thresholds; second set unopened; environment; health details": "question; labels; records_never_fetched; environment; data_sources.health_details; limits"
+  },
+  "departures_from_reviewed_design": [
+    "The protocol and its machine-readable form are written at C0, not at S1, so that every fixed choice is sealed before a recording byte exists (graft 1 and the lead's decision on reviews).",
+    "The judge's text names CPUs 0 to 7; the lead's decision names CPUs 8 to 15, which is used.",
+    "The subject table is not committed and ALLOCATION.json carries no person's cell, although the licence would allow both (the lead's decision on health details). The manifest is committed unchanged in pins/.",
+    "The dataset page is checked by five texts, not by a hash.",
+    "fetch.py also refuses stage D1 until ALLOCATION.json is on the public main branch, and requires FREEZE.json to name the allocation.",
+    "The sensor-zero default stands because the papers do not give the confirmation in words.",
+    "One request was logged after it was made.",
+    "The CPU build of PyTorch came from the library's own index, not from PyPI.",
+    "The timing probe was edited once after its first run, and both runs are reported."
+  ],
+  "rules_completed_by_the_protocol_writer": {
+    "note": "The judge's outline and the design left these open. Each is fixed in this file and is put to the lead and the separate reviewer before C0 is pushed.",
+    "items": [
+      "One set of common rows for all arms and both verdicts, with input rules that reach back 3,400 rows.",
+      "The running mean of the target is taken over target-valid rows and needs at least 3,000 of them.",
+      "Person weights in the network fits are carried by how batches are drawn.",
+      "Scaling of inputs: one mean and standard deviation per tape for the tape steps.",
+      "U1's rows, its smallest number of rows, and the use of its offset.",
+      "The layer sizes of A2 and A3 and the one-cycle settings.",
+      "M* by the order A1, A2, A3 inside 1%.",
+      "The index matrices of the bootstrap and the sign-flip test, the sign-flip seed 20261129, the Holm formula and the order of the labels.",
+      "The formulas of the expected half-width and of the detectable effect.",
+      "The fixed tolerances of the count-to-unit check and the limit of 5 of 48 people.",
+      "Every rule and guard of s1_numbers, among them the noise band, the end row E, the shutter flag and the movement flag.",
+      "The fit-time estimates and the cut of updates.",
+      "The horizon ladder, the raw form and the own-zero form are limited to arms with closed-form fits, so that no network fit is added to the budget.",
+      "The handling of a file that cannot be read and of a missing size value.",
+      "The seeds, the noise and the tolerances of the causality test."
+    ]
+  },
+  "lead_items": [
+    "Whether to commit the subject table after all, or keep it out as here.",
+    "Whether one-way valves count as the papers' confirmation that an idle limb reads zero. If so, correction 5's alternative could apply when its first condition is met.",
+    "Whether a flow value formed limb by limb should be added as a descriptive row, given possible flow through both limbs under pressure.",
+    "Whether S1 may read the device's firmware from the authors' design-file record (10.17632/7mshy2kcf3.3, CC BY 4.0), which is not on the list of allowed sources.",
+    "Whether the completed rules are accepted before C0 is pushed.",
+    "The dataset page's top pressure of 12 against 20 cmH2O: nobody writes to the authors; the highest step present is reported at S1.",
+    "Disk: about 14 GB were free on the working machine on 2026-12-01; D1 and D2 need 1.32 GB.",
+    "The row in RIGHTS.md lies outside this folder and is the lead's to add."
+  ]
+}

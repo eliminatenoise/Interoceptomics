@@ -1,0 +1,55 @@
+{
+  "schema": "interoceptomics-timing-probe/1",
+  "study": "chest-belly-airflow",
+  "data": "invented arrays only; no recording and no dataset file was read",
+  "quick_run": false,
+  "environment": {
+    "python": "3.14.8",
+    "implementation": "CPython",
+    "numpy": "2.5.5",
+    "torch": "2.15.0+cpu",
+    "system": "Linux",
+    "machine": "x86_64",
+    "cpu_affinity": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "threads": 8,
+    "graphics_processor_used": false
+  },
+  "shape": {
+    "people": 48,
+    "rows_per_person": 100000,
+    "estimates_per_person": 22750,
+    "estimates_in_all": 1092000,
+    "small_network_inputs": 111,
+    "small_network_weights": 11393,
+    "sequence_network_steps": 125,
+    "sequence_network_weights": 5825
+  },
+  "seconds": {
+    "invent_arrays": 0.25,
+    "build_inputs_and_target": 45.8,
+    "R1_two_gains_one_fit": 0.15,
+    "R1d_two_gains_26_delays": 1.98,
+    "U1_person_calibrated_all_people": 0.21,
+    "A1_ridge_five_penalties_one_fit": 7.4,
+    "A2_small_network_one_fit": 12.38,
+    "A3_sequence_network_one_fit": 19.44
+  },
+  "updates": {
+    "A2": 20000,
+    "A2_batch": 1024,
+    "A3": 10000,
+    "A3_batch": 256
+  },
+  "rule": "If one A3 fit takes more than 1,200 s, its updates are cut or the arm is dropped before seal C1.",
+  "A3_within_limit": true,
+  "note": "Times are wall-clock seconds for one run on a shared machine; errors on invented arrays are not reported."
+}
