@@ -90,3 +90,5 @@ Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin recorded WAY-EEG-GAL. Their Fig
 Steven M. Peterson and Daniel P. Ferris recorded the perturbed beam-walking dataset. Their OpenNeuro release carries a CC0 dedication. This excerpt uses their sacrum marker, leg-muscle recordings and three scalp contacts. The model forecasts are estimates computed from earlier observations. [OpenNeuro release 1.0.3](https://doi.org/10.18112/openneuro.ds003739.v1.0.3) · [Recording methods](https://doi.org/10.1016/j.dib.2021.107635)
 
 Interoceptomics dedicates its original reader, code, schematic cap, forecast overlays and 3D trajectory files to the public domain under CC0 to the extent of its rights. The original papers and apparatus figures are linked at their publishers. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. Select Pan to change dragging and arrow keys to panning.

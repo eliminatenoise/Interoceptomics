@@ -49,3 +49,5 @@ python source/build.py STANDING_DIRECTORY WALKING_DIRECTORY OUTPUT_DIRECTORY
 ```
 
 This writes the two GLBs and `recordings.js`. The JavaScript data file retains the values stored in the original float32 voltage and optical streams and the RMS values calculated in float64. The readouts round for display. The original data are dedicated to the public domain by Peterson and Ferris under CC0. The reader code and derived exports carry the repository’s CC0 dedication, included as LICENSE. [Dataset rights and citation request](https://github.com/OpenNeuroDatasets/ds003739/blob/f15449b6aecb83044b49a1798955e8a212a68fc1/dataset_description.json) · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+Both path cameras move together. Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. Select Pan to change dragging and arrow keys to panning.

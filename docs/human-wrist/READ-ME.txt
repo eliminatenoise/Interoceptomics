@@ -75,3 +75,5 @@ Study and original reference figures: https://pmc.ncbi.nlm.nih.gov/articles/PMC9
 Movement events: https://doi.org/10.1523/ENEURO.0007-21.2021
 Original file writer: https://github.com/BruntonUWBio/ajile12-nwb-data/blob/f44ca6f6c51251b62b6f47492bba400472d4a7ba/brunton_lab_to_nwb/brunton_lab_to_nwb.py
 Dataset licence: https://creativecommons.org/licenses/by/4.0/
+
+Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. Select Pan to change dragging and arrow keys to panning.

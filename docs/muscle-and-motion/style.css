@@ -430,3 +430,7 @@ tbody th {
 .clockBtns button:focus-visible {
   outline-color: #ad4b0e;
 }
+
+.recording-camera-controls {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}
+.recording-camera-controls button {min-height:32px}
+.recording-camera-controls [aria-pressed="true"] {outline:2px solid currentColor}

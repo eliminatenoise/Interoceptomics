@@ -18,6 +18,7 @@ def main():
     sources = args.repo / "models/cross-limb-movement"
     inventory = {name: view / name for name in READER}
     inventory.update({"source/" + name: sources / name for name in SOURCES})
+    inventory["recording-camera.js"] = args.repo / "docs/viewer/recording-camera.js"
     inventory["LICENSE"] = args.repo / "LICENSE"
     with ZipFile(args.output_zip, "w") as archive:
         for name, path in sorted(inventory.items()):
@@ -25,7 +26,9 @@ def main():
             entry.create_system = 3
             mode = 0o100755 if name.endswith((".sh", ".command")) else 0o100644
             entry.external_attr = mode << 16
-            archive.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)
+            data = path.read_bytes()
+            if name=="index.html": data=data.replace(b"../viewer/recording-camera.js",b"recording-camera.js")
+            archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
 
 
 if __name__ == "__main__":

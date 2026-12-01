@@ -30,7 +30,7 @@ const forecastCopy = {
   separate: "After reading 625 ms of marker motion and muscle activity, the model uses one learned map for the wrist and another for the sacrum. Each forecast covers the next 125 ms.",
   matched: "Both studies use the same two learned maps. The forecast shifts from the first map to the second as time passes. This model has as many adjustable weights as the model with one map per study.",
   original: "One learned map turns the model’s reading of the movement and muscle history into positions for both studies and all forecast times.",
-  velocity: "What if the marker kept moving at its last speed and direction? The straight line extends the velocity between the last two positions given to the models, 32 ms apart for the wrist and 31.25 ms for the sacrum.",
+  velocity: "The straight line extends the velocity between the last two positions given to the models, 32 ms apart for the wrist and 31.25 ms for the sacrum.",
   none: "Follow the recorded positions alone. The scale in each panel stays fixed when you switch forecasts.",
 };
 let playing = false;
@@ -57,10 +57,10 @@ function introduction(key) {
   const viewOptions = views.map((v, i) => '<option value="' + i + '">' + v + "</option>").join("");
   section.innerHTML = `
   <div class="card-head"><div><h2 id="${key}-title">${cap.title}</h2><p class="sub">${cap.task}</p></div><a href="${key}.glb" download>Measured 3D path ↓</a></div>
-  <canvas class="plot" id="${key}-plot" tabindex="0" role="img" aria-label="${cap.title} measured path and optional forecast overlay. Drag or use arrow keys to rotate."></canvas>
+  <canvas class="plot" id="${key}-plot" aria-describedby="${key}-camera-help" tabindex="0" role="img" aria-label="${cap.title} measured path and optional forecast overlay. Drag or use arrow keys to rotate."></canvas>
   <div class="legend"><span>Measured before cutoff</span><span class="after">Measured after</span><span class="current">Selected time</span><span class="forecast-key" id="${key}-forecast-key">Forecast</span></div>
   <div class="inside">
-  <div class="orient"><span>Drag or use arrow keys to rotate.</span><select aria-label="${cap.title} view" id="${key}-view">${viewOptions}</select></div>
+  <div class="recording-camera-controls" id="${key}-camera" role="group" aria-label="${cap.title} camera"><button type="button" data-camera="pan" aria-pressed="false">Pan</button><button type="button" data-camera="farther">Zoom out</button><button type="button" data-camera="closer">Zoom in</button><button type="button" data-camera="reset">Reset view</button></div><div class="orient"><span id="${key}-camera-help">Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view.</span><select aria-label="${cap.title} view" id="${key}-view">${viewOptions}</select></div>
   <p class="sig-note" id="${key}-no-donor" hidden>No eligible earlier scalp trial for this recording. Only the measured path is shown.</p>
   <section class="error-panel" id="${key}-error-panel" aria-labelledby="${key}-gap-heading">
     <h3 id="${key}-gap-heading">How far apart are the paths?</h3>
@@ -173,10 +173,11 @@ function drawPath(key, selection) {
     xmax = Math.max(...xs),
     ymin = Math.min(...ys),
     ymax = Math.max(...ys);
-  const scale = Math.min((w - 80) / Math.max(1, xmax - xmin), (h - 74) / Math.max(1, ymax - ymin));
+  const framing = cameras[key].framing;
+  const scale = framing.zoom * Math.min((w - 80) / Math.max(1, xmax - xmin), (h - 74) / Math.max(1, ymax - ymin));
   const screen = ([x, y]) => [
-    (x - (xmin + xmax) / 2) * scale + w / 2,
-    (y - (ymin + ymax) / 2) * scale + h / 2,
+    (x - (xmin + xmax) / 2) * scale + w * (0.5 + framing.x),
+    (y - (ymin + ymax) / 2) * scale + h * (0.5 + framing.y),
   ];
   const drawn = visible.map(screen);
   function line(a, b, col, width = 1) {
@@ -471,38 +472,25 @@ for (const key of keys) {
   introduction(key);
   const plot = element(key, "plot"),
     camera = cameras[key];
-  let drag = null;
-  function turn(dx, dy) {
-    camera.yaw += dx;
-    camera.pitch = Math.min(1.45, Math.max(-1.45, camera.pitch + dy));
-    element(key, "view").value = "0";
-    drawPath(key, at(key, now()));
-  }
-  plot.addEventListener("pointerdown", (e) => {
-    drag = [e.clientX, e.clientY];
-    plot.setPointerCapture(e.pointerId);
-  });
-  plot.addEventListener("pointermove", (e) => {
-    if (!drag) return;
-    turn((e.clientX - drag[0]) * 0.012, (e.clientY - drag[1]) * 0.012);
-    drag = [e.clientX, e.clientY];
-  });
-  plot.addEventListener("lostpointercapture", () => {
-    drag = null;
-  });
-  plot.addEventListener("keydown", (e) => {
-    const delta = {
-      ArrowLeft: [-0.12, 0],
-      ArrowRight: [0.12, 0],
-      ArrowUp: [0, -0.12],
-      ArrowDown: [0, 0.12],
-    }[e.key];
-    if (delta) {
-      e.preventDefault();
-      turn(...delta);
+  const select=element(key,"view");
+  function turn(dx,dy) {
+    if(select.value!=="0"){
+      [camera.yaw,camera.pitch]={"1":[0,0],"2":[0,-Math.PI/2],"3":[Math.PI/2,0]}[select.value];
     }
+    camera.yaw+=dx;
+    camera.pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,camera.pitch+dy));
+    select.value="0";
+  }
+  const draw=()=>drawPath(key,at(key,now()));
+  camera.framing=window.bindRecordingCamera(plot,element(key,"camera"),{
+    rotate:(dx,dy)=>turn(dx,-dy),rotateDrag:(dx,dy)=>turn(dx*.012,dy*.012),
+    resetView:()=>{camera.yaw=-.93;camera.pitch=.58;select.value="0";},draw
   });
-  element(key, "view").addEventListener("change", () => drawPath(key, at(key, now())));
+  select.addEventListener("change",()=>{
+    Object.assign(camera.framing,{x:0,y:0,zoom:1});
+    if(select.value==="0"){camera.yaw=-.93;camera.pitch=.58;}
+    draw();
+  });
   element(key, "channel").addEventListener("change", () => drawMuscle(key, now()));
 }
 // A shared error axis per recording includes all forecast and native wrist display times.

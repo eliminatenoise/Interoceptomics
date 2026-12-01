@@ -6,7 +6,7 @@
     <title>Muscle and motion · Interoceptomics</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="recordings.js"></script>
-    <script defer src="viewer.js"></script>
+    <script defer src="../viewer/recording-camera.js"></script><script defer src="viewer.js"></script>
   </head>
   <body>
     <header class="mast">
@@ -68,9 +68,8 @@
           ><span><i class="cursor"></i>Selected sample</span>
         </div>
         <div class="paths" id="paths"></div>
-        <p class="hint">
-          Drag either plot to turn both paths, or focus a plot and use the arrow
-          keys. ML runs side to side, SI up and down, AP front to back. The
+        <p id="path-camera-help" class="hint">
+          Both cameras move together. Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. ML runs side to side, SI up and down, AP front to back. The
           recording leaves the positive anatomical directions unspecified.
         </p>
         <div class="clock">
