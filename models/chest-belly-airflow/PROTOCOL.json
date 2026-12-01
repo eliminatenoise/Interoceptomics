@@ -58,7 +58,48 @@
         "decision": "The margin of the sensitivity gate with 41 eligible fitting people.",
         "where": "gates_before_the_freeze.sensitivity_gate.margin_at_S1"
       }
-    ]
+    ],
+    "c1_reading": {
+      "added": "S1 completion, 2026-12-02",
+      "what": "The separate reader of the C1 re-issue read both editions and raised seven minor points, each with replacement text; the lead identified the two code-host fetches of the first point. The corrections are written in passages and keys marked with this completion. They add records and explanations and correct wording; no rule written at C0 and no value set at S1 has changed.",
+      "items": [
+        {
+          "point": 1,
+          "correction": "Two code-host fetches by the lead in the clone shared with other work, not in the private request log, are recorded; they do not change the count of departure 7.",
+          "where": "state_at_writing.stage_D1.code_host_lead"
+        },
+        {
+          "point": 2,
+          "correction": "Two statements sealed at C0 are marked as describing the state before stage D1, and the answers to the recording addresses at D1 are recorded.",
+          "where": "state_at_writing.recording_bytes_before_D1; download.redirects.observed_at_D1"
+        },
+        {
+          "point": 3,
+          "correction": "Simple edition only: R0, A1 and the time-stamp sense of 'split' are explained where the later windows first use them.",
+          "where": "PROTOCOL-SIMPLE.md"
+        },
+        {
+          "point": 4,
+          "correction": "Simple edition only: the opening note of the S1 completion points to the explanations of its terms.",
+          "where": "PROTOCOL-SIMPLE.md"
+        },
+        {
+          "point": 5,
+          "correction": "The quiet-machine rule of the second timing run: each of three consecutive samples below 15%, and the limit of 60 minutes on the wait.",
+          "where": "s1_numbers item 12, s1_completion"
+        },
+        {
+          "point": 6,
+          "correction": "The record of stage D1 counts the 96 requests that followed the redirects as requests, not the redirects.",
+          "where": "state_at_writing.stage_D1.text"
+        },
+        {
+          "point": 7,
+          "correction": "NOTICE.md lists the S1 numbers and the per-person values among the content derived from the dataset.",
+          "where": "NOTICE.md"
+        }
+      ]
+    }
   },
   "governing_document": "This file governs where PROTOCOL.md differs. A rule that has to change between seals C0 and C1 makes a new protocol version, admitted again by a separate reviewer while the test people stay unopened. Any change after seal C1 is a numbered deviation in DEVIATIONS.md with its reason and time.",
   "editions": {
@@ -69,11 +110,11 @@
   },
   "companion_files": {
     "PROTOCOL.md": {
-      "sha256": "db6efb54fcc80351b49a7ebfa25c573ba0650ccc523fa05d675d563df1a93ffc",
+      "sha256": "1de4efc7930ef69a290034088754bbeb820045ab4104dfaeb100a8440b45c9f9",
       "role": "Technical edition of this protocol."
     },
     "PROTOCOL-SIMPLE.md": {
-      "sha256": "351ed4f40b21edcff862b2714ab5125128e488e8a389039cff8498a56694d864",
+      "sha256": "5e5cd33239e04a83b38ecb4c0d19605530579b0e2fdce4224de969405af31e1c",
       "role": "Simple edition of this protocol."
     },
     "allocate.py": {
@@ -102,7 +143,7 @@
       "role": "Result of the second run of timing_probe.py. After the admission review its rule sentence was reworded by hand; no measured number changed."
     },
     "NOTICE.md": {
-      "sha256": "abf58390c707f5d23d71d8bc331182c0ecc06ffef6ae898db7d3fb2ff8443479",
+      "sha256": "6d714ad7c74d3da3c3ebb5de47a9c5e57473df9ebb0e161f10428628dcf30a4f",
       "role": "Data credit, licence terms and list of our changes."
     },
     ".gitattributes": {
@@ -170,6 +211,10 @@
   },
   "state_at_writing": {
     "recording_bytes": "No count file, unit file, processed file, impedance file or figure of the dataset has been fetched or opened by anybody who has worked on this track: the survey reader, the designer, the judge, the protocol writer, the writer of the Simple edition, the separate reviewer or the separate reader of the two editions. Their saved request logs and source lists name no address of such a file.",
+    "recording_bytes_before_D1": {
+      "added": "S1 completion, 2026-12-02",
+      "note": "recording_bytes and seen_before_the_allocation_was_computed describe the state before stage D1; what D1 fetched, and every request it made, is recorded in stage_D1."
+    },
     "seen_before_the_allocation_was_computed": {
       "survey_reader": [
         "on 2026-11-28, for the survey of open datasets that came before the two designs: the dataset page",
@@ -235,7 +280,8 @@
       "redirects_to_the_storage_address": 98,
       "retries": 0,
       "git_fetch_by_the_runner": "One git fetch from the public repository at 12:22:25 UTC, logged before and after; the repository's code only; the main branch stayed at commit 7057236.",
-      "text": "Stage D1 ran on 1 December 2026, with seal C0 (commit 7057236) on the public main branch. Its first request was made at 12:22:54 UTC and its last answer arrived at 12:37:48 UTC. `fetch.py` made 199 requests, each logged before and after it was made: one to the public repository for the tip of its main branch; 6 for the pins, that is the licence, the manifest, the subject table and the dataset page, with the licence and the subject table sent by redirect; and 192 for recordings, 96 first requests and 96 redirects. It received the 96 count and unit files of the 48 fitting people, 789,114,719 bytes, and each file equalled its SHA-256 in `ALLOCATION.json`. All 98 redirects led to the allowed storage address of section 20, and no request was retried. Before the run, the runner of stage D1 made one git fetch from the public repository, at 12:22:25 UTC, logged before and after; it requested the repository's code only, and the main branch stayed at commit 7057236. No request named a file of a test person, and the private request log holds no request after D1."
+      "text": "Stage D1 ran on 1 December 2026, with seal C0 (commit 7057236) on the public main branch. Its first request was made at 12:22:54 UTC and its last answer arrived at 12:37:48 UTC. `fetch.py` made 199 requests, each logged before and after it was made: one to the public repository for the tip of its main branch; 6 for the pins, that is the licence, the manifest, the subject table and the dataset page, with the licence and the subject table sent by redirect; and 192 for recordings, 96 first requests, each answered by a redirect, and the 96 requests that followed those redirects. It received the 96 count and unit files of the 48 fitting people, 789,114,719 bytes, and each file equalled its SHA-256 in `ALLOCATION.json`. All 98 redirects led to the allowed storage address of section 20, and no request was retried. Before the run, the runner of stage D1 made one git fetch from the public repository, at 12:22:25 UTC, logged before and after; it requested the repository's code only, and the main branch stayed at commit 7057236. No request named a file of a test person, and the private request log holds no request after D1. S1 completion (2 December 2026): the lead fetched twice more from the same repository on 1 December 2026, at 12:20:48 and 13:51:22 UTC, the first while pushing seal C0, just before the merge that became the seal was made, and the second after D1, in a read-only check of the public sites run for other work; both fetches were made in the clone shared with other work, neither is in the private request log, and both requested the repository's code only, not the dataset and no recording. Departure 7 (section 24) counts this track's own requests that were not logged before they were made; like the lead's three earlier fetches, these two were not made as requests of this track, so the count stays at three.",
+      "code_host_lead": "The lead fetched twice more from the same repository on 1 December 2026, at 12:20:48 and 13:51:22 UTC, the first while pushing seal C0, just before the merge that became the seal was made, and the second after D1, in a read-only check of the public sites run for other work; both fetches were made in the clone shared with other work, neither is in the private request log, and both requested the repository's code only, not the dataset and no recording. Departure 7 (section 24) counts this track's own requests that were not logged before they were made; like the lead's three earlier fetches, these two were not made as requests of this track, so the count stays at three."
     }
   },
   "data_sources": [
@@ -7196,7 +7242,7 @@
       },
       "s1_completion": {
         "added": "S1 completion, 2026-12-02",
-        "text": "The fits were timed twice, and both runs are reported. The first run was made before each network batch was stored in one contiguous block of memory (the same arithmetic, slower convolutions) and while other work also ran on CPUs 8 to 15; its times were R1 0.02 s, R1d 0.38 s, U1 0.06 s, A1 4.8 s, A2 109.7 s, near the limit of 120 s, and A3 157.1 s. The second run gave the times above, and the slow-fit rule was applied to it; it started only after CPUs 8 to 15 had averaged below 15% busy in three consecutive samples of 10 s. Both runs are under the limits, so the updates are the same whichever run is used, and the slow-fit rule stays as written. Stage S2 runs with CPUs 8 to 15 kept free of other work.",
+        "text": "The fits were timed twice, and both runs are reported. The first run was made before each network batch was stored in one contiguous block of memory (the same arithmetic, slower convolutions) and while other work also ran on CPUs 8 to 15; its times were R1 0.02 s, R1d 0.38 s, U1 0.06 s, A1 4.8 s, A2 109.7 s, near the limit of 120 s, and A3 157.1 s. The second run gave the times above, and the slow-fit rule was applied to it; it started only after three consecutive samples of 10 s had each found CPUs 8 to 15 below 15% busy on average, with a wait of at most 60 minutes. Both runs are under the limits, so the updates are the same whichever run is used, and the slow-fit rule stays as written. Stage S2 runs with CPUs 8 to 15 kept free of other work.",
         "first_run_seconds": {
           "R1": 0.017053804825991392,
           "R1d": 0.3846588730812073,
@@ -7205,7 +7251,7 @@
           "A2": 109.69464343599975,
           "A3": 157.1379695988726
         },
-        "quiet_machine_rule_of_the_second_run": "The second run started only after CPUs 8 to 15 had averaged below 15% busy, as read from /proc/stat, in three consecutive samples of 10 s (5.7%, 2.2% and 6.8%); the wait was limited to 60 minutes.",
+        "quiet_machine_rule_of_the_second_run": "The second run started only after three consecutive samples of 10 s, read from /proc/stat, had each found CPUs 8 to 15 below 15% busy on average (5.7%, 2.2% and 6.8%); the wait was limited to 60 minutes.",
         "stage_S2": "Stage S2 runs with CPUs 8 to 15 kept free of other work."
       }
     }
@@ -7398,7 +7444,11 @@
       "followed_per_file_at_most": 1,
       "logging_and_pace": "The request to the storage host has its own two log lines and waits its 2.5 s like every other request.",
       "check": "The SHA-256 check is the same whichever host sent the file, and the receipt names the address that sent it.",
-      "observed": "On 2026-12-01 the pins stage ran twice with this rule, once by the protocol writer and once by the separate reviewer, with six requests each time. Both times PhysioNet answered the licence and the subject table with a redirect (status 302) to the storage address and sent the manifest and the dataset page directly; every file equalled its pin. No recording address has been requested, so how PhysioNet answers those is not known before D1."
+      "observed": "On 2026-12-01 the pins stage ran twice with this rule, once by the protocol writer and once by the separate reviewer, with six requests each time. Both times PhysioNet answered the licence and the subject table with a redirect (status 302) to the storage address and sent the manifest and the dataset page directly; every file equalled its pin. No recording address has been requested, so how PhysioNet answers those is not known before D1.",
+      "observed_at_D1": {
+        "added": "S1 completion, 2026-12-02",
+        "text": "At D1 PhysioNet answered each of the 96 recording addresses with a redirect to the allowed storage address (state_at_writing.stage_D1)."
+      }
     },
     "requests_per_file_at_most": 3,
     "request_counts": "With no retry, D1 makes at least 100 requests (4 for the licence, the manifest, the subject table and the page, and 96 for the files) and at most 199, when each of the 99 file addresses redirects once. D2 makes at least 68 and at most 135. One file never takes more than three requests: the first, one redirect and one retry.",
