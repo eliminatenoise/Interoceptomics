@@ -6,7 +6,7 @@ multiples of 4, so the tape steps of a person are kept on a grid of every fourth
 grid element j holds row 4(j + 1), and the step at that row is C(4j + 4) - C(4j).
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 
@@ -106,11 +106,63 @@ def raw_target(F, rows):
     return window_mean(F, rows)
 
 
-def later_window_target(F, valid, rows, rows_after):
-    """Target window ending rows_after rows after the issue row (the horizon ladder, section
-    16), in the primary form with the running mean ending at the same row. Which issue rows
-    are scored for these windows is not stated by the protocol; the caller passes them."""
-    return window_mean(F, rows, end_offset=rows_after) - running_mean_valid(F, valid, rows, end_offset=rows_after)
+def later_target_rules(person, rows_after):
+    """Common-row rules 1 and 2 (section 10) applied at row i + rows_after for each of the
+    person's issue rows i, and whether that row exists (is not after T). Returns a dict of
+    boolean arrays over person.rows: 'exists', 'rule1', 'rule2' and 'later_rows' (i + rows_after).
+    With rows_after = 0 these are rules 1 and 2 of the common rows themselves."""
+    rows = np.asarray(person.rows)
+    later = rows + rows_after
+    exists = later <= person.T
+    rule1 = np.zeros(rows.size, dtype=bool)
+    rule2 = np.zeros(rows.size, dtype=bool)
+    end = later[exists] - 1
+    rule1[exists] = q.window_counts(person.valid, k.TARGET_ROWS)[end] == k.TARGET_ROWS
+    enough = q.window_counts(person.valid, k.RUNNING_MEAN_ROWS)[end] >= k.MIN_TARGET_VALID_IN_RUNNING_MEAN
+    no_split = q.splits_in_window(person.extra["gap"], end, k.RUNNING_MEAN_ROWS) == 0
+    rule2[exists] = enough & no_split
+    return {"exists": exists, "rule1": rule1, "rule2": rule2, "later_rows": later}
+
+
+def later_window_person(person, rows_after):
+    """The person as the horizon ladder (section 16) uses them for the target window that ends
+    rows_after rows after the issue row (rows_after is 20, 50 or 100). Rule written out at the
+    S1 completion of 2 December 2026 (PROTOCOL.md section 9):
+
+    - the target of issue row i is y(i + rows_after), the primary target taken at that row;
+    - row i is fitted and scored if it is a common row, row i + rows_after is not after T, and
+      common-row rules 1 and 2 also hold at row i + rows_after. Rules 3 and 4 concern the
+      inputs, which stay at row i, and hold because i is a common row.
+
+    The returned Person has the same issue rows and inputs; `common` marks these rows and `y`
+    holds the later target, so the closed-form fits weight each row by 1 over its person's
+    number of these rows and errors are taken over them. The ladder has no raw form (NaN).
+    """
+    if rows_after not in k.LATER_WINDOWS_ROWS:
+        raise ValueError("the later target windows end 20, 50 or 100 rows after the issue row")
+    rules = later_target_rules(person, rows_after)
+    ok = rules["exists"]
+    y = np.full(person.rows.size, np.nan)
+    y[ok] = primary_target(person.F, person.valid, rules["later_rows"][ok])
+    common = person.common & ok & rules["rule1"] & rules["rule2"]
+    extra = dict(person.extra, later_window_rows_after=rows_after, primary_common=person.common)
+    return replace(person, common=common, y=y, raw=np.full(person.rows.size, np.nan), extra=extra)
+
+
+def later_window_people(people, rows_after):
+    """The people of the horizon ladder for one window: those with at least 15,000 common rows
+    (section 10), each as later_window_person gives them."""
+    return [later_window_person(p, rows_after) for p in people if p.n_common >= k.MIN_COMMON_ROWS]
+
+
+def step_factor(time, s1=None):
+    """What tape steps are multiplied by (section 9): 1, or 1 / (row period x 4 rows) when the S1
+    numbers say that tape steps are divided by the time they span. The row period is measured
+    on rows 1 to 6,000."""
+    s1 = k.S1 if s1 is None else s1
+    if s1["tape_steps_divided_by_row_period"]:
+        return 1.0 / (rd.row_period(time) * GRID)
+    return 1.0
 
 
 @dataclass
@@ -163,9 +215,7 @@ def build_person(subject, rec, table_values, s1=None):
     rows = q.issue_rows(s1["E"])
     rows = rows[rows <= rec.T]
     rules = q.common_rows(rec.T, rows, valid, gap, zone, C, B, s1["smallest_tape_range_mm"])
-    factor = 1.0
-    if s1["tape_steps_divided_by_row_period"]:
-        factor = 1.0 / (rd.row_period(rec.time) * GRID)
+    factor = step_factor(rec.time, s1)
     person = Person(
         subject=subject, T=rec.T, C=C, B=B, F=F, valid=valid, rows=rows, common=rules["common"],
         y=primary_target(F, valid, rows), raw=raw_target(F, rows), steps=grid_steps(C, B, factor),

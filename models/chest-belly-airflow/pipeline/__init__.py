@@ -2,7 +2,7 @@
 
 reading      reading a recording, conversions, the check of counts against the unit file (section 8, 10)
 quality      splits, rails, 'device not breathed through', tape faults, common rows, flags (section 10)
-features     tape steps, level and size blocks, the target, the person record (section 9)
+features     tape steps, level and size blocks, the target, the rows of the later target windows, the person record (section 9)
 fitting      scaling, R1, R1d, U1, A1, A2, A3, the slow-fit stop, export, C-swap (sections 11, 12)
 selection    folds and the choice of settings and of M* (section 13)
 gates        causality test, sensitivity gate, expected half-width, detectable effect (section 14)

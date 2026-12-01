@@ -92,11 +92,101 @@ class TargetTests(unittest.TestCase):
             self.assertAlmostEqual(value, expected)
         np.testing.assert_allclose(fe.raw_target(F, rows), [F[r - 20:r].mean() for r in rows])
 
-    def test_later_window(self):
-        F = np.arange(10_000, dtype=float)
-        valid = np.ones(10_000, dtype=bool)
-        y = fe.later_window_target(F, valid, np.array([7000]), 50)
-        self.assertAlmostEqual(y[0], F[7030:7050].mean() - F[1050:7050].mean())
+
+class LaterWindowTests(unittest.TestCase):
+    """The rows of the horizon ladder (S1 completion of 2 December 2026, PROTOCOL.md section 9),
+    on invented recordings: a common row i is used for the window ending h rows later if row
+    i + h is not after T and common-row rules 1 and 2 hold at row i + h."""
+
+    RAIL_ROWS = (15_031, 15_040)          # rows at a rail (target-invalid), numbered from 1
+    SPLIT_AFTER_ROW = 17_009              # a split lies between rows 17,009 and 17,010
+
+    @classmethod
+    def setUpClass(cls):
+        columns = invented_counts(rows=20_000, seed=7)
+        first, last = cls.RAIL_ROWS
+        columns[first - 1:last, 2] = 14_800                              # inspiratory count at a rail
+        columns[cls.SPLIT_AFTER_ROW:, 0] += 1.0                          # time stamps jump by 1 s
+        cls.person = fe.build_person(907, rd.recording_from_columns(columns), TABLE, TEST_S1)
+        short = invented_counts(rows=19_060, seed=8)                     # T = 19,060, E = 19,000
+        cls.short = fe.build_person(908, rd.recording_from_columns(short), TABLE, TEST_S1)
+
+    def used(self, person, h, row):
+        ladder = fe.later_window_person(person, h)
+        return bool(ladder.common[np.searchsorted(ladder.rows, row)])
+
+    def common(self, person, row):
+        return bool(person.common[np.searchsorted(person.rows, row)])
+
+    def test_preconditions_of_the_invented_recordings(self):
+        p = self.person
+        for row in (15_000, 15_012, 15_060, 16_988, 17_000):
+            self.assertTrue(self.common(p, row), row)
+        self.assertFalse(self.common(p, 15_040))                         # rule 1 at the issue row fails
+        self.assertFalse(p.valid[15_030] or p.valid[15_039])
+        self.assertTrue(self.common(self.short, 19_000))
+        self.assertEqual(self.short.T, 19_060)
+
+    def test_rule_1_at_the_later_row(self):
+        p = self.person
+        self.assertEqual([self.used(p, h, 15_000) for h in (20, 50, 100)], [True, False, True])
+        self.assertEqual([self.used(p, h, 15_012) for h in (20, 50, 100)], [False, True, True])
+
+    def test_rule_2_at_the_later_row(self):
+        p = self.person
+        self.assertEqual([self.used(p, h, 16_988) for h in (20, 50, 100)], [True, False, False])
+        self.assertEqual([self.used(p, h, 17_000) for h in (20, 50, 100)], [False, False, False])
+
+    def test_only_common_rows_are_used(self):
+        p = self.person
+        rules = fe.later_target_rules(p, 100)
+        at = np.searchsorted(p.rows, 15_040)
+        self.assertTrue(rules["rule1"][at] and rules["rule2"][at])       # the later target is valid
+        self.assertFalse(self.used(p, 100, 15_040))                      # but the issue row is not common
+        for h in (20, 50, 100):
+            ladder = fe.later_window_person(p, h)
+            self.assertFalse((ladder.common & ~p.common).any())
+
+    def test_the_later_row_must_not_be_after_T(self):
+        s = self.short
+        self.assertEqual([self.used(s, h, 19_000) for h in (20, 50, 100)], [True, True, False])
+        ladder = fe.later_window_person(s, 100)
+        self.assertTrue(np.isnan(ladder.y[np.searchsorted(ladder.rows, 19_000)]))
+
+    def test_target_is_the_primary_target_at_the_later_row(self):
+        p = self.person
+        for h in (20, 50, 100):
+            ladder = fe.later_window_person(p, h)
+            for row in ladder.common_rows[::97]:
+                end = row + h                                           # row number; elements end-1 back
+                window = slice(end - 6000, end)
+                expected = p.F[end - 20:end].mean() - p.F[window][p.valid[window]].mean()
+                self.assertAlmostEqual(ladder.y[np.searchsorted(ladder.rows, row)], expected)
+            self.assertTrue(np.isfinite(ladder.y[ladder.common]).all())
+            self.assertTrue(np.isnan(ladder.raw).all())
+
+    def test_with_no_shift_the_rules_are_the_common_row_rules(self):
+        for p in (self.person, self.short):
+            rules = fe.later_target_rules(p, 0)
+            np.testing.assert_array_equal(rules["rule1"], p.extra["rules"]["rule1"])
+            np.testing.assert_array_equal(rules["rule2"], p.extra["rules"]["rule2"])
+
+    def test_only_the_three_windows(self):
+        for h in (0, 30, 101):
+            with self.assertRaises(ValueError):
+                fe.later_window_person(self.person, h)
+
+    def test_people_and_weights(self):
+        from unittest import mock
+        from pipeline import constants as k
+        from pipeline import fitting as ft
+        self.assertEqual(fe.later_window_people([self.person, self.short], 50), [])   # under 15,000 common rows
+        with mock.patch.object(k, "MIN_COMMON_ROWS", 1):
+            ladder = fe.later_window_people([self.person, self.short], 50)
+        self.assertEqual([p.subject for p in ladder], [907, 908])
+        r1 = ft.fit_two_gains(ladder)                                    # fitted on the ladder rows
+        self.assertEqual(r1.predict(ladder[0]).shape, (ladder[0].n_common,))
+        self.assertLess(ladder[0].n_common, self.person.n_common)
 
 
 class PersonTests(unittest.TestCase):

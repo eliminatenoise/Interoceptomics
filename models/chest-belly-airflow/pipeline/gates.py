@@ -12,10 +12,13 @@ from . import reading as rd
 
 
 def causality_rows(subject, common_rows):
-    """200 issue rows drawn from the person's common rows with
-    numpy.random.default_rng([20261128, subject number]), without replacement, in row order."""
+    """200 issue rows drawn without replacement from the person's common rows (S1 completion,
+    2 December 2026): numpy.random.default_rng([20261128, subject number]).choice(common rows
+    in ascending order, size=200, replace=False); a person with fewer than 200 common rows has
+    every common row tested. The rows are put in ascending order before the draw, so the order
+    in which a caller lists them cannot change the draw. Returned in row order."""
     rng = np.random.default_rng([k.CAUSALITY_SEED, int(subject)])
-    common_rows = np.asarray(common_rows)
+    common_rows = np.unique(np.asarray(common_rows, dtype=np.int64))
     size = min(k.CAUSALITY_ROWS, common_rows.size)
     return np.sort(rng.choice(common_rows, size=size, replace=False))
 
@@ -23,29 +26,37 @@ def causality_rows(subject, common_rows):
 def changed_columns(columns, row, subject, mode):
     """The recording (time stamp and five counts, shape (T, 6)) changed after issue row `row`.
 
-    mode 'cut': every later row is cut off. mode 'noise': every later row is replaced by whole
-    numbers from 0 to 16,383 drawn with numpy.random.default_rng([20261128, subject number,
-    issue row]); the time stamps are kept. The protocol draws a number "for each of the six
-    count columns"; a count file has five count columns after its time stamp. The draw is made
-    with six columns per row as written, and draw column 0 (beside the time stamp) is not used.
+    mode 'cut': every later row is cut off. mode 'noise': every later row is replaced by noise;
+    the time stamps are kept. As written out at the S1 completion of 2 December 2026: the
+    protocol draws a number "for each of the six count columns", and a count file has a time
+    stamp and five count columns. numpy.random.default_rng([20261128, subject number, issue row])
+    draws six whole numbers per later row in one call, integers(0, 16384, size=(number of later
+    rows, 6)); the first number of each row, in the time stamp's column, is not used, and the
+    other five replace the gauge, inspiratory, expiratory, chest and belly counts in that order.
     """
     columns = np.asarray(columns, dtype=np.float64)
+    if columns.ndim != 2 or columns.shape[1] != k.COUNT_COLUMNS:
+        raise ValueError("expected the time stamp and the five counts, shape (T, 6)")
+    if mode not in ("cut", "noise"):
+        raise ValueError("mode is 'cut' or 'noise'")
     if mode == "cut":
         return columns[:row].copy()
     later = columns.shape[0] - row
     out = columns.copy()
     if later > 0:
         rng = np.random.default_rng([k.CAUSALITY_SEED, int(subject), int(row)])
-        noise = rng.integers(0, 16384, size=(later, 6))
+        noise = rng.integers(0, k.CAUSALITY_NOISE_END, size=(later, k.CAUSALITY_NOISE_DRAWS_PER_ROW))
         out[row:, 1:6] = noise[:, 1:6]
     return out
 
 
-def inputs_person(subject, columns, table_values, factor=1.0):
+def inputs_person(subject, columns, table_values):
     """The inputs of section 9 from a (changed) recording: tape lengths, grid steps, grid level
-    and size block. Quality marks are not inputs and are not built."""
+    and size block. Quality marks are not inputs and are not built. Whether tape steps are
+    divided by the time they span follows the S1 numbers (constants.S1), not the caller."""
     rec = rd.recording_from_columns(columns)
     C, B = rd.tape_mm(rec.chest), rd.tape_mm(rec.belly)
+    factor = fe.step_factor(rec.time)
     return fe.Person(subject=subject, T=rec.T, C=C, B=B, F=np.zeros(0), valid=np.zeros(0, dtype=bool),
                      rows=np.zeros(0, dtype=np.int64), common=np.zeros(0, dtype=bool), y=np.zeros(0),
                      raw=np.zeros(0), steps=fe.grid_steps(C, B, factor), level=fe.grid_level(C, B),
@@ -63,19 +74,29 @@ def input_vector(person, row, specs):
     return np.concatenate([np.ravel(p) for p in parts])
 
 
-def causality_test(subject, columns, table_values, common_rows, specs, arms, factor=1.0):
+def causality_test(person, columns, table_values, specs, arms):
     """For each drawn row and each change, inputs must not change by more than 1e-9 in their own
-    units and outputs by not more than 1e-6 L/s, for every arm. arms: {name: callable(person,
-    rows) -> estimates}. Returns a dict with the largest differences and pass/fail."""
-    original = inputs_person(subject, columns, table_values, factor)
+    units and outputs by not more than 1e-6 L/s, for every arm.
+
+    person: the person as features.build_person gives them from these columns; the rows are
+    drawn from all of person.common_rows by causality_rows, so the caller does not choose them.
+    columns: the person's recording, time stamp and five counts, shape (T, 6). arms: {name:
+    callable(person, rows) -> estimates}. Returns a dict with the largest differences and
+    pass/fail."""
+    subject = person.subject
+    columns = np.asarray(columns, dtype=np.float64)
+    original = inputs_person(subject, columns, table_values)
+    if original.T != person.T or not (np.array_equal(original.C, person.C) and np.array_equal(original.B, person.B)):
+        raise ValueError("the columns are not this person's recording")
+    drawn = causality_rows(subject, person.common_rows)
     worst_in, worst_out = 0.0, 0.0
     failures = []
-    for row in causality_rows(subject, common_rows):
+    for row in drawn:
         rows = np.array([row])
         base_in = input_vector(original, row, specs)
         base_out = {name: float(f(original, rows)[0]) for name, f in arms.items()}
         for mode in ("noise", "cut"):
-            changed = inputs_person(subject, changed_columns(columns, row, subject, mode), table_values, factor)
+            changed = inputs_person(subject, changed_columns(columns, row, subject, mode), table_values)
             d_in = float(np.max(np.abs(input_vector(changed, row, specs) - base_in)))
             worst_in = max(worst_in, d_in)
             for name, f in arms.items():
@@ -85,7 +106,7 @@ def causality_test(subject, columns, table_values, common_rows, specs, arms, fac
                     failures.append((int(row), mode, name, d_out))
             if d_in > k.CAUSALITY_TOLERANCE_INPUTS:
                 failures.append((int(row), mode, "inputs", d_in))
-    return {"subject": int(subject), "rows": int(min(k.CAUSALITY_ROWS, len(common_rows))), "largest_input_change": worst_in,
+    return {"subject": int(subject), "rows": int(drawn.size), "largest_input_change": worst_in,
             "largest_output_change_L_per_s": worst_out, "failures": failures, "passed": not failures}
 
 
@@ -102,15 +123,21 @@ def sensitivity_gate(errors_r1, errors_u1, errors_r0, fitting_subjects):
             "passed": r1 >= k.SENSITIVITY_NEEDED and u1 >= k.SENSITIVITY_NEEDED}
 
 
-def expected_half_width(d_values, ddof):
-    """1.96 x s / sqrt(32), s = the standard deviation over fitting people of d. The protocol
-    does not say whether s divides by n or by n - 1, so the caller states ddof."""
-    s = float(np.std(np.asarray(d_values, dtype=np.float64), ddof=ddof))
+def spread(d_values):
+    """s of section 14: the sample standard deviation of the fitting people's values of d, which
+    divides by n - 1 (S1 completion, 2 December 2026)."""
+    return float(np.std(np.asarray(d_values, dtype=np.float64), ddof=k.SPREAD_DDOF))
+
+
+def expected_half_width(d_values):
+    """1.96 x s / sqrt(32), s = the sample standard deviation over fitting people of d."""
+    s = spread(d_values)
     return k.HALF_WIDTH_Z * s / math.sqrt(k.TEST_PEOPLE), s
 
 
-def detectable_effect(d_values, ddof):
-    """0.545 x s for V1 (80% power, two tests); above 0.20 the track returns to the lead."""
-    s = float(np.std(np.asarray(d_values, dtype=np.float64), ddof=ddof))
+def detectable_effect(d_values):
+    """0.545 x s for V1 (80% power, two tests); above 0.20 the track returns to the lead. s is
+    the sample standard deviation over fitting people of d."""
+    s = spread(d_values)
     value = k.DETECTABLE_FACTOR * s
     return {"detectable_effect": value, "s": s, "return_to_the_lead": value > k.DETECTABLE_LIMIT}

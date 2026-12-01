@@ -33,7 +33,7 @@ STALE_ROWS = 400
 A1_STEPS = 50
 A2_STEPS = (25, 50)
 A3_STEPS = 125
-LATER_WINDOWS_ROWS = (20, 50, 100)
+LATER_WINDOWS_ROWS = (20, 50, 100)     # the horizon ladder; its rows: features.later_window_person
 RATE_TOLERANCE = 0.02
 
 # Quality rules (PROTOCOL.json quality_rules)
@@ -84,11 +84,14 @@ CAUSALITY_ROWS = 200
 CAUSALITY_SEED = 20261128
 CAUSALITY_TOLERANCE_INPUTS = 1e-9
 CAUSALITY_TOLERANCE_OUTPUTS = 1e-6
+CAUSALITY_NOISE_DRAWS_PER_ROW = 6     # S1 completion (2 December 2026): six numbers per later row,
+CAUSALITY_NOISE_END = 16384           # whole numbers 0 to 16,383; the first of the six is not used
 SENSITIVITY_NEEDED = 40
 HALF_WIDTH_Z = 1.96
 TEST_PEOPLE = 32
 DETECTABLE_FACTOR = 0.545
 DETECTABLE_LIMIT = 0.20
+SPREAD_DDOF = 1                       # S1 completion (2 December 2026): s is the sample standard deviation
 
 # Scoring (PROTOCOL.json scoring, labels)
 BOOTSTRAP_SEED = 20261128
