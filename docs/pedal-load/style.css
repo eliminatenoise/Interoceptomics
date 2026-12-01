@@ -7,3 +7,5 @@ button,select{font:inherit;background:#fffef8;color:var(--ink);border:1px solid 
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 p.clock-note{margin:-3px 0 9px;font-size:.78rem}
 button,a,select,input,label{touch-action:manipulation}
+
+.reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}canvas[tabindex]{touch-action:none}

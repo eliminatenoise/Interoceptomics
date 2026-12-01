@@ -4,7 +4,18 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
+
+def product_bytes(name):
+    if name == 'recording-camera.js':
+        local = HERE / name
+        return (local if local.is_file() else HERE.parent / 'viewer' / name).read_bytes()
+    data = (HERE / name).read_bytes()
+    if name == 'index.html':
+        return data.replace(b'../viewer/recording-camera.js', b'recording-camera.js')
+    return data
+
 PRODUCT = (
+    'recording-camera.js',
     'index.html', 'reader.css', 'reader.js', 'anatomy.js', 'waveforms.js',
     'sources.json', 'README.txt', 'NOTICE.txt', 'build_signals.py', 'package.py',
     'Open on Linux.sh', 'Open on macOS.command', 'Open on Windows.cmd',
@@ -23,7 +34,7 @@ def package(dest):
             info.create_system = 3
             info.compress_type = ZIP_DEFLATED
             info.external_attr = (0o100755 if name.endswith(('.sh','.command')) else 0o100644) << 16
-            archive.writestr(info, (HERE/name).read_bytes(), compresslevel=9)
+            archive.writestr(info, product_bytes(name), compresslevel=9)
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)

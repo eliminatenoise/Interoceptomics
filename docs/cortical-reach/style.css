@@ -490,3 +490,5 @@ footer a {
 .camera input[type='checkbox'] {
   accent-color: #b7e7a4;
 }
+
+.camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.camera-controls button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}#arm{touch-action:none}

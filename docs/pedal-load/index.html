@@ -13,6 +13,12 @@
 <div class="columns">
 <section aria-labelledby="anatomy"><h2 id="anatomy">The foot and the pedal</h2>
 <div class="scene"><div class="scene-label"><span>Reference anatomy</span><span>Neutral setup</span></div>
+<div class="reference-camera-controls" aria-label="Reference model camera">
+  <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+  <button type="button" data-camera="farther">Zoom out</button>
+  <button type="button" data-camera="closer">Zoom in</button>
+  <button type="button" data-camera="reset">Reset view</button>
+</div>
 <div class="view"><canvas tabindex="0" id="leg" aria-label="Rotatable reference shin and schematic fixed pedal. Drag or use the arrow keys. Home restores the oblique view."></canvas></div>
 <div class="key"><span><i class="muscle"></i>Shin muscle</span><span><i class="pedal"></i>Pedal</span><span><i class="cell"></i>Load cell</span></div></div>
 <div class="views" role="group" aria-label="Camera views"><button data-view="oblique">Oblique</button><button data-view="side">Side</button><button data-view="front">Front</button><label><input type="checkbox" id="show-leg" checked> Show leg</label></div>
@@ -50,4 +56,4 @@
 <p class="fine"><a id="original" href="https://doi.org/10.6019/S-BIAD1482">Original trial</a> · <a href="https://doi.org/10.6019/S-BIAD1482">AnkleImage dataset</a> · <a href="https://doi.org/10.1038/s41597-024-04285-x">Study and apparatus</a> · <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Atlas anatomy</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277928/">Dissection of the tibial attachment</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4974924/">Ultrasound anatomy of the muscle</a></p>
 <p class="fine"><a href="NOTICE.txt">Credits and licences</a> · <a href="sources.json">Trial files and checksums</a> · <a href="README.txt">Methods and offline instructions</a></p>
 </section></main>
-<script src="measurements.js"></script><script src="reference/leg.js"></script><script src="apparatus.js"></script><script src="reference/renderer.js"></script><script src="scene.js"></script><script src="reader.js"></script></body></html>
+<script src="measurements.js"></script><script src="reference/leg.js"></script><script src="apparatus.js"></script><script src="../viewer/recording-camera.js"></script><script src="reference/renderer.js"></script><script src="scene.js"></script><script src="reader.js"></script></body></html>

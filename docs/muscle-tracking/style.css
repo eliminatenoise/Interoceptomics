@@ -10,3 +10,5 @@ canvas{width:100%;height:360px;display:block;cursor:grab;touch-action:none}canva
 
 .viewport{position:relative}#markers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#markers path{stroke:#d0dbcf;stroke-width:.8;fill:none}#markers circle{fill:#f8e8c7}#markers text{fill:#f5f4e9;font:12px Inter,Arial,sans-serif}.common{display:flex;align-items:center;gap:4px;font-size:.82rem;color:var(--muted);min-height:28px;margin:-3px 0 3px}
 #geometry text{font-size:15px}@media(max-width:760px){button,select,.views label,.common{min-height:44px}}
+
+.reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}canvas[tabindex]{touch-action:none}

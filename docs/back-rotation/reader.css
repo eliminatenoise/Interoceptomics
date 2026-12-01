@@ -414,3 +414,5 @@ h1 {
 .orbit button {
   padding-inline: 5px;
 }
+
+.reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}canvas[tabindex]{touch-action:none}

@@ -27,3 +27,5 @@ Use Blender 4.5.9 on the cited Z-Anatomy/Startup.blend with automatic scripts di
    blender -t 2 --disable-autoexec --background Startup.blend --python-exit-code 1 --python reference/build_leg.py -- rebuilt-leg.js
 Compare the result with reference/leg.js. For a copy of this offline package run:
    python package.py muscle-tracking.zip
+
+Drag the reference model or use the arrow keys to rotate it. Select Pan and drag to change the framing, or use Shift and the arrow keys. Pinch, scroll or use the zoom buttons to magnify it. Home restores the initial view. The model controls leave the recorded signals and the selected sample unchanged.
