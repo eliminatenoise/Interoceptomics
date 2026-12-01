@@ -16,11 +16,11 @@
   },
   "companion_files": {
     "PROTOCOL.md": {
-      "sha256": "0ae7e704276398649051cab1c6dc29e6dfa89c98b7d5b7fab6a499ccbef34539",
+      "sha256": "cd72e9e3ce4cd173fc0df8970df1a037330e3b421261cc6288bae7fd34c81ac8",
       "role": "Technical edition of this protocol."
     },
     "PROTOCOL-SIMPLE.md": {
-      "sha256": "fccc78909a9357ea46280fa983fe074cc9f7857ab2889799a50dd50ec0bb1f79",
+      "sha256": "fd114e2385f96be3060b92f1936680d57acc5e55c964a9b89b05185334442709",
       "role": "Simple edition of this protocol."
     },
     "allocate.py": {
@@ -160,6 +160,7 @@
       "protocol_writer": "After that round, one run of the pins stage with the redirect rule of download.redirects: six requests, for the licence, the manifest, the subject table and the dataset page.",
       "separate_reviewer_second_round": "In the second round of the admission review: one more run of the pins stage, six requests, for the same four items; and one request to the public repository for its list of branches, which is not a request to the dataset.",
       "code_host": "The writer of the Simple edition fetched once from the public repository to see the tip of its main branch; that request was entered in the private request log after it was made. The separate reader of the two editions made one dry-run fetch from it, which changed nothing and was not logged before it was made. These two requests and the reviewer's request for the list of branches went to the code host, not to the dataset.",
+      "code_host_lead": "Not among the requests above: the lead fetched three times from the same public repository on 2026-12-01, at 08:11:34, 09:51:49 and 10:10:16 UTC, the first before the allocation was computed; the fetches were made in a clone shared with other work, for that work, to check the repository's current main branch, and requested the repository's code only, not the dataset and no recording.",
       "recordings": "None of these requests named a recording."
     },
     "other_records": "The designer read the page, licence, manifest and storage listing of the second breathing set (10.13026/25q9-y416). The judge read the page of that set and, through a mistyped address, the page of the share-alike record (10.13026/xfae-vv63). No recording of either was fetched. From this protocol on neither record is fetched at all.",
