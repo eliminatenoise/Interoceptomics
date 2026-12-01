@@ -1,6 +1,6 @@
 {
   "name": "Interoceptomics Atlas Viewer",
-  "version": "2026-11-27",
+  "version": "2026-12-02",
   "about": "The left half of the Allen Human Reference Atlas — 3D, 2020, as a 3D model in the browser. A picture of published anatomy: no brain activity was recorded for it, and nothing in it has been validated.",
   "guide": "README.html",
   "editions": {
@@ -40,8 +40,8 @@
     },
     {
       "path": "README.html",
-      "bytes": 38128,
-      "sha256": "e771dd9bd6e8946b60d3af572c536105e441647edd7012d05543d3468f5dfe6f",
+      "bytes": 38346,
+      "sha256": "85ab13fe4ffdbeec5e6da98513845d3a832ada5884dbb403171dda7985688736",
       "mode_octal": "0644"
     },
     {
@@ -100,8 +100,8 @@
     },
     {
       "path": "simple.html",
-      "bytes": 38128,
-      "sha256": "e771dd9bd6e8946b60d3af572c536105e441647edd7012d05543d3468f5dfe6f",
+      "bytes": 38346,
+      "sha256": "85ab13fe4ffdbeec5e6da98513845d3a832ada5884dbb403171dda7985688736",
       "mode_octal": "0644"
     },
     {
@@ -160,8 +160,8 @@
     },
     {
       "path": "technical.html",
-      "bytes": 30372,
-      "sha256": "4717dcb49733e7888587992db6dc4e7af1e7bc3bedb0e522ad75dfea64633f6f",
+      "bytes": 30585,
+      "sha256": "5ad056381d951634217df047eea2f0efea61751b023c71abce5ef75374c8078e",
       "mode_octal": "0644"
     },
     {
@@ -478,8 +478,8 @@
     },
     {
       "path": "viewer/index.html",
-      "bytes": 37993,
-      "sha256": "a2a901e5c5456c740b8037f98c4d7e28334ef9730dfc9216a5cd5651a262b072",
+      "bytes": 38910,
+      "sha256": "7eb4e9b5e40cffe511f1a7da7c95f85e84c0b54f76194f91185a53e3d5100bb2",
       "mode_octal": "0644"
     },
     {
@@ -490,8 +490,8 @@
     },
     {
       "path": "viewer/inspection-light.js",
-      "bytes": 3051,
-      "sha256": "393b3c918656139675ab6447de99af5d9c840fac1ff07089c2f2a5f567516244",
+      "bytes": 3357,
+      "sha256": "2a8932ccb7bf6ae2698bdd46bfef45ca8fdd68e3a0e301655269e45b3ddee86d",
       "mode_octal": "0644"
     },
     {
@@ -580,8 +580,8 @@
     },
     {
       "path": "viewer/ui.js",
-      "bytes": 34714,
-      "sha256": "39f0054e748a6ffcc2f859b75dd76c846b958089d4fc2d0e5b7e99517a806218",
+      "bytes": 35580,
+      "sha256": "4192f3d9266b6f3f382dd9d37fc17f1bd0c7f83571e1dcecadd4b6bf4975672d",
       "mode_octal": "0644"
     },
     {
@@ -634,8 +634,8 @@
     },
     {
       "path": "viewer/viewer.js",
-      "bytes": 40832,
-      "sha256": "469a45d0ad2990c04e502a8347b346145f775393d35482876773f5d25a615fae",
+      "bytes": 41697,
+      "sha256": "f02c601c5570bc33c2fb4ac19d123549f17748be5e77821932ddaa583e93d909",
       "mode_octal": "0644"
     }
   ],

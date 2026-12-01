@@ -10,7 +10,7 @@ PAGE = Path("docs/stride-signals")
 MODEL = Path("models/stride-signals")
 FILES = (
     Path("LICENSE"), Path("docs/viewer/recording-camera.js"), PAGE / "index.html", PAGE / "build.py",
-    *(PAGE / "src" / name for name in ("body.js", "input.sha256", "page.html", "reader.js", "style.css", "travel.sha256")),
+    *(PAGE / "src" / name for name in ("body.js", "input.sha256", "page.template", "reader.js", "style.css", "travel.sha256")),
     *(MODEL / name for name in ("README.md", "LICENCE", "OVERGROUND-STRIDE.md", "build_stride.py",
                                 "stride-reference.json", "build_travel.py", "marker-travel.json", "verify_travel.py", "package.py")),
 )

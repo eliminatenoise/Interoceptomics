@@ -556,12 +556,31 @@ try{
   }
  });
  const ray=new THREE.Raycaster(),pointer=new THREE.Vector2();
- let down;
- canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+ const pressedPointers = new Set();
+ let tap = null;
+ const releasePointer = event => {
+  pressedPointers.delete(event.pointerId);
+  if (tap?.id === event.pointerId) tap = null;
+ };
+ const moved = event => Math.hypot(event.clientX - tap.x, event.clientY - tap.y) > tap.slop;
+ canvas.addEventListener('pointerdown',event=>{
+  if (!interactive) return;
+  pressedPointers.add(event.pointerId);
+  tap = pressedPointers.size === 1 && event.isPrimary && event.button === 0
+   ? {id:event.pointerId,x:event.clientX,y:event.clientY,slop:event.pointerType === 'touch' ? 10 : 4}
+   : null;
+ });
+ canvas.addEventListener('pointermove',event=>{
+  if (tap?.id === event.pointerId && moved(event)) tap = null;
+ });
+ canvas.addEventListener('lostpointercapture',releasePointer);
+ window.addEventListener('pointercancel',releasePointer);
+ window.addEventListener('pointerup',releasePointer);
+ window.addEventListener('blur',()=>{pressedPointers.clear();tap=null;});
  canvas.addEventListener('pointerup',e=>{
-  const origin=down;
-  down=undefined;
-  if(!interactive||!origin||Math.hypot(e.clientX-origin[0],e.clientY-origin[1])>(e.pointerType==='touch'?10:4))return;
+  const pick = interactive && tap?.id === e.pointerId && pressedPointers.size === 1 && e.button === 0 && !moved(e);
+  releasePointer(e);
+  if (!pick) return;
   const box=canvas.getBoundingClientRect();
   if(!box.width||!box.height)return;
   pointer.set((e.clientX-box.left)/box.width*2-1,1-(e.clientY-box.top)/box.height*2);
