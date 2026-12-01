@@ -403,11 +403,11 @@ const models = {
   neuroSurge: {
     title: 'Play NeuroSurge',
     url: neuro + 'previews/neurosurge/',
-    reading: 'Choose Full or Lite. Press F to type a movement in the Command box. Press C to open the motion recorder. Choose a limb under Follow, then select Start camera to request video. ' + cameraRestart,
-    offlineReading: 'Open NeuroSurge Lite in its own tab. If you still need the game ZIP, the tab shows where to get it. Press F to type a movement. Press C to open the camera controls.',
+    reading: 'Choose Full or Lite. Press F to type a movement or open Browse movements. Press Move or Enter to submit. The simulated glow spreads from the active point and fades back towards it. Press C to open the motion recorder. Choose a limb under Follow, then select Start camera to request video. ' + cameraRestart,
+    offlineReading: 'Open NeuroSurge Lite in its own tab. If you still need the game ZIP, the tab shows where to get it. In the current Lite, press F and open Browse movements, then choose Move or press Enter to run the command. Press C to open the camera controls.',
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-replay-2026-11-30/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-activation-wave/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },

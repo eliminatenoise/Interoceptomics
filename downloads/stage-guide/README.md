@@ -1,9 +1,9 @@
 # Offline experiment guide
 
-[Download the current Stage Guide (ZIP)](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-game-controls-2026-12-01/Interoceptomics-Stage-Guide.zip)
+[Download the current Stage Guide (ZIP)](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-activation-2026-12-01/Interoceptomics-Stage-Guide.zip)
 
 Extract the archive, install Python 3.10 or newer if needed, then open the launcher for Windows, macOS or Linux.
 
 Open **Compare walking force forecasts with missing readings** under **Large Movement Models** to compare seven gaps in recent floor plate readings. The guide also includes the treadmill replay at NeuroTranslate and Large Movement Models.
 
-[Verify the ZIP checksum](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-game-controls-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256). The earlier Spatial Orientation archive is available by its original filename.
+[Verify the ZIP checksum](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-activation-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256). The earlier Spatial Orientation archive is available by its original filename.
