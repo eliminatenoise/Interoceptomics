@@ -1,15 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12282b"><title>Heel and force · Interoceptomics</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
-<header><p class="byline">Interoceptomics <span>/</span> Recorded movement</p><h1>Heel and force</h1><p class="intro">How far does a planted heel move while the floor pushes back? Watch the skin markers from one barefoot walk and read the force recorded under the right foot at the same moment.</p></header>
+<header><p class="byline">Interoceptomics <span>/</span> Recorded movement</p><h1>Heel and force</h1><p class="intro">Follow the right heel through one barefoot step. The markers show how it moved while the force plate recorded the load beneath the foot.</p></header>
 <section aria-label="Recording and playback" class="controls">
 <label for="window">Recorded interval <select id="window"><option value="29">0.29 → 0.39 s</option><option value="39">0.39 → 0.49 s</option><option value="49">0.49 → 0.59 s</option></select></label>
 <div class="transport"><button id="play" type="button">Play slowly</button><label class="sliderLabel" for="frame">Recording time <input id="frame" type="range" step="1"></label><output id="clock" for="frame">0.39 s</output></div>
 <div class="jumps"><button id="cut" type="button">Go to cutoff</button><button id="target" type="button">Go to target</button></div>
 </section>
 <div class="hero"><section class="scenePanel" aria-labelledby="sceneTitle"><div class="sceneHead"><h2 id="sceneTitle">The measured step</h2><label>View <select id="view"><option value="legs">Lower legs</option><option value="foot">Right foot</option><option value="body">Whole body</option><option value="top">Overhead plates</option></select></label></div>
-<canvas id="scene" tabindex="0" role="img" aria-label="Rotatable 3D marker and floor plate scene. Use arrow keys to turn and Home to reset. Current values follow the scene.">Actual marker coordinates are also available in the data table below.</canvas>
-<div class="sceneFoot"><span><i class="dot right"></i>Right markers &nbsp; <i class="dot left"></i>Left markers</span><span>Drag to turn · Arrow keys · <button id="reset" type="button">Reset view</button></span></div></section>
+<canvas id="scene" tabindex="0" role="img" aria-label="3D recording of skin markers and floor plates" aria-describedby="camera-help">Actual marker coordinates are also available in the data table below.</canvas>
+<div class="sceneFoot"><span><i class="dot right"></i>Right markers &nbsp; <i class="dot left"></i>Left markers</span><div id="scene-controls" role="group" aria-label="Camera controls">
+  <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+  <button type="button" data-camera="farther">Zoom out</button>
+  <button type="button" data-camera="closer">Zoom in</button>
+  <button type="button" data-camera="reset" id="reset">Reset view</button>
+</div><span id="camera-help">Drag or use the arrow keys to turn. Hold Shift while dragging or pressing an arrow key to pan. With two fingers, slide to pan or pinch to zoom. Scroll or press + and − to zoom. Home resets the view. Tap a marker or choose its name to read its position.</span>
+<div class="marker-readout"><label for="marker">Inspect a marker</label> <select id="marker"></select> <output id="marker-coordinates" for="marker frame"></output></div>
+</div></section>
 <section class="readings" aria-labelledby="readTitle"><p class="phase" id="phase"></p><h2 id="readTitle">Right plate load</h2><p class="big"><output id="force"></output> <span>N</span></p><p class="explain">Upward component of force under the foot. Each reading averages 15 plate samples around one camera frame.</p><hr><h3>Right heel position</h3><dl class="coords"><div><dt>Along walkway · X</dt><dd id="coord0"></dd></div><div><dt>Across walkway · Y</dt><dd id="coord1"></dd></div><div><dt>Up · Z</dt><dd id="coord2"></dd></div></dl><p id="frameNote" class="micro"></p></section></div>
 <p class="frameSummary" id="summary" role="status"></p>
 <div class="plots"><section><h2>Force under the right foot</h2><p>The lighter band covers the 100 ms after the cutoff. The vertical cursor follows the scene. Each trace uses the same force scale.</p><svg id="forceChart" viewBox="0 0 450 180" role="img" aria-label="Assigned plate vertical force across the selected time window"></svg></section>
@@ -20,4 +27,4 @@
 <p>In these axes X follows the row of plates, Y crosses it and Z points up. The source plate’s local Z points down. Negating its scaled Fz1 channel reproduces the upward laboratory reading. A zero in the processed force record can include a reading below the source threshold or a missing value.</p><p>The source authors filled marker gaps and filtered signals in both time directions. The original mask of reconstructed points is unavailable. They report calibration residuals below 2 mm across sessions, but give no error bound for these particular heel changes. The replay cannot establish how soon a live system could detect them, or how much force one muscle produced.</p>
 <p><a href="https://doi.org/10.6084/m9.figshare.7734767.v8">Dataset v8</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6610108/#Fig1">Marker placement and methods</a> · <a href="https://doi.org/10.1038/s41597-019-0124-4">Study and supplement</a> · <a href="https://github.com/fmoissenet/CGA_Rehazenter_Toolbox/tree/e35dc90c1acd24da134897fd1b4241152cff6005">Authors’ processing code</a></p></details>
 <footer><a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/heel-and-force.zip">Download the offline atlas (ZIP)</a><a id="model" download>Download this target pose (GLB)</a><a href="README.txt">Offline and reproduction guide</a><a href="NOTICE.txt">Credits and licences</a></footer>
-</main><script src="measurements.js"></script><script src="structure.js"></script><script src="scene.js"></script><script src="reader.js"></script></body></html>
+</main><script src="measurements.js"></script><script src="structure.js"></script><script src="../viewer/recording-camera.js"></script><script src="scene.js"></script><script src="reader.js"></script></body></html>

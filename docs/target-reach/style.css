@@ -407,3 +407,9 @@ p {
 .settings fieldset {
   margin-bottom: 15px;
 }
+
+.viewfoot {flex-wrap:wrap}
+#scene-controls {display:flex;flex-wrap:wrap;gap:6px}
+#scene-controls button {border:1px solid #aebdb1;padding:5px 8px;min-height:34px;text-decoration:none}
+#scene-controls [aria-pressed="true"] {background:var(--teal);color:white}
+#camera-help {flex-basis:100%;line-height:1.45}

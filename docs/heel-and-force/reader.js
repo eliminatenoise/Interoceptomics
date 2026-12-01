@@ -8,7 +8,7 @@
   const mm=(i,axis)=>labXYZmm[i-firstIndex][heel][axis];
   const time=i=>(i/recording.pointHz).toFixed(2);
   const signed=v=>(v<0?'−':'+')+Math.abs(v).toFixed(3);
-  const drawScene=makeScene(el('scene'),el('view'),el('reset'));
+  const drawScene=makeScene(el('scene'),el('view'),el('scene-controls'));
   let cutoff=29, index=39, playing=0;
   const start=()=>cutoff-23, target=()=>cutoff+10;
   function stop(){clearInterval(playing);playing=0;el('play').textContent='Play slowly';}
