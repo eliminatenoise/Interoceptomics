@@ -3,6 +3,7 @@ import {readPacket} from '../read-packet.js';
 const width = 480;
 const height = 296;
 const padding = 55;
+const frameCount = 600;
 
 function smallerAngle(head, travel) {
   const difference = Math.abs(head - travel) % 360;
@@ -12,7 +13,6 @@ function smallerAngle(head, travel) {
 function decodeSession(session, sampleRateHz, lag, minimumDisplacement) {
   const bytes = Uint8Array.from(atob(session.samples), character => character.charCodeAt(0));
   const view = new DataView(bytes.buffer);
-  const frameCount = 600;
   const headOffset = 4 + 2 * (frameCount + lag - 1);
   if (bytes.length !== headOffset + 4 * frameCount || !Number.isSafeInteger(session.firstTick)) {
     throw new Error('Invalid orientation clip encoding');
@@ -168,6 +168,7 @@ export function mountOrientation(host, expectedSha256) {
   let sampleRate;
   let frame = 0;
   let request = null;
+  let requestedSelection = null;
 
   function showFrame(index) {
     frame = index;
@@ -206,13 +207,21 @@ export function mountOrientation(host, expectedSha256) {
     return eligible ? index : null;
   }
 
-  function selectClip() {
+  function selectClip(firstFrame = 0) {
     pause();
     clip = clips[session.selectedIndex];
     trail.setAttribute('d', clip.trail);
     for (const [key, button] of examples) button.hidden = exampleIndex(key) === null;
     exampleGroup.hidden = examples.every(([, button]) => button.hidden);
-    showFrame(0);
+    showFrame(firstFrame);
+  }
+
+  function applyRequestedSelection() {
+    const selection = requestedSelection;
+    const index = selection ? clips.findIndex(item => item.id === selection.session) : -1;
+    session.selectedIndex = index < 0 ? 0 : index;
+    selectClip(index < 0 ? 0 : selection.frame);
+    requestedSelection = null;
   }
 
   function togglePlay() {
@@ -249,7 +258,7 @@ export function mountOrientation(host, expectedSha256) {
       clips = prepareClips(packet);
       sampleRate = packet.sampleRateHz;
       session.replaceChildren(...clips.map(({label, id}) => new Option(label, id)));
-      selectClip();
+      applyRequestedSelection();
       find('data').hidden = false;
       status.hidden = true;
       status.textContent = '';
@@ -261,7 +270,7 @@ export function mountOrientation(host, expectedSha256) {
     }
   }
 
-  session.addEventListener('change', selectClip);
+  session.addEventListener('change', () => selectClip());
   play.addEventListener('click', togglePlay);
   slider.addEventListener('input', () => {
     pause();
@@ -281,10 +290,30 @@ export function mountOrientation(host, expectedSha256) {
   });
 
   return {
-    setActive(nextActive) {
+    writeSelection(view) {
+      if (!active) return;
+      const selected = clip ? {session: clip.id, frame} : requestedSelection;
+      if (selected) {
+        view.set('orientation-session', selected.session);
+        view.set('orientation-frame', String(selected.frame));
+      }
+    },
+    setActive(nextActive, view) {
       active = nextActive;
-      if (!active) pause();
-      else if (state === 'idle') load();
+      requestedSelection = null;
+      if (!active) {
+        pause();
+        return;
+      }
+      const sessionId = view.get('orientation-session');
+      const rawFrame = view.get('orientation-frame');
+      if (sessionId !== null || rawFrame !== null) {
+        if (sessionId && /^\d{1,3}$/.test(rawFrame) && Number(rawFrame) < frameCount) {
+          requestedSelection = {session: sessionId, frame: Number(rawFrame)};
+        }
+        if (state === 'ready') applyRequestedSelection();
+      }
+      if (state === 'idle') load();
     }
   };
 }

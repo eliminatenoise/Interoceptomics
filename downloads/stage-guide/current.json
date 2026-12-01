@@ -1,13 +1,13 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "bytes": 105200529,
-  "sha256": "ccdfbe8be909040cd35ac99e7054128f36dbb820ece78a53e5a628f58c436304",
-  "members": 1119,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-activation-2026-12-01/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-activation-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-neurosurge-activation-2026-12-01",
+  "bytes": 106276953,
+  "sha256": "41c881511d346cac1bcc89c9837cb485b7a58a15189142e8f82df56c424913d8",
+  "members": 1120,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-offline-motor-cues-2026-12-01/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-offline-motor-cues-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-offline-motor-cues-2026-12-01",
   "previous_archive": {
-    "commit": "89cc9d09dc1c02d3e7a8a1984c61cfac40cf5614",
-    "sha256": "44df3a31d8349b50fc25c798291add98375ef4ee963da92fbeb174f1b76cdd74"
+    "commit": "3cacdff3608cbadc3a8bbe61fa9bf5df5cca910e",
+    "sha256": "ccdfbe8be909040cd35ac99e7054128f36dbb820ece78a53e5a628f58c436304"
   }
 }

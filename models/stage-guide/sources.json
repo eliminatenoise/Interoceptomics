@@ -207,7 +207,7 @@
     "docs/stages/force-waist/index.html": "f629f5050556972919cc533173dd3d0fca5f0cbd",
     "docs/stages/force-waist/results.json": "e405ffa0a92018e8c0c9d05e211b7508c87a76a4",
     "docs/stages/force-waist/technical.html": "769a4f9b0db8fb145e90070f81bf6f4bb2d10c25",
-    "docs/stages/guide.js": "c3c0fc665348aa84f04efee9453a62983d7e3825",
+    "docs/stages/guide.js": "3cfdd481ab7525b4764aa114a155dae7f653ec3a",
     "docs/stages/hand-forecasts/compare.js": "af14a5800f14a18f74fde03db767b6c527392b2b",
     "docs/stages/hand-forecasts/index.html": "2ad3d4606757ecfc51f7ad18139182c05c6309f3",
     "docs/stages/hand-forecasts/results.json": "574c33c4ed1c6b3906747c743b823d9133e21039",
@@ -219,7 +219,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "ccba198d7ecd73e82c8fd543b79b04e0f05e3d66",
+    "docs/stages/index.html": "94a6867b61aa8ceabdddb8b91457979c506816f4",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -474,8 +474,8 @@
     "docs/stages/motor-cues/index.html": "0c6d9282167f07eae2657111213fc14a575d23e1",
     "docs/stages/motor-cues/style.css": "d98fa9cc6a388a37f274412a6cc383ce145504bb",
     "docs/stages/motor-cues/view.mjs": "66d51fc249925f8b7c6147d83c54b754e03e1675",
-    "docs/stages/motor-cues/simple.html": "35f69db104b4203d2c6884efbd8a2f51279c259e",
-    "docs/stages/motor-cues/technical.html": "343d872b6c19212e89e247ede3e15caa496466b3",
+    "docs/stages/motor-cues/simple.html": "3a1b5bf0934045035236c452ad5e393e673bf78f",
+    "docs/stages/motor-cues/technical.html": "323da62f0cfcbd43dd1acc2e47f15bb6e1ac5dca",
     "docs/stages/motor-cues/credits.html": "cfa91e1244fd422c6a52a6057dd253160b384520",
     "docs/stages/glove-study/index.html": "3659635e7cb5c88d6e9ffc0384fad02a29e84f1a",
     "docs/stages/glove-study/style.css": "da29f52b5a3f47094f54289de41f25b207fba295",
@@ -573,9 +573,9 @@
     "docs/stages/recording/orientation/NOTICE.md": "adf69ff2fa3eeb98c06d61e61fcbfe4945548c36",
     "docs/stages/recording/orientation/build-packet.py": "f67d6ec916e576e475a8e9e8a0f344ddb6e4bab6",
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
-    "docs/stages/recording/orientation/view.js": "33cf6ef354a5b4e9a4a5bcb8e56659f2eba25183",
+    "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "ae8787a931d6eef3dcdc0d5f9468fc4ea456dfae",
+    "docs/START.html": "6dd42326dcacd5c7f4e79cdd7d77d8c10c021de5",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "f4bb1e71498f31d4e7f03cf5cbbe4687eac7e4ed",
@@ -592,7 +592,8 @@
     "docs/stages/recording/treadmill/treadmill-switch/weights.js": "41ef9965b5fd40522c3bb4d3170ee5689375aab7",
     "docs/stages/walking-force-gaps/compare.js": "6d0d0544e3b5579fab431bc8b7a85cf2eee2997b",
     "docs/stages/walking-force-gaps/index.html": "f4f42af197deb2b99eb75e8448a335d5aad0eb39",
-    "docs/stages/walking-force-gaps/style.css": "9842f72931235fbcc7b4c196763d1bab36c94101"
+    "docs/stages/walking-force-gaps/style.css": "9842f72931235fbcc7b4c196763d1bab36c94101",
+    "docs/stages/motor-cues/motor-cues.safetensors": "f4c9da5236ab94bb6b344266e729ca990f17e8d2"
   },
   "files": {
     "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -646,7 +647,7 @@
     "docs/stages/force-waist/index.html": "345a42c67cb16f85d8d00b8a2354bce3f75bb0a1f669cde72dd24f77a09ab9fb",
     "docs/stages/force-waist/results.json": "b0f843390529e9ace80321d9b1dfb8a26f2352a133283d48831395370f809825",
     "docs/stages/force-waist/technical.html": "da66f2d750c3e4b8f11ec80f6613fd3871bf43920b37019c6c648654aca70e0e",
-    "docs/stages/guide.js": "f32b0089c9690fb5b28faef9c95cf75d94c2397c8c51c3bbf0dc2b4943cebf0a",
+    "docs/stages/guide.js": "8f64dff880cb23587bb42ec5ec3f3daa6bf4dd4db08ce0bf5a779228242b088b",
     "docs/stages/hand-forecasts/compare.js": "0c788784a4bb0e542da14d85213f1f719fa1427bcc2bb0095be3cef6e1146661",
     "docs/stages/hand-forecasts/index.html": "d5f482ca23e7e63ae8ed57bb50082f66e7d85abbbf5da1601af9ba916a4f425d",
     "docs/stages/hand-forecasts/results.json": "a2fc567bc520a900cdfe0905fcc26b5d174e6e42af91141fd274b1a90c918848",
@@ -658,7 +659,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "e52a27af0e240b2476cf292222b8b98696efe54a5da0e3f53d6ab78375d92ba7",
+    "docs/stages/index.html": "6b6342797fc89a9092a380778859ca5e70b2917b2d2662d93054cd403b681e28",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -913,8 +914,8 @@
     "docs/stages/motor-cues/index.html": "af311e94490659c486adc81fe43c9ce71c40d99fd599363f95db5414fcc2871f",
     "docs/stages/motor-cues/style.css": "f3e4636fc07f693d96d516f65bcef8823cd4943b56012e4331af65b76278107f",
     "docs/stages/motor-cues/view.mjs": "3067609bda54998463f7067b04a5c0357fadbf05c5d3da545a0690e6bf77d4cc",
-    "docs/stages/motor-cues/simple.html": "1042e78405560a389a846afb240bedd313fce120d0a2fee2258f231cd6a5aa75",
-    "docs/stages/motor-cues/technical.html": "5c915225dcd245dd41ca08798e38c6d137e477ae4fad0f324a919d4304d7e602",
+    "docs/stages/motor-cues/simple.html": "98a49f835b44cd9a00c39b6d0bcc7e06bcd759eace9e8120f3d80bac4503f69d",
+    "docs/stages/motor-cues/technical.html": "ffdaaa036722a2aeea2cfc21082f4a4fe348fbfd59625321114944a8e4b36c73",
     "docs/stages/motor-cues/credits.html": "ad1dff63942ed67ad105a1502afebb2811738cf4d0b0e8120891c07f1a9ccdd0",
     "docs/stages/glove-study/index.html": "3a19e97c40f68e1ff1273e5a40458ed78542164e156e794efbba908756f077f1",
     "docs/stages/glove-study/style.css": "372d7cdaec4a4ebe66501f4ae852e2c5c667c2aecdc6357b143f05a68b22fd3f",
@@ -1011,9 +1012,9 @@
     "docs/stages/recording/orientation/NOTICE.md": "43ce8fdc8256d12651c6e1017ebf117016dab81532ff20820d6f159c626eb99e",
     "docs/stages/recording/orientation/build-packet.py": "800c018bbb5bce47e5a6795b5f4c9f91872d445ea37dc330d26775ea1bdd98c8",
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
-    "docs/stages/recording/orientation/view.js": "1df39b97460269c1a3dce59c1028de0d2bcca24ba9a8e841da0e042ba6cc69c5",
+    "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "d0545aa7097adf91442c0fa668b11bf8defeff8c54752bacca5b292e7774a6d9",
+    "docs/START.html": "3b2e13ba52b4de771c0eee2471a12b40e5f083bef868909edb623ea5c515ed6b",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "2f6d0dc838627b791b864d0f27afe6d0658030eecc67aae22656c1731f1b4f9f",
@@ -1030,7 +1031,8 @@
     "docs/stages/recording/treadmill/treadmill-switch/weights.js": "c4b29129afd0c0960d493b7a8b882f50899cb7273510281318dd5c72b5323323",
     "docs/stages/walking-force-gaps/compare.js": "e78f034c6c2fd5d271fe3cfaa0b5476f182badab228627d16aa085b162730263",
     "docs/stages/walking-force-gaps/index.html": "a2eb247ada5e63951200bf5fd17c5627b1a6f2ff11760aa3bb14e0fd0d056464",
-    "docs/stages/walking-force-gaps/style.css": "c44a8d48efa2029d3dc179550e9c228e7fc37d0bb5e083e1d5df7e681fd9ad27"
+    "docs/stages/walking-force-gaps/style.css": "c44a8d48efa2029d3dc179550e9c228e7fc37d0bb5e083e1d5df7e681fd9ad27",
+    "docs/stages/motor-cues/motor-cues.safetensors": "43efd1a5944de80f0c71e77561c29c8e1e93674b60d062b7fbfe9dd0c63bfba6"
   },
   "finger_angle_two_person_test": {
     "horizon_milliseconds": 320,
@@ -1401,7 +1403,7 @@
     "viewer": "motor-cues/",
     "standalone_full_viewer": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/scalp-movement-cues-2026-11-30/NeuroTranslate-Motor-Cues-Viewer.zip",
     "model_download": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/scalp-movement-cues-2026-11-30/NeuroTranslate-Motor-Cues.zip",
-    "standard_stage_zip": "Includes signal features, skull, recorded model forecasts and inference code. Use the separate checkpoint file or the standalone full viewer for offline recomputation."
+    "standard_stage_zip": "Includes the recorded signal features, reference skull, saved forecasts, inference code and fitted weights for offline recalculation."
   },
   "glove_trajectories": {
     "release": "glove-trajectories-2026-11-30",
@@ -1470,8 +1472,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "stage-guide-neurosurge-activation-2026-12-01",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-activation-2026-12-01/Interoceptomics-Stage-Guide.zip"
+    "tag": "stage-guide-offline-motor-cues-2026-12-01",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-offline-motor-cues-2026-12-01/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",

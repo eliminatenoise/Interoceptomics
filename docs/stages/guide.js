@@ -66,6 +66,7 @@ function captureView(keepPendingWrist=false){
   if(!$('mode-wrap').hidden)view.set('reference',$('mode').value);
   if(!$('limb-wrap').hidden)view.set('limb',$('limb').value);
   for(const [name,value] of Object.entries(wristView(keepPendingWrist)))view.set(name,value);
+  orientation.writeSelection(view);
   return view;
 }
 function locationFor(step,companion,view){
@@ -183,6 +184,11 @@ function render(directionFocus=false){
   const rawView=new URLSearchParams(validStep?query:undefined);
   const view=new URLSearchParams();
   for(const field of shareFields)if(rawView.has(field))view.set(field,rawView.get(field));
+  if(current.id==='0.4'){
+    for(const field of ['orientation-session','orientation-frame']){
+      if(rawView.has(field))view.set(field,rawView.get(field));
+    }
+  }
   last[vision]=current.id;
   for(const k of Object.keys(visions)){
     $(k+'-link').href='#'+last[k];
@@ -219,7 +225,7 @@ function render(directionFocus=false){
   showMazeRecording(showWTrack);
   const showOrientation = current.id === '0.4';
   $('orientation').hidden = !showOrientation;
-  orientation.setActive(showOrientation);
+  orientation.setActive(showOrientation,view);
   showTreadmill();
   showWristRecording(current.id === 'map-brain2body',view);
   $('coverage').hidden=!small;$('recording').hidden=!small;
@@ -284,7 +290,9 @@ function move(delta){
 }
 $('next').onclick=()=>move(1);$('previous').onclick=()=>move(-1);
 $('copy-stage-link').addEventListener('click',copyView);
-for(const reader of readerLinks)reader.addEventListener('click',updateReaderLinks);
+for(const reader of readerLinks){
+  for(const event of ['click','auxclick','contextmenu'])reader.addEventListener(event,updateReaderLinks);
+}
 $('group-select').onchange=e=>location.hash=e.target.value;
 for(const id of ['angle','moment','mode'])$(id).addEventListener('input',renderScene);
 $('limb').onchange=()=>{renderScene();updateCoverage();selectWalkingLimb($('limb').value);};

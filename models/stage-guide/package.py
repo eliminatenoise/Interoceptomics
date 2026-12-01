@@ -119,8 +119,6 @@ def main():
                                     inventory.get('file_blobs', {}).get(path))
                 if path == 'docs/stages/companions.js':
                     data = offline_companions(data, archives, inventory['neurosurge_virtual_challenge']['optional_archive'])
-                if path == 'docs/stages/motor-cues/shared.mjs':
-                    data = data.replace(b"new URL('motor-cues.safetensors',import.meta.url)", b'null')
                 if path.startswith('docs/'):
                     add('www/' + path.removeprefix('docs/'), data)
                 elif path == 'RIGHTS.md':
