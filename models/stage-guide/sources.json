@@ -204,7 +204,7 @@
     "docs/stages/chest-vibration-v2/results.json": "63ce797fea6673abe71f30d84762e0c048302407",
     "docs/stages/chest-vibration-v2/style.css": "78e20010a5550257d2a1d1df15d961b012c6428c",
     "docs/stages/chest-vibration-v2/technical.html": "9bc76b5b8c0831f3a15e4b4f660b86d887f91ecf",
-    "docs/stages/companions.js": "5563a2434bf160513c80ad21de2f1f422d008bde",
+    "docs/stages/companions.js": "be1b6dab6003cf90a068fdfe6134f1089181e3aa",
     "docs/stages/finger-angle-test/NOTICE.md": "02076ce687dfe97d66662629b42725ee1a71917f",
     "docs/stages/finger-angle-test/index.html": "a9a70af6b088989d48be48416d675831e3ca669c",
     "docs/stages/finger-angle-test/results.json": "dec210be846067bbffe73b9c7499eb90afce89b5",
@@ -237,7 +237,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "1f0b6165679c1169e67d76c7a17492347b11c329",
+    "docs/stages/index.html": "70564ababcd4afab107b579f9b2d59611468dd87",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -620,7 +620,15 @@
     "docs/viewer/recording-camera.js": "eb70fc44bdc0ee9eac40e2257db172c608dde221",
     "docs/stages/scene-inspect.js": "5e4a3c5fc8b0776f8b20326e949955fb2a43ab49",
     "docs/stages/reading-feedback.css": "a6fd92a521bd6d4d03150ccd5c7c7cc05fa26282",
-    "docs/stages/reading-feedback.js": "2e3ef24120723e1dc77dde0b784a3f2c25b47d3c"
+    "docs/stages/reading-feedback.js": "2e3ef24120723e1dc77dde0b784a3f2c25b47d3c",
+    "docs/stages/grip-force-comparison/index.html": "40f611dc71dca1c1ccc8c1de15bee4390e6ddccf",
+    "docs/stages/grip-force-comparison/grip.css": "c923ea08fa8f077f107254f34b24e5a1c48df8f7",
+    "docs/stages/grip-force-comparison/grip.js": "3b9a850deac8284d8377e23e55e73208ab9a08c6",
+    "docs/stages/grip-force-comparison/data.js": "9a1de3a8b42f8f50c0bea31ab23b08cba8a2bbc7",
+    "docs/stages/grip-force-comparison/scene.js": "87d4de0607f07960de7f774d4db3dc60a6d62ac3",
+    "docs/stages/grip-force-comparison/Simple.html": "c5110e9e947806a262fec94c2acb1f91a523508f",
+    "docs/stages/grip-force-comparison/Technical.html": "d16ef1b555683b7325aef3ee57737f2ec555f54a",
+    "docs/stages/grip-force-comparison/Interoceptomics-Grip-Comparison.zip": "bbf0117f3994a3f26c4f08c3c6add5871c96a8af"
   },
   "files": {
     "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -653,7 +661,7 @@
     "docs/stages/chest-vibration-v2/results.json": "4d418dc5f0f667f2d5b7efe5e84f9ce58a349f687883133b8973db52352f377e",
     "docs/stages/chest-vibration-v2/style.css": "c452f741b08fad08dd5018d0aa68f63705564f1ee385c307f71216417733daed",
     "docs/stages/chest-vibration-v2/technical.html": "bdd621aaf0173e25ff1bbd0259358cab621b7fd3397a6261fdc495bca3ca12c8",
-    "docs/stages/companions.js": "5704384a17c78fec4b45db75cfd1014e6e09bae5d0c32fb5ac60657432ec0fa8",
+    "docs/stages/companions.js": "32aad9325010bd8e8de363d23967da9d16779320f3177c1725f990f426288c5e",
     "docs/stages/finger-angle-test/NOTICE.md": "f299b19f56aea960140f0220fa0eb59e8398e168165d22874a5dc09831fa8ce5",
     "docs/stages/finger-angle-test/index.html": "86e72ecda184366fd0e9dbb89bc00a3b5135df12e0f8046fb9b0630d318cfa9e",
     "docs/stages/finger-angle-test/results.json": "f838dadebbc6a1f1536204ac63e7a7fa82ba604ff8d57a2f75802944023e014b",
@@ -686,7 +694,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "9216cead2244b1885f69b16038d5cac7c2a127077c1c3a8489ecb66d66332e76",
+    "docs/stages/index.html": "33f1f843513063c92184e28201bb6929fb3c8b29abb1fb004087c5510e3cc581",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -1068,7 +1076,15 @@
     "docs/viewer/recording-camera.js": "378114ffe537f76fc63226ea578b218fbed0b71389b82cbfc431e14271817aba",
     "docs/stages/scene-inspect.js": "064046548bed6647c8b433cac5b9089284afbc962b72cbeca6eb5bfb410656bf",
     "docs/stages/reading-feedback.css": "e1f53844adb830b43ff6b205450c5d972fb933faaae4891c4a4bf938a786f698",
-    "docs/stages/reading-feedback.js": "373749ca57ab7cc6ebf4e86fadfbae280f991be46312b440f1874afea7f86a13"
+    "docs/stages/reading-feedback.js": "373749ca57ab7cc6ebf4e86fadfbae280f991be46312b440f1874afea7f86a13",
+    "docs/stages/grip-force-comparison/index.html": "81e0ec88efd7c89f1915bb331f19baa2298c2cb688f14ca92e6e439c4ecdf210",
+    "docs/stages/grip-force-comparison/grip.css": "d7070fdc45dcf0107245e5f162c3f9df9f94ddf337f0fbb7ce42b5857b272154",
+    "docs/stages/grip-force-comparison/grip.js": "6e11e308e46c17dc180b9b2a02f91bf6e1fd93dc28295c3cb094b178b7a99fba",
+    "docs/stages/grip-force-comparison/data.js": "b657b76666dd4d8e03d912b935c070f23457907c0873cb9da74756abb5332eeb",
+    "docs/stages/grip-force-comparison/scene.js": "68f54dbc409c6327c40d3d5ed24ac9afb45031e49d3827540e57f106d0997866",
+    "docs/stages/grip-force-comparison/Simple.html": "0e6248b6115a1c05c078c32074095ae2175bc337f23f747a4c5a065f32ed7985",
+    "docs/stages/grip-force-comparison/Technical.html": "4b564d759fa4de475952536e27914a519d279dc60aebc0e28e8e5d3d02020179",
+    "docs/stages/grip-force-comparison/Interoceptomics-Grip-Comparison.zip": "2ab5aa516c967cc0a45293eabd165ee261e5d1d3d3a6efa3c11dee8bfaf735de"
   },
   "finger_angle_two_person_test": {
     "horizon_milliseconds": 320,
@@ -1508,8 +1524,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "repository-method-guides-20261202",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/repository-method-guides-20261202/Interoceptomics-Stage-Guide.zip"
+    "tag": "grip-force-comparison-20261202",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",
@@ -1535,5 +1551,21 @@
       "#movement-model/walkingForceGaps",
       "#mechanics/walkingForceGaps"
     ]
+  },
+  "grip_force_comparison": {
+    "route": "grip-force-comparison/index.html",
+    "stages": [
+      "0.1",
+      "map-brain2body"
+    ],
+    "recording": "https://doi.org/10.6084/m9.figshare.988376",
+    "study": "https://doi.org/10.1038/sdata.2014.47",
+    "glossary_revision": 48,
+    "glossary_sha256": "2cf7393d003e14f69ad25470fb533768681197fb1c35df98b39fda9ddece6b6e",
+    "scope": "Aggregate scores, one development participant, and the related simulated fixtures. The browser opens stored results and illustrates joint position.",
+    "conditions": 30,
+    "selected_trials": 18,
+    "forecast_times": 786,
+    "paired_times": 768
   }
 }

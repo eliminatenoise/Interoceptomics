@@ -10,6 +10,12 @@ export const backslashDownload = {
 const neuro = 'https://eliminatenoise.github.io/NeuroTranslation/';
 
 const models = {
+  gripForceComparison: {
+    title: 'Compare human grip and simulated jaw force',
+    url: 'grip-force-comparison/index.html',
+    reading: 'Change a simulated jaw or controller. Compare its error against the requested force and against later grip measured in one person previously used to set up the model.',
+    download: {label: 'Download the standalone grip comparison (ZIP)', url: 'grip-force-comparison/Interoceptomics-Grip-Comparison.zip'}
+  },
   area2Force: {
     title: 'Compare hand forecasts with measured force',
     url: 'area2-hand-force/index.html',
@@ -424,13 +430,13 @@ const models = {
 };
 
 const choicesByStep = {
-  'map-brain2body': ['humanWrist', 'handForecasts', 'muscleChange', 'area2Force', 'crossPersonWrist', 'contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'wrist', 'spindle', 'muscle', 'cortex', 'coverage', 'scalp'],
+  'map-brain2body': ['humanWrist', 'handForecasts', 'muscleChange', 'area2Force', 'crossPersonWrist', 'contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'wrist', 'spindle', 'muscle', 'cortex', 'coverage', 'scalp', 'gripForceComparison'],
   'map-body2body': ['walkingInstructions', 'melbourneWalkingForecast', 'targetReach', 'cylinderRotation', 'stride', 'words', 'pedal', 'utahForceForecast'],
   'virtual-challenge': ['neuroSurge', 'pressurePad', 'cameraContact', 'graspLoad', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'words', 'stride'],
   'motorsensation': ['contactForecast', 'fingertipTouch', 'macaqueTouch', 'reachFeedback', 'reachWeek', 'corticalReach', 'visualBalance', 'spindle', 'exercise', 'vibrationV2', 'vibration', 'visualTail', 'visualTailCohort'],
   'handler': ['pressurePad', 'cameraContact', 'graspLoad', 'graspBalanceRecording', 'graspSensors', 'targetReach', 'cylinderRotation', 'graspBalanceForecast'],
   'read-function': ['humanWrist', 'crossPersonWrist', 'vibrationV2', 'vibration', 'trip', 'cortex', 'coverage', 'scalp', 'visualTail', 'visualTailCohort'],
-  '0.1': ['trip', 'wrist'],
+  '0.1': ['trip', 'wrist', 'gripForceComparison'],
   '0.2': ['trip'],
   '5.3': ['exercise', 'trip'],
   'composite': ['exercise', 'overground', 'trip'],

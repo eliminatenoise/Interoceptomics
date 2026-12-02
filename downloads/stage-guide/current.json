@@ -1,13 +1,23 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "bytes": 109374159,
-  "sha256": "fb9e88b12bd38ed1cfac5ae89b145ac79cce7f4bfdfbaaf94517f668bb6c9d13",
-  "members": 1149,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/repository-method-guides-20261202/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/repository-method-guides-20261202/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "repository-method-guides-20261202",
+  "members": 1157,
+  "prior_unmodified_members": 1144,
+  "bytes": 109516119,
+  "sha256": "9729f5d025d6e348348fc722a7dc7b89d4529ea5fc2663975fd5ec838da4989a",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "grip-force-comparison-20261202",
   "previous_archive": {
-    "commit": "cde97c5fbe5fbfc78346cbc27991ec6712bb6ab3",
-    "sha256": "9f757bb1be237e52edb5faf1ae0b37b2dc51782fa2b6097ab6418ae2830bdf43"
+    "commit": "9383e8a435706e2d9e6648e1cafc8672c5ad1f8d",
+    "sha256": "fb9e88b12bd38ed1cfac5ae89b145ac79cce7f4bfdfbaaf94517f668bb6c9d13",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/repository-method-guides-20261202/Interoceptomics-Stage-Guide.zip"
+  },
+  "standalone_grip_comparison": {
+    "file": "Interoceptomics-Grip-Comparison.zip",
+    "members": 12,
+    "bytes": 21883,
+    "sha256": "2ab5aa516c967cc0a45293eabd165ee261e5d1d3d3a6efa3c11dee8bfaf735de",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Grip-Comparison.zip",
+    "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Grip-Comparison.zip.sha256"
   }
 }

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human grip and simulated jaw force · Technical</title>
+  <link rel="stylesheet" href="grip.css">
+</head>
+<body>
+  <main class="evidence">
+    <header>
+      <p class="context">Interoceptomics · Technical edition</p>
+      <h1>Human grip and simulated jaw force</h1>
+      <p><a href="index.html">Open the interactive comparison</a> · <a href="Simple.html">Simple edition</a></p>
+    </header>
+    <h2>Compare simulation conditions</h2>
+    <p>Choose one of three MuJoCo fixtures, then choose nominal or slower contact and actuator response. The slower condition doubles the contact time and multiplies the actuator time by 1.7. The five controllers execute the same NeuroTranslate 0.1 five-pass EEG-only forecast. The model view preserves the simulated geometry and joint axes. Drag to rotate, select Pan to move the view, scroll or pinch to zoom, and select Reset view to restore the camera. With the view focused, use arrows, Shift + arrows, +/− and Home. The opening slider displays prescribed positions from zero to the opening limit. It leaves the stored scores fixed.</p>
+    <h2>Controllers</h2>
+    <ul>
+      <li><strong>Direct control</strong> uses the request as the drive before the common passive spring and geometry compensation.</li>
+      <li><strong>Proportional feedback</strong> adds 0.5 times the difference between requested force and current simulated pad force to the drive.</li>
+      <li><strong>Simulator-trained correction</strong> estimates a drive from 13 fitted coefficients and a bias. Fitting used 5,400 simulated samples from three nominal slide geometries. Selection used 1,800 separate simulated samples.</li>
+      <li><strong>Simulated preview</strong> copies the current state into a nominal simulation and projects candidate drives 20 ms ahead. It scores force in the final 10 ms and adds a penalty for changing the drive.</li>
+      <li><strong>Correction with preview</strong> searches candidate drives around the simulator-trained correction.</li>
+    </ul>
+    <h2>Recorded and simulated forces</h2>
+    <p>One WAY-EEG-GAL participant contributed to model selection. A clock-only rule selected two trials at the quarter and three-quarter positions of each of nine retained series, 18 of 294 trials available to this model. Of 786 forecast times, 768 had a valid later force target. For the remaining 18, one per trial, the measurement window extended past the task cutoff. EEG measured electrical potential at the scalp. The source grip channel was sampled at 500 Hz in newtons. The sign was reversed for compression and signed values were retained. Targets were the means of 20 samples from +62 to +100 ms. The simulator limited the forecast request to 0–20 N. It averaged normal inward contact force over two pads and the same 20 sample times, with zero force for a pad without contact.</p>
+    <p>Mean absolute error averages the magnitude of the difference in newtons. Errors were averaged within trial and then with equal weight for the trials in each series and for all nine series. The two simulated errors use the same 768 issued comparisons. Tracking compares simulated force with the bounded request. Human agreement compares simulated force with the measured target. The third score compares the signed EEG forecast before limiting with the human target.</p>
+    <h2>Observed differences and scope</h2>
+    <p>Across the six conditions, proportional feedback averaged 0.0042 N tracking error and 2.4410 N error against human grip. Direct control averaged 0.0223 N tracking error and 2.4358 N against human grip. The signed EEG forecast averaged 2.4427 N against human grip. The result shows closer tracking with proportional feedback. The human comparison remained about 2.44 N. One brief peak under proportional feedback exceeded its request by 6.2346 N. The late-window mean obscures this transient. The signed forecast error ranged from 1.3673 to 3.5347 N across the nine series from the same person. The study gives no between-person estimate. Feedback used simulated pad force. A physical assistance test would need robot force measurements and participant feedback. New-person performance and transfer to a different body remain untested.</p>
+    <p>The interactive product ships aggregate scores and fixture geometry. The original data and methods are described by Luciw, Jarocka and Edin (2014).</p>
+    <h2>Mechanical references</h2>
+    <p>The simulated block is fixed in world coordinates. The fixture geometry omits mounts. These published mechanical references illustrate slider guides, pivot joints and mounting. The study used no hardware measurements to validate the simulated geometry or forces.</p>
+    <ul>
+      <li><a href="https://media.festo.com/media/204229_documentation.pdf">Festo DHPC parallel slide gripper</a></li>
+      <li><a href="https://media.festo.com/media/205612_documentation.pdf">Festo DHWC angular gripper</a></li>
+      <li><a href="https://schunk.com/us/en/gripping-systems/angular/radial-gripper/swg/swg-20/p/000000000000305105">SCHUNK SWG 20 angular gripper</a></li>
+    </ul>
+    <nav aria-label="Primary sources">
+      <a href="https://pubmed.ncbi.nlm.nih.gov/25977798/">WAY-EEG-GAL study</a>
+      <a href="https://doi.org/10.6084/m9.figshare.988376">WAY-EEG-GAL data catalogue</a>
+    </nav>
+  </main>
+</body>
+</html>

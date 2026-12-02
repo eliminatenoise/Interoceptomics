@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human grip and simulated jaw force · Simple</title>
+  <link rel="stylesheet" href="grip.css">
+</head>
+<body>
+  <main class="evidence">
+    <header>
+      <p class="context">Interoceptomics · Simple edition</p>
+      <h1>Human grip and simulated jaw force</h1>
+      <p><a href="index.html">Open the interactive comparison</a> · <a href="Technical.html">Technical edition</a></p>
+    </header>
+    <h2>Choose a set of jaws</h2>
+    <p>The picture shows two simulated jaws facing a fixed grey block. It uses the shapes and axes from a physics simulator called MuJoCo. The two slide jaws move along straight lines. The short and long hinge jaws turn around pivots. Use the opening slider to move each pair from its starting position to the limit of its opening. The slider illustrates how the jaws move. The scores come from earlier runs and stay the same when you move the slider.</p>
+    <p>Drag on the model to turn it. Select Pan to move it around the picture. Use two fingers or the scroll wheel to zoom. Select Reset view to go back to the original view. If the model has keyboard focus, use the arrow keys to turn it, Shift and an arrow to pan, + and − to zoom, and Home to reset the view.</p>
+    <p>Each shape has two settings. Nominal uses the simulator’s original response speed. Slower doubles the contact response time and makes the actuator response time 1.7 times as long. The actuator is the part of the simulator that drives each jaw. Choose one of the five controllers to see a different way of deciding how hard it should drive. All five started from the same forecast of the person’s grip.</p>
+    <h2>Compare the controllers</h2>
+    <p>All five use the same adjustment for the passive spring and the shape of the jaws. What differs is how they ask the simulated motor to drive the jaws.</p>
+    <ul>
+      <li><strong>Direct control</strong> starts from the requested force.</li>
+      <li><strong>Proportional feedback</strong> checks how far the force inside the simulator is from the request. It adds half that difference to the motor drive. A higher force than requested makes this adjustment negative.</li>
+      <li><strong>Simulator-trained correction</strong> combines 13 inputs with fitted weights and adds a fixed offset. The researchers tuned the weights on 5,400 samples from three simulated slide designs and chose the settings using 1,800 different simulated samples.</li>
+      <li><strong>Simulated preview</strong> starts from the current jaw state and tries different drives in a separate copy of the original simulator. It steps 20 milliseconds ahead, checks the force near the end and adds a cost for big changes in drive.</li>
+      <li><strong>Correction with preview</strong> starts from the simulator-trained correction, then tests drives close to it in the same short preview.</li>
+    </ul>
+    <h2>Follow the force from the recording to the jaws</h2>
+    <p>A person in the WAY-EEG-GAL study grasped objects fitted with force sensors. Sensors on the scalp recorded changes in electrical potential. This kind of recording is called EEG. The person’s earlier results had already helped select the NeuroTranslate 0.1 model settings. In this test the five-pass version of the model used only the scalp recording to predict how hard the person would grip next.</p>
+    <p>The model’s input contained 294 trials in the nine series used here. This test used 18 of those trials. The researchers ordered the trials by starting time in each of nine series. They chose one trial about a quarter of the way through each series and another about three quarters of the way through. The model made 786 forecasts. For the last forecast in each trial, the cutoff came before the next measurement window ended. That left 768 forecasts with a later human force measurement. The original force sensors took 500 readings a second. For each comparison the researchers averaged 20 readings from 62 to 100 milliseconds after the forecast. They reversed the sign so inward force was positive and kept the resulting signed values.</p>
+    <p>In the simulation the forecast became a request between zero and 20 newtons. A newton is a unit of force. Each jaw pressed a pad towards the block. The simulation averaged the two inward pad forces over the same 20 times used for the human force. A pad contributed zero when it lost contact.</p>
+    <h2>Read the three scores</h2>
+    <p>All three scores use mean absolute error. To get one error, take the distance between two force values and ignore which one was higher. The researchers averaged those distances within each trial, gave the two trials in each series equal weight and then averaged the nine series equally.</p>
+    <p>The first score compares the jaws with the bounded request they received. The second compares the jaws with the force measured from the person. The third compares the original EEG forecast with the human force, before the simulator limited the request. All three scores come from the same 768 forecast times.</p>
+    <p>Across the six jaw conditions, proportional feedback averaged 0.0042 N error against the request. With this controller, the simulated motor adjusted its drive using the difference between the pad force and the request. Direct control averaged 0.0223 N. Against the recorded human grip, the proportional-feedback and direct-control errors were 2.4410 N and 2.4358 N. The EEG forecast itself averaged 2.4427 N error against human grip. The jaws could follow the requested force more closely even when the request still differed from what the person did.</p>
+    <p>Proportional feedback briefly went 6.2346 N above one request. A short spike like this can disappear when the score uses only an average near the end of the interval. The EEG forecast error also varied between the person’s nine series, from 1.3673 to 3.5347 N. Testing one person gives no estimate of how much the errors would vary between people. The controller read force from the simulator. The volunteer received no feedback from the jaws. To test assistance on a physical device, researchers would need to measure the real robot’s forces and test how a person responds to feedback. The present results cover a simulated block and the one participant.</p>
+    <p>The interactive product contains summary scores and the jaw geometry. Luciw, Jarocka and Edin describe the source experiment and measurements in the 2014 study.</p>
+    <h2>Mechanical references</h2>
+    <p>The block stays fixed as the jaws move. The simulator does not draw mounting parts. The first manufacturer example shows real jaws that slide on guides. The other two show jaws that turn. Their pictures and drawings show how real parts can be mounted. The study used none of these devices or their measured forces.</p>
+    <ul>
+      <li><a href="https://media.festo.com/media/204229_documentation.pdf">Festo DHPC parallel slide gripper</a></li>
+      <li><a href="https://media.festo.com/media/205612_documentation.pdf">Festo DHWC angular gripper</a></li>
+      <li><a href="https://schunk.com/us/en/gripping-systems/angular/radial-gripper/swg/swg-20/p/000000000000305105">SCHUNK SWG 20 angular gripper</a></li>
+    </ul>
+    <nav aria-label="Primary sources">
+      <a href="https://pubmed.ncbi.nlm.nih.gov/25977798/">WAY-EEG-GAL study</a>
+      <a href="https://doi.org/10.6084/m9.figshare.988376">WAY-EEG-GAL data catalogue</a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare force measured from a person with force from a simulated gripper driven by a NeuroTranslate 0.1 forecast.">
+  <title>Human grip and simulated jaw force · Interoceptomics</title>
+  <link rel="stylesheet" href="grip.css">
+  <script src="data.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="grip.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <p class="context">Interoceptomics · Stage 0.1 companion</p>
+      <h1>Human grip and simulated jaw force</h1>
+      <p>Change the jaws or their controller. Compare how closely the simulated jaws followed a NeuroTranslate 0.1 force request and how closely their force matched the later human recording.</p>
+      <p class="scope">Development study · One person already used to choose model settings · No physical robot or feedback to the person</p>
+    </header>
+    <noscript><p>Enable JavaScript to change the model and compare conditions. The findings and reading editions below are available without it.</p></noscript>
+
+    <form class="selectors" aria-label="Choose a simulation condition">
+      <label>Jaw mechanism
+        <select id="mechanism">
+          <option value="new_slide">Opposed slide jaws</option>
+          <option value="short_hinge">Short hinge jaws</option>
+          <option value="long_hinge">Long hinge jaws</option>
+        </select>
+      </label>
+      <label>Contact and actuator response
+        <select id="dynamics">
+          <option value="nominal">Nominal</option>
+          <option value="shift">Slower</option>
+        </select>
+      </label>
+      <label>Controller
+        <select id="controller">
+          <option value="direct">Direct control</option>
+          <option value="feedback" selected>Proportional feedback</option>
+          <option value="trained">Simulator-trained correction</option>
+          <option value="preview">Simulated preview</option>
+          <option value="both">Correction with preview</option>
+        </select>
+      </label>
+    </form>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="fixture-heading">
+        <h2 id="fixture-heading">Simulated jaws</h2>
+        <p>The brass jaws move around a fixed grey block. The view shows the simulator’s parts and joint axes. Fixture mounts are omitted.</p>
+        <div class="scene">
+          <canvas id="scene" tabindex="0" aria-label="Interactive 3D view of the simulated jaws" aria-describedby="camera-help"></canvas>
+          <p id="fallback" hidden>3D drawing is unavailable. You can still change the condition and inspect the aggregate scores.</p>
+        </div>
+        <div id="camera" class="camera" role="group" aria-label="Camera controls">
+          <button type="button" id="rotate" aria-pressed="true">Rotate</button>
+          <button type="button" id="pan" aria-pressed="false">Pan</button>
+          <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="reset">Reset view</button>
+        </div>
+        <p id="camera-help" class="note">Drag to rotate or pan. Pinch or scroll on the model to zoom. With the model focused, use arrow keys to rotate, Shift + arrows to pan, +/− to zoom and Home to reset the view.</p>
+        <div class="joint">
+          <label for="opening">Illustrate jaw opening</label>
+          <output id="position" for="opening"></output>
+          <input id="opening" type="range" min="0" max="100" step="1" value="0" aria-describedby="opening-help">
+          <p id="opening-help" class="note">This control moves both jaws from their starting position towards their mechanical opening limit. The earlier simulation scores stay fixed.</p>
+        </div>
+      </section>
+      <section class="panel scores" aria-labelledby="scores-heading">
+        <h2 id="scores-heading">Mean absolute force error</h2>
+        <p id="condition"></p>
+        <p id="response" class="note"></p>
+        <p id="controller-description" class="note"></p>
+        <p>Each result averages how far apart two force values were. Lower values mean closer agreement.</p>
+        <div class="metrics" aria-live="polite" aria-atomic="true">
+          <div><span class="score-label">Simulated force vs. requested force</span><strong id="tracking">—</strong></div>
+          <div><span class="score-label">Simulated force vs. measured human grip</span><strong id="human">—</strong></div>
+          <div><span class="score-label">EEG forecast vs. measured human grip</span><strong id="forecast">—</strong></div>
+        </div>
+        <p class="note">These scores use the same 768 eligible forecast times from 18 trials. The EEG forecast is the same in all six simulation conditions. The first comparison uses the force request limited to 0–20 N. The last uses the signed forecast before limiting it.</p>
+      </section>
+    </div>
+
+    <section class="evidence" aria-labelledby="findings">
+      <h2 id="findings">Results across all six jaw conditions</h2>
+      <p>Proportional feedback followed the request with 0.0042 N mean error. Direct control had 0.0223 N error. The corresponding errors against the later human grip were 2.4410 N and 2.4358 N. The EEG forecast itself had 2.4427 N error against human grip.</p>
+      <p>With proportional feedback, one simulated force peak went 6.2346 N above the request. This brief excess did not appear in the late-window mean.</p>
+      <p>NeuroTranslate 0.1 used electrical activity recorded at the scalp, known as EEG, to forecast force. In the human recording, sensors measured force as the person gripped an object to lift it. In the simulation, the force was the mean inward force from two jaw pads pressing on a fixed block. Each comparison used the mean over the last 40 milliseconds of the 100-millisecond interval after a forecast.</p>
+      <p>The study checks force tracking in simulation and agreement with the earlier human recording. Transfer to a new person or actual hardware still needs testing.</p>
+      <nav aria-label="Read the methods">
+        <a href="Technical.html">Technical edition</a>
+        <a href="Simple.html">Simple edition</a>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/25977798/">WAY-EEG-GAL study</a>
+        <a href="https://doi.org/10.6084/m9.figshare.988376">WAY-EEG-GAL data catalogue</a>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>
