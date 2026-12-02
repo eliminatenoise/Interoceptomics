@@ -83,6 +83,9 @@ function drawFrame() {
   const label = time === 0 ? 'Visual cue appears' :
     Math.abs(time).toFixed(3) + ' s ' + (time < 0 ? 'before' : 'after') + ' the cue';
   $('wrist-time').textContent = label;
+  $('wrist-source-row').textContent = 'Source row ' + row;
+  $('wrist-previous').disabled = row === clip.firstSourceRow;
+  $('wrist-next').disabled = row === clip.lastSourceRow;
   $('wrist-frame').setAttribute('aria-valuetext', label);
   for (const view of traceViews) {
     const {values, reading, channel} = view;
@@ -190,7 +193,22 @@ async function loadRecording() {
   }
 }
 
+function stepSample(increment) {
+  if (!clip) return;
+  const frame = $('wrist-frame');
+  frame.stepUp(increment);
+  drawFrame();
+}
+
 $('wrist-frame').addEventListener('input', drawFrame);
+$('wrist-previous').addEventListener('click', () => stepSample(-1));
+$('wrist-next').addEventListener('click', () => stepSample(1));
+$('wrist-steps').addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  stepSample(event.key === 'ArrowLeft' ? -1 : 1);
+});
 $('wrist-cutoff').addEventListener('change', chooseCutoff);
 $('wrist-inputs').addEventListener('change', drawComparison);
 $('wrist-jump').addEventListener('click', () => {
