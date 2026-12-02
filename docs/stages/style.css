@@ -55,6 +55,9 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 .wrist-record {align-self:flex-start;background:#edf2eb;border-radius:8px;padding:14px}
 #wrist-time {display:block;font-size:.91rem;font-variant-numeric:tabular-nums}
 #wrist-frame {width:100%;accent-color:var(--green);margin:8px 0;display:block}
+#wrist-steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+#wrist-steps button {min-height:44px;padding:.35rem .45rem;font-size:.9rem;line-height:1.2}
+#wrist-source-row {grid-column:1/-1;font-size:.85rem;font-variant-numeric:tabular-nums}
 .wrist-columns .wrist-key {font-size:.77rem;color:var(--muted)}
 .wrist-trace {padding:8px 0 3px}
 .wrist-trace div {display:flex;align-items:baseline;justify-content:space-between;gap:8px}
