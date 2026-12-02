@@ -14,3 +14,5 @@ Extract the ZIP and start **Linux.sh**, **macOS.command** or **Windows.cmd** wit
 The 3D brain uses left-sided Allen atlas anatomy. Thirty coronal label sections expose ten landmarks, and separate right-donor brainstem sections show structures too small for those surface meshes. The cord and organs occupy the Human Reference Atlas coordinate system. Diagrammed connections and role colours are explanatory. The models contain no recordings of neural activity.
 
 The project’s original explanatory additions use CC0. The Allen and HRA surfaces and the published plates retain their source terms.
+
+**Note of 2 December 2026.** In the download, five evidence notes in `Backslash-Atlas/viewer/registry.json` were reworded to remove the name of a private working file and of a private working role. `Backslash-Atlas/THIRD-PARTY-NOTICES.html` now gives the new size of that list of regions, 268,924 bytes, and the download's `MANIFEST.json` was updated to match. No other number and no result changed.

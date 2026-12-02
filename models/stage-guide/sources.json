@@ -10,12 +10,12 @@
   },
   "companion_archives": {
     "backslash": {
-      "git_blob": "33e87fc94c30ec57a45a5c2aa753765afabd1e3d",
+      "git_blob": "9af7ef8b2c627dfcbdbae22a7ee4787649cc4492",
       "path": "downloads/backslash/Backslash-Atlas.zip",
       "routes": {
         "/atlas/": "Backslash-Atlas/viewer/"
       },
-      "sha256": "0247862111b99a46d7fbcfb857207785fea630bd5d628e81dd8b79ecec49f48a"
+      "sha256": "3db1c2808e9389b4a9938a307112f04fed59a13aee2aef4c44f6add3a7282445"
     },
     "contact-forecast": {
       "path": "downloads/contact-forecast/Interoceptomics-Contact-Forecast.zip",
