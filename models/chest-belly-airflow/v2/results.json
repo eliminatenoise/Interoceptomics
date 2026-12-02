@@ -1,0 +1,1211 @@
+{
+ "assessable": 29,
+ "not_assessable": [
+  27,
+  28,
+  22
+ ],
+ "verdicts": {
+  "n": 29,
+  "people": [
+   3,
+   9,
+   20,
+   59,
+   18,
+   49,
+   80,
+   4,
+   5,
+   10,
+   25,
+   7,
+   55,
+   60,
+   66,
+   35,
+   38,
+   67,
+   21,
+   30,
+   48,
+   56,
+   70,
+   75,
+   76,
+   50,
+   61,
+   65,
+   78
+  ],
+  "V1": {
+   "n": 29,
+   "HL": 0.43579297433598385,
+   "p": 0.00026926398277282715,
+   "w_plus": 377.0,
+   "ranked": 29,
+   "zeros": 0,
+   "ties": false,
+   "lower": 0.22917722237938734,
+   "upper": 0.5904650050812998,
+   "k": 127,
+   "positive": 22,
+   "threshold": 0.10536051565782635,
+   "typical_ratio": 0.6467516062573692,
+   "lower_error": 0.35324839374263084,
+   "interval_as_lower_error": [
+    0.20481240402099765,
+    0.4459304203478677
+   ],
+   "interval_wholly_above_threshold": true,
+   "p_adjusted": 0.00026926398277282715,
+   "label": "Supported",
+   "coupling_statement": null
+  },
+  "V2": {
+   "n": 29,
+   "HL": 0.7448403053866048,
+   "p": 9.313225746154785e-08,
+   "w_plus": 427.0,
+   "ranked": 29,
+   "zeros": 0,
+   "ties": false,
+   "lower": 0.5846010283796147,
+   "upper": 0.8834298494485917,
+   "k": 127,
+   "positive": 27,
+   "threshold": 0.3566749439387324,
+   "typical_ratio": 0.4748101185041538,
+   "lower_error": 0.5251898814958462,
+   "interval_as_lower_error": [
+    0.4426718244139184,
+    0.5866372943206888
+   ],
+   "interval_wholly_above_threshold": true,
+   "p_adjusted": 1.862645149230957e-07,
+   "label": "Supported",
+   "coupling_statement": "made"
+  },
+  "L1": {
+   "3": 0.4575072444773613,
+   "9": 0.7307729847034827,
+   "20": 0.6695708011125532,
+   "59": 0.7229064463102215,
+   "18": 0.7270289914769448,
+   "49": 0.6011418576482693,
+   "80": 0.8814352478895339,
+   "4": 0.7358815835375861,
+   "5": 0.41542511852584135,
+   "10": 0.8118118652881501,
+   "25": 0.5413407428737651,
+   "7": -0.6348978420215731,
+   "55": 0.5945549055606082,
+   "60": 0.2994947622730658,
+   "66": 0.5817658648614819,
+   "35": 0.3683916655732593,
+   "38": 0.4394528748369722,
+   "67": -0.12341142010270718,
+   "21": 0.7572802522937981,
+   "30": 0.37313204629549046,
+   "48": -0.09208773258907996,
+   "56": 0.8082596187874114,
+   "70": -0.009849299217566115,
+   "75": -0.0450052791427311,
+   "76": 0.9536785686824834,
+   "50": -0.6348476140805247,
+   "61": 0.2351418148608726,
+   "65": -0.41561982712749923,
+   "78": 0.3244194011705842
+  },
+  "L2": {
+   "3": 1.1958287714192866,
+   "9": 1.1162565708456555,
+   "20": 1.1015618707484458,
+   "59": 1.2874832596123358,
+   "18": 0.929564857526756,
+   "49": 0.9683205054117554,
+   "80": 1.029522248501816,
+   "4": 1.0551821096815306,
+   "5": 0.8654309598150793,
+   "10": 0.5892215849820892,
+   "25": 0.7985391934854281,
+   "7": -0.39239168133137237,
+   "55": 0.6051571874650082,
+   "60": 0.5073594894279955,
+   "66": 0.7350308052160207,
+   "35": 0.8351016817834997,
+   "38": 0.6597071690756423,
+   "67": 0.14376898250358336,
+   "21": 0.875843743795722,
+   "30": 0.8703680744958954,
+   "48": 0.11401994707769889,
+   "56": 0.8845234233082016,
+   "70": 0.6151515009511396,
+   "75": 0.44409073450420605,
+   "76": 1.2896879675152095,
+   "50": 0.28963303873222396,
+   "61": 0.6975393046992155,
+   "65": -0.2313734396583602,
+   "78": 0.5903868184206253
+  }
+ },
+ "version_1_rule": {
+  "rule": "version 1's rule as sealed (version 1, sections 10 and 15): mean d = 1 - E(M*)/E(ref) over the people with at least 15,000 common rows, version 1's cell bootstrap interval and sign-flip p, Holm over V1 and V2, and version 1's labels (Supported: mean d at or above T, adjusted p below 0.05 and d above 0 in two thirds of the people, rounded up)",
+  "minimum_common_rows": 15000,
+  "n": 28,
+  "people": [
+   9,
+   20,
+   59,
+   18,
+   49,
+   80,
+   4,
+   5,
+   10,
+   25,
+   7,
+   55,
+   60,
+   66,
+   35,
+   38,
+   67,
+   21,
+   30,
+   48,
+   56,
+   70,
+   75,
+   76,
+   50,
+   61,
+   65,
+   78
+  ],
+  "assessable_under_version_2_but_under_15000_common_rows": 1,
+  "V1": {
+   "reference": "R1",
+   "threshold": 0.1,
+   "mean_d": 0.23741715604385197,
+   "interval": [
+    0.1100643962030953,
+    0.3493240189573591
+   ],
+   "sign_flip_p": 0.006059939400605994,
+   "d_above_0": 21,
+   "needed": 19,
+   "p_adjusted": 0.006059939400605994,
+   "label": "Supported"
+  },
+  "empty_cells_V1": [],
+  "V2": {
+   "reference": "C-stale",
+   "threshold": 0.3,
+   "mean_d": 0.449115746881631,
+   "interval": [
+    0.3607368830004223,
+    0.5254441328341442
+   ],
+   "sign_flip_p": 9.99990000099999e-06,
+   "d_above_0": 26,
+   "needed": 19,
+   "p_adjusted": 1.999980000199998e-05,
+   "label": "Supported",
+   "coupling_statement": "made"
+  },
+  "empty_cells_V2": []
+ },
+ "agreement_of_the_two_rules": {
+  "V1": {
+   "version_2_rule": "Supported",
+   "version_1_rule": "Supported",
+   "agree": true
+  },
+  "V2": {
+   "version_2_rule": "Supported",
+   "version_1_rule": "Supported",
+   "agree": true
+  },
+  "both_agree": true
+ },
+ "mandatory_rows_beside_V1": {
+  "helped_L_above_0": {
+   "count": 22,
+   "n": 29,
+   "share": 0.7586206896551724,
+   "interval": [
+    0.5645996540114666,
+    0.8970164492273827
+   ]
+  },
+  "at_least_11_percent_worse_L_at_or_below_minus_T1": {
+   "count": 4,
+   "n": 29,
+   "share": 0.13793103448275862,
+   "interval": [
+    0.03889483129543886,
+    0.3166406094391375
+   ]
+  },
+  "worse_than_answering_zero_E_Mstar_above_E_R0": {
+   "count": 3,
+   "n": 29,
+   "share": 0.10344827586206896,
+   "interval": [
+    0.021863736829853597,
+    0.27351519789242296
+   ]
+  },
+  "errors_L_per_s": {
+   "R0": {
+    "n": 29,
+    "mean": 0.4982845450616438,
+    "median": 0.539473196935844,
+    "interval_of_mean": [
+     0.43728699107969393,
+     0.5574769577797903
+    ]
+   },
+   "R1": {
+    "n": 29,
+    "mean": 0.3221637657559022,
+    "median": 0.30892280360985996,
+    "interval_of_mean": [
+     0.28880025732175457,
+     0.3570339910130433
+    ]
+   },
+   "M*": {
+    "n": 29,
+    "mean": 0.21922449023646434,
+    "median": 0.191905141400588,
+    "interval_of_mean": [
+     0.19640439693524397,
+     0.2438526253275945
+    ]
+   },
+   "C-stale": {
+    "n": 29,
+    "mean": 0.44059653823913025,
+    "median": 0.43778442376096327,
+    "interval_of_mean": [
+     0.4009997882699754,
+     0.48006645196865405
+    ]
+   },
+   "U1": {
+    "n": 29,
+    "mean": 0.34054738371064586,
+    "median": 0.3491546669288915,
+    "interval_of_mean": [
+     0.3037519041137136,
+     0.37508306622121906
+    ],
+    "not_available": 0
+   }
+  },
+  "HL_of_E_R1_minus_E_Mstar_L_per_s": {
+   "HL": 0.10988964251763031,
+   "interval": [
+    0.05829504805594454,
+    0.15620635031724728
+   ],
+   "k": 127
+  }
+ },
+ "descriptive_rows": {
+  "J1_version_1_statistic": {
+   "label": "version 1 statistic on version 2's assessable people, no verdict (version 1's own rule is reported beside V1); its test rejects about 10% of the time at a true mean d of zero on the fitting shape",
+   "n": 29,
+   "mean_d": 0.24189038361902923,
+   "interval": [
+    0.11919590001315505,
+    0.3499903390012473
+   ],
+   "sign_flip_p": 0.004269957300426995,
+   "d_above_0": 22,
+   "empty_cells": []
+  },
+  "J2_trimmed_mean_of_L": {
+   "trim_each_end": 5,
+   "value": 0.46121444882831897,
+   "interval": [
+    0.26730234900416144,
+    0.6056668245112827
+   ]
+  },
+  "J3_primary_on_people_with_15000_common_rows": {
+   "n": 28,
+   "HL": 0.42911720736405423,
+   "p": 0.0004249662160873413,
+   "w_plus": 350.0,
+   "ranked": 28,
+   "zeros": 0,
+   "ties": false,
+   "lower": 0.20896466138552897,
+   "upper": 0.5914538612548756,
+   "k": 117,
+   "positive": 21,
+   "threshold": 0.10536051565782635,
+   "typical_ratio": 0.651083612914657,
+   "lower_error": 0.348916387085343,
+   "interval_as_lower_error": [
+    0.18857609026652422,
+    0.44647804466682894
+   ],
+   "interval_wholly_above_threshold": true,
+   "people_with_3000_to_14999_common_rows": {
+    "3": {
+     "common_rows": 4352,
+     "L": 0.4575072444773613
+    }
+   }
+  },
+  "J4_two_person_stability": {
+   "without_two_largest_L": {
+    "n": 27,
+    "HL": 0.38582228597001417,
+    "p": 0.0010209232568740845,
+    "w_plus": 320.0,
+    "ranked": 27,
+    "zeros": 0,
+    "ties": false,
+    "lower": 0.17083021258314945,
+    "upper": 0.5556533137806079,
+    "k": 108,
+    "positive": 20,
+    "threshold": 0.10536051565782635,
+    "typical_ratio": 0.6798913411748916,
+    "lower_error": 0.3201086588251084,
+    "interval_as_lower_error": [
+     0.1570353138815349,
+     0.4263026656370993
+    ],
+    "interval_wholly_above_threshold": true,
+    "p_adjusted": 0.0010209232568740845,
+    "label": "Supported",
+    "p_unadjusted": 0.0010209232568740845
+   },
+   "without_two_smallest_L": {
+    "n": 27,
+    "HL": 0.493303921216352,
+    "p": 6.660819053649902e-06,
+    "w_plus": 357.0,
+    "ranked": 27,
+    "zeros": 0,
+    "ties": false,
+    "lower": 0.3325962598523591,
+    "upper": 0.6256323700625611,
+    "k": 108,
+    "positive": 22,
+    "threshold": 0.10536051565782635,
+    "typical_ratio": 0.6106056648464113,
+    "lower_error": 0.3893943351535887,
+    "interval_as_lower_error": [
+     0.2829403585134658,
+     0.46507694778325104
+    ],
+    "interval_wholly_above_threshold": true,
+    "p_adjusted": 6.660819053649902e-06,
+    "label": "Supported",
+    "p_unadjusted": 6.660819053649902e-06
+   },
+   "floor": "not applied (descriptive)"
+  },
+  "J5_airflow_swing": {
+   "spearman_rho_L_vs_E_R0": 0.6965517241379309,
+   "E_R0_below_0.30": {
+    "people": 5,
+    "HL_of_L": -0.37912951709161596,
+    "L_above_0": 0
+   },
+   "E_R0_at_or_above_0.30": {
+    "people": 24,
+    "HL_of_L": 0.5569709225779056,
+    "L_above_0": 22
+   }
+  },
+  "J6_version_1_section_16": {
+   "errors_L_per_s": {
+    "R0": {
+     "n": 29,
+     "mean": 0.4982845450616438,
+     "median": 0.539473196935844,
+     "interval_of_mean": [
+      0.43728699107969393,
+      0.5574769577797903
+     ]
+    },
+    "R1": {
+     "n": 29,
+     "mean": 0.3221637657559022,
+     "median": 0.30892280360985996,
+     "interval_of_mean": [
+      0.28880025732175457,
+      0.3570339910130433
+     ]
+    },
+    "R1d": {
+     "n": 29,
+     "mean": 0.3221637657559022,
+     "median": 0.30892280360985996,
+     "interval_of_mean": [
+      0.28880025732175457,
+      0.3570339910130433
+     ]
+    },
+    "A1": {
+     "n": 29,
+     "mean": 0.30970737232547063,
+     "median": 0.28840958626387675,
+     "interval_of_mean": [
+      0.27672854452975437,
+      0.3446047918285952
+     ]
+    },
+    "A2": {
+     "n": 29,
+     "mean": 0.2487218837747293,
+     "median": 0.23228556124726574,
+     "interval_of_mean": [
+      0.22288075674050287,
+      0.27748855782646414
+     ]
+    },
+    "M*": {
+     "n": 29,
+     "mean": 0.21922449023646434,
+     "median": 0.191905141400588,
+     "interval_of_mean": [
+      0.19640439693524397,
+      0.2438526253275945
+     ]
+    },
+    "C-stale": {
+     "n": 29,
+     "mean": 0.44059653823913025,
+     "median": 0.43778442376096327,
+     "interval_of_mean": [
+      0.4009997882699754,
+      0.48006645196865405
+     ]
+    },
+    "C-nosize": {
+     "n": 29,
+     "mean": 0.22943554162745344,
+     "median": 0.2031421183174652,
+     "interval_of_mean": [
+      0.1999470971981024,
+      0.2641691784641591
+     ]
+    },
+    "chest-only": {
+     "n": 29,
+     "mean": 0.23800126104152183,
+     "median": 0.2203473490059593,
+     "interval_of_mean": [
+      0.21566625299848782,
+      0.261988408533883
+     ]
+    },
+    "belly-only": {
+     "n": 29,
+     "mean": 0.28303448214622234,
+     "median": 0.27986900213649285,
+     "interval_of_mean": [
+      0.2552421703376432,
+      0.31261586702802346
+     ]
+    },
+    "U1": {
+     "n": 29,
+     "mean": 0.34054738371064586,
+     "median": 0.3491546669288915,
+     "interval_of_mean": [
+      0.3037519041137136,
+      0.37508306622121906
+     ]
+    }
+   },
+   "share_of_R1_to_U1_gap_closed_by_Mstar": "not defined",
+   "errors_by_pressure_step": {
+    "R0": {
+     "2.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.4956772895584859
+     },
+     "2.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.4908228650245087
+     },
+     "3.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.4942962520010807
+     },
+     "3.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.5034548146065361
+     },
+     "4.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.4983871109864456
+     },
+     "4.5": {
+      "people": 28,
+      "mean_of_person_errors": 0.5173620335364052
+     },
+     "5.0": {
+      "people": 26,
+      "mean_of_person_errors": 0.5465684236048103
+     },
+     "5.5": {
+      "people": 26,
+      "mean_of_person_errors": 0.5642962380271858
+     },
+     "6.0": {
+      "people": 23,
+      "mean_of_person_errors": 0.5471427549481561
+     },
+     "6.5": {
+      "people": 18,
+      "mean_of_person_errors": 0.5652201424812072
+     },
+     "7.0": {
+      "people": 13,
+      "mean_of_person_errors": 0.6212199050488469
+     },
+     "7.5": {
+      "people": 8,
+      "mean_of_person_errors": 0.6558344613518221
+     },
+     "8.0": {
+      "people": 2,
+      "mean_of_person_errors": 0.5598755242288243
+     },
+     "8.5": {
+      "people": 1,
+      "mean_of_person_errors": 0.9174759803967003
+     },
+     "no mask pressure": {
+      "people": 29,
+      "mean_of_person_errors": 0.4703109637344251
+     }
+    },
+    "R1": {
+     "2.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.3020939721948991
+     },
+     "2.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.2957109399215651
+     },
+     "3.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.3136800088681121
+     },
+     "3.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.3170347146753892
+     },
+     "4.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.31945230234055605
+     },
+     "4.5": {
+      "people": 28,
+      "mean_of_person_errors": 0.3296029839548828
+     },
+     "5.0": {
+      "people": 26,
+      "mean_of_person_errors": 0.34666016332777344
+     },
+     "5.5": {
+      "people": 26,
+      "mean_of_person_errors": 0.3574766123378224
+     },
+     "6.0": {
+      "people": 23,
+      "mean_of_person_errors": 0.3516806094579973
+     },
+     "6.5": {
+      "people": 18,
+      "mean_of_person_errors": 0.37158993012171676
+     },
+     "7.0": {
+      "people": 13,
+      "mean_of_person_errors": 0.3660102201121024
+     },
+     "7.5": {
+      "people": 8,
+      "mean_of_person_errors": 0.38175946145754536
+     },
+     "8.0": {
+      "people": 2,
+      "mean_of_person_errors": 0.244347660995607
+     },
+     "8.5": {
+      "people": 1,
+      "mean_of_person_errors": 0.19615635908479032
+     },
+     "no mask pressure": {
+      "people": 29,
+      "mean_of_person_errors": 0.3189380191952668
+     }
+    },
+    "M*": {
+     "2.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.19954357594439287
+     },
+     "2.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.17937472767015333
+     },
+     "3.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.18519818168834376
+     },
+     "3.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.19035461950236487
+     },
+     "4.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.19511611426817546
+     },
+     "4.5": {
+      "people": 28,
+      "mean_of_person_errors": 0.19894280630737268
+     },
+     "5.0": {
+      "people": 26,
+      "mean_of_person_errors": 0.21967778407503372
+     },
+     "5.5": {
+      "people": 26,
+      "mean_of_person_errors": 0.2365627413471986
+     },
+     "6.0": {
+      "people": 23,
+      "mean_of_person_errors": 0.2341538561566057
+     },
+     "6.5": {
+      "people": 18,
+      "mean_of_person_errors": 0.23757882441022707
+     },
+     "7.0": {
+      "people": 13,
+      "mean_of_person_errors": 0.2585612132272797
+     },
+     "7.5": {
+      "people": 8,
+      "mean_of_person_errors": 0.2768984530058878
+     },
+     "8.0": {
+      "people": 2,
+      "mean_of_person_errors": 0.31397650367400065
+     },
+     "8.5": {
+      "people": 1,
+      "mean_of_person_errors": 0.4807127658527999
+     },
+     "no mask pressure": {
+      "people": 29,
+      "mean_of_person_errors": 0.26939960820307723
+     }
+    },
+    "C-stale": {
+     "2.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.4364083545564585
+     },
+     "2.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.4350708030019348
+     },
+     "3.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.4246334614601071
+     },
+     "3.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.43126010795578085
+     },
+     "4.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.4240836110457262
+     },
+     "4.5": {
+      "people": 28,
+      "mean_of_person_errors": 0.443926914111436
+     },
+     "5.0": {
+      "people": 26,
+      "mean_of_person_errors": 0.47224520040309553
+     },
+     "5.5": {
+      "people": 26,
+      "mean_of_person_errors": 0.474349113804923
+     },
+     "6.0": {
+      "people": 23,
+      "mean_of_person_errors": 0.4781663686752689
+     },
+     "6.5": {
+      "people": 18,
+      "mean_of_person_errors": 0.45792197333684165
+     },
+     "7.0": {
+      "people": 13,
+      "mean_of_person_errors": 0.47913140198182586
+     },
+     "7.5": {
+      "people": 8,
+      "mean_of_person_errors": 0.5856066916680842
+     },
+     "8.0": {
+      "people": 2,
+      "mean_of_person_errors": 0.46163771194440506
+     },
+     "8.5": {
+      "people": 1,
+      "mean_of_person_errors": 0.6525882373395406
+     },
+     "no mask pressure": {
+      "people": 29,
+      "mean_of_person_errors": 0.41653148237680215
+     }
+    },
+    "U1": {
+     "2.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.32043641196254335
+     },
+     "2.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.312022761694509
+     },
+     "3.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.31792834683343674
+     },
+     "3.5": {
+      "people": 29,
+      "mean_of_person_errors": 0.3356455950545127
+     },
+     "4.0": {
+      "people": 29,
+      "mean_of_person_errors": 0.33384791035998174
+     },
+     "4.5": {
+      "people": 28,
+      "mean_of_person_errors": 0.34464222124252497
+     },
+     "5.0": {
+      "people": 26,
+      "mean_of_person_errors": 0.3774207101296565
+     },
+     "5.5": {
+      "people": 26,
+      "mean_of_person_errors": 0.38642011714612623
+     },
+     "6.0": {
+      "people": 23,
+      "mean_of_person_errors": 0.38521180962436063
+     },
+     "6.5": {
+      "people": 18,
+      "mean_of_person_errors": 0.41736028152160176
+     },
+     "7.0": {
+      "people": 13,
+      "mean_of_person_errors": 0.41927169753674576
+     },
+     "7.5": {
+      "people": 8,
+      "mean_of_person_errors": 0.4874118379195021
+     },
+     "8.0": {
+      "people": 2,
+      "mean_of_person_errors": 0.42950836276121107
+     },
+     "8.5": {
+      "people": 1,
+      "mean_of_person_errors": 0.4292234787912446
+     },
+     "no mask pressure": {
+      "people": 29,
+      "mean_of_person_errors": 0.3204930817587983
+     }
+    }
+   },
+   "errors_inside_outside_flags": {
+    "shutter": {
+     "R0": {
+      "inside": {
+       "people": 0,
+       "mean_of_person_errors": null
+      },
+      "outside": {
+       "people": 29,
+       "mean_of_person_errors": 0.4982845450616438
+      }
+     },
+     "R1": {
+      "inside": {
+       "people": 0,
+       "mean_of_person_errors": null
+      },
+      "outside": {
+       "people": 29,
+       "mean_of_person_errors": 0.3221637657559022
+      }
+     },
+     "M*": {
+      "inside": {
+       "people": 0,
+       "mean_of_person_errors": null
+      },
+      "outside": {
+       "people": 29,
+       "mean_of_person_errors": 0.21922449023646434
+      }
+     }
+    },
+    "movement": {
+     "R0": {
+      "inside": {
+       "people": 25,
+       "mean_of_person_errors": 0.5450670747047508
+      },
+      "outside": {
+       "people": 29,
+       "mean_of_person_errors": 0.48150834435510764
+      }
+     },
+     "R1": {
+      "inside": {
+       "people": 25,
+       "mean_of_person_errors": 0.33193841293682624
+      },
+      "outside": {
+       "people": 29,
+       "mean_of_person_errors": 0.33122128714792176
+      }
+     },
+     "M*": {
+      "inside": {
+       "people": 25,
+       "mean_of_person_errors": 0.2336645211311022
+      },
+      "outside": {
+       "people": 29,
+       "mean_of_person_errors": 0.21865195587172453
+      }
+     }
+    }
+   },
+   "errors_by_sex": {
+    "men": {
+     "people": 15,
+     "R0": 0.48705328258480535,
+     "R1": 0.3202774115746124,
+     "M*": 0.24763031445326858,
+     "C-stale": 0.4154980061449702,
+     "U1": 0.32643017742806774
+    },
+    "women": {
+     "people": 14,
+     "R0": 0.5103180405725422,
+     "R1": 0.3241848595215699,
+     "M*": 0.18878967857560267,
+     "C-stale": 0.4674878226257303,
+     "U1": 0.355672961870551
+    }
+   },
+   "errors_by_group": {
+    "Asthmatic Female": {
+     "people": 3,
+     "R0": 0.5050298089047458,
+     "R1": 0.31758840932678667,
+     "M*": 0.15261802724305748,
+     "C-stale": 0.40342616543978815,
+     "U1": 0.355913585549476
+    },
+    "Asthmatic Male": {
+     "people": 3,
+     "R0": 0.3927758384907573,
+     "R1": 0.2361080802304318,
+     "M*": 0.1806783436083237,
+     "C-stale": 0.32748556602328366,
+     "U1": 0.2650310292744563
+    },
+    "Normal Female": {
+     "people": 4,
+     "R0": 0.5853795046317545,
+     "R1": 0.34193052442171284,
+     "M*": 0.17852487574057063,
+     "C-stale": 0.581885628828297,
+     "U1": 0.37725130844823057
+    },
+    "Normal Male": {
+     "people": 4,
+     "R0": 0.6227508976650795,
+     "R1": 0.3601562156221535,
+     "M*": 0.19285361628950823,
+     "C-stale": 0.44596150157677084,
+     "U1": 0.39850995209610723
+    },
+    "Smoker Female": {
+     "people": 3,
+     "R0": 0.41981026125675286,
+     "R1": 0.2664465524109765,
+     "M*": 0.2080018808877311,
+     "C-stale": 0.42826077481743435,
+     "U1": 0.2978229102200927
+    },
+    "Smoker Male": {
+     "people": 4,
+     "R0": 0.5402932167334854,
+     "R1": 0.3930107734972047,
+     "M*": 0.30218693034031496,
+     "C-stale": 0.4505515620685511,
+     "U1": 0.3602121256208153
+    },
+    "Vaper Female": {
+     "people": 4,
+     "R0": 0.5071035847510192,
+     "R1": 0.3546902626004593,
+     "M*": 0.21177406817594724,
+     "C-stale": 0.43055654516884245,
+     "U1": 0.3773016862715211
+    },
+    "Vaper Male": {
+     "people": 4,
+     "R0": 0.3688238164263872,
+     "R1": 0.2707922441126148,
+     "M*": 0.2980643748636912,
+     "C-stale": 0.41599028488085343,
+     "U1": 0.26661781568248905
+    }
+   },
+   "raw_target_form": {
+    "A1": {
+     "n": 29,
+     "mean": 0.49847381124129303,
+     "median": 0.40029881205559775,
+     "interval_of_mean": [
+      0.38196129668464984,
+      0.688656805415569
+     ]
+    },
+    "M* (frozen, not refitted)": {
+     "n": 29,
+     "mean": 0.49628846083181627,
+     "median": 0.36628926820152885,
+     "interval_of_mean": [
+      0.36248741985733585,
+      0.6899977992081593
+     ]
+    },
+    "R0": {
+     "n": 29,
+     "mean": 0.7250976746195548,
+     "median": 0.6325499448328347,
+     "interval_of_mean": [
+      0.6270010521707994,
+      0.8840507396161448
+     ]
+    },
+    "R1": {
+     "n": 29,
+     "mean": 0.577726692194717,
+     "median": 0.4827768249674124,
+     "interval_of_mean": [
+      0.4580646606262189,
+      0.7546226341535035
+     ]
+    },
+    "U1": {
+     "n": 29,
+     "mean": 0.5475834734495078,
+     "median": 0.4392837482038874,
+     "interval_of_mean": [
+      0.43740288209888195,
+      0.7306365347163185
+     ]
+    }
+   },
+   "own_sensor_zero": {
+    "A1": {
+     "n": 29,
+     "mean": 0.32008172319235445,
+     "median": 0.3143602316791452,
+     "interval_of_mean": [
+      0.28705285133164665,
+      0.35496866168113245
+     ]
+    },
+    "M* (frozen, not refitted)": {
+     "n": 29,
+     "mean": 0.21884389083874886,
+     "median": 0.20952137066630425,
+     "interval_of_mean": [
+      0.1959536869028259,
+      0.2433207114390055
+     ]
+    },
+    "R0": {
+     "n": 29,
+     "mean": 0.5167313579012618,
+     "median": 0.5564104295026288,
+     "interval_of_mean": [
+      0.45639504319281865,
+      0.5746450967765622
+     ]
+    },
+    "R1": {
+     "n": 29,
+     "mean": 0.3318574989214465,
+     "median": 0.31818118525264094,
+     "interval_of_mean": [
+      0.2987279277755338,
+      0.36645764350052734
+     ]
+    },
+    "U1": {
+     "n": 29,
+     "mean": 0.3454135082521177,
+     "median": 0.34466092589338637,
+     "interval_of_mean": [
+      0.31030561003176094,
+      0.3788642484301873
+     ]
+    }
+   },
+   "horizon_ladder_forecasts": {
+    "20": {
+     "R0": {
+      "n": 29,
+      "mean": 0.498245100054591,
+      "median": 0.5395256387456148,
+      "interval_of_mean": [
+       0.4372262507513066,
+       0.5573844360479729
+      ]
+     },
+     "R1": {
+      "n": 29,
+      "mean": 0.362495130744113,
+      "median": 0.3840363503860408,
+      "interval_of_mean": [
+       0.3272030481428992,
+       0.3975330562773513
+      ]
+     },
+     "A1": {
+      "n": 29,
+      "mean": 0.3386881867373508,
+      "median": 0.3356175650070545,
+      "interval_of_mean": [
+       0.30306293483507024,
+       0.37500149769254915
+      ]
+     }
+    },
+    "50": {
+     "R0": {
+      "n": 29,
+      "mean": 0.4982310997517684,
+      "median": 0.539605875891883,
+      "interval_of_mean": [
+       0.4372029322364959,
+       0.5574348926278276
+      ]
+     },
+     "R1": {
+      "n": 29,
+      "mean": 0.43503451167545387,
+      "median": 0.46095199509522683,
+      "interval_of_mean": [
+       0.3890238166685069,
+       0.4784011163664483
+      ]
+     },
+     "A1": {
+      "n": 29,
+      "mean": 0.3936018756879584,
+      "median": 0.38198714927581884,
+      "interval_of_mean": [
+       0.3488308321025826,
+       0.43881522854563193
+      ]
+     }
+    },
+    "100": {
+     "R0": {
+      "n": 29,
+      "mean": 0.498053240452845,
+      "median": 0.5396708992446827,
+      "interval_of_mean": [
+       0.43707909996895694,
+       0.5571696905923414
+      ]
+     },
+     "R1": {
+      "n": 29,
+      "mean": 0.4995103213056589,
+      "median": 0.5369338430206032,
+      "interval_of_mean": [
+       0.43957821987980533,
+       0.5546101367334584
+      ]
+     },
+     "A1": {
+      "n": 29,
+      "mean": 0.4535853391703169,
+      "median": 0.4366206111795718,
+      "interval_of_mean": [
+       0.3968462654805304,
+       0.5119591832723996
+      ]
+     }
+    }
+   }
+  }
+ },
+ "flags": {
+  "pipeline_doubt": {
+   "U1_beats_R0": 28,
+   "needed": 24,
+   "people": 29,
+   "flag": false
+  },
+  "schedule_leak": {
+   "people": 26,
+   "HL": -0.2505625884933388,
+   "interval": [
+    -0.47437830273099546,
+    -0.18670778765654472
+   ],
+   "k": 99,
+   "flag": false
+  }
+ },
+ "simple_sentences": {
+  "V1": "The model fitted on other people beat two fixed gains by at least the 10% that counts, and the test found a difference. For the typical seated adult like these, on this device, the model had an estimated 35% lower error than two fixed gains (95% interval 20% lower to 45% lower); it helped 22 of 29 people, was at least 11% worse for 4, and was worse than answering zero for 3.",
+  "V2": "The model's skill comes from the present breath: it had at least 30% lower error than the same model fed tape readings 4 seconds old.",
+  "version_1_rule": "Under version 1's own rule, the model beat two fixed gains: the average improvement was at least 10%, the test found a difference, and the model helped at least two thirds of the people. Averaged over 28 people with at least 15,000 usable rows, the model's error was 24% lower than that of two fixed gains (95% interval 11% lower to 35% lower); it helped 21 of them, and version 1's rule needs 19.",
+  "first": "Version 2's rule and version 1's own rule agree: the main question reads Supported under both, and the question about the present breath reads Supported under both.",
+  "change_of_question": "This result answers a different question from version 1's. Version 1 asked whether the model's error was at least 10% lower on average over people; version 2 asks whether it is at least 10% lower for the typical person, a question chosen after version 1's results on the fitting people had been seen. On those people's results the average improvement was about 12% over the people version 1 would score, and the typical person's improvement was about 26% over the people version 2 scores. Imagining many sets of 32 test people drawn from those results, version 1's rule gives \"Supported\" about 27 times in 100 and version 2's rule about 86 times in 100: most of that difference comes from the new design, not from new evidence."
+ },
+ "schema": "chest-belly-airflow-v2-results/1",
+ "protocol_version": 2,
+ "label": "held-out test under protocol version 2, designed after version 1's fitting-people results; models fixed under version 1",
+ "label_source": "FREEZE.json, labelling (section 20)",
+ "score_lock_sha256": "14f7aeede620094ca65dc147033abdce5f9a64f29567eb7c00f2586f69be514a",
+ "freeze_sha256": "786cf2edfeabf3064742453637fb944998a8ad8fc0f427c069cfe0927183f062",
+ "written_utc": "2026-12-02T17:25:01Z"
+}
