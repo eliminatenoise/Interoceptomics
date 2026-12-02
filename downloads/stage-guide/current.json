@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109422405,
-  "sha256": "97def368cacfb836e93467d4a92591d88ac4788d61662ef13d46d99c919b4801",
-  "prior_unmodified_members": 1149,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-sample-controls-20261203/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-sample-controls-20261203/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-wrist-sample-controls-20261203",
+  "bytes": 109422709,
+  "sha256": "1ec0aa02efe364619bd8e06429a1788c02fbc31b46aed76acea1dfa7d1211408",
+  "prior_unmodified_members": 1150,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-surface-recovery-20261203/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-surface-recovery-20261203/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-surface-recovery-20261203",
   "previous_archive": {
-    "version": "backslash-atlas-circuit-guide-20261202",
-    "bytes": 109421967,
-    "sha256": "6e9f3f0e47841f5bc52948926c353f43d621eef7fc68c7bfbf5b789f32484322",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-atlas-circuit-guide-20261202/Interoceptomics-Stage-Guide.zip",
-    "commit": "c87211e637cb7740d1c5c660d163abcd797352b9"
+    "version": "stage-wrist-sample-controls-20261203",
+    "bytes": 109422405,
+    "sha256": "97def368cacfb836e93467d4a92591d88ac4788d61662ef13d46d99c919b4801",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-sample-controls-20261203/Interoceptomics-Stage-Guide.zip",
+    "commit": "669dec3ad2db3c0660f7c392cadfe8dd6d4d1534"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
