@@ -53,8 +53,7 @@ const fs=`precision mediump float;
 varying vec3 pigment;
 void main(){gl_FragColor=vec4(pigment,1.);}`;
 
-function createPainter() {
-  const canvas=document.createElement('canvas');
+function createPainter(canvas) {
   const gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
   if(!gl)return null;
   const program=gl.createProgram();
@@ -86,13 +85,34 @@ function createPainter() {
 }
 
 let painter;
+let visibleScene;
+
+function redrawHumanScene() {
+  if (visibleScene?.isConnected && visibleScene.dataset.performer) {
+    visibleScene.dispatchEvent(new Event('performerready'));
+  }
+}
+
+function initializePainter() {
+  const canvas = document.createElement('canvas');
+  const current = createPainter(canvas);
+  if (!current) return null;
+  canvas.addEventListener('webglcontextlost', event => {
+    event.preventDefault();
+    redrawHumanScene();
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    // The browser restored this canvas. Its previous buffers and program are invalid.
+    try { painter = createPainter(canvas); } catch { painter = null; }
+    redrawHumanScene();
+  });
+  return current;
+}
+
 export function paintPerformer(ctx, chains, selected, {width,height,dpr,scale,lift,az,el,panX,panY}) {
-  if(painter===undefined) {
-    try {painter=createPainter();} catch {painter=null;}
-    if(painter) {
-      painter.canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
-      painter.canvas.addEventListener('webglcontextrestored',()=>{painter=undefined;});
-    }
+  visibleScene = ctx.canvas;
+  if (painter === undefined) {
+    try { painter = initializePainter(); } catch { painter = null; }
   }
   if(!painter || painter.gl.isContextLost())return false;
   const {canvas,gl,locs,count}=painter;
