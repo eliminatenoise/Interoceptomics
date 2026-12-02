@@ -21,3 +21,8 @@ details{margin:24px 0;border-top:1px solid var(--rule);padding:15px 0;max-width:
 #view-caption a:hover, #view-caption a:focus-visible, #native-point:hover, #native-point:focus-visible {
   background: #e0eee8; text-decoration-thickness: 2px;
 }
+
+.brain-start.asking{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;pointer-events:auto}
+.brain-start.asking img{flex:1 1 0;min-height:0}
+#brain-ask p{margin:0 auto 10px;max-width:30rem;font-size:.86rem}
+#brain-load{min-height:44px;padding:10px 20px;font-weight:bold}

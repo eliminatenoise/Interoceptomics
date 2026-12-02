@@ -2,6 +2,15 @@ import {sources, brain, organs, routes} from './data.js';
 import {loadAtlasLabels} from '../atlas-label-runs.js';
 import {arrowSteps, voxelLabel} from '../section-coordinates.js';
 const $=id=>document.getElementById(id);
+const frame=$('brain-frame');
+// On a touch screen or a narrow window the 66 MB brain model (about 37 MB sent) waits for the visitor to ask for it.
+if(frame.dataset.src&&$('brain-load')&&(matchMedia('(max-width: 800px)').matches||matchMedia('(pointer: coarse)').matches)){
+  frame.hidden=true;$('loading-text').hidden=true;$('brain-ask').hidden=false;$('brain-start').classList.add('asking');
+  $('brain-load').onclick=()=>{
+    $('brain-start').classList.remove('asking');$('brain-ask').hidden=true;$('loading-text').hidden=false;
+    frame.hidden=false;frame.src=frame.dataset.src;frame.focus();
+  };
+}else if(frame.dataset.src)frame.src=frame.dataset.src;
 const plates=await (await fetch('plates.json')).json();
 const locations=(await (await fetch('../assets/atlas-region-locations.json')).json()).regions;
 const cuts=await fetch('sections/index.json').then(r=>r.ok?r.json():null).catch(()=>null);
@@ -10,7 +19,6 @@ const tissueKeys=['spindle','receptors','cord','corticospinal','enteric'];
 const first={brain:'medial',stem:'medulla',body:'all',plate:'spindle'};
 const prefs={...first};
 let current='brain',landmark='medial',routeId='',stepIndex=0,bodyPromise,rotation=false;
-const frame=$('brain-frame');
 const onlineAtlas='https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/';
 let onlineSelection;
 if(['127.0.0.1','localhost','[::1]'].includes(location.hostname)){
