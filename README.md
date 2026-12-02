@@ -253,3 +253,5 @@ They are joined by a plan and a guide.
 ---
 
 [Project page](https://eliminatenoise.github.io/Interoceptomics/) · [Atlas viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/) · [What changed in the latest viewer](downloads/atlas-viewer/RELEASE-NOTES.md) · [Checksum of the download](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip.sha256) · [Desktop shortcuts](LAUNCHERS.md) · [Repository facts in machine-readable form](PROJECT-CONTEXT.json)
+
+[Machine-readable resources (JSON)](https://eliminatenoise.github.io/Interoceptomics/agent-resources.json)

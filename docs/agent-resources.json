@@ -1,0 +1,71 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json",
+  "version": "1.0",
+  "name": "Interoceptomics",
+  "description": "Explore the proposed sensory routes in the atlas. Its figure records identify the tissue, imaging method, source and reuse terms for each plate.",
+  "url": "https://eliminatenoise.github.io/Interoceptomics/",
+  "isPartOf": {
+    "@id": "https://eliminatenoise.github.io/NeuroTranslation/projects/catalog.json"
+  },
+  "isBasedOn": "https://github.com/eliminatenoise/Interoceptomics",
+  "isAccessibleForFree": true,
+  "conditionsOfAccess": "Use HTTP GET without signing in. Check the linked credits before reusing a resource. The project dedicates its own material under CC0. Outside material retains its source terms.",
+  "license": "https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/main/LICENSE",
+  "usageInfo": "https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/main/RIGHTS.md",
+  "potentialAction": [
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#experiment-stages",
+      "identifier": "experiment-stages",
+      "name": "Open the experiment guide",
+      "description": "Explore the proposed experiments and their linked recordings, model demonstrations and comparisons.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#atlas",
+      "identifier": "atlas",
+      "name": "Open the 3D atlas",
+      "description": "Choose an organ or follow a route through the anatomical models.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#plates",
+      "identifier": "plates",
+      "name": "Find the source and licence for an atlas image",
+      "description": "Choose a plate by key. Read source, url and rights for its credit. Resolve file against the URL of this JSON and compare the downloaded image with sha256.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/plates.json",
+        "contentType": "application/json"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#organ-source",
+      "identifier": "organ-source",
+      "name": "Find the source of the organ model",
+      "description": "Read originalDoi, rights and groupNames to identify the source release and the named organs.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/organ-source.json",
+        "contentType": "application/json"
+      }
+    }
+  ]
+}
