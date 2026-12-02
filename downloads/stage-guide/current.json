@@ -1,13 +1,13 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "bytes": 109379094,
-  "sha256": "9f757bb1be237e52edb5faf1ae0b37b2dc51782fa2b6097ab6418ae2830bdf43",
+  "bytes": 109374159,
+  "sha256": "fb9e88b12bd38ed1cfac5ae89b145ac79cce7f4bfdfbaaf94517f668bb6c9d13",
   "members": 1149,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-anatomy-and-stage-2026-12-01/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-anatomy-and-stage-2026-12-01/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "interactive-anatomy-and-stage-2026-12-01",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/repository-method-guides-20261202/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/repository-method-guides-20261202/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "repository-method-guides-20261202",
   "previous_archive": {
-    "commit": "2400cccd067f5d94565d27bae2a33dfa0be5c7d2",
-    "sha256": "5b5294bbc90a86384f9c37ed155c4181d4f97f7eaafc56979b3e5f67886feaf5"
+    "commit": "cde97c5fbe5fbfc78346cbc27991ec6712bb6ab3",
+    "sha256": "9f757bb1be237e52edb5faf1ae0b37b2dc51782fa2b6097ab6418ae2830bdf43"
   }
 }

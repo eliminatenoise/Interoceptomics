@@ -1,6 +1,8 @@
 # Interoceptomics
 
-Interoceptomics is a proposed field that would study how the body senses its own state, such as a heartbeat or a breath. Sensing what happens inside the body is called *interoception*. Mapping connections between nerve cells is called *connectomics*. The map helps identify possible routes for signals. Measurements would test what happens along those routes.
+Interoceptomics links two things you can inspect separately. A map shows the route by which a change inside the body could reach the brain. A recording shows what a sensor picked up. In the 3D atlas, choose **Exercise and arterial pressure** to follow feedback from working muscle and pressure sensors to the brainstem. In a separate mouse recording, a marked event on a pelvic nerve channel falls between two measurements of pressure inside the gut. The pressure at the instant of the mark is unknown. [Follow the exercise route](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/#route=exercise&step=0) · [Replay the mouse recording](https://eliminatenoise.github.io/Interoceptomics/visceral-clock/)
+
+The Allen human brain atlas supplies the labelled regions. Published brainstem tissue sections and Human Reference Atlas organs supply different views. This project guides you across them to follow sensing and control while keeping each source in its own coordinates. The proposed field joins *interoception*, sensing the body from within, with *connectomics*, mapping nerve connections. [Anatomical sources](docs/atlas/backslash/sources.html)
 
 ## Start here
 
@@ -64,7 +66,7 @@ Save the atlas or experiment guide with its desktop launcher.
 
 [Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
 
-[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/interactive-anatomy-and-stage-2026-12-01/Interoceptomics-Stage-Guide.zip)
+[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/repository-method-guides-20261202/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 
@@ -129,7 +131,7 @@ Rotate the scalp to find any of 61 electrode sites from the Ofner upper-limb stu
 
 ## Backslash of the Brain
 
-Trace muscle sensation, organ sensation, skeletal movement and autonomic control across the human nervous system. The atlas opens on the medial surface of the left brain. Choose a circuit to see its receptors, relays and targets, or inspect coronal slices, labelled brainstem sections and four organ surfaces in three dimensions.
+A labelled region tells you where to look. The Backslash atlas adds an ordered route through the structures involved in a response. Follow a signal from a working muscle towards the brainstem, then switch to the return path that regulates the heart and blood vessels. You can inspect the original brainstem plates and organ shapes along the way. They come from separate reference sources. [Allen human brain atlas](https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405) · [Coulombe brainstem sections](https://doi.org/10.3389/fnana.2021.627656) · [Human Reference Atlas organs](https://humanatlas.io/3d-reference-library)
 
 [Open the interactive atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Read the illustrated PDF](docs/atlas/backslash/atlas.pdf) · [Download the standalone model and PDF](downloads/backslash/Backslash-Atlas.zip)
 

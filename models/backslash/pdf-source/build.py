@@ -150,7 +150,7 @@ def cover():
 
 def routes_page():
     key="routes"
-    begin(key,"Which way does the signal travel?","Four ways through the nervous system","To try a route, extract Backslash-Atlas.zip and run Linux.sh, macOS.command or Windows.cmd with Python 3.10+. Open the address printed by the launcher. Select Follow a circuit. The rows below link to the names of its stops.")
+    begin(key,"Sensory and motor pathways","Four ways through the nervous system","To try a route, extract Backslash-Atlas.zip and run Linux.sh, macOS.command or Windows.cmd with Python 3.10+. Open the address printed by the launcher. Select Follow a circuit. The rows below link to the names of its stops.")
     items=[
         ("Somatic sensory","Muscle or tendon receptor","Dorsal root, cord, medulla","VPL thalamus and sensory cortex","muscle"),
         ("Visceral sensory","Arterial stretch receptor","Cranial nerve IX or X","Solitary nucleus in the medulla","visceral"),

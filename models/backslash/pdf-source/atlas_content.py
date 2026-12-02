@@ -2,7 +2,7 @@
 
 SITE = "model:"
 ALLEN = "https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/"
-HRA = "https://doi.org/10.48539/HBM637.DWBM.744"
+HRA = "https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.10/metadata.json"
 STEM = "https://doi.org/10.3389/fnana.2021.627656"
 LIC = "https://creativecommons.org/licenses/by/4.0/"
 GLOSSARY = "39 · SHA-256 2dfd29ae05c509025bd5c1a74a940a2a933b78c6c44fe2f94030d6fb69709741"
@@ -54,7 +54,7 @@ PLATES = {
         "Use the superior cerebellar peduncle as the landmark. MPB and LPB label medial and lateral parabrachial nuclei. Their ascending connections offer several routes from visceral brainstem signals to forebrain targets. The exact relay depends on the signal and species."),
     "medulla": ("Sensory and motor nuclei in one medullary section", "Coulombe · right hemi-brainstem · plate 37, −35.87 mm",
         "Sol marks the solitary nucleus, with its tract nearby. The dorsal motor vagal nucleus supplies parasympathetic output, especially to abdominal organs. Nucleus ambiguus lies farther laterally and contains cardiac vagal motor neurons as well as branchial motor neurons."),
-    "emmi5": ("What lies beneath the floor of the fourth ventricle?", "Human donor histology · reconstruction seen from behind",
+    "emmi5": ("Nuclei beneath the fourth ventricle", "Human donor histology · reconstruction seen from behind",
         "In this reconstruction blue identifies the solitary tract and nucleus. Violet marks the dorsal vagal motor nucleus. Both project beneath the vagal trigone; that surface landmark alone cannot tell them apart. This reconstruction comes from a different study than the adjacent sections."),
     "bridge": ("Working muscle changes cardiovascular drive", "Review schematic · exercise pressor reflex in heart failure",
         "The left side follows sensory input from muscle; the right side follows autonomic output. The circled numbers mark sites discussed specifically in heart failure. In a separate cycling experiment with five men, partly attenuating lower-limb sensory input reduced the cardiovascular response to the same workloads. That result supports a contribution from muscle feedback. It cannot identify each relay in the drawing."),
@@ -69,13 +69,13 @@ PLATES = {
 }
 
 SECTIONS = [
-    ("receptors","Muscle and tendon","How does a muscle sense a change?","A lengthening muscle and a tightening tendon load different endings. This is one part of myoception, the programme’s name for sensation associated with muscle-driven movement, including task-relevant touch.","spindle receptors",("Trace muscle sensation",route("muscle"))),
+    ("receptors","Muscle and tendon","Muscle length and tendon tension","A lengthening muscle and a tightening tendon load different endings. This is one part of myoception, the programme’s name for sensation associated with muscle-driven movement, including task-relevant touch.","spindle receptors",("Trace muscle sensation",route("muscle"))),
     ("cord","Spinal cord","One input has several destinations","Some fibres branch into a local reflex. Others ascend towards conscious limb-position sense or supply cerebellar circuits that help adjust a movement already under way.","cord",("Trace the reflex and cerebellar branch",route("reflex",1))),
     ("motorpath","Somatic motor","A motor command leaves the spinal cord","Follow the descending pathway to the ventral horn. The final motor axon reaches skeletal muscle, where its effect changes the length and force that muscle sensors report.","corticospinal",("Follow the descending command",route("skeletal",1))),
     ("cortex","Sensorimotor cortex","Find the fold between sensing and acting","The central sulcus separates the precentral and postcentral gyri. Their medial continuations include leg territories. Compare each experiment with the folded structural surface in the model.","motor s1",("Locate the precentral gyrus",brain("motor"))),
     ("thalamus","Deep forebrain","The route crosses before it reaches the thalamus","Large-fibre input from the lower and upper body ascends in the dorsal columns to the gracile and cuneate nuclei. Axons from those nuclei cross in the medulla and ascend in the medial lemniscus to VPL. Thalamic neurons project onwards to somatosensory cortex.","mida thalamus",("Isolate VPL in the brain",brain("vpl"))),
     ("cerebellum","Parallel somatic pathways","Movement also needs feedback before we feel it","A local stretch reflex, a cerebellar update and a conscious estimate of limb position can draw on the same movement. Each has a different destination and a different number of relays.","cerebellum",("Locate the cerebellar hemisphere",brain("cerebellum"))),
-    ("insular","Forebrain integration","How does bodily state enter a decision?","Imagine keeping pace uphill. Changing muscle and cardiovascular signals reach forebrain networks by several routes. An insular response can depend on the organ, effort and task. Cingulate and related networks participate in choosing whether to keep going.","insula cingulate",("Expose the insula",brain("insula"))),
+    ("insular","Forebrain integration","Bodily signals and decisions","Imagine keeping pace uphill. Changing muscle and cardiovascular signals reach forebrain networks by several routes. An insular response can depend on the organ, effort and task. Cingulate and related networks participate in choosing whether to keep going.","insula cingulate",("Expose the insula",brain("insula"))),
     ("hypothalamus","Forebrain integration","Bodily demand can change the next action","The amygdala, cingulate and hypothalamus contribute to overlapping circuits that couple context with action and autonomic output. The evidence here locates structures; no plate records the runner’s decision.","amygdala hypothalamus3d",("Locate the hypothalamic territory",brain("hypothalamus"))),
     ("midbrain","Midbrain section","Find the aqueduct, then the surrounding grey","The source sections run parallel to the junction of pons and midbrain. Distances are measured along the donor atlas reference, with positive values above the junction and negative values below it.","pag",("Open the midbrain section",stem("pag"))),
     ("pons","Upper pons section","Find the peduncle, then the parabrachial nuclei","This plate pairs a choline acetyltransferase stain with a myelin stain. Its printed scale bar and junction-relative level belong to this donor. Dashed boundaries mark regions the original authors could not sharply delineate.","pbn",("Open the upper pons section",stem("pbn"))),

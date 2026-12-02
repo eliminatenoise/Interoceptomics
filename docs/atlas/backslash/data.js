@@ -4,7 +4,7 @@ export const sources = {
   voiding:['Blok and colleagues · human imaging during voiding','https://pubmed.ncbi.nlm.nih.gov/9055802/'],
   bowelreflex:['Local bowel response · isolated guinea-pig colon experiment','https://pubmed.ncbi.nlm.nih.gov/1004629/'],
   allen:['Allen Human Reference Atlas – 3D, 2020, version 1.0.0','https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/'],
-  hra:['Human Reference Atlas, female united reference organs, v1.10','https://doi.org/10.48539/HBM637.DWBM.744'],
+  hra:['Human Reference Atlas, female united reference organs, v1.10','https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.10/metadata.json'],
   stem:['Coulombe and colleagues, 2021 · human brainstem atlas','https://doi.org/10.3389/fnana.2021.627656'],
   exercise:['Amann and colleagues · muscle feedback during exercise in humans','https://pmc.ncbi.nlm.nih.gov/articles/PMC2963332/'],
   columns:['Human dorsal column nuclei and brainstem microstructure','https://pmc.ncbi.nlm.nih.gov/articles/PMC10651583/'],
