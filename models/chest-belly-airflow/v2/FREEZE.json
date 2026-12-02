@@ -1,0 +1,270 @@
+{
+ "schema": "interoceptomics-freeze/2",
+ "study": "chest-belly-airflow",
+ "protocol_version": 2,
+ "written_utc": "2026-12-02T15:32:11Z",
+ "allocation_sha256": "046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65",
+ "protocol_sha256": {
+  "PROTOCOL-V2.md": "b335e20f0c100d00d28df73e906af98f2a9185fc6a03b776054555d27f4c8b14",
+  "PROTOCOL-V2-SIMPLE.md": "971ac4dd41211e3af60cf56025c446f989691fd91d41aef812532dc568849dc2",
+  "PROTOCOL-V2.json": "fbecea65b51ea757a9717e85008156715d7f7b43e7d5a54190b6b940a8cdcafc"
+ },
+ "v1_run_sha256": {
+  "FOLD-TABLES.json": "7aaae9d65db15e3f100b64b442fc8ae6fe54e2f8dacce6732a7d9e09201a2dd2",
+  "run/FOLDS.json": "e2ab0237de12ec88c9d35f4d558687f09dccc0c66adb0c6a2b177f3f1d8cec5b",
+  "run/FINAL.json": "97f1f9cf3213af8bbcff13ae42b3e2ad0be843e2ee9f41adb8bc0d66fbc305c4",
+  "run/GATES.json": "b6f95e04d4caff3d9c6f37dbbf26fcb5701582ee958d6f9e14f483a45108b8f5"
+ },
+ "v1_code_sha256": {
+  "pipeline/__init__.py": "7ea197ced6d38ce26facc2cadf882cbb6814aff25f921f8b9e74b05d570a653d",
+  "pipeline/constants.py": "d48708a0e6408e0bd76b9b660d7ad7c58f5174ac6d9fb5331af4983a465af4e7",
+  "pipeline/features.py": "5405be83889860497a41a9d88dbb6aaa81b3a52863f0bf67f4baec92e6861e40",
+  "pipeline/fitting.py": "77ec78107e15b893066d2593fcb10ef909fdf63394ab2c50c240b3243b7f33c4",
+  "pipeline/gates.py": "9d3f5647a512891707eda7880c62965cf515cbfe6e618d068cb64aa7d9f5c3d8",
+  "pipeline/quality.py": "96883a1dde4d454892d82ec5d2f5746370ba3dff8f5d986c5e2a8e3da604c783",
+  "pipeline/reading.py": "145360f23b3bb1b2bb74b7decc1e5e1604fdb788d002f63e6dac03087ae0aaf2",
+  "pipeline/s1.py": "303314441ec184f3febc7f6cab5a6f5b89b021d1a7f0bd228c9d956f347b7fe8",
+  "pipeline/scoring.py": "26ec4c61ef0485b9bffd815778fb5db30fc63638288694d1e200527bdcb8b5ef",
+  "pipeline/selection.py": "c489066cecc9fa76e57309048bf3a6fcc96481eebf5e3bee3041d03006518c86",
+  "pipeline/subjects.py": "ab732b12b1e0340b6bed282852d0482026e0eaf751b8753ab35cd8b887ee7c7f",
+  "pipeline/timing.py": "4e8077cbdc8fb0896db6cdaecdbf9545e347bec51d1becb5bef172339920996a",
+  "run_s2.py": "91c8bb5a29bb73b76db5c7fa79d3df6d3c72ee8695c37e97d7f558ac2deba6ec",
+  "ALLOCATION.json": "046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65"
+ },
+ "code_sha256": {
+  "fetch.py": "d2f8f690e3e10c8388258da2d93a783c7342e16a6bef2ecfeaec9ce281420eab",
+  "run_v2.py": "5542fd74535fcb0851f78979a882f781ed2d11c15b6e5d13347615a93cff0c78",
+  "v2lib/__init__.py": "0f1b243824709952ddd2de202f0e0f32eee990200a4fdc4c920c94dcb841aa00",
+  "v2lib/arms.py": "d07a9fa59cee1fc8a3334f1bb8cd9699bbf5ceeb85be32e0daecc63fdae2ffad",
+  "v2lib/constants.py": "66dbd76fb4db2993faf58e323cb2558ccbde1c1d9ea55381136dbee3c9483607",
+  "v2lib/results.py": "d249ece476f38bcf1b899ae65b9a215307b96a2ff0909fa5871e52e50ac4d0ea",
+  "v2lib/statistics.py": "bfb48edaa74ccdd0782f9492ec116f780146e58f4467a439177be8a595a9a119",
+  "v2lib/v1code.py": "db5acae953a7d21cc868411ef69f377fadb5c7d8f208ebed600c1564036a63a4",
+  "tests_v2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests_v2/gitrepo.py": "db30c5427ae58cfee82dbbbd9152130aadebea9ec08f29e4562a9718b53461f6",
+  "tests_v2/invented_v2.py": "e75230d96b4d95986e8c3d1a0eea2e421fd4b460d9664bd9c4a41136e5f95ffe",
+  "tests_v2/test_arms.py": "46fa85df9efc860447571bf2742eba3fcfa33bf5e036281e8490e3bee70261bd",
+  "tests_v2/test_fetch.py": "7e9627edcfa1bd403c086bbd33e221676721080eac52a006e9476d7acfdb2df8",
+  "tests_v2/test_results.py": "f4587354472ef3ef5642204d318cf22df30f161b50a5bff34346213f066b38f0",
+  "tests_v2/test_run_v2.py": "b88d01f325cc2ae4a4c62abb306d63e7116c074b7f9b7b9ba46bd25b99a202f1",
+  "tests_v2/test_statistics.py": "20f89bf5998c1389ca247dff4d0cc660d3e0d52a8078ffad4503affb3efd1115"
+ },
+ "weights_list_sha256": "ca68956e7946e5e316e67034d7cc4f1689f6621586ac5c330b4e1dd11f352c38",
+ "planning_values_sha256": "9204d4296a12537cb82e3454855c9dbe96a05015c6a1de20858f02f1d0dbf058",
+ "p_record_sha256": "7c42bf9eaea7fe00d985c4879a3c3cbcd119a635cdfcb91e10913b90c42d8aa1",
+ "environment_at_stage_P": {
+  "python": "3.14.8",
+  "numpy": "2.5.5",
+  "cpu_affinity": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "threads_environment": {
+   "OMP_NUM_THREADS": "8",
+   "OPENBLAS_NUM_THREADS": "8",
+   "MKL_NUM_THREADS": "8",
+   "NUMEXPR_NUM_THREADS": "8"
+  },
+  "torch": "2.15.0+cpu"
+ },
+ "frozen_arms": {
+  "M*": "A3",
+  "seeds": [
+   20261128,
+   20261129,
+   20261130
+  ],
+  "R1_gains": [
+   0.7318526045166256,
+   0.25301913976066076
+  ],
+  "network_fits": 0
+ },
+ "thresholds": {
+  "T1": 0.10536051565782635,
+  "T2": 0.3566749439387324
+ },
+ "k_table": {
+  "24": 82,
+  "25": 90,
+  "26": 99,
+  "27": 108,
+  "28": 117,
+  "29": 127,
+  "30": 138,
+  "31": 148,
+  "32": 160
+ },
+ "operating_characteristics": {
+  "status": "Recorded in FREEZE.json. Not gates.",
+  "source": "The 46 single-seed fold values of L of the fitting people with at least 3,000 common rows: 41 from version 1's fold tables, persons 31, 33, 37, 47 and 53 from their own fold's saved weights (re-scored at stage P7).",
+  "planning_population": {
+   "n": 46,
+   "HL": 0.296,
+   "L_above_0": 35,
+   "theta_pseudomedian": 0.295,
+   "typical_ratio": 0.744
+  },
+  "simulation": "n ~ Binomial(32, 46/48), floor 26, people drawn with replacement, shift model L - theta + delta, a normal jitter of sd 1e-9 that only breaks ties made by resampling, the labels of section 9 with the two-thirds count rule, V1 alone at level 0.05 (level 0.025 apart); 20,000 replicates per point, 6,000 per grid step of 0.01; every replicate computed with the version 2 code; seeds default_rng([20261202, 1101, ...]).",
+  "recomputed_by": "The protocol writer for this issue, fitting people only (record SHA-256 ae40c49d6204040b60d93c52060d012669ba2751a5414a6292f979e1457eada6; version 1's rule: f1c340337a4b632c871427da942e4057fdd417312748acab8009768a3d83fd90).",
+  "V1": {
+   "P_supported_at_theta": 0.86,
+   "P_supported_at_theta_n32": 0.853,
+   "P_supported_at_theta_n26": 0.798,
+   "P_supported_at_theta_level_0.025": 0.818,
+   "P_supported_at_0.75_theta": 0.677,
+   "P_supported_at_0.5_theta": 0.369,
+   "P_supported_at_T1": 0.2,
+   "P_supported_at_0": 0.026,
+   "detectable_delta_80": 0.27,
+   "detectable_lower_error_80": 0.24,
+   "delta_50": 0.17,
+   "lower_error_50": 0.16,
+   "detectable_delta_80_level_0.025": 0.29,
+   "detectable_delta_80_n26": 0.3,
+   "no_effect_rejection": 0.051,
+   "no_effect_coverage": 0.949,
+   "no_effect_P_practically_no_change": 0.001,
+   "median_half_width": 0.149,
+   "median_half_width_n32": 0.145,
+   "median_half_width_n26": 0.163,
+   "P_interval_wholly_above_T1_at_theta": 0.66,
+   "P_not_assessable": {
+    "46/48": 0.0003,
+    "44/48": 0.015,
+    "41/48 (15,000 rows)": 0.176
+   },
+   "smoothed_bootstrap_kernel_sd_0.05": {
+    "P_supported_at_theta": 0.863,
+    "no_effect_rejection": 0.049
+   }
+  },
+  "cost_of_the_two_thirds_rule": {
+   "against": "the 'more than half' rule of the first issue, on the same replicates",
+   "P_supported_at_theta": [
+    0.86,
+    0.90475
+   ],
+   "P_supported_at_T1": [
+    0.2,
+    0.268
+   ],
+   "P_supported_at_0": [
+    0.026,
+    0.029
+   ],
+   "detectable_delta_80": [
+    0.27,
+    0.25
+   ],
+   "delta_50": [
+    0.17,
+    0.16
+   ],
+   "order": "[two thirds (this protocol), more than half]",
+   "rounding": "The editions give two decimals. The second value of P_supported_at_theta is given here before rounding (0.90475), so that it reads 0.90 as in the editions."
+  },
+  "sensitivity_rows": {
+   "41_people_with_15000_rows": {
+    "theta": 0.271,
+    "P_supported": 0.76,
+    "detectable_delta_80": 0.31
+   },
+   "three_seed_44_people_design_fits": {
+    "theta": 0.329,
+    "typical_ratio": 0.72,
+    "P_supported": 0.935,
+    "detectable_delta_80": 0.24,
+    "detectable_delta_80_level_0.025": 0.27
+   },
+   "joint_with_V2_under_Holm_three_seed": {
+    "both_at_planning": 0.934,
+    "V2_at_half": 0.909,
+    "V1_at_0.75_theta_V2_at_half": 0.786
+   }
+  },
+  "V2": {
+   "source": "The question-first designer's three-seed fold fits of A3 and C-stale (44 people), made for design only; version 1's records hold no out-of-sample C-stale value.",
+   "theta2": 0.613,
+   "typical_ratio": 0.54,
+   "P_supported_at_theta2_level_0.025": 0.995,
+   "P_supported_at_0.75_theta2_level_0.025": 0.893,
+   "P_supported_at_T2_level_0.025": 0.502,
+   "detectable_delta_80_level_0.025": 0.44,
+   "detectable_lower_error": 0.36,
+   "median_half_width": 0.155
+  },
+  "robustness_on_fitting_people": {
+   "P_supported_32_without_62_71": 0.902,
+   "P_supported_with_62_71_among_32": 0.745,
+   "leave_one_out_HL": [
+    0.26,
+    0.291
+   ],
+   "leave_one_out_mean_d": [
+    0.103,
+    0.172
+   ],
+   "top_two_share_of_squared_deviation": {
+    "d": 0.64,
+    "L": 0.37
+   },
+   "version_1_sign_flip_rejection_at_true_mean_d_0": 0.101,
+   "towards_Mstar": 0.097
+  },
+  "meaning": "80% power for a typical 24% lower error and 50% for 16%. Version 1's aim of a detectable effect of at most 20%, on its own scale (mean d), is not met, and version 2's own detectable effect, on the typical person's scale, is above 20% too; the two are not compared as if on one scale. A true effect near 10% will most likely read Inconclusive. The planning values are optimistic: they come from the folds that chose A3.",
+  "admission_tolerance": "If the admission reviewer's independent recomputation differs by more than 0.02 on the detectable delta or 0.03 on P(Supported) at theta, the lead resolves it before the seal."
+ },
+ "simple_sentences": {
+  "leads": {
+   "V1": {
+    "Supported": "The model fitted on other people beat two fixed gains by at least the 10% that counts, and the test found a difference.",
+    "Harmed": "Two fixed gains beat the model fitted on other people by at least 10%, and the test found a difference.",
+    "Practically no change": "The model and two fixed gains did about equally well: the whole 95% interval lies within 10% either way.",
+    "Inconclusive": "These test people do not settle whether the model beats two fixed gains by the 10% that counts.",
+    "Not assessable": "Too few test people could be scored (fewer than 26), so there is no verdict."
+   },
+   "V2": {
+    "Supported": "The model's skill comes from the present breath: it had at least 30% lower error than the same model fed tape readings 4 seconds old.",
+    "Harmed": "The model fed tape readings 4 seconds old did better than the model fed the present readings. No statement is made about the present breath.",
+    "Practically no change": "Present and 4-second-old tape readings did about equally well. No statement is made about the present breath.",
+    "Inconclusive": "These test people do not settle whether the model's skill comes from the present breath, so no statement is made about it.",
+    "Not assessable": "Too few test people could be scored (fewer than 26), so there is no verdict."
+   }
+  },
+  "template_V1": "For the typical seated adult like these, on this device, the model had an estimated {size} {word} error than two fixed gains (95% interval {interval}); it helped {a} of {n} people, was at least 11% worse for {b}, and was worse than answering zero for {c}.",
+  "version_1_rule_leads": {
+   "Supported": "Under version 1's own rule, the model beat two fixed gains: the average improvement was at least 10%, the test found a difference, and the model helped at least two thirds of the people.",
+   "Harmed": "Under version 1's own rule, two fixed gains beat the model: the average improvement was 10% or more in their favour, and the test found a difference.",
+   "Practically no change": "Under version 1's own rule, the model and two fixed gains did about equally well: the whole 95% interval of the average improvement lies within 10% either way.",
+   "Inconclusive": "Under version 1's own rule, these test people do not settle whether the model beats two fixed gains by the 10% that counts.",
+   "not assessable": "Under version 1's own rule, fewer than 26 test people had at least 15,000 usable rows, so that rule gives no verdict."
+  },
+  "template_version_1_rule": "Averaged over {n} people with at least 15,000 usable rows, the model's error was {size} {word} than that of two fixed gains (95% interval {interval}); it helped {a} of them, and version 1's rule needs {needed}.",
+  "first_sentence_agree": "Version 2's rule and version 1's own rule agree: the main question reads {v1} under both, and the question about the present breath reads {v2} under both.",
+  "first_sentence_disagree": "Version 2's rule and version 1's own rule disagree: under version 2's rule the main question reads {a1} and the question about the present breath {a2}; under version 1's rule they read {b1} and {b2}.",
+  "change_of_question": "This result answers a different question from version 1's. Version 1 asked whether the model's error was at least 10% lower on average over people; version 2 asks whether it is at least 10% lower for the typical person, a question chosen after version 1's results on the fitting people had been seen. On those people's results the average improvement was about 12% over the people version 1 would score, and the typical person's improvement was about 26% over the people version 2 scores. Imagining many sets of 32 test people drawn from those results, version 1's rule gives \"Supported\" about 27 times in 100 and version 2's rule about 86 times in 100: most of that difference comes from the new design, not from new evidence.",
+  "rule": "The Simple sentence of an outcome is the lead sentence of its label; for V1 the filled template follows it. Version 1's statistic under version 1's rule has its own lead sentence and template. The outcome's first sentence is first_sentence_agree or first_sentence_disagree. change_of_question is a fixed text, the same whatever the labels, that restates the change of question and its effect (change_of_question.in_the_outcome). The freeze holds these texts, and stage S4 writes them, filled in, into results.json."
+ },
+ "lead_decisions": {
+  "L1": {
+   "answer": "yes"
+  },
+  "L2": {
+   "answer": "yes"
+  },
+  "L3": {
+   "answer": "yes"
+  },
+  "L4": {
+   "answer": "yes"
+  }
+ },
+ "labelling": "held-out test under protocol version 2, designed after version 1's fitting-people results; models fixed under version 1"
+}

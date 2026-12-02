@@ -1,0 +1,1036 @@
+{
+ "schema": "interoceptomics-protocol/2",
+ "name": "Chest and belly tape measures and device airflow, protocol version 2: is the typical seated adult's error with version 1's frozen model at least 10% below that of two fixed gains, for people no model has seen; tested once on the 32 never-opened test people",
+ "study": "chest-belly-airflow",
+ "folder": "models/chest-belly-airflow/v2",
+ "protocol_version": 2,
+ "date": "2026-12-02",
+ "issue": "Issued again on 2026-12-02 after the first admission review, which did not admit the first issue. Repairs: the change of question stated with its effect; version 1's count rule for Supported kept; version 1's own statistic and label reported beside version 2's; the results label taken from FREEZE.json by stage S4; the statements about version 1's files brought up to date with its deviation 3; S3 and S4 check code, weights and planning values against FREEZE.json; S4 has no local-copy option; stage P stages its outputs and has a reset; the freeze is checked before it is written. Every number of sections 1 and 13 recomputed with the version 2 code (version 1's code for version 1's rule), fitting people only. Minor repairs after the second admission review, which admitted this issue for stage P, and after the reading of the passed stage P: both editions of the outcome restate the change of question and its effect (change_of_question.in_the_outcome, simple_sentences.change_of_question); what_was_seen describes the judge's recomputation by what it computed, without the names of its private files; stage P records the three protocol files and the PyTorch version, takes the SHA-256 of the code and of the protocol files at its start and at its end, and the freeze is written only with the code and protocol files that stage P ran with and the pinned versions (stage_P.pins, environment.versions); stage_P.P5_arms lists the arms of the causality test. These repairs changed the code and the three protocol files, so stage P was reset and run again from the start: one run was cut off from outside before it had written a record or copied anything into this folder, and the next run passed P1 to P7 with files byte for byte equal to those of the first passed run. Repairs after the freeze review and the reading of both editions: the Simple edition was rewritten so that it carries every rule of the Technical edition; the freeze is written only if every listed weight file equals its SHA-256 and no unlisted weight file is present (freeze.written_only_if, rules_completed_by_the_protocol_writer item 9); wording was corrected in the Technical edition and in this file (what_was_seen, and the value before rounding in operating_characteristics.cost_of_the_two_thirds_rule). No recording was read for these repairs. They changed the code and the three protocol files, so stage P was reset and run again from the start: a run that began before a last correction of wording was stopped by the protocol writer after about 40 seconds, before it had written a record or copied anything into this folder, and the run on the corrected text passed P1 to P7 with files byte for byte equal to those of the first passed run. Issued again on 2026-12-03 after a second reading of both editions, which found one rule that the Simple edition stated differently (C-swap's partner in the order of the allocation file, where the rule is key order: arms, C-swap, partner) and five minor points in the Simple edition: a breakdown of the downloader's requests that did not add up; a flag reported if it is raised, where each flag is reported whether it is raised or not (flags.rule); a sentence that version 2 trains no model of the kind that version 1 trained, where version 2 fits no network; a sentence that every number of the Simple edition was worked out again, where that holds for the numbers of sections 1 and 13 and the fitting-people facts of sections 5, 11 and 12; and four terms without an explanation. All six concern the Simple edition. This issue repairs them there, makes a few more statements of the Simple edition exact or complete from the Technical edition, adds DEVIATIONS.md to the list of section 22 of the Technical edition (publication.files already had it), and records these events in all three files. No rule, number or fixed sentence of this file changed. No recording was read, and no code changed. Because the three protocol files changed, stage P is reset and run again from the start on exactly this text. The admission review, the freeze review and the reading of both editions are then made again on exactly this text, before seal C0v2. The lead keeps their records, outside this folder. Seal C0v2 is written only if all three pass, and only with a stage P that passed on exactly these files.",
+ "status": "Version 2 was designed on 2 December 2026, after version 1's results on the 48 fitting people had been seen: the fold errors, the two gate failures and the spread between people. Every choice in it was made on fitting people only. The 32 test people's files have never been fetched, so nothing was or could be tuned to them. ALLOCATION.json is unchanged (SHA-256 046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65). The models under test are version 1's own final fits, fixed under version 1's sealed rules; version 2 fits no network.",
+ "binding": "When a separate reviewer has admitted this protocol and seal C0v2, which adds this folder, is on the public main branch.",
+ "governing_document": "This file governs where PROTOCOL-V2.md or PROTOCOL-V2-SIMPLE.md differs from it. Any change after seal C0v2 is a numbered deviation in DEVIATIONS.md in this folder, with its reason and time.",
+ "editions": {
+  "technical": "PROTOCOL-V2.md",
+  "simple": "PROTOCOL-V2-SIMPLE.md",
+  "reading": "Both editions are read by a separate reader before seal C0v2."
+ },
+ "version_1": {
+  "folder": "models/chest-belly-airflow",
+  "seal_C0": "7057236",
+  "seal_C1": "2691f44",
+  "outcome_commit": "16a6586",
+  "outcome": "Stopped at stage S2: the sensitivity gate (R1 beat R0 in 38 of 48 fitting people, 40 needed) and the detectable effect for V1 (0.283, limit 0.20) failed. No model frozen, no test person's file fetched.",
+  "deviations": "Three, none changing a rule, a number or the code: 1 CPUs shared during S2; 2 the counts of people in a fit; 3 one reworded line of PROTOCOL.json (rights.lease), public main commit 2f17c8d.",
+  "files_version_2_depends_on": "Version 1's code (pipeline/*.py, run_s2.py), ALLOCATION.json and pins/SHA256SUMS.txt: byte for byte as at commit 16a6586, checked by v2lib/v1code.py and stage P against their SHA-256 at that commit.",
+  "files_unchanged_since_16a6586": [
+   "PROTOCOL.md",
+   "PROTOCOL-SIMPLE.md",
+   "NOTICE.md",
+   "ALLOCATION.json",
+   "pins/SHA256SUMS.txt",
+   "pipeline/",
+   "run_s2.py",
+   "run_s1.py",
+   "allocate.py",
+   "fetch.py",
+   "timing_probe.py",
+   "TIMING-PROBE.json",
+   ".gitattributes",
+   "tests/"
+  ],
+  "files_changed_since_16a6586": {
+   "files": [
+    "PROTOCOL.json",
+    "DEVIATIONS.md",
+    "DEVIATIONS-SIMPLE.md",
+    "OUTCOME.md",
+    "OUTCOME-SIMPLE.md"
+   ],
+   "how": "Wording only, on public main commit 2f17c8d, recorded as version 1's deviation 3: the rights.lease line of PROTOCOL.json was reworded to remove a private quotation from a public file, and the two deviations pages and the two outcome pages were changed to record this; PROTOCOL.json differs from C1 in that line only."
+  },
+  "never_changed_by_version_2": "Version 2 changes none of version 1's files; version 1's folder never receives a FREEZE.json."
+ },
+ "why_version_2": [
+  "The models are frozen: M*, R1 and C-stale are version 1's final fits.",
+  "The primary statistic becomes the Hodges-Lehmann estimate of the per-person log error ratio, with an exact signed-rank test and an exact interval; with it the question changes (change_of_question).",
+  "A test person is scored with at least 3,000 common rows instead of 15,000.",
+  "The sensitivity gate and the detectable-effect gate, whose outcomes are known, become stated facts and recorded operating characteristics.",
+  "Version 1's outcome records the facts behind its two gate failures and traces them no further: 7 of the 10 fitting people for whom R1 did not beat R0 counted so by the 15,000-row rule, which version 2's scoring minimum removes (with 3,000 rows R1 by the folds beats R0 in 43 of 46); persons 6, 42 and 62 have small airflow swings; persons 62 and 71 carry 64% of the squared deviation behind version 1's detectable effect. Version 2 claims nothing more about the causes."
+ ],
+ "change_of_question": {
+  "statement": "Version 1's V1 asks whether the mean relative improvement over people, mean d with d = 1 - E(M*)/E(R1), is at least 0.10. Version 2's V1 asks whether the typical person's error ratio, the pseudo-median of L = ln(E(R1)/E(M*)), is at least T1 = ln(1/0.9). The second was chosen after version 1's fitting results had been seen. The numbers 10% and 30% are kept but apply to a different quantity, so the thresholds are not version 1's thresholds.",
+  "on_fitting_fold_values": {
+   "41_people_with_15000_rows": {
+    "mean_d": 0.117,
+    "typical_lower_error": 0.237,
+    "theta": 0.271
+   },
+   "46_people_with_3000_rows": {
+    "mean_d": 0.14,
+    "typical_lower_error": 0.256,
+    "theta": 0.295
+   }
+  },
+  "P_supported_at_fold_shape": {
+   "version_1_rule_41_people_n_Binomial_32_41_48": 0.267,
+   "version_1_rule_46_people": 0.428,
+   "version_2_rule_46_people": 0.86,
+   "note": "32 test people drawn from the fold values with no shift; Holm with V2 left out, which can only lower each chance; version 1's rule with version 1's code and its own sign-flip matrix (40,000 replicates), version 2's rule with the version 2 code (20,000 replicates)."
+  },
+  "consequence": "Most of the step from version 1's chance of Supported to version 2's comes from the redesign, not from new evidence. The detectable effects of the two versions are on different scales and are not compared as if on one scale. Version 1's own statistic and label are reported beside version 2's on the test people (version_1_rule_beside_V1); both editions of the outcome restate the change and its effect (in_the_outcome).",
+  "in_the_outcome": {
+   "rule": "Both editions of the outcome restate this disclosure in their first section, directly after the paragraph that gives the two rules side by side, whatever the labels: the change of question (version 2 asks about the typical person's error ratio, version 1 about the mean relative improvement over people; the new question chosen after version 1's fitting results had been seen); the mean relative improvement on the fold values, about 12% on the 41 people version 1 would score, against about 26% lower error for the typical person on the 46 people version 2 scores; and P(Supported) on the same fold values, 0.27 under version 1's rule against 0.86 under version 2's, a step that comes mostly from the redesign, not from new evidence.",
+   "technical": "Section 1's two tables (on_fitting_fold_values, P_supported_at_fold_shape) and the paragraph after them (consequence).",
+   "simple": "The fixed sentence simple_sentences.change_of_question, which the freeze holds and stage S4 writes into results.json with the other Simple sentences, whatever the labels."
+  }
+ },
+ "what_was_seen": {
+  "rule": "Everything concerns the 48 fitting people. Nobody on this track has fetched, opened or searched for a file of a test person. The private request log holds no entry since stage D1 ended at 12:37:48 UTC on 2026-12-01.",
+  "items": [
+   {
+    "who": "Version 1, stages S1 and S2, 2026-12-01",
+    "what": "The numbers of version 1's section 17 with every person's common rows, the fold tables, the final fits, the gate results."
+   },
+   {
+    "who": "Power-first designer, 2026-12-02",
+    "what": "Fixed the scoring minimum of 3,000 common rows, then scored persons 31, 33, 37, 47 and 53 with their own held-out fold's saved R1 gains and A3 weights and with version 1's final models, and persons 1 and 62 as checks. No fit.",
+    "record": {
+     "file": "EXTRA-SCORES.json",
+     "sha256": "fd0440a9e1b5394a24aee71c9b2f02da12d7b493c5e106e50beaafd6a53d0500"
+    }
+   },
+   {
+    "who": "Robust-first designer, 2026-12-02",
+    "what": "Statistics, leave-one-out and simulations from the fold tables, the gate results and the five people's values. No fit."
+   },
+   {
+    "who": "Question-first designer, 2026-12-02",
+    "what": "30 further network fits in the six folds for design only (A3 with seeds 20261129 and 20261130, C-stale with three seeds, 10,000 updates each, CPUs 16 to 19). Not part of any arm; used for one sensitivity row and for V2's planning values.",
+    "record": {
+     "file": "FOLDFITS.json",
+     "sha256": "67d1c277176f471503d675172c83134585dc9d19e3006cd6387426ef5073fe29"
+    }
+   },
+   {
+    "who": "Judge, 2026-12-02",
+    "what": "Recomputed every planning value and simulation the chosen design relies on, from version 1's hashed records and the two designers' records, in a private design computation: the planning values of the fold populations, the simulations of the chosen rule, the rejection rate of version 1's sign-flip test and the effect of the two most extreme people, and V2's planning values.",
+    "records_sha256": [
+     "e913e5c234f1823b53c19e681882de41b7a6561318f2892b337091f3fa5e324f",
+     "8b1c897b750a3f0eee04dce8cd67543e2583c1d437beaf545758dad7899c1e30",
+     "9ab4ab87a36b55815b0f620521bdb911962c7929d6fc342b8f519055e7d8a7a7",
+     "7a8ae048f6b3fb91e6aca4dffaf75c452e5c3f8d9a1fe1eecfec41561ba9ca53"
+    ]
+   },
+   {
+    "who": "Protocol writer, 2026-12-02",
+    "what": "Ran the version 2 code on fitting persons 1, 62 and 47 (every error equal to the designers' values; M*'s NumPy forward pass within 1e-15 L/s of the library) and recomputed the main operating characteristics with it. Rehearsed stage P on a private copy of this folder with the causality test cut to 2 drawn rows per person: P1 to P7 passed, P2 and P7 with no difference and P4 within 4.1e-15 L/s. The rehearsal is not stage P and its files stay private."
+   },
+   {
+    "who": "Admission reviewer, 2026-12-02",
+    "what": "Read the first issue and recomputed its numbers with code of their own, fitting people only. Did not admit it: the change of question was not stated with its effect; the count rule had been loosened from two thirds to more than half after the fitting results were seen; the statements about version 1's files had to follow version 1's deviation 3; stage S4 wrote the results label itself instead of taking it from FREEZE.json."
+   },
+   {
+    "who": "Protocol writer, 2026-12-02, for the second issue",
+    "what": "Recomputed every operating characteristic and the comparison of the two rules on the fitting people's fold values only: version 2's rule with the version 2 code (two-thirds count rule), version 1's rule with version 1's code and its own sign-flip matrix; no recording read for these numbers. Then rehearsed the repaired stage P, the freeze and the S3/S4 freeze check on private copies, causality cut to 2 drawn rows per person: P1 to P7 passed three times, once after reset-P, with byte-identical files; P2 and P7 no difference, P4 within 4.1e-15 L/s; the freeze check found nothing; reset-P refused once the copy's FREEZE.json existed. The rehearsals found that the freeze stage asked for answers to the notes kept beside L1 to L4 in this file; fixed. Not stage P; files private.",
+    "records_sha256": [
+     "ae40c49d6204040b60d93c52060d012669ba2751a5414a6292f979e1457eada6",
+     "f1c340337a4b632c871427da942e4057fdd417312748acab8009768a3d83fd90"
+    ]
+   },
+   {
+    "who": "Second admission reviewer, 2026-12-02",
+    "what": "Read the second issue and its code, recomputed its numbers with code of their own on fitting people only, and admitted it for stage P, with two minor points: the outcome should restate the change of question and its effect, and what_was_seen named private design records."
+   },
+   {
+    "who": "Stage P and a separate reader, 2026-12-02",
+    "what": "Stage P ran as prescribed on fitting people only and P1 to P7 passed. A separate reader of its record reran P1, P2, P7 and P6's two-gain fits with code of their own and agreed, and noted that the record pinned the code but neither the protocol files nor the PyTorch version, and that the protocol did not list the arms of P5."
+   },
+   {
+    "who": "Protocol writer, 2026-12-02, minor repairs",
+    "what": "Made the repairs after the second admission review and the reading of stage P that are listed under issue; no recording was read for them. Because they changed the code and the three protocol files, stage P was reset and run again from the start."
+   },
+   {
+    "who": "Stage P again, 2026-12-02",
+    "what": "One run was cut off from outside before it had written a record or copied anything into this folder. The next run went through from the start, on fitting people only, and P1 to P7 passed. The files it copied into this folder equal those of the first passed run byte for byte."
+   },
+   {
+    "who": "Freeze reviewer, 2026-12-02",
+    "what": "Had not written the protocol, admitted it or run stage P. Reran P1 and P2 with code of their own, on fitting people only, and agreed. Ran the freeze stage on a throwaway copy of this folder outside the repository and deleted the copy. Two minor points: no admission review and no reading yet covered the final text, and the freeze stage checked the SHA-256 of WEIGHTS-SHA256.json but not each listed weight file."
+   },
+   {
+    "who": "Reader of both editions, 2026-12-02",
+    "what": "Compared the two editions with each other and with this file. Found that the Simple edition left out rules that bind, among them the stop rules, the conditions for a person to be assessable, the handling of zeros and ties, and most of the completed rules and of version 1's limits. Also found minor points of wording in both editions."
+   },
+   {
+    "who": "Protocol writer, 2026-12-02, repairs after the freeze review and the reading of both editions",
+    "what": "Rewrote the Simple edition so that it carries every rule of the Technical edition; added the check of every listed weight file to the freeze stage, with a test; corrected wording in the Technical edition and in this file. No recording was read. Because the code and the three protocol files had changed, stage P was reset and run again from the start."
+   },
+   {
+    "who": "Stage P once more, 2026-12-02",
+    "what": "A run that began before a last correction of wording was stopped by the protocol writer after about 40 seconds, before it had written a record or copied anything into this folder. The run on the corrected text went through from the start, on fitting people only, and P1 to P7 passed. The files it copied into this folder again equalled those of the first passed run byte for byte."
+   },
+   {
+    "who": "Second reader of both editions, 2026-12-03",
+    "what": "Compared the two editions with each other and with this file, in the text on which that stage P had passed. Found one rule that the Simple edition stated differently (C-swap's partner) and five minor points in the Simple edition, listed under issue. All six concern the Simple edition."
+   },
+   {
+    "who": "Protocol writer, 2026-12-03, this issue",
+    "what": "Repaired those six points in the Simple edition; read it once more, sentence by sentence, against the Technical edition and this file, and made a few more of its statements exact or complete; added DEVIATIONS.md to the list of section 22 of the Technical edition; recorded these events in all three files. No recording was read, and no code changed. Because the three protocol files changed, stage P is reset and run again from the start on exactly this text. The admission review, the freeze review and the reading of both editions are then made again on exactly this text, before seal C0v2. The lead keeps their records, outside this folder. Seal C0v2 is written only if all three pass, and only with a stage P that passed on exactly these files."
+   }
+  ],
+  "known_when_3000_was_fixed": "The per-person numbers of common rows had been public since C1 (version 1 PROTOCOL.json, s1_numbers item 7); the five people's errors were computed after the minimum was fixed."
+ },
+ "question": {
+  "decision": "Is the typical person's error with the frozen model M* at least 10% below the error with two fixed gains, R1? Not version 1's question, which was about the mean relative improvement over people.",
+  "size": "What error in L/s does each arm reach, and how does it compare with answering zero, R0?",
+  "failure": "For how many people is M* worse than R1, at least 11% worse, or worse than answering zero?",
+  "V2": "Does M*'s skill come from the present breath (M* against C-stale)?",
+  "population": "A seated adult of this dataset whom no model has seen, with no calibration on that person; the answer is only for people like these, on this device.",
+  "claim_limits": "Version 1's claim limits (version 1 PROTOCOL.json claim_limits) apply unchanged."
+ },
+ "arms": {
+  "M*": {
+   "what": "A3 of version 1: the mean of the outputs of its three final fits",
+   "seeds": [
+    20261128,
+    20261129,
+    20261130
+   ],
+   "fitted_on": "the 41 fitting people with at least 15,000 common rows",
+   "spec": {
+    "steps": 125,
+    "delay": 0,
+    "tapes": "both",
+    "level": true,
+    "size": true,
+    "sequence": true
+   },
+   "role": "carries V1 and V2"
+  },
+  "R1": {
+   "what": "two fixed gains on each tape's change over 20 rows, L/s per mm",
+   "gains_chest_belly": [
+    0.7318526045166256,
+    0.25301913976066076
+   ],
+   "role": "baseline of V1"
+  },
+  "C-stale": {
+   "what": "M* with every tape input 4.0 s older, its three final fits",
+   "spec": {
+    "steps": 125,
+    "delay": 100,
+    "tapes": "both",
+    "level": true,
+    "size": true,
+    "sequence": true
+   },
+   "role": "comparator of V2"
+  },
+  "R0": {
+   "what": "always 0 L/s",
+   "role": "floor; harm row"
+  },
+  "descriptive_frozen": {
+   "A1": {
+    "kind": "A1",
+    "spec": {
+     "steps": 50,
+     "delay": 0,
+     "tapes": "both",
+     "level": false,
+     "size": false,
+     "sequence": false
+    },
+    "penalty_k": 0.1
+   },
+   "A2": {
+    "kind": "A2",
+    "spec": {
+     "steps": 50,
+     "delay": 0,
+     "tapes": "both",
+     "level": true,
+     "size": true,
+     "sequence": false
+    },
+    "seeds": [
+     20261128,
+     20261129,
+     20261130
+    ],
+    "updates": 20000,
+    "batch": 1024
+   },
+   "R1d": {
+    "kind": "two gains",
+    "delay_rows": 0
+   },
+   "C-nosize": {
+    "kind": "A3",
+    "spec": {
+     "steps": 125,
+     "delay": 0,
+     "tapes": "both",
+     "level": true,
+     "size": false,
+     "sequence": true
+    },
+    "seeds": [
+     20261128,
+     20261129,
+     20261130
+    ],
+    "updates": 10000,
+    "batch": 256
+   },
+   "chest-only": {
+    "kind": "A3",
+    "spec": {
+     "steps": 125,
+     "delay": 0,
+     "tapes": "chest",
+     "level": true,
+     "size": true,
+     "sequence": true
+    },
+    "seeds": [
+     20261128,
+     20261129,
+     20261130
+    ],
+    "updates": 10000,
+    "batch": 256
+   },
+   "belly-only": {
+    "kind": "A3",
+    "spec": {
+     "steps": 125,
+     "delay": 0,
+     "tapes": "belly",
+     "level": true,
+     "size": true,
+     "sequence": true
+    },
+    "seeds": [
+     20261128,
+     20261129,
+     20261130
+    ],
+    "updates": 10000,
+    "batch": 256
+   }
+  },
+  "U1": {
+   "what": "two gains and an offset fitted on each test person's own rows 1 to 6,000, as in version 1",
+   "role": "descriptive; pipeline-doubt flag"
+  },
+  "C-swap": {
+   "what": "the frozen M* fed another test person's complete input, as in version 1",
+   "partner": "the next test person in key order in the same cell, wrapping round, skipping people whose files are unreadable or fail the check against the unit file",
+   "role": "schedule-leak flag"
+  },
+  "closed_form_descriptive": {
+   "what": "R1 and A1 (k = 0.1) refitted in closed form",
+   "forms": [
+    "raw",
+    "own-zero",
+    "ladder-20",
+    "ladder-50",
+    "ladder-100"
+   ],
+   "fitted_at": "stage P6, once, on the 41",
+   "role": "descriptive"
+  },
+  "network_fits": 0,
+  "weights": {
+   "pinned_by": {
+    "run/FINAL.json": "97f1f9cf3213af8bbcff13ae42b3e2ad0be843e2ee9f41adb8bc0d66fbc305c4",
+    "run/FOLDS.json": "e2ab0237de12ec88c9d35f4d558687f09dccc0c66adb0c6a2b177f3f1d8cec5b"
+   },
+   "published": "At seal C0v2, as NumPy arrays under weights/ and fold-weights/, listed with their SHA-256 in WEIGHTS-SHA256.json.",
+   "deviations_carried": "Version 1's deviations 1 (CPUs shared during S2) and 2 (33 to 35 people per fold, 41 in the final fits). Its deviation 3 (a reworded line of PROTOCOL.json) touches no weight, code or number."
+  }
+ },
+ "data_and_rules": {
+  "unchanged": "Version 1's sections 8 to 10 apply unchanged, with the S1 numbers and E = 100,000.",
+  "scoring_minimum": "A test person is assessable with at least 3,000 common rows, instead of 15,000.",
+  "fitting_eligibility": "Unchanged (at least 15,000 common rows); used only by the closed-form descriptive fits of stage P.",
+  "assessable": "Files pass version 1's checks before use; at least 3,000 common rows; E(R1), E(M*) and E(C-stale) finite and above zero. One set serves V1 and V2.",
+  "floor": "A verdict needs at least 26 assessable test people; with fewer, both verdicts are Not assessable.",
+  "reason_for_3000": "Under 15,000 rows only 41 of 48 fitting people qualify, and P(fewer than 26 of 32 qualify) is 0.176; under 3,000, 46 of 48 qualify and it is 0.0003. 3,000 common rows span at least 12,000 rows, about 120 s. Each person enters once; row J3 reports the primary on people with at least 15,000 common rows."
+ },
+ "statistic_V1": {
+  "error": "E(a, p): mean absolute error of arm a for person p over the person's common rows, against the primary target, L/s (version 1 section 15).",
+  "per_person": "L(p) = ln(E(R1, p) / E(M*, p)); positive favours M*.",
+  "estimate": "HL = median of the N = n(n+1)/2 Walsh averages (L_i + L_j)/2, i <= j; mean of the two middle values when N is even. Reported as exp(-HL) and 1 - exp(-HL).",
+  "test_statistic": "W+ = sum of the ranks of |L| over people with L > 0.",
+  "p_value": "p = min(1, 2 min(P(W+ <= w), P(W+ >= w))) under the exact null (each rank positive with probability 1/2), enumerated by dynamic programming with 64-bit integer counts.",
+  "zeros_and_ties": "An L exactly 0 is dropped from the ranking and counted as not positive. Tied |L| take mid-ranks; the null is enumerated over doubled mid-ranks. No random numbers.",
+  "interval": "[w_(k), w_(N+1-k)], k - 1 the largest c with P(W+ <= c) <= 0.025 under the null without ties for n people (zeros included); not defined for fewer than 6 people.",
+  "agreement": "Without ties and zeros, 0 lies outside the interval exactly when p < 0.05."
+ },
+ "statistic_V2": "The same on L2(p) = ln(E(C-stale, p) / E(M*, p)), threshold T2, same assessable people. If V2 is not Supported, no statement about coupling to the present breath is made.",
+ "multiplicity": "Holm over V1 and V2 at family level 0.05, as version 1 section 15, with the exact p-values.",
+ "numbers": {
+  "minimum_common_rows_scoring": 3000,
+  "minimum_common_rows_fitting": 15000,
+  "verdict_floor": 26,
+  "test_people": 32,
+  "T1": 0.10536051565782635,
+  "T2": 0.3566749439387324,
+  "family_level": 0.05,
+  "interval_tail": 0.025,
+  "k_table": {
+   "24": 82,
+   "25": 90,
+   "26": 99,
+   "27": 108,
+   "28": 117,
+   "29": 127,
+   "30": 138,
+   "31": 148,
+   "32": 160
+  },
+  "R1_gains": [
+   0.7318526045166256,
+   0.25301913976066076
+  ],
+  "network_fits": 0,
+  "allocation_sha256": "046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65",
+  "v1_run_sha256": {
+   "FOLD-TABLES.json": "7aaae9d65db15e3f100b64b442fc8ae6fe54e2f8dacce6732a7d9e09201a2dd2",
+   "run/FOLDS.json": "e2ab0237de12ec88c9d35f4d558687f09dccc0c66adb0c6a2b177f3f1d8cec5b",
+   "run/FINAL.json": "97f1f9cf3213af8bbcff13ae42b3e2ad0be843e2ee9f41adb8bc0d66fbc305c4",
+   "run/GATES.json": "b6f95e04d4caff3d9c6f37dbbf26fcb5701582ee958d6f9e14f483a45108b8f5"
+  },
+  "extra_scores_sha256": "fd0440a9e1b5394a24aee71c9b2f02da12d7b493c5e106e50beaafd6a53d0500",
+  "bootstrap_seed": 20261128,
+  "bootstrap_resamples": 10000,
+  "trim_share": 0.2,
+  "swing_split_L_per_s": 0.3,
+  "pipeline_doubt_share": 0.8,
+  "reproduction_tolerance_L_per_s": 1e-09,
+  "export_tolerance_L_per_s": 1e-05,
+  "replay_tolerance_L_per_s": 1e-09
+ },
+ "labels": {
+  "order": [
+   "Not assessable",
+   "Supported",
+   "Harmed",
+   "Practically no change",
+   "Inconclusive"
+  ],
+  "Not assessable": "Fewer than 26 assessable people.",
+  "Supported": "HL >= T, Holm-adjusted p < 0.05, and L > 0 in at least two thirds of the assessable people, rounded up (22 of 32, 18 of 26), as in version 1.",
+  "Harmed": "HL <= -T and Holm-adjusted p < 0.05.",
+  "Practically no change": "The interval lies strictly inside (-T, T). Declared out of reach for V1 (expected half-width 0.149 > T1).",
+  "Inconclusive": "Anything else.",
+  "meaning_of_Supported": "The typical person's error with M* is estimated at least 10% below R1's, the test finds a difference and M* helps at least two thirds of the people. Not 'at least 10% with 95% confidence'. Whether the whole interval lies above T1 is reported apart."
+ },
+ "outcome_meanings": {
+  "V1 Supported": "For seated adults like these, on this device, the typical person's error with the frozen model is estimated at least 10% below that of two fixed gains, the test finds a difference, and the model helps at least two thirds of them.",
+  "V1 Harmed": "Two fixed gains have a typical error at least 10% below the model's, and the test finds a difference.",
+  "V1 Practically no change": "The whole interval lies within 10% either way; R1's error in L/s would then be the result. Declared out of reach.",
+  "V1 Inconclusive": "These test people do not settle it. With the recorded sensitivity, a true effect near 10% will most likely read Inconclusive.",
+  "V2 Supported": "The skill comes from the present breath: the model's typical error is estimated at least 30% below that of the same model fed tape readings 4.0 s old.",
+  "V2 any other label": "No statement about the present breath is made."
+ },
+ "simple_sentences": {
+  "leads": {
+   "V1": {
+    "Supported": "The model fitted on other people beat two fixed gains by at least the 10% that counts, and the test found a difference.",
+    "Harmed": "Two fixed gains beat the model fitted on other people by at least 10%, and the test found a difference.",
+    "Practically no change": "The model and two fixed gains did about equally well: the whole 95% interval lies within 10% either way.",
+    "Inconclusive": "These test people do not settle whether the model beats two fixed gains by the 10% that counts.",
+    "Not assessable": "Too few test people could be scored (fewer than 26), so there is no verdict."
+   },
+   "V2": {
+    "Supported": "The model's skill comes from the present breath: it had at least 30% lower error than the same model fed tape readings 4 seconds old.",
+    "Harmed": "The model fed tape readings 4 seconds old did better than the model fed the present readings. No statement is made about the present breath.",
+    "Practically no change": "Present and 4-second-old tape readings did about equally well. No statement is made about the present breath.",
+    "Inconclusive": "These test people do not settle whether the model's skill comes from the present breath, so no statement is made about it.",
+    "Not assessable": "Too few test people could be scored (fewer than 26), so there is no verdict."
+   }
+  },
+  "template_V1": "For the typical seated adult like these, on this device, the model had an estimated {size} {word} error than two fixed gains (95% interval {interval}); it helped {a} of {n} people, was at least 11% worse for {b}, and was worse than answering zero for {c}.",
+  "version_1_rule_leads": {
+   "Supported": "Under version 1's own rule, the model beat two fixed gains: the average improvement was at least 10%, the test found a difference, and the model helped at least two thirds of the people.",
+   "Harmed": "Under version 1's own rule, two fixed gains beat the model: the average improvement was 10% or more in their favour, and the test found a difference.",
+   "Practically no change": "Under version 1's own rule, the model and two fixed gains did about equally well: the whole 95% interval of the average improvement lies within 10% either way.",
+   "Inconclusive": "Under version 1's own rule, these test people do not settle whether the model beats two fixed gains by the 10% that counts.",
+   "not assessable": "Under version 1's own rule, fewer than 26 test people had at least 15,000 usable rows, so that rule gives no verdict."
+  },
+  "template_version_1_rule": "Averaged over {n} people with at least 15,000 usable rows, the model's error was {size} {word} than that of two fixed gains (95% interval {interval}); it helped {a} of them, and version 1's rule needs {needed}.",
+  "first_sentence_agree": "Version 2's rule and version 1's own rule agree: the main question reads {v1} under both, and the question about the present breath reads {v2} under both.",
+  "first_sentence_disagree": "Version 2's rule and version 1's own rule disagree: under version 2's rule the main question reads {a1} and the question about the present breath {a2}; under version 1's rule they read {b1} and {b2}.",
+  "change_of_question": "This result answers a different question from version 1's. Version 1 asked whether the model's error was at least 10% lower on average over people; version 2 asks whether it is at least 10% lower for the typical person, a question chosen after version 1's results on the fitting people had been seen. On those people's results the average improvement was about 12% over the people version 1 would score, and the typical person's improvement was about 26% over the people version 2 scores. Imagining many sets of 32 test people drawn from those results, version 1's rule gives \"Supported\" about 27 times in 100 and version 2's rule about 86 times in 100: most of that difference comes from the new design, not from new evidence.",
+  "rule": "The Simple sentence of an outcome is the lead sentence of its label; for V1 the filled template follows it. Version 1's statistic under version 1's rule has its own lead sentence and template. The outcome's first sentence is first_sentence_agree or first_sentence_disagree. change_of_question is a fixed text, the same whatever the labels, that restates the change of question and its effect (change_of_question.in_the_outcome). The freeze holds these texts, and stage S4 writes them, filled in, into results.json."
+ },
+ "version_1_rule_beside_V1": {
+  "what": "On the test people, version 1's own statistic with its own labels under version 1's rule, exactly as version 1 sealed it (version 1 sections 10 and 15), computed with version 1's code.",
+  "people": "The people version 1 would score: files that pass the checks before use and at least 15,000 common rows, with E(R1), E(M*) and E(C-stale) finite and above zero so that d is defined.",
+  "statistic": "d = 1 - E(M*)/E(R1) for V1 and 1 - E(M*)/E(C-stale) for V2; mean d with the count of d > 0; version 1's cell-stratified bootstrap interval and sign-flip p with version 1's matrices; Holm over the two.",
+  "labels": "Version 1's labels with thresholds 0.10 and 0.30: Supported needs mean d >= T, adjusted p < 0.05 and d > 0 in two thirds of the people, rounded up; fewer than 26 such people: not assessable.",
+  "prominence": "Equal prominence with V1: the outcome's first paragraph and the summary of its Simple edition give V1 under version 2's rule and version 1's statistic under version 1's rule side by side, each with its own label. The outcome's first sentence says whether the two rules agree and, if they disagree, names both labels. Directly after that paragraph, both editions of the outcome restate the change of question and its effect (change_of_question.in_the_outcome).",
+  "role": "Version 2's verdicts are those of its own rule; version 1's labels are reported beside them.",
+  "at_fold_shape": {
+   "version_1_rule": 0.267,
+   "version_2_rule": 0.86
+  }
+ },
+ "mandatory_rows_beside_V1": {
+  "prominence": "Equal prominence with V1 in both editions; no label.",
+  "counts": [
+   "L > 0 (helped)",
+   "L <= -T1, that is E(M*) >= 1.111 E(R1) (at least 11% worse)",
+   "E(M*) > E(R0) (worse than answering zero)"
+  ],
+  "count_intervals": "Exact Clopper-Pearson 95%, NumPy and the standard library only, by bisection on the binomial distribution.",
+  "errors": "Mean and median E (L/s) of R0, R1, M*, C-stale and U1 over the assessable people; U1 over those for whom it is available, with the count of the others.",
+  "size": "HL of E(R1) - E(M*) in L/s with its Walsh interval."
+ },
+ "descriptive_rows": {
+  "bootstrap": "U = numpy.random.default_rng(20261128).random((10000, n)); resample b draws positions floor(U[b, j] n), people in version 1's order (cells in ALLOCATION.json order, ascending subject number); 2.5th and 97.5th percentiles by numpy.percentile with its default method.",
+  "J1": "Version 1's statistic (mean d with version 1's cell bootstrap and sign-flip p, count with d > 0) on version 2's assessable people, so that the effect of the scoring minimum alone can be seen; version 1's own rule stands beside V1 (version_1_rule_beside_V1). Label: 'version 1 statistic on version 2's assessable people, no verdict (version 1's own rule is reported beside V1); its test rejects about 10% of the time at a true mean d of zero on the fitting shape'.",
+  "J2": "20% trimmed mean of L (floor(0.2 n) dropped at each end) with its bootstrap interval.",
+  "J3": "HL, exact unadjusted p and interval of L on assessable people with at least 15,000 common rows; people with 3,000 to 14,999 listed apart with their L.",
+  "J4": "The V1 label without the two largest L and without the two smallest L, each with Holm against V2's unadjusted p and without the floor; the count rule takes two thirds of the people left. Ties at the cut: people taken in version 1's order; among the largest the later person leaves first, among the smallest the earlier.",
+  "J5": {
+   "hypothesis": "Declared in advance from fitting people: M* helps less, or harms, where airflow swings are small (fitting people: Spearman rho(L, E(R0)) 0.45; HL of L -0.43 for the 5 of 46 with E(R0) < 0.30 L/s, +0.36 for the 41 at or above).",
+   "row": "Spearman's rho(L, E(R0)) and, for E(R0) below 0.30 L/s and at or above it, the HL of L with the counts of people and of L > 0. Tests nothing."
+  },
+  "J6": "Version 1's section 16 unchanged: errors of every arm; share of the R1-to-U1 gap closed by M* (expected 'not defined'); errors by pressure step; inside and outside the shutter and movement flags; by sex and by group as group means only; raw target form; own sensor zero; horizon ladder labelled as forecasts; R1d, C-nosize, chest-only, belly-only; issue rows removed by each quality rule.",
+  "aggregation": "By pressure step and inside or outside a flag: the mean over people of each person's mean absolute error over their rows there, with the count of people. By sex and group: group means of E.",
+  "exploratory": "A method tried after a test result has been seen is a new method and is labelled exploratory."
+ },
+ "flags": {
+  "rule": "Flags never change a label; each is reported beside every result.",
+  "pipeline_doubt": "U1 beats R0 in fewer than ceil(0.8 n) assessable test people; U1 not available counts as not beating R0.",
+  "schedule_leak": "The lower end of the exact Walsh interval of ln(E(R0)/E(C-swap)) is above 0; both errors on the rows common to person and partner; people with at least 3,000 such rows; 'not computable' with fewer than 6 such people."
+ },
+ "operating_characteristics": {
+  "status": "Recorded in FREEZE.json. Not gates.",
+  "source": "The 46 single-seed fold values of L of the fitting people with at least 3,000 common rows: 41 from version 1's fold tables, persons 31, 33, 37, 47 and 53 from their own fold's saved weights (re-scored at stage P7).",
+  "planning_population": {
+   "n": 46,
+   "HL": 0.296,
+   "L_above_0": 35,
+   "theta_pseudomedian": 0.295,
+   "typical_ratio": 0.744
+  },
+  "simulation": "n ~ Binomial(32, 46/48), floor 26, people drawn with replacement, shift model L - theta + delta, a normal jitter of sd 1e-9 that only breaks ties made by resampling, the labels of section 9 with the two-thirds count rule, V1 alone at level 0.05 (level 0.025 apart); 20,000 replicates per point, 6,000 per grid step of 0.01; every replicate computed with the version 2 code; seeds default_rng([20261202, 1101, ...]).",
+  "recomputed_by": "The protocol writer for this issue, fitting people only (record SHA-256 ae40c49d6204040b60d93c52060d012669ba2751a5414a6292f979e1457eada6; version 1's rule: f1c340337a4b632c871427da942e4057fdd417312748acab8009768a3d83fd90).",
+  "V1": {
+   "P_supported_at_theta": 0.86,
+   "P_supported_at_theta_n32": 0.853,
+   "P_supported_at_theta_n26": 0.798,
+   "P_supported_at_theta_level_0.025": 0.818,
+   "P_supported_at_0.75_theta": 0.677,
+   "P_supported_at_0.5_theta": 0.369,
+   "P_supported_at_T1": 0.2,
+   "P_supported_at_0": 0.026,
+   "detectable_delta_80": 0.27,
+   "detectable_lower_error_80": 0.24,
+   "delta_50": 0.17,
+   "lower_error_50": 0.16,
+   "detectable_delta_80_level_0.025": 0.29,
+   "detectable_delta_80_n26": 0.3,
+   "no_effect_rejection": 0.051,
+   "no_effect_coverage": 0.949,
+   "no_effect_P_practically_no_change": 0.001,
+   "median_half_width": 0.149,
+   "median_half_width_n32": 0.145,
+   "median_half_width_n26": 0.163,
+   "P_interval_wholly_above_T1_at_theta": 0.66,
+   "P_not_assessable": {
+    "46/48": 0.0003,
+    "44/48": 0.015,
+    "41/48 (15,000 rows)": 0.176
+   },
+   "smoothed_bootstrap_kernel_sd_0.05": {
+    "P_supported_at_theta": 0.863,
+    "no_effect_rejection": 0.049
+   }
+  },
+  "cost_of_the_two_thirds_rule": {
+   "against": "the 'more than half' rule of the first issue, on the same replicates",
+   "P_supported_at_theta": [
+    0.86,
+    0.90475
+   ],
+   "P_supported_at_T1": [
+    0.2,
+    0.268
+   ],
+   "P_supported_at_0": [
+    0.026,
+    0.029
+   ],
+   "detectable_delta_80": [
+    0.27,
+    0.25
+   ],
+   "delta_50": [
+    0.17,
+    0.16
+   ],
+   "order": "[two thirds (this protocol), more than half]",
+   "rounding": "The editions give two decimals. The second value of P_supported_at_theta is given here before rounding (0.90475), so that it reads 0.90 as in the editions."
+  },
+  "sensitivity_rows": {
+   "41_people_with_15000_rows": {
+    "theta": 0.271,
+    "P_supported": 0.76,
+    "detectable_delta_80": 0.31
+   },
+   "three_seed_44_people_design_fits": {
+    "theta": 0.329,
+    "typical_ratio": 0.72,
+    "P_supported": 0.935,
+    "detectable_delta_80": 0.24,
+    "detectable_delta_80_level_0.025": 0.27
+   },
+   "joint_with_V2_under_Holm_three_seed": {
+    "both_at_planning": 0.934,
+    "V2_at_half": 0.909,
+    "V1_at_0.75_theta_V2_at_half": 0.786
+   }
+  },
+  "V2": {
+   "source": "The question-first designer's three-seed fold fits of A3 and C-stale (44 people), made for design only; version 1's records hold no out-of-sample C-stale value.",
+   "theta2": 0.613,
+   "typical_ratio": 0.54,
+   "P_supported_at_theta2_level_0.025": 0.995,
+   "P_supported_at_0.75_theta2_level_0.025": 0.893,
+   "P_supported_at_T2_level_0.025": 0.502,
+   "detectable_delta_80_level_0.025": 0.44,
+   "detectable_lower_error": 0.36,
+   "median_half_width": 0.155
+  },
+  "robustness_on_fitting_people": {
+   "P_supported_32_without_62_71": 0.902,
+   "P_supported_with_62_71_among_32": 0.745,
+   "leave_one_out_HL": [
+    0.26,
+    0.291
+   ],
+   "leave_one_out_mean_d": [
+    0.103,
+    0.172
+   ],
+   "top_two_share_of_squared_deviation": {
+    "d": 0.64,
+    "L": 0.37
+   },
+   "version_1_sign_flip_rejection_at_true_mean_d_0": 0.101,
+   "towards_Mstar": 0.097
+  },
+  "meaning": "80% power for a typical 24% lower error and 50% for 16%. Version 1's aim of a detectable effect of at most 20%, on its own scale (mean d), is not met, and version 2's own detectable effect, on the typical person's scale, is above 20% too; the two are not compared as if on one scale. A true effect near 10% will most likely read Inconclusive. The planning values are optimistic: they come from the folds that chose A3.",
+  "admission_tolerance": "If the admission reviewer's independent recomputation differs by more than 0.02 on the detectable delta or 0.03 on P(Supported) at theta, the lead resolves it before the seal."
+ },
+ "fitting_facts": {
+  "label": "Fold values on fitting people; not test results.",
+  "L_at_or_below_minus_T1": {
+   "single_seed_41": [
+    6,
+    36,
+    42,
+    62,
+    64,
+    71,
+    74
+   ],
+   "three_seed_44_count": 5
+  },
+  "Mstar_worse_than_R0": [
+   6,
+   42,
+   62,
+   71,
+   74
+  ],
+  "C_stale_beats_Mstar_three_seed": [
+   6,
+   42,
+   62,
+   71
+  ],
+  "U1_beats_R0": {
+   "41": "41 of 41",
+   "46": "45 of 46 (person 53 does not)"
+  },
+  "R1_fold_beats_R0_46": "43 of 46",
+  "U1_against_R1": {
+   "median_E_U1_over_E_R1": 1.048,
+   "U1_beats_R1": "13 of 41"
+  },
+  "fold_L_of_31_33_37_47_53": [
+   0.08,
+   0.69,
+   0.72,
+   0.16,
+   0.51
+  ],
+  "airflow_swing": {
+   "spearman_L_E_R0_46": 0.45,
+   "HL_E_R0_below_0.30": [
+    5,
+    -0.43
+   ],
+   "HL_E_R0_at_or_above_0.30": [
+    41,
+    0.36
+   ]
+  },
+  "retired_gates": {
+   "sensitivity_gate": "Version 1: R1 38 of 48 (40 needed), U1 41 of 48. Its role moves to the pipeline-doubt flag.",
+   "detectable_effect": "Version 1: 0.545 x 0.519 = 0.283 on the scale of mean d, above 0.20; that aim is not met. Version 2's detectable effect is recorded on the typical person's scale (operating_characteristics) and is not compared with 0.283 as if on one scale.",
+   "expected_half_width": "Recorded: V1 0.149 (above T1, so Practically no change is out of reach); V2 0.155 (below T2)."
+  }
+ },
+ "stage_P": {
+  "where": "Fitting people only, before seal C0v2, CPUs 8 to 15, 8 threads: run_v2.py weights, then run_v2.py P.",
+  "rule": "Each check is a stop gate on identity or code only. If any fails there is no seal: the code is fixed, stage P is run again from the start, and the reviews are made again.",
+  "staging_and_rerun": "Stage P writes the descriptive fits (P6) and the planning values (P7) first into a staging folder inside its output folder, outside the repository, and copies them into this folder, each checked by SHA-256, only when P1 to P7 have all passed. After a failed check nothing in this folder has changed and stage P runs again from the start with a new output folder. After a passed stage P, if a later review leads to a fix of the code or to a change of a protocol file, run_v2.py reset-P removes what it copied (weights/descriptive/, PLANNING-VALUES.json, the fits' entries in WEIGHTS-SHA256.json) before a re-run, only if WEIGHTS-SHA256.json comes back to the SHA-256 that the run's P-RECORD.json recorded at its start, and never once FREEZE.json exists. Stage P refuses to start while files of an earlier run are in this folder.",
+  "pins": "P-RECORD.json records the SHA-256 of every code file and of the three protocol files (P3's tests read PROTOCOL-V2.json), and the versions of Python, NumPy and the PyTorch that P4 compares against. It takes these SHA-256 when it starts and again when it ends, and records those of its end and whether the two agree (pinned_files_unchanged_during_the_run): if a file changed while the checks ran, stage P does not pass and writes nothing into this folder. The freeze is written only if the code and the three protocol files are byte for byte those that stage P recorded, the versions are environment.versions, every file listed in WEIGHTS-SHA256.json equals its SHA-256 and no unlisted weight file is present. Any change to the code or to any of the three protocol files after stage P, wording included, needs reset-P, a new stage P from the start and the reviews again.",
+  "P1": "Identity: version 1's four records equal their pins; every file in WEIGHTS-SHA256.json equals its SHA-256 and the SHA-256 recorded in run/FINAL.json or run/FOLDS.json; no unlisted weight file; run/FINAL.json describes every frozen arm as the code does; R1's gains exact; ALLOCATION.json equal to version 1's; version 1's imported code equal to its SHA-256 at 16a6586.",
+  "P2": "Reproduction within 1e-9 L/s on the 41: in-sample errors of M* and C-stale (run/GATES.json) and fold errors of A3, R1 and R0 (fold tables) from the fold weights.",
+  "P3": "Statistics and gate code on invented data (tests_v2): exact null against brute force for n <= 14 and with ties; k table; test and interval agree on 10,000 invented tie-free samples; zeros, ties, labels, Holm, Clopper-Pearson; downloader gate, weight checks, freeze and scoring gate on throwaway files.",
+  "P4": "Export: NumPy forward pass within 1e-5 L/s of the library (64-bit) for every frozen network arm and seed, on every 25th common row of each of the 41. The library's version is recorded (environment.recorded).",
+  "P5": "Causality test as version 1 section 14 on the 46 fitting people with common rows, every version 2 arm, with the version 2 code.",
+  "P5_arms": {
+   "frozen_and_floor": [
+    "R0",
+    "R1",
+    "R1d",
+    "A1",
+    "A2",
+    "M*",
+    "C-stale",
+    "C-nosize",
+    "chest-only",
+    "belly-only"
+   ],
+   "person_own_rule": [
+    "U1 (primary target)",
+    "U1 (raw form)"
+   ],
+   "closed_form_descriptive": {
+    "forms": [
+     "raw",
+     "own-zero",
+     "ladder-20",
+     "ladder-50",
+     "ladder-100"
+    ],
+    "arms_per_form": [
+     "R1",
+     "A1"
+    ]
+   },
+   "count": "22 estimates for a person for whom U1 can be fitted, 20 otherwise.",
+   "not_listed_separately": "The other estimates of stage S3 use these estimating functions with another target or input: M* without a refit in the raw and own-zero forms is M*; U1 of the own-zero form is U1's rule fitted to that form's flow; C-swap is M* fed another person's input."
+  },
+  "P6": "Closed-form descriptive fits (R1 and A1, k = 0.1; raw form, own sensor zero, horizon ladder 20, 50, 100 rows) on the 41; written to the staging folder, then, once P1 to P7 have passed, under weights/descriptive and added to WEIGHTS-SHA256.json.",
+  "P7": "The 46 planning values of L regenerated by the version 2 code from the fold weights equal version 1's fold tables and EXTRA-SCORES.json within 1e-9 L/s; written to PLANNING-VALUES.json with subject numbers and no groups (staged first, copied once P1 to P7 have passed)."
+ },
+ "reviews": {
+  "admission": "A separate reviewer with code of their own: allocation byte for byte (this copy, version 1's file, a recomputation by ../allocate.py --check); the operating characteristics of sections 1 and 13; the D2 gate in dry runs; version 1's code, allocation and manifest byte for byte as at 16a6586 and its only changed files since then the five wording files of deviation 3; P-RECORD.json.",
+  "freeze": "A separate reviewer who did not run stage P reruns P1 and P2 with code of their own.",
+  "reading": "A separate reader of the Technical and Simple editions."
+ },
+ "stages_and_seals": [
+  {
+   "name": "C0v2",
+   "kind": "seal",
+   "what": "One public-main commit adding models/chest-belly-airflow/v2/: the three protocol files; byte-identical ALLOCATION.json and pins/SHA256SUMS.txt; fetch.py; run_v2.py, v2lib/, tests_v2/ (importing version 1's pipeline unchanged, with hashes); WEIGHTS-SHA256.json, weights/, fold-weights/; PLANNING-VALUES.json; FREEZE.json; NOTICE.md; DEVIATIONS.md with no deviation. Version 1's folder stays as on public main at 2f17c8d (version_1) and never receives a FREEZE.json. Pushed by the lead after the three reviews.",
+   "opens": "the 64 files of the test people"
+  },
+  {
+   "name": "D2",
+   "kind": "stage",
+   "what": "A dry run, then the 64 count and unit files of the 32 test people (530,384,910 bytes) by fetch.py --stage D2. Requests to the data host: 68 if every address answers directly, at most 135 with one redirect per file, at most 203 with one more try per file after 429 or 5xx; before them one git ls-remote to the public repository."
+  },
+  {
+   "name": "S3",
+   "kind": "stage",
+   "what": "run_v2.py S3: the checks of FREEZE.json against this folder (freeze.checked_at_S3_and_S4), then checks before use and reading; QUALITY-REPORT.json with the assessable list, written and hashed before any estimate; the causality test on the test people; the estimates of every arm with each person's rows and targets, written privately; SCORE-LOCK.json. No error computed."
+  },
+  {
+   "name": "C3v2",
+   "kind": "seal",
+   "what": "QUALITY-REPORT.json and SCORE-LOCK.json on the public main branch.",
+   "opens": "scoring"
+  },
+  {
+   "name": "S4",
+   "kind": "stage",
+   "what": "run_v2.py S4 asks the public repository for the tip of main (one git ls-remote; no option to use a local copy) and refuses until C3v2 is public; makes the checks of FREEZE.json and checks every file against the score lock, which must name this FREEZE.json. One scoring run, version 1's statistic under version 1's rule included; results.json written once, with the label FREEZE.json records. Independent replay with separate code within 1e-9 L/s and identical labels, otherwise a numbered deviation and results.json is not re-issued. Technical and Simple editions of the results, each read by a separate reader."
+  },
+  {
+   "name": "C4v2",
+   "kind": "seal",
+   "what": "Results, per-person error tables (subject numbers, no groups) and both editions of the results."
+  }
+ ],
+ "download": {
+  "script": "fetch.py in this folder; standard library only; stages pins and D2; no D1 stage.",
+  "D2_opens_when": [
+   "ALLOCATION.json, PROTOCOL-V2.md, PROTOCOL-V2-SIMPLE.md, PROTOCOL-V2.json, fetch.py and FREEZE.json of this folder are on the public main branch byte for byte",
+   "this folder's ALLOCATION.json equals ../ALLOCATION.json byte for byte and has SHA-256 046384ee429f04c940eda998fe382d69ace0e60ef044c3c0f0e26caa9467cf65",
+   "FREEZE.json has schema interoceptomics-freeze/2, study chest-belly-airflow, protocol_version 2, allocation_sha256 of ALLOCATION.json and protocol_sha256 naming the SHA-256 of the three protocol files as in this folder",
+   "version 1's folder holds no FREEZE.json, in the checkout or on the public main branch",
+   "at a real run, the licence, manifest, subject table and page are read again and equal their pins before any recording is requested"
+  ],
+  "list": "From ALLOCATION.json alone.",
+  "as_version_1": "Pacing, user agent, redirect rule, retry rule, logging before and after each request, destination outside the repository and the SHA-256 check of every file are as in version 1 section 20.",
+  "requests": "A real run asks the public repository once for the tip of its main branch (git ls-remote), then makes 68 requests to the data host if every address answers directly, at most 135 if each file address redirects once, at most 203 if each file is also asked for once more after status 429 or 5xx (then a halt).",
+  "no_request_on_local_refusal": "A real run whose local checks fail makes no request, not even the git ls-remote."
+ },
+ "freeze": {
+  "file": "FREEZE.json in this folder",
+  "schema": "interoceptomics-freeze/2",
+  "holds": [
+   "schema",
+   "study",
+   "protocol_version",
+   "allocation_sha256",
+   "protocol_sha256 of the three protocol files",
+   "v1_run_sha256",
+   "v1_code_sha256",
+   "code_sha256",
+   "weights_list_sha256",
+   "planning_values_sha256",
+   "p_record_sha256",
+   "environment_at_stage_P (the versions of Python, NumPy and PyTorch, the CPUs and the threads that stage P recorded)",
+   "frozen_arms",
+   "thresholds",
+   "k_table",
+   "operating_characteristics",
+   "simple_sentences",
+   "lead_decisions",
+   "labelling"
+  ],
+  "written_only_if": "stage P passed and records that its code and protocol files stayed the same while it ran (pinned_files_unchanged_during_the_run), the code and the three protocol files are byte for byte those that stage P recorded, stage P recorded environment.versions, WEIGHTS-SHA256.json and PLANNING-VALUES.json are the files stage P wrote, every listed weight file equals its SHA-256 and no unlisted weight file is present, and the document passes the downloader's checks; it is checked before it is written.",
+  "checked_at_S3_and_S4": "The three protocol files and the allocation (as the downloader checks), code_sha256 against every code file, weights_list_sha256 against WEIGHTS-SHA256.json and every listed weight file against its SHA-256, planning_values_sha256 against PLANNING-VALUES.json, v1_code_sha256 against version 1's imported code, and no FREEZE.json in version 1's folder. Any difference stops the stage.",
+  "labelling_used_by_S4": "S4 copies the labelling recorded here into results.json and writes no label of its own; a labelling that does not follow from the recorded answer to L1 stops S4."
+ },
+ "stop_rules": [
+  {
+   "if": "Any of P1 to P7 fails.",
+   "then": "No seal; nothing in this folder has changed; the code is fixed, stage P is run again from the start with a new output folder, the reviews are made again."
+  },
+  {
+   "if": "A review after a passed stage P leads to a fix of the code, or any of the three protocol files changes after stage P.",
+   "then": "run_v2.py reset-P, then stage P again from the start and the reviews again; never after FREEZE.json exists. The freeze refuses code or protocol files other than those stage P recorded."
+  },
+  {
+   "if": "The admission reviewer's recomputation differs by more than 0.02 on the detectable delta or 0.03 on P(Supported).",
+   "then": "The lead resolves it before the seal."
+  },
+  {
+   "if": "The lead answers L2, L3 or L4 otherwise than this protocol is written for.",
+   "then": "The protocol is re-issued and admitted again before the seal."
+  },
+  {
+   "if": "A pin differs at a download; a download returns 429 or 5xx; a redirect is not allowed.",
+   "then": "As version 1 section 19."
+  },
+  {
+   "if": "Somebody views a test person's data before C0v2 is public.",
+   "then": "That person is dropped and the event is recorded."
+  },
+  {
+   "if": "At S3 or S4, FREEZE.json does not fix the protocol, code, weights or planning values in this folder.",
+   "then": "The stage stops before it reads a recording (S3) or computes an error (S4)."
+  },
+  {
+   "if": "The causality test fails on a test person after D2.",
+   "then": "A numbered deviation; the results are labelled with it."
+  },
+  {
+   "if": "A test person's file is unreadable or fails the check against the unit file.",
+   "then": "The person is excluded and listed."
+  },
+  {
+   "if": "Fewer than 26 test people are assessable.",
+   "then": "Both verdicts are Not assessable."
+  },
+  {
+   "if": "The independent replay disagrees.",
+   "then": "A numbered deviation; results.json is not re-issued."
+  }
+ ],
+ "environment": {
+  "pins": "Version 1 section 21: CPython 3.14.8, NumPy 2.5.5, PyTorch 2.15.0+cpu (used only by P4), package list SHA-256 6bd4184809472e6a647e2de67306146da1e5c731fd1d85d98f29c2a74d4a7675.",
+  "versions": {
+   "python": "3.14.8",
+   "numpy": "2.5.5",
+   "torch": "2.15.0+cpu"
+  },
+  "recorded": "Stage P records in P-RECORD.json the versions of Python and NumPy and of the PyTorch that P4 compares against; the freeze is written only if they equal versions, and FREEZE.json copies them (environment_at_stage_P).",
+  "cpus": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "threads": 8,
+  "load": "The load of CPUs 8 to 15 is logged before and after each stage. No rule depends on wall-clock time; the slow-fit rule is moot."
+ },
+ "lead_decisions": {
+  "L1": {
+   "question": "Read version 1 section 23 and the lead's decision 'No reserve' as allowing one confirmatory use of the 32 never-opened people (never used for any test; version 2 tests version 1's own models on version 1's allocation).",
+   "recommended": "yes",
+   "if_otherwise": "The results are labelled exploratory; nothing else changes."
+  },
+  "L2": {
+   "question": "Accept the recorded sensitivity knowingly: 80% power for 24% lower error, 50% for 16%; a true effect near 10% will most likely read Inconclusive; version 1's 20% aim is not met.",
+   "recommended": "yes",
+   "if_otherwise": "The protocol is re-issued before admission."
+  },
+  "L3": {
+   "question": "Publish the frozen weights, the fold weights used for the planning values, and the planning values at C0v2.",
+   "recommended": "yes",
+   "if_otherwise": "The protocol is re-issued before admission."
+  },
+  "L4": {
+   "question": "Confirm that version 1's folder never gets a FREEZE.json.",
+   "recommended": "yes",
+   "if_otherwise": "The protocol is re-issued before admission."
+  },
+  "answered": "The lead answered all four as recommended (yes) after the first admission review.",
+  "recorded_in": "FREEZE.json (lead_decisions), as {'L1': {'answer': ...}, ...}."
+ },
+ "labelling": {
+  "confirmatory": "held-out test under protocol version 2, designed after version 1's fitting-people results; models fixed under version 1",
+  "exploratory": "exploratory held-out test under protocol version 2, designed after version 1's fitting-people results; models fixed under version 1",
+  "rule": "The confirmatory label applies if the lead answers L1 as recommended (the lead answered yes); otherwise the exploratory label. FREEZE.json records the label and stage S4 copies it into results.json; a label that does not follow from the answer to L1 stops S4. After D2 all 80 people are spent; any later method tried on them is exploratory."
+ },
+ "limits": {
+  "version_1": "Version 1 section 23 applies, with its item 'No reserve' read as in L1.",
+  "added": [
+   "The estimand is the typical person (a pseudo-median of person-level log error ratios), not the mean error over people.",
+   "On fitting people the failures of M* fall mainly on people with small airflow swings.",
+   "The planning values are optimistic: they come from the folds that chose A3.",
+   "People with few common rows have noisier errors.",
+   "The frozen weights carry version 1's deviations 1 and 2.",
+   "The question was changed after version 1's fitting results had been seen; on the fitting people's fold values the redesign raises the chance of Supported from about 0.27 under version 1's rule to 0.86 under version 2's, so version 1's own statistic and label are reported beside version 2's, and both editions of the outcome restate the change and its effect."
+  ]
+ },
+ "rules_completed_by_the_protocol_writer": [
+  "One set of assessable people serves V1 and V2: at least 3,000 common rows, files that pass the checks before use, and E(R1), E(M*), E(C-stale) finite and above zero.",
+  "The interval's k comes from the null without ties for n assessable people, zeros included; not defined for fewer than 6 people.",
+  "J1 uses version 2's assessable people with version 1's matrices; J4 uses Holm against V2's unadjusted p and no floor, and breaks ties at the cut by version 1's order.",
+  "Errors by pressure step and inside or outside a flag are means over people of each person's error there, with the count of people; by sex and group, group means of E.",
+  "The closed-form descriptive arms use k = 0.1, are fitted on the 41 and scored on the assessable test people; the own sensor zero is the smallest of the most frequent counts in rows 1 to 6,000; the raw and own-zero forms also score the frozen M* without a refit, labelled so, and U1 refitted on the person's own rows for that form.",
+  "U1's mean and median error are over people for whom U1 is available, with the count of the others.",
+  "C-swap's partner skips people whose files are unreadable or fail the check against the unit file; schedule leak uses R0 and C-swap on the same rows.",
+  "S3 writes each person's rows and targets beside the estimates; S4 computes errors only after C3v2 is public and refuses otherwise.",
+  "FREEZE.json is written only if stage P passed and records that its code and protocol files stayed the same while it ran, the code and the three protocol files are byte for byte those that stage P recorded, stage P recorded the pinned versions, the weights list and planning values are the files stage P wrote, and every listed weight file equals its SHA-256 with no unlisted weight file present; it is checked before it is written; it records the lead's answers, the labelling that follows from L1 and the versions stage P ran with.",
+  "The fold R1 gains, kept by version 1 only inside run/FOLDS.json, are written as NumPy arrays from it, with no new number.",
+  "The downloader's dry run reads the remote's address from the effective git configuration; a real run whose local checks fail asks nothing of the network.",
+  "Version 1's statistic beside V1 uses the people version 1 would score, with E(R1), E(M*) and E(C-stale) finite and above zero so that d is defined, and version 1's code for every step.",
+  "Stage P stages its outputs and copies them into this folder only after every check has passed; reset-P undoes a passed stage P before a re-run."
+ ],
+ "changes_from_version_1": [
+  {
+   "change": "Frozen models; no refit (fit budget 36 to 0).",
+   "reason": "Refitting after the results were seen would add freedom; the final fits were made under version 1's sealed rules."
+  },
+  {
+   "change": "Primary statistic: HL of L with exact signed-rank test and exact Walsh interval; with it the question changes from the mean relative improvement to the typical person's error ratio.",
+   "reason": "d is bounded at 1 and unbounded below and two people carry most of its spread; version 1's test rejects 0.101 at a true mean d of zero on the fold shape; the new test rejects 0.051 with no effect and is exact.",
+   "effect": "On the fold values P(Supported) 0.27 under version 1's rule against 0.86 under version 2's; version 1's own statistic and label are reported beside version 2's."
+  },
+  {
+   "change": "Scoring minimum 3,000 common rows instead of 15,000.",
+   "reason": "P(not assessable) falls from 0.176 to 0.0003."
+  },
+  {
+   "change": "Sensitivity and detectable-effect gates become stated facts and recorded operating characteristics; the expected half-width is recorded.",
+   "reason": "Their outcomes are known; the pipeline check moves to the pipeline-doubt flag."
+  },
+  {
+   "change": "Unstratified person bootstrap for descriptive intervals.",
+   "reason": "With 4 test people per cell, resampling inside cells understates the variance by a quarter."
+  },
+  {
+   "change": "Mandatory harm rows, version 1's statistic under version 1's rule, two-person stability, trimmed mean, 15,000-row row and the airflow-swing hypothesis added.",
+   "reason": "They show how often the model fails, what version 1's own rule says, and whether the verdict rests on a few people."
+  },
+  {
+   "change": "Schedule-leak flag uses the exact Walsh interval.",
+   "reason": "One machinery throughout."
+  },
+  {
+   "change": "Harm is the mirror of the threshold, L <= -T.",
+   "reason": "Symmetric on the log scale; no arbitrary cut-off."
+  },
+  {
+   "change": "New folder, downloader with D2 only, freeze schema interoceptomics-freeze/2; version 1's folder never receives a FREEZE.json.",
+   "reason": "Version 2 changes none of version 1's files, and version 1's D2 gate stays closed."
+  }
+ ],
+ "kept_from_version_1": [
+  "the allocation",
+  "the reading rules",
+  "the target",
+  "the quality rules apart from the scoring minimum",
+  "the count rule for Supported (two thirds of the assessable people, rounded up)",
+  "Holm",
+  "the floor of 26",
+  "the CPUs",
+  "the reviews",
+  "both editions"
+ ],
+ "not_unchanged": "The numbers 10% and 30% are kept, but they apply to the typical person's error ratio instead of the mean relative improvement, so the thresholds are not unchanged.",
+ "publication": {
+  "where": "This folder (models/chest-belly-airflow/v2). The lead pushes.",
+  "files": [
+   "PROTOCOL-V2.md",
+   "PROTOCOL-V2-SIMPLE.md",
+   "PROTOCOL-V2.json",
+   "ALLOCATION.json",
+   "pins/SHA256SUMS.txt",
+   "fetch.py",
+   "run_v2.py",
+   "v2lib/",
+   "tests_v2/",
+   "WEIGHTS-SHA256.json",
+   "weights/",
+   "fold-weights/",
+   "PLANNING-VALUES.json",
+   "FREEZE.json",
+   "QUALITY-REPORT.json",
+   "SCORE-LOCK.json",
+   "results.json (with version 1's statistic under version 1's rule)",
+   "per-person error tables",
+   "Technical and Simple editions of the results",
+   "NOTICE.md",
+   "DEVIATIONS.md"
+  ],
+  "never": "No recording, waveform, per-sample estimate or subject table.",
+  "rights": "Code under the repository's CC0 1.0 dedication. Weights, planning values and results are derived from the dataset (CC BY 4.0); its attribution (../NOTICE.md) stays with them."
+ },
+ "code": {
+  "files": {
+   "fetch.py": "downloader",
+   "run_v2.py": "stages weights, P, reset-P, freeze, S3, S4",
+   "v2lib/constants.py": "numbers",
+   "v2lib/v1code.py": "version 1's pipeline imported after checking each file's SHA-256 at 16a6586, from version 1's folder placed last on the import path, every imported module checked to be one of those files",
+   "v2lib/statistics.py": "statistics",
+   "v2lib/arms.py": "frozen arms, fold arms, descriptive fits, estimates",
+   "v2lib/results.py": "verdicts, version 1's statistic under version 1's rule, rows, flags, Simple sentences",
+   "tests_v2/": "tests on invented data only"
+  },
+  "tests": "python3 -I -B -m unittest discover -s tests_v2 -t . (in this folder)",
+  "hashes": "The SHA-256 of every code file is recorded in P-RECORD.json and FREEZE.json, not here, so that a code fix before the seal does not re-issue this protocol."
+ }
+}
