@@ -8481,7 +8481,7 @@
       "doi": "10.1016/0013-4694(95)00226-x",
       "url": "https://pubmed.ncbi.nlm.nih.gov/8617151/",
       "evidence_type": "primary human intracranial/stimulation study; reused source-qualified evidence",
-      "scope_and_limit": "47 neurosurgical patients; selected paracentral sensory/motor sites and overlap, not all-person vertex boundaries. Reused from BRAIN-MIDSAGITTAL-REFERENCE-FINDINGS-20261104.md; current PubMed open returned an empty page.",
+      "scope_and_limit": "47 neurosurgical patients; selected paracentral sensory/motor sites and overlap, not all-person vertex boundaries. Reused from the reference findings of 4 November 2026; current PubMed open returned an empty page.",
       "accessed": "2026-11-04",
       "species_scope_from_existing_source_record": "human neurosurgical patients",
       "reuse_status": "Unchanged qualified research reused; no new web search in this task."
@@ -8492,7 +8492,7 @@
       "doi": "10.1002/ana.26074",
       "url": "https://pubmed.ncbi.nlm.nih.gov/33783847/",
       "evidence_type": "primary human stimulation study; reused source-qualified evidence",
-      "scope_and_limit": "Ten patients; selected cardiac changes with insular stimulation. Reused from unchanged BRAIN-MIDSAGITTAL-REFERENCE-FINDINGS-20261104.md; not a complete organ map.",
+      "scope_and_limit": "Ten patients; selected cardiac changes with insular stimulation. Reused unchanged from the reference findings of 4 November 2026; not a complete organ map.",
       "accessed": "2026-11-04",
       "species_scope_from_existing_source_record": "human patients",
       "reuse_status": "Unchanged qualified research reused; no new web search in this task."
@@ -8503,7 +8503,7 @@
       "doi": "10.1097/01.wnr.0000183904.15773.47",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16237319/",
       "evidence_type": "primary human stimulation study; reused source-qualified evidence",
-      "scope_and_limit": "15 patients; site-dependent cardiovascular responses. Reused from unchanged BRAIN-MIDSAGITTAL-REFERENCE-FINDINGS-20261104.md, not whole-midbrain function.",
+      "scope_and_limit": "15 patients; site-dependent cardiovascular responses. Reused unchanged from the reference findings of 4 November 2026, not whole-midbrain function.",
       "accessed": "2026-11-04",
       "species_scope_from_existing_source_record": "human patients",
       "reuse_status": "Unchanged qualified research reused; no new web search in this task."
@@ -8514,7 +8514,7 @@
       "doi": "10.1152/jn.1988.59.2.299",
       "url": "https://pubmed.ncbi.nlm.nih.gov/3351564/",
       "evidence_type": "primary human recordings; reused source-qualified evidence",
-      "scope_and_limit": "Selected sensory thalamic responses. Reused from unchanged BRAIN-MIDSAGITTAL-REFERENCE-FINDINGS-20261104.md; no whole-thalamus uniform role.",
+      "scope_and_limit": "Selected sensory thalamic responses. Reused unchanged from the reference findings of 4 November 2026; no whole-thalamus uniform role.",
       "accessed": "2026-11-04",
       "species_scope_from_existing_source_record": "human patients",
       "reuse_status": "Unchanged qualified research reused; no new web search in this task."
@@ -8613,7 +8613,7 @@
       "doi": "",
       "url": "https://download.alleninstitute.org/informatics-archive/allen_human_reference_atlas_3d_2020/version_1/README.pdf",
       "evidence_type": "official atlas/version/rights documentation; reused source-qualified evidence",
-      "scope_and_limit": "Structural sagittal/medial reference and asset attribution guidance; exact packed GLB lineage and rights require integration-owner verification.",
+      "scope_and_limit": "Structural sagittal/medial reference and asset attribution guidance; exact packed GLB lineage and rights require verification.",
       "accessed": "2026-11-04",
       "species_scope_from_existing_source_record": "human reference-space annotation, not one measured individual",
       "reuse_status": "Unchanged qualified research reused; no new web search in this task."

@@ -53,7 +53,7 @@
     {
       "path": "THIRD-PARTY-NOTICES.html",
       "bytes": 17772,
-      "sha256": "466fe2fcbfc8a399c0098dc8f16d47ed7bc2ea1b1131d38a656356f7e2262e98",
+      "sha256": "7ab68d9622d0f1706c81aa9b71339d70447bfe391b01e214e2e3537285a6bef1",
       "mode_octal": "0644"
     },
     {
@@ -526,8 +526,8 @@
     },
     {
       "path": "viewer/registry.json",
-      "bytes": 308863,
-      "sha256": "7a0af65d90f3a6c21e3a2b83b9847c48898a11976bd1a34a6122a80cf813d5f3",
+      "bytes": 308817,
+      "sha256": "fbce6f23662f314bd6bc1aac3e5f17e7aef9779b4b837a1c838f28741669fff7",
       "mode_octal": "0644"
     },
     {

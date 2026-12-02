@@ -13,6 +13,10 @@ Run for this version, on Linux in headless Chromium 155, from a copy of the webs
 
 The download contains 100 files in 64,349,634 bytes (121,479,020 bytes unpacked).
 
+## Note of 2 December 2026
+
+Five evidence notes in `viewer/registry.json` were reworded to remove the name of a private working file and of a private working role. Four now say that the evidence was reused from the reference findings of 4 November 2026; one says that the lineage and rights of the packed 3D model file require verification. `THIRD-PARTY-NOTICES.html` now gives the new size of that list of regions, 308,817 bytes. No other number and no result changed. `MANIFEST.json`, the checksum file and the sizes and checksums in `PROJECT-CONTEXT.json` were updated to match.
+
 ## What the version before changed, on 25 November 2026
 
 All of it is in this version too.
