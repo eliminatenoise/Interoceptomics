@@ -71,7 +71,7 @@ It also did better than each person's own average heartbeat shape for 7 of 7 peo
 - **Checksum.** A number computed from all the stored values of one signal: their sum, wrapped around within the range of 65,536 values. The header file records it, so recomputing it shows whether the stored values are complete and unchanged.
 - **Fingerprint (SHA-256).** A 64-character code computed from a file's exact bytes. Any change to the file gives a different code, so a published fingerprint fixes exactly which bytes are meant. Fingerprints on this page are shortened to their first 8 characters followed by "…"; the full codes are in the files.
 - **Commit.** One saved version of the project's files on GitHub, the public site that keeps every version with its date. Each commit has an identifier such as `1dd00a4`.
-- **Separate reviewer, lead and owner.** A separate reviewer checks work without having written it. The lead is the maintainer who commits files and puts them on GitHub. The owner directs the project.
+- **Separate reviewer and lead.** A separate reviewer checks work without having written it. The lead is the maintainer who commits files and puts them on GitHub.
 
 People, not cutoffs, are what count. Forecasts made 4 ms apart overlap and depend on each other, so the 50,000 cutoffs of one person describe that person's error and are never treated as 50,000 separate tests. Every average on this page counts each person once.
 
@@ -760,6 +760,8 @@ In order: `grid` computes the beat-timing inputs for every combination of K and 
 No participant's recording, template or forecast values are in this folder. The plan also lists, for this stage, a predictor program, invented example inputs, a one-command rerun script, a requirements file and a list of file fingerprints; they are not in this folder yet.
 
 The first version's folder, [`models/chest-vibration`](../chest-vibration), is unchanged. V1F reads its `weights.json` without changing it.
+
+**Note of 2 December 2026.** The definition of the separate reviewer and the lead on this page, and the same definition, the licence line and the open items of `PROTOCOL-SIMPLE.md`, were reworded to remove a private quotation: they no longer attribute an instruction or an approval to a person. No number or result changed. `PROTOCOL.md`, `PROTOCOL.json` and `FREEZE.json` are unchanged, because `FREEZE.json`, `results.json` and `SCORE-LOCK.json` record their checksums. The stage page's `SOURCE.json` records the files of this folder as they were at commit 8988a90.
 
 ## 21. Every forecaster on every recording, and every 40 ms step
 

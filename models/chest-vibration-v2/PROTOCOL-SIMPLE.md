@@ -101,12 +101,12 @@ The exact rule for "beats" is in the section "What counts as success".
 - **Seed.** The starting number of a random-number generator. The same seed always gives the same sequence of random numbers, so fixing the seeds in advance makes every random step repeatable: the MLP's starting weights and the order of its training rows, the cutoffs drawn for the future-readings test and their replacement values, and the bootstrap draws (both described further down this page).
 - **Hz (hertz).** Cycles per second. The 65 Hz filter used below removes changes faster than about 65 cycles a second.
 - **Recording, header and annotation files.** Each record has a `.dat` file with the stored numbers, a `.hea` header file and an `.atr` file with the database's beat annotations. The header is a short text file giving, among other things, the sampling rate, the channel names, and each channel's gain and baseline. The gain is the number of stored units per mV: subtract the baseline from a stored number and divide the result by the gain to get mV. The baseline is the stored number that stands for 0 mV.
-- **Separate reviewer, lead and owner.** The reviewer checks and admits the plan without having written it. The lead is the maintainer who commits files and pushes them to GitHub. The owner is the person who owns the project and directs it.
+- **Separate reviewer and lead.** The reviewer checks and admits the plan without having written it. The lead is the maintainer who commits files and pushes them to GitHub.
 
 ## The data and who provided it
 
 - **Source.** The Combined measurement of ECG, Breathing and Seismocardiograms (CEBS) database, version 1.0.0, published on PhysioNet, DOI `10.13026/C2KW23` (a DOI is a permanent identifier of a published item). It was contributed by Miguel Ángel García González and Ariadna Argelagós Palou of the Universitat Politècnica de Catalunya.
-- **Licence.** Open Data Commons Attribution License v1.0 (ODC-By 1.0). Anyone may use the data if they credit the source. Because the data are openly licensed, the owner's standing approval for openly licensed datasets covers the download.
+- **Licence.** Open Data Commons Attribution License v1.0 (ODC-By 1.0). Anyone may use the data if they credit the source. Because the data are openly licensed, the standing approval for openly licensed datasets covers the download.
 - **The volunteers.** 20 presumed healthy volunteers, lying on their backs, still and awake. Each had three recordings in a row: five minutes at rest (files b001 to b020), about 50 minutes while listening to classical music (m001 to m020), and five minutes after the music (p001 to p020).
 - **Recording equipment.** A Biopac MP36 recorder. Channel 1 is ECG lead I and channel 2 ECG lead II (0.05 to 150 Hz); channel 3 is a piezoresistive breathing band around the chest (0.05 to 10 Hz); channel 4 is one axis of a three-axis accelerometer (LIS344ALH, 0.5 to 100 Hz). Each channel was sampled 5,000 times a second and stored in the WFDB file format 16: each sample is a 2-byte number, little-endian (the less significant byte comes first), with the four channels interleaved in the order I, II, RESP, SCG.
 - **Duplicate files in the release.** In version 1.0.0 of the database, the resting recording files b002.dat to b020.dat are byte-for-byte copies of the after-music recording files p002.dat to p020.dat. This concerns the `.dat` files only: for example, the p002 and p003 header files give different gains from the b002 and b003 header files. No other recording files are duplicates. Only b001 is a genuine resting recording (1,360,050 samples per channel, labelled "Baseline for subject 1"). So the rest files add no resting recordings for people 2 to 20.
@@ -510,10 +510,10 @@ The plan also makes the design that was reviewed before it was written exact in 
 - The future-readings test uses both replacement and cutting off, and checks every input as well as every forecast.
 - The three secondary people get per-person and mean results without a bootstrap; the combined ten-person table gets one.
 
-## Open items for the lead and the owner
+## Open items
 
-- **Lead:** confirm that the owner's instruction of 27 November 2026 to continue training the models covers this training and download; push the plan commit and, later, the freeze commit before any download, and record both commit identifiers.
-- **Owner:** nothing blocking. For later, optionally: genuine resting recordings of people 2 to 20 exist only in an unreleased older correction archive (a002 to a020), whose licence and origin are unclear. They are not used. a014 to a020 belong to test people and stay untouched in any case.
+- **Lead:** confirm that the instruction of 27 November 2026 to continue training the models covers this training and download; push the plan commit and, later, the freeze commit before any download, and record both commit identifiers.
+- **Nothing blocking.** For later, optionally: genuine resting recordings of people 2 to 20 exist only in an unreleased older correction archive (a002 to a020), whose licence and origin are unclear. They are not used. a014 to a020 belong to test people and stay untouched in any case.
 
 ## Fingerprints of the main test files
 
