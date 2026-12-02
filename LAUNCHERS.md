@@ -1,6 +1,6 @@
 # Open Interoceptomics
 
-The atlas viewer opens on the project's website, and it can also be downloaded and started on your own computer. The shortcuts below are bookmarks to the project page.
+The [project page](https://eliminatenoise.github.io/Interoceptomics/) opens in a browser. Choose an offline download below to keep the guide, atlas or a recording on your computer. A desktop bookmark opens the website and needs an internet connection.
 
 ## Experiment guide
 
@@ -14,7 +14,9 @@ Extract the entire ZIP. Open the launcher for Windows, macOS or Linux, or open t
 
 Extract the complete ZIP and open the launcher for Windows, macOS or Linux, or open the extracted index.html. The illustrated finger, force and spike windows, skin-patch and camera controls, and the macaque count replay work offline. [Open the browser model](https://eliminatenoise.github.io/Interoceptomics/fingertip-touch/) · [Download the offline edition](downloads/fingertip-touch.zip)
 
-## Which wrist moved?
+<a id="which-wrist-moved"></a>
+
+## Compare wrist movements
 
 [Open the cross-person wrist atlas](https://eliminatenoise.github.io/Interoceptomics/cross-person-wrist/) or [download the offline edition](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cross-person-wrist.zip). Extract the whole folder and open its Windows, macOS or Linux launcher. The illustrated body, motion and references open from local files. The linked publications need internet access.
 
@@ -24,7 +26,7 @@ Extract the complete ZIP and open the launcher for Windows, macOS or Linux, or o
 
 ## The atlas viewer
 
-[Open it on the website](https://eliminatenoise.github.io/Interoceptomics/atlas/), with nothing to install. To use it offline, download it. You need Python 3.10 or newer and a current browser.
+[Open it on the website](https://eliminatenoise.github.io/Interoceptomics/atlas/), with nothing to install. For offline use, install Python 3.10 or newer and use a current browser.
 
 1. [Download the ZIP](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (64.3 MB) and extract all of it.
 2. Open `Windows.cmd` on Windows or `macOS.command` on macOS, or run `sh Linux.sh` in a terminal on Linux.
@@ -34,7 +36,7 @@ Extract the complete ZIP and open the launcher for Windows, macOS or Linux, or o
 
 ## The project page and the scripts
 
-[The project page](https://eliminatenoise.github.io/Interoceptomics/) opens in any browser. To keep it one click away, [download a shortcut](https://eliminatenoise.github.io/Interoceptomics/START.html) for Windows, macOS or Linux. A shortcut is a bookmark: it opens the page in your browser, so it always shows the current version. It does not open the downloaded atlas viewer.
+[The project page](https://eliminatenoise.github.io/Interoceptomics/) opens in any browser. To keep it one click away, [download a shortcut](https://eliminatenoise.github.io/Interoceptomics/START.html) for Windows, macOS or Linux. The shortcut opens the current website. To run the downloaded atlas, use the start file in its extracted folder.
 
 | System | File | How to use it |
 | --- | --- | --- |

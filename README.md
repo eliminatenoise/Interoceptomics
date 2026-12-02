@@ -1,8 +1,8 @@
 # Interoceptomics
 
-Interoceptomics links two things you can inspect separately. A map shows the route by which a change inside the body could reach the brain. A recording shows what a sensor picked up. In the 3D atlas, choose **Exercise and arterial pressure** to follow feedback from working muscle and pressure sensors to the brainstem. In a separate mouse recording, a marked event on a pelvic nerve channel falls between two measurements of pressure inside the gut. The pressure at the instant of the mark is unknown. [Follow the exercise route](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/#route=exercise&step=0) · [Replay the mouse recording](https://eliminatenoise.github.io/Interoceptomics/visceral-clock/)
+In the 3D atlas, choose **Exercise and arterial pressure**. Trace feedback from a working muscle and from pressure sensors to the brainstem. The route shows where a signal could travel. To see what an instrument actually recorded, open the mouse gut recording. A mark on the pelvic nerve channel falls between two pressure samples. You can read the pressure on either side of the mark. Its value at the mark is unknown. [Follow the exercise route](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/#route=exercise&step=0) · [Replay the mouse recording](https://eliminatenoise.github.io/Interoceptomics/visceral-clock/)
 
-The Allen human brain atlas supplies the labelled regions. Published brainstem tissue sections and Human Reference Atlas organs supply different views. This project guides you across them to follow sensing and control while keeping each source in its own coordinates. The proposed field joins *interoception*, sensing the body from within, with *connectomics*, mapping nerve connections. [Anatomical sources](docs/atlas/backslash/sources.html)
+Interoceptomics is a proposed field combining *interoception* (how the body senses its own interior) with *connectomics* (how nerve cells connect). The Allen human brain atlas supplies named regions, published tissue sections show the brainstem, and the Human Reference Atlas supplies organ models. You can follow a proposed path across these sources. Each retains its original coordinates. [Anatomical sources](docs/atlas/backslash/sources.html)
 
 ## Start here
 
@@ -93,7 +93,7 @@ Read [NeuroTranslation](https://github.com/eliminatenoise/Papers-and-Publication
 
 **[One wrist reach](https://eliminatenoise.github.io/Interoceptomics/human-wrist/).** Compare the voltage at a selected contact with two tracked arms, one electrical sample at a time. Practice with an invented trace, then [download the local reader and AJILE12 converter](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/human-wrist.zip).
 
-**[Which wrist moved?](https://eliminatenoise.github.io/Interoceptomics/cross-person-wrist/)** Turn an invented reach in 3D. Switch the implant side, mirror the camera and compare both wrists eight or fifteen frames later. [Download the offline model](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cross-person-wrist.zip).
+**[Compare wrist movements](https://eliminatenoise.github.io/Interoceptomics/cross-person-wrist/)** Turn an invented reach in 3D. Switch the implant side, mirror the camera and compare both wrists eight or fifteen frames later. [Download the offline model](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cross-person-wrist.zip).
 
 **[One week later](https://eliminatenoise.github.io/Interoceptomics/reach-feedback/one-week/).** Follow one macaque on two recording dates. Compare freshly measured positions with the earlier forecast, then inspect later spikes by acquisition contact and local sort. [Offline reader and ten animated models](downloads/reach-feedback-one-week.zip) · [Methods and attribution](docs/reach-feedback/one-week/NOTICE.md)
 
@@ -162,7 +162,7 @@ Three short human recordings let you follow a heartbeat alongside chest vibratio
 
 ## The atlas viewer: a brain map you can turn, cut and measure
 
-A brain atlas is a published map that divides the brain into named regions. The viewer turns the Allen Institute's human reference atlas into a 3D model of the left half of the brain: all 141 regions the atlas draws there are in the model, twenty of them shown only when you ask, and all 141 can also be read in flat cuts through its grid of half-millimetre cubes. It colours the regions this project links to moving and feeling the body, to running its organs, or to both. It is still a map, not a measurement.
+A brain atlas is a published map that divides the brain into named regions. The viewer turns the Allen Institute's human reference atlas into a 3D model of the left half of the brain: all 141 regions the atlas draws there are in the model, twenty of them shown only when you ask, and all 141 can also be read in flat cuts through its grid of half-millimetre cubes. It colours the regions this project links to moving and feeling the body, to running its organs, or to both. The colours describe published associations.
 
 **[Open the Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/)** · [Download it for offline use](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (ZIP, 64.3 MB) · [What it is not](#an-illustration-not-a-measurement) · [Licences and credits](RIGHTS.md)
 
@@ -189,9 +189,9 @@ So far the viewer has been run on Linux, in Chromium. The Windows and macOS star
 
 ## The parts that move you and the parts that run your organs overlap
 
-Run, and your legs, your balance, your breathing and your heart have to change together. The parts of the brain that move the body and the parts that run its organs are not separate machines: they overlap.
+Running changes leg movement, balance, breathing and heart activity together. Some brain regions contribute to both movement and the control of internal organs.
 
-The viewer marks that overlap on the atlas: one colour for regions linked to movement and touch (*somatic*), one for regions linked to the automatic running of the organs (*autonomic*), one where the two meet (*integration*). Which region gets which colour is this project's reading of published sources, not a recording: the viewer lists 54, and 49 of them are cited for at least one region.
+The atlas colours regions associated with movement and touch (*somatic*), automatic organ control (*autonomic*) or both (*integration*). The colours represent this project’s interpretation of the literature. The viewer lists 54 sources, including 49 cited for individual regions.
 
 | You want to | In the viewer |
 | --- | --- |
@@ -204,11 +204,13 @@ The viewer marks that overlap on the atlas: one colour for regions linked to mov
 | Measure | The ruler lives in two places: search for `PaO` (the parietal operculum, the fold that covers the insula from above) and choose **Show cuts through the parietal operculum**, or compare VPL with VPM and choose **Show cuts through VPL and VPM**. Mark two points there with **Set A** and **Set B** to read the straight-line distance in millimetres; **Follow the ruler through the cuts** then lists how much of that line lies in each region. In the flat cuts, **Volume of the selected region** gives a region's volume in cubic millimetres. |
 | Come back to the same place | **Copy saved view** gives you a short piece of text. Paste it into **Open saved view** next time. |
 
-A good first five minutes: choose **Insula exposed**, and the outer surface of the brain steps aside to show the insula. Search for `PaO` and choose **Show it alone**: the fold over the insula, on its own. Then search for `VPL`, choose **Compare VPL and VPM**, and **Show the faces they share**: two clusters of sensory nerve cells (nuclei) in the thalamus, deep in the middle of the brain, and in gold the 481 grid faces (120.25 mm²) where the atlas has them touch.
+To inspect the insula, choose **Insula exposed**, and the outer surface of the brain steps aside to show the insula. Search for `PaO` and choose **Show it alone**: the fold over the insula, on its own. Then search for `VPL`, choose **Compare VPL and VPM**, and **Show the faces they share**: two clusters of sensory nerve cells (nuclei) in the thalamus, deep in the middle of the brain, and in gold the 481 grid faces (120.25 mm²) where the atlas has them touch.
 
 The viewer's guide has every control: [on the website](https://eliminatenoise.github.io/Interoceptomics/atlas/README.html), or `README.html` in the download.
 
-## An illustration, not a measurement
+<a id="an-illustration-not-a-measurement"></a>
+
+## How to read the atlas
 
 The viewer shows where a published atlas draws each region. It does not show what any region does.
 
@@ -226,9 +228,11 @@ The 3D drawing is done by [Three.js](https://github.com/mrdoob/three.js) (MIT li
 
 [Licences and credits](RIGHTS.md) has the full credit, the list of changes, and what you must keep when you reuse any part.
 
-## The talk is paused; its scripts are published
+<a id="the-talk-is-paused-its-scripts-are-published"></a>
 
-*I Know Kung Fu* takes its title from *The Matrix* and begins much smaller than the film: can recorded signals predict a movement that was measured separately? From there it works out, stage by stage, what loading a skill into a nervous system would have to show. Slides 87 and 88 of 111 propose Interoceptomics as a field.
+## Presentation scripts
+
+*I Know Kung Fu* takes its title from *The Matrix*. It begins with a test of whether recorded signals predict an independently measured movement. Later slides set out the evidence a claim of skill transfer would require. Slides 87 and 88 of 111 introduce Interoceptomics as a proposed field.
 
 - **Technical script**, 114 pages: [PDF](docs/current/Interoceptomics-Script-Technical.pdf) · [DOCX](docs/current/Interoceptomics-Script-Technical.docx). Every step argued in full, with references.
 - **Simple script**, 36 pages: [PDF](docs/current/Interoceptomics-Script-Simple.pdf) · [DOCX](docs/current/Interoceptomics-Script-Simple.docx). The essential spoken lines for the same slides.
@@ -237,18 +241,18 @@ The 3D drawing is done by [Three.js](https://github.com/mrdoob/three.js) (MIT li
 
 The slides are not published: 22 of their 88 pictures are known not to be cleared for redistribution, and the rights to the other 66 have not been confirmed.
 
-## Three projects, one question
+<a id="three-projects-one-question"></a>
 
-Interoceptomics is one of three projects in one programme, Brain2Body, that ask the same question: what passes between the brain and the body? The brain sends orders out to the muscles, and the body reports back what it is doing and feeling. Each project comes at that traffic from a different side.
+## The Brain2Body projects
+
+Brain2Body studies how the brain directs movement and receives feedback from muscles and organs. Its three projects approach that problem through recordings, simulation and anatomical maps.
 
 - **[NeuroTranslation](https://github.com/eliminatenoise/NeuroTranslation)** predicts one recording of the body from another, most of them of a movement: brain, nerve, muscle, force or motion, recorded by scientists who share their data openly. Every prediction is checked against what was actually recorded, and so far a signal's own recent past, above all a hand's own recent movement, has been the forecast to beat. [Open its pages in your browser](https://eliminatenoise.github.io/NeuroTranslation/START.html)
 - **[NeuroSurge](https://github.com/eliminatenoise/NeuroSurge)** is a game for learning which part of the brain moves which part of the body. You look out from inside a body without skin. Turn your view to a coloured area of the brain in front of you, and the body part it controls moves; click a muscle and its area lights up. What the game's brain does is made up by the game's rules, not read from anyone's brain. [Play NeuroSurge in your browser](https://eliminatenoise.github.io/NeuroSurge/)
 - **Interoceptomics**, this project, is a proposed field of science that would measure what the body senses of its own interior, a heartbeat or a breath, and then ask which nerve connections carry it. None of its experiments has been run yet. [The experiment guide](https://eliminatenoise.github.io/Interoceptomics/stages/) walks through the proposed experiments one step at a time, each beside a 3D sketch you can turn. [The atlas viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/) is a 3D model of the left half of a human brain that you can turn, cut and measure. It is built from the Allen Institute's published map of the brain's regions: a map, not a measurement.
 
-They are joined by a plan and a guide.
-
-- The game is meant to become the place where NeuroTranslation's model is used. The plan: type or say an action, or move in front of your camera, and the body on screen does it, driven by NeuroTranslate 0.0, the one model NeuroTranslation is building to learn from many kinds of body signal at once. None of this is in the published game. A first draft is [a proposed change to the game](https://github.com/eliminatenoise/NeuroSurge/pull/2), not yet merged: commands you type or speak choose from a set of the game's own movements, an arm or knee on screen follows yours as your camera sees it, and a map inside the game opens the recordings NeuroTranslation studies and its fitted models.
-- The experiment guide lays out the proposed experiments step by step, in two halves. Human movement (the "Small vision") holds the movement tasks in people, where NeuroTranslation and the game meet; Animal learning (the "Big vision") is Interoceptomics' road map: six proposed stages of experiments in animals, in 22 numbered steps. Several of NeuroTranslation's examples already sit inside the guide, among them two forecasts a quarter of a second ahead: the two angles of a person's right wrist as they steer a cursor to a target, from three of its models, and where a rat on a W-shaped track will be.
+- The [original game integration proposal](https://github.com/eliminatenoise/NeuroSurge/pull/2) for NeuroTranslate 0.0 describes typed or spoken action commands, a camera-driven limb and access to movement recordings and fitted models. The separate [Movement mirror preview](https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/) lets you choose a supported action and follow a visible limb with a camera. Using NeuroTranslate to drive the body across tasks remains a research goal.
+- The experiment guide lays out the proposed experiments step by step, in two halves. Human movement (the “Small vision”) holds the movement tasks in people, where NeuroTranslation and the game meet; Animal learning (the “Big vision”) is Interoceptomics' road map: six proposed stages of experiments in animals, in 22 numbered steps. Several of NeuroTranslation's examples already sit inside the guide, among them two forecasts a quarter of a second ahead: the two angles of a person's right wrist as they steer a cursor to a target, from three of its models, and where a rat on a W-shaped track will be.
 
 ---
 
