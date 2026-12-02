@@ -1,6 +1,6 @@
 {
   "name": "Interoceptomics Atlas Viewer",
-  "version": "2026-12-02",
+  "version": "2026-12-03",
   "about": "The left half of the Allen Human Reference Atlas — 3D, 2020, as a 3D model in the browser. A picture of published anatomy: no brain activity was recorded for it, and nothing in it has been validated.",
   "guide": "README.html",
   "editions": {
@@ -634,8 +634,8 @@
     },
     {
       "path": "viewer/viewer.js",
-      "bytes": 41697,
-      "sha256": "f02c601c5570bc33c2fb4ac19d123549f17748be5e77821932ddaa583e93d909",
+      "bytes": 41691,
+      "sha256": "b30eed2eeec8718f08b75af06d72e0b0dec603e741446e25b28af7d3dbed9f2f",
       "mode_octal": "0644"
     }
   ],

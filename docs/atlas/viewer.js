@@ -598,7 +598,7 @@ try{
   requestAnimationFrame(()=>{
    resizePending=false;
    if(!resizeCanvas())return;
-   down=undefined;
+   tap=null;
    renderInteractive();
    publish();
   });
