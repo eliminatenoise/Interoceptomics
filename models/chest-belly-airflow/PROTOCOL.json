@@ -7576,7 +7576,7 @@
     "data": "The dataset under CC BY 4.0. NOTICE.md credits the contributors, gives the dataset citation and the platform citation the page asks for, links the licence and lists our changes. The attribution stays with the allocation, the weights and the results derived from the dataset.",
     "code": "CC0 1.0, the repository's LICENSE.",
     "other_sources": "None. The second breathing set and the share-alike record are never fetched.",
-    "lease": "The owner's instruction of 27 November 2026, with the admission, covers fetching the 48 fitting people's files once C0 is on the public main branch and the 32 test people's files once the freeze commit is on the public main branch, and nothing else."
+    "lease": "The instruction of 27 November 2026, with the admission, covers fetching the 48 fitting people's files once C0 is on the public main branch and the 32 test people's files once the freeze commit is on the public main branch, and nothing else."
   },
   "limits": [
     "One laboratory, one device, one session each. Nothing shows how the result carries over to another device, another tape or another laboratory.",

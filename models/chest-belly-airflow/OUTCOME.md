@@ -34,10 +34,11 @@ The error of an arm for one person is the mean absolute error on that person's c
 | Freeze review | two rounds, the second ending at 18:22 | A separate reviewer who did not run S2 recomputed the common rows, the fold errors, the choices, the final gains, the gates and the causality test with code of their own. Every number agreed. The reviewer confirmed that the stop is correct and that seal C2 must not be made. |
 | Lead's decision | after the second round | The stop is the outcome of version 1. |
 
-Two deviations are recorded under section 18 in [DEVIATIONS.md](DEVIATIONS.md). Neither changes a rule, a number or the code.
+Three deviations are recorded under section 18 in [DEVIATIONS.md](DEVIATIONS.md). None changes a rule, a number or the code.
 
 1. CPUs 8 to 15 were not kept free of other work during S2, and no stage waited for a quiet machine. The only rule whose outcome depends on load, the slow-fit rule of section 19, was never near its limit.
 2. Sections 12 and 13 count 40 people in a fold fit and 48 in a final fit. Section 10 allows only the 41 fitting people with at least 15,000 common rows to be fitted, and the fits used 33 to 35 people and 41.
+3. On 2 December 2026, after this outcome, one line of `PROTOCOL.json` was reworded to remove a private quotation. It covers the same downloads as before.
 
 ## 3. Gate results
 
@@ -99,7 +100,7 @@ Section 23 of version 1 ("No reserve") says that after this track the 80 people 
 
 ## 7. Where the records are
 
-**In this folder, on the branch `chest-belly-airflow`.** The protocol as sealed at C1 and unchanged since ([Technical](PROTOCOL.md), [Simple](PROTOCOL-SIMPLE.md), [machine-readable](PROTOCOL.json)); the allocation; the deviations ([Technical](DEVIATIONS.md), [Simple](DEVIATIONS-SIMPLE.md)); the S2 runner `run_s2.py` and its tests (commit 7d5bd64); this page and its [Simple edition](OUTCOME-SIMPLE.md).
+**In this folder, on the branch `chest-belly-airflow`.** The protocol as sealed at C1 and unchanged since, except for one reworded line of `PROTOCOL.json` (deviation 3) ([Technical](PROTOCOL.md), [Simple](PROTOCOL-SIMPLE.md), [machine-readable](PROTOCOL.json)); the allocation; the deviations ([Technical](DEVIATIONS.md), [Simple](DEVIATIONS-SIMPLE.md)); the S2 runner `run_s2.py` and its tests (commit 7d5bd64); this page and its [Simple edition](OUTCOME-SIMPLE.md).
 
 **The data credit.** [NOTICE.md](NOTICE.md) stays as sealed at C1, because `PROTOCOL.json` lists its SHA-256 among its companion files and a change would make that value fail. Its list of our changes names the steps that the protocol fixes, among them estimates and error summaries for the 32 test people; under version 1 none was computed for any test person. It also says that it is brought up to date with the results; for version 1, this page and the deviations pages take the place of that update. The values on these pages were computed from the recordings of the 48 fitting people, and the dataset's CC BY 4.0 attribution in `NOTICE.md` applies to them.
 

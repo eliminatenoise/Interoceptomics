@@ -42,10 +42,11 @@ The work goes through stages. Between some of the stages lies a seal: a commit, 
 | Freeze review | two rounds, the second ending at 18:22 | A separate reviewer, who did not run stage S2, recomputed the common rows, the fold errors, the chosen settings, the final gains, the checks and the causality test with code of their own. Every number agreed. The reviewer confirmed that stopping was correct and that the models must not be frozen. |
 | The lead's decision | after the second round | The stop is the outcome of version 1. |
 
-After seal C1, the plan says, every point at which the work differs from the plan is a numbered deviation, listed with its reason and time (Technical section 18). Two deviations are listed on the [deviations page](DEVIATIONS-SIMPLE.md). Neither changes a rule, a number or the code.
+After seal C1, the plan says, every point at which the work differs from the plan is a numbered deviation, listed with its reason and time (Technical section 18). Three deviations are listed on the [deviations page](DEVIATIONS-SIMPLE.md). None changes a rule, a number or the code.
 
 1. CPUs 8 to 15, the part of the computer's processor that the study uses for its fits, were not kept free of other programs during stage S2, as the plan required, and no part of the stage waited for the CPUs to be free. The only rule whose outcome depends on how busy the computer is, the rule on fits that take too long, was never near its limit.
 2. The plan counts 40 people in a fold fit and 48 in a final fit. Another rule of the plan says that a person needs at least 15,000 common rows to be fitted, and only 41 of the 48 fitting people have that many. The fits therefore used 33 to 35 people in the folds and 41 in the final fits.
+3. On 2 December 2026, after this outcome, one line of the plan's machine-readable form, `PROTOCOL.json`, was reworded to remove a private quotation. It allows the same downloads as before.
 
 ## The checks before the freeze and their results
 
@@ -120,7 +121,7 @@ The plan of version 1 says, in its list of limits (Technical section 23, "No res
 
 ## Where the records are
 
-**In this folder, on the branch `chest-belly-airflow` of the repository.** The plan as sealed at C1, unchanged since then ([Technical edition](PROTOCOL.md), [Simple edition](PROTOCOL-SIMPLE.md), [machine-readable form](PROTOCOL.json)); the split of people; the deviations ([Technical edition](DEVIATIONS.md), [Simple edition](DEVIATIONS-SIMPLE.md)); the program that ran stage S2, `run_s2.py`, and its tests (commit 7d5bd64); and this page with its [Technical edition](OUTCOME.md).
+**In this folder, on the branch `chest-belly-airflow` of the repository.** The plan as sealed at C1, unchanged since then except for one reworded line of its machine-readable form (deviation 3) ([Technical edition](PROTOCOL.md), [Simple edition](PROTOCOL-SIMPLE.md), [machine-readable form](PROTOCOL.json)); the split of people; the deviations ([Technical edition](DEVIATIONS.md), [Simple edition](DEVIATIONS-SIMPLE.md)); the program that ran stage S2, `run_s2.py`, and its tests (commit 7d5bd64); and this page with its [Technical edition](OUTCOME.md).
 
 **The data credit.** The page [NOTICE.md](NOTICE.md) credits the dataset, gives its licence terms and lists the changes that the plan makes to the data. It stays as it was sealed at C1, because `PROTOCOL.json` lists its fingerprint among the files that belong with the plan, and any change to the page would no longer match that fingerprint. Its list of changes includes estimates and error summaries for the 32 test people; under version 1 none of these was computed for any test person. The page also says that it will be brought up to date with the results; for version 1, this page and the deviations page take the place of that update. The values on these pages were computed from the recordings of the 48 fitting people, and the dataset's attribution under the CC BY 4.0 licence, given in `NOTICE.md`, applies to them.
 
