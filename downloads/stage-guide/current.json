@@ -1,16 +1,16 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "prior_unmodified_members": 1144,
-  "bytes": 109516119,
-  "sha256": "9729f5d025d6e348348fc722a7dc7b89d4529ea5fc2663975fd5ec838da4989a",
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "grip-force-comparison-20261202",
+  "bytes": 109421967,
+  "sha256": "6e9f3f0e47841f5bc52948926c353f43d621eef7fc68c7bfbf5b789f32484322",
+  "prior_unmodified_members": 1146,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-atlas-circuit-guide-20261202/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-atlas-circuit-guide-20261202/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "backslash-atlas-circuit-guide-20261202",
   "previous_archive": {
-    "commit": "9383e8a435706e2d9e6648e1cafc8672c5ad1f8d",
-    "sha256": "fb9e88b12bd38ed1cfac5ae89b145ac79cce7f4bfdfbaaf94517f668bb6c9d13",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/repository-method-guides-20261202/Interoceptomics-Stage-Guide.zip"
+    "commit": "d8a018d6aba65c887eeff61a84c3150ef2b2d1b5",
+    "sha256": "9729f5d025d6e348348fc722a7dc7b89d4529ea5fc2663975fd5ec838da4989a",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Stage-Guide.zip"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -19,5 +19,14 @@
     "sha256": "2ab5aa516c967cc0a45293eabd165ee261e5d1d3d3a6efa3c11dee8bfaf735de",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Grip-Comparison.zip",
     "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Grip-Comparison.zip.sha256"
+  },
+  "backslash_atlas": {
+    "file": "Backslash-Atlas.zip",
+    "members": 177,
+    "bytes": 82882685,
+    "sha256": "f52ea211c36cbc81aa441909cf606c9096184d9153de4546e2a5855217c21ef4",
+    "edition": "2026-12-02",
+    "git_blob": "691c7b427b6efd4279386f7a2d2a6d04818247e9",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
   }
 }

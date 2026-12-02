@@ -85,7 +85,7 @@ function sourceCaption(key){
     const a=document.createElement('a');a.textContent=p.rights;a.href=p.license;$('view-source').append(' · ',a);
   }
 }
-function refreshHash(write=true){
+function refreshHash(mode='push'){
   const q=new URLSearchParams({scene:current,[{brain:'landmark',stem:'plate',body:'organ',plate:'plate'}[current]]:landmark});
   if(cut&&current==='brain'){
     q.set('cut',['caudal','central','rostral'][cutIndex]);
@@ -95,7 +95,9 @@ function refreshHash(write=true){
   const fragment='#'+q;
   if(onlineSelection)onlineSelection.href=onlineAtlas+fragment;
   if(current==='body')$('organ-gallery').querySelector('a').href='organ/index.html'+fragment;
-  if(write)history.replaceState(null,'',fragment);
+  if(fragment===location.hash)return;
+  if(mode==='push')history.pushState(null,'',fragment);
+  if(mode==='replace')history.replaceState(null,'',fragment);
 }
 let cutRequest;
 let cutPoint,pickedPoint,press;
@@ -120,7 +122,8 @@ function selectPoint(point,info,manual,write=true){
   const position=voxelLabel((axis,value)=>affine[axis][3]+affine[axis][axis]*value,point);
   const report=label=>{$('cut-readout').textContent=label+' · '+position;};
   if(!manual){report(info.name+' ('+info.acronym+', '+info.labelId+')');return;}
-  if(write)refreshHash();
+  // Move the cursor within the current section without adding a history entry per voxel.
+  if(write)refreshHash('replace');
   report('Reading atlas label…');
   loadAtlasLabels().then(source=>{
     if(cutPoint!==point)return;
@@ -202,7 +205,7 @@ async function loadCut(info,slice,retry=false,savedPoint){
     $('cut-inspection').hidden=false;
     const restore=validCutPoint(savedPoint,slice.j);
     selectPoint(restore?savedPoint:slice.inspectIJK,info,restore,false);
-    refreshHash(false);
+    refreshHash('none');
   }catch(error){
     if(request.signal.aborted)return;
     $('cut-image').removeAttribute('src');
@@ -212,7 +215,7 @@ async function loadCut(info,slice,retry=false,savedPoint){
     if(imageURL)URL.revokeObjectURL(imageURL);
   }
 }
-function show(scene,key,write=true,retryCut=false,savedPoint){
+function show(scene,key,historyMode='push',retryCut=false,savedPoint){
   resetCutImage();
   const entries=scene==='brain'?Object.entries(brain).map(([k,v])=>[k,v[0]]):scene==='body'?Object.entries(organs).map(([k,v])=>[k,v[0]]):(scene==='stem'?stemKeys:tissueKeys).map(k=>[k,plates[k].name]);
   current=scene;landmark=entries.some(([k])=>k===key)?key:first[scene];prefs[scene]=landmark;
@@ -254,15 +257,15 @@ function show(scene,key,write=true,retryCut=false,savedPoint){
     const info=cuts.landmarks[landmark];
     loadCut(info,info.slices[cutIndex],retryCut,savedPoint);
   }else setNativePoint(locations[parcel]?.left);
-  refreshHash(write);
+  refreshHash(historyMode);
 }
 $('cut-retry').onclick=()=>readFragment(true);
 $('section').onclick=()=>{cut=true;cutIndex=1;show('brain',landmark);};
 $('surface').onclick=()=>{cut=false;show('brain',landmark);};
 $('cut-back').onclick=()=>{cutIndex--;show('brain',landmark);};$('cut-forward').onclick=()=>{cutIndex++;show('brain',landmark);};
-function routeRender(openPlace=true,write=true){
+function routeRender(openPlace=true,historyMode='push'){
   const route=routes[routeId];$('route').value=routeId;$('route-content').hidden=!route;$('route-intro').hidden=Boolean(route);
-  if(!route){refreshHash(write);return;}
+  if(!route){refreshHash(historyMode);return;}
   const step=route.stops[stepIndex];
   $('family').textContent=route.family+' · '+step.kind;$('step-title').textContent=step.name;$('step-copy').textContent=step.text;
   sourceLink($('step-source'),sources[step.source]);$('progress').textContent=(stepIndex+1)+' of '+route.stops.length;
@@ -278,13 +281,13 @@ function routeRender(openPlace=true,write=true){
   }
   steps.querySelector('[aria-current="step"]')?.removeAttribute('aria-current');
   steps.children[stepIndex].firstElementChild.setAttribute('aria-current','step');
-  if(openPlace){cut=false;cutIndex=1;show(...step.where.split(':'));}
+  if(openPlace){cut=false;cutIndex=1;show(...step.where.split(':'),historyMode);}
 }
 $('route').add(new Option('Choose a pathway…',''));
 for(const [id,r] of Object.entries(routes))$('route').add(new Option(r.title,id));
 $('route').onchange=()=>{routeId=$('route').value;stepIndex=0;routeRender();};
 $('back').onclick=()=>{--stepIndex;routeRender();};$('forward').onclick=()=>{++stepIndex;routeRender();};
-function leaveRoute(){if(routeId){routeId='';stepIndex=0;routeRender(false);}}
+function leaveRoute(){if(routeId){routeId='';stepIndex=0;routeRender(false,'none');}}
 for(const b of document.querySelectorAll('[data-scene]'))b.onclick=()=>{leaveRoute();show(b.dataset.scene,prefs[b.dataset.scene]);};
 $('landmark').onchange=()=>{const chosen=$('landmark').value;leaveRoute();show(current,chosen);};
 $('reset-brain').onclick=()=>{rotation=false;$('roll').setAttribute('aria-pressed','false');frame.classList.remove('rolled');snapBrain();};
@@ -298,11 +301,11 @@ function readFragment(retryCut=false){
   stepIndex=routeId?Math.max(0,Math.min(routes[routeId].stops.length-1,parseInt(q.get('step'),10)||0)):0;
   const scene=q.get('scene');
   const cp=['caudal','central','rostral'].indexOf(q.get('cut'));cut=cp>=0;cutIndex=cp>=0?cp:1;
-  if(routeId&&!Object.hasOwn(first,scene)){routeRender();return;}
+  if(routeId&&!Object.hasOwn(first,scene)){routeRender(true,'none');return;}
   const raw=q.get('voxel')||'';
   const savedPoint=/^\d{1,3},\d{1,3},\d{1,3}$/.test(raw)?raw.split(',').map(Number):undefined;
-  if(Object.hasOwn(first,scene))show(scene,q.get({brain:'landmark',stem:'plate',body:'organ',plate:'plate'}[scene])||first[scene],false,retryCut,savedPoint);
-  else show('brain','medial',false);
-  routeRender(false,false);
+  if(Object.hasOwn(first,scene))show(scene,q.get({brain:'landmark',stem:'plate',body:'organ',plate:'plate'}[scene])||first[scene],'none',retryCut,savedPoint);
+  else show('brain','medial','none');
+  routeRender(false,'none');
 }
 readFragment();window.addEventListener('hashchange',()=>readFragment());
