@@ -15,6 +15,7 @@ function draw() {
   const record = packet.examples[sensor.value];
   const index = Number($('sample').value);
   const time = record.input.timestamps_ms[index];
+  const lastInput = record.input.timestamps_ms.at(-1);
   const target = record.forecast.target_timestamp_ms;
   const forecast = record.forecast[$('forecast').value];
   const actual = record.measured_target;
@@ -23,8 +24,8 @@ function draw() {
   $('sensor-caption').textContent = sensor.selectedOptions[0].textContent + ' · acceleration in the sensor’s original units';
   $('sensor-values').replaceChildren();
   for (const [label, values] of [
-    ['Input at ' + time + ' ms', record.input.samples[index]],
-    ['Forecast at ' + target + ' ms', forecast],
+    ['History sample at ' + time + ' ms', record.input.samples[index]],
+    ['Forecast at ' + target + ' ms (last input at ' + lastInput + ' ms)', forecast],
     ['Measured at ' + target + ' ms', actual],
     ['Size of the miss', actual.map((v, i) => Math.abs(forecast[i] - v))]
   ]) {

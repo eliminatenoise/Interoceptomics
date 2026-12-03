@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109423339,
-  "sha256": "0f1146cca9acae68ee9241447c556a6c12942af06a39c6024f718fcc3385601d",
+  "bytes": 109423394,
+  "sha256": "400f147b94f98df1ac90143e0916c203ba4c857dc8346cccef71066018ed4683",
   "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-landmark-descriptions-20261203/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-landmark-descriptions-20261203/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-landmark-descriptions-20261203",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-history-times-20261203/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-history-times-20261203/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-walking-history-times-20261203",
   "previous_archive": {
-    "version": "stage-history-views-20261203",
-    "bytes": 109423308,
-    "sha256": "d8ad8ab5caf163e9a7eb419d173f65de77116e1e00b1c7191e5f554fd47ed48e",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-history-views-20261203/Interoceptomics-Stage-Guide.zip",
-    "commit": "fbfddb971a0183a513fddff2d25b1455fa6965c0"
+    "version": "stage-landmark-descriptions-20261203",
+    "bytes": 109423339,
+    "sha256": "0f1146cca9acae68ee9241447c556a6c12942af06a39c6024f718fcc3385601d",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-landmark-descriptions-20261203/Interoceptomics-Stage-Guide.zip",
+    "commit": "7c0036b2d66caeac3cc292f6123f257b0cec1a4a"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
