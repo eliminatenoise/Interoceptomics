@@ -82,10 +82,10 @@ async function start(){
     stop();cache=new Map();current=data.recordings[Number(el.record.value)];el.joint.replaceChildren();
     current.joints.forEach(j=>el.joint.add(new Option(data.names[j],String(j))));
     el.joint.value=String(current.joints.includes(1)?1:current.joints[0]);
-    el.time.max=String(current.samples.length-1);el.time.value='0';resetView();
+    el.time.max=String(current.samples.length-1);el.time.value='0';
     el.scope.textContent=current.type==='cmu'?'The grey figure shows twelve measured marker sites from a CMU motion-capture recording. The frame of reference stays fixed as time advances.':
       'This grasp recording contains one wrist sensor. Each path begins at the wrist position at the forecast time, in the laboratory coordinate frame.';
-    draw();
+    camera.reset();
   }
   el.record.onchange=select;for(const k of ['joint','lead','method'])el[k].onchange=draw;
   id('reveal').onchange=draw;
