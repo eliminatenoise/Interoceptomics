@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "members": 1157,
-  "bytes": 109425599,
-  "sha256": "c15fa2ebf43aa44db8b909eb5d171dc1f5a7366b80c970c80ea7195f6da06a91",
+  "members": 1158,
+  "bytes": 109426586,
+  "sha256": "fe1304a9422a073c20fa7d06129408a21e9bed5ca4b230147e23fd08b8089e98",
   "prior_unmodified_members": 1149,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-parietal-operculum-download-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-parietal-operculum-download-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-parietal-operculum-download-20261204",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-torque-guide-state-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-torque-guide-state-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-wrist-torque-guide-state-20261204",
   "previous_archive": {
-    "version": "stage-walking-reader-pause-20261204",
-    "bytes": 109425450,
-    "sha256": "a795225be4e4211551225857dd22338a856bf556253e40e81997ca62ae441b8a",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-reader-pause-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "287b96e9b5e383154eefcd57a9da2bffd369e975"
+    "version": "stage-parietal-operculum-download-20261204",
+    "bytes": 109425599,
+    "sha256": "c15fa2ebf43aa44db8b909eb5d171dc1f5a7366b80c970c80ea7195f6da06a91",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-parietal-operculum-download-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "4722ea895bd9296390660d46777710784037777a"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
