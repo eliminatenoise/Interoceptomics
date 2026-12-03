@@ -22,7 +22,8 @@ export function bindStudyCamera(canvas,hooks) {
     rotate:(dx,dy)=>record.hooks.rotate(dx,dy),
     rotateDrag:(dx,dy)=>record.hooks.rotateDrag(dx,dy),
     resetView:()=>record.hooks.resetView(),
-    draw:()=>record.hooks.draw()
+    draw:()=>record.hooks.draw(),
+    pick:(x,y)=>record.hooks.pick?.(x,y)
   });
   record.state.visible=on=>{tools.hidden=!on;tools.style.display=on?'':'none';};
   assigned.set(canvas,record);

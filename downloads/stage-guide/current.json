@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109423394,
-  "sha256": "400f147b94f98df1ac90143e0916c203ba4c857dc8346cccef71066018ed4683",
-  "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-history-times-20261203/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-history-times-20261203/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-walking-history-times-20261203",
+  "bytes": 109423967,
+  "sha256": "c258654071d90a3ac5b233caf969dc519a5c7363590d138c198e795977cb37d6",
+  "prior_unmodified_members": 1149,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-pressure-camera-selection-20261203/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-pressure-camera-selection-20261203/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-pressure-camera-selection-20261203",
   "previous_archive": {
-    "version": "stage-landmark-descriptions-20261203",
-    "bytes": 109423339,
-    "sha256": "0f1146cca9acae68ee9241447c556a6c12942af06a39c6024f718fcc3385601d",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-landmark-descriptions-20261203/Interoceptomics-Stage-Guide.zip",
-    "commit": "7c0036b2d66caeac3cc292f6123f257b0cec1a4a"
+    "version": "stage-walking-history-times-20261203",
+    "bytes": 109423394,
+    "sha256": "400f147b94f98df1ac90143e0916c203ba4c857dc8346cccef71066018ed4683",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-history-times-20261203/Interoceptomics-Stage-Guide.zip",
+    "commit": "c914e54479626b85a7d99dbec9ade7dfc48f1990"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

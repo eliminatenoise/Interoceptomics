@@ -8,8 +8,14 @@ const descriptions={
   hold:'The comparison repeats the last measured load and its distribution.',
   motion:'The comparison uses image motion and time since the start of the recording.'
 };
-const rig=cameraRig(by('rig')),loaded=new Map(),photos=new Map();
+const rig=cameraRig(by('rig'),selectCamera),loaded=new Map(),photos=new Map();
 let cases=[],chosen=null,record=null,revealed=false,generation=0;
+function selectCamera(id){
+  if(!record||!chosen.views.includes(id))return;
+  const view=by('view');
+  view.value=String(id);
+  view.dispatchEvent(new Event('change',{bubbles:true}));
+}
 function transform(h,x,y){
   const z=h[6]*x+h[7]*y+h[8];return [(h[0]*x+h[1]*y+h[2])/z,(h[3]*x+h[4]*y+h[5])/z];
 }
@@ -57,7 +63,7 @@ async function draw(){
   map(by('forecast-map'),forecast);map(by('measured-map'),revealed?truth:null);
   by('measured-map').setAttribute('aria-label',revealed?'Measured pressure in forty pad regions':'Later measured pressure is hidden until revealed');
   by('tables').replaceChildren(table('Forecast',forecast));if(revealed)by('tables').append(table('Measured',truth));
-  by('rig-file').href=item.rig_file;rig.set(item.rig,v);
+  by('rig-file').href=item.rig_file;rig.set(item.rig,v,item.views);
   try{
     const photo=await sheet(item.photos[vi]);if(id!==generation)return;
     const canvas=by('hand'),ctx=canvas.getContext('2d'),w=canvas.width,h=canvas.height;
