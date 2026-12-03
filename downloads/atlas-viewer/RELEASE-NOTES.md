@@ -1,8 +1,14 @@
-# Four passages of the atlas viewer's guide made clearer
+# Atlas Viewer release notes
+
+[Current download and checksum](../../RIGHTS.md#the-atlas-viewer-download)
+
+## 27 November 2026
+
+### Four passages of the atlas viewer's guide made clearer
 
 The Interoceptomics Atlas Viewer, version of 27 November 2026.
 
-[Open it on the website](https://eliminatenoise.github.io/Interoceptomics/atlas/) · [Download it](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (ZIP, 64.3 MB) · [Checksum](Interoceptomics-Atlas-Viewer.zip.sha256) · [How to open the download](../../README.md#use-it-offline-download-it) · [Licences and credits](../../RIGHTS.md)
+[Open it on the website](https://eliminatenoise.github.io/Interoceptomics/atlas/) · [Download the current viewer](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (ZIP, 64.3 MB) · [Current ZIP checksum](Interoceptomics-Atlas-Viewer.zip.sha256) · [How to open the download](../../README.md#use-it-offline-download-it) · [Licences and credits](../../RIGHTS.md)
 
 Four passages of the guide, and one of the page about where the anatomy comes from, are made clearer: [the guide, Simple edition](https://eliminatenoise.github.io/Interoceptomics/atlas/simple.html) · [the guide, Technical edition](https://eliminatenoise.github.io/Interoceptomics/atlas/technical.html). The viewer, its 3D model, its regions, its colours and its controls are as they were in the version before, of 25 November 2026.
 
@@ -11,7 +17,7 @@ Four passages of the guide, and one of the page about where the anatomy comes fr
 
 Run for this version, on Linux in headless Chromium 155, from a copy of the website served on this computer and from an unpacked copy of the download served the same way: the viewer's first view, compared pixel for pixel with the version before, on a desktop and on a phone screen, also with a region shown alone; the viewer's links to the guide and to the two pages; every page of both editions at a desktop and at a phone size, with every link followed, the link to the other edition and back, and the Tab key through every link; picking regions from the list in each of the four views, against the rule that the guide gives; and, in a terminal on Linux, the messages that the guide's table for when the viewer does not start describes, and `cd` with a path written the ways terminals write a dragged folder (the dragging itself was not tried). The start files did not change; the Linux start file was run only for those messages and did not serve the viewer. The other checks of the viewer were not run again, because its code did not change; the notes on the versions before, below, say what they were. Phone screens and touch were tried only in Chromium's emulation of them, and the keyboard only with key presses sent by a test program. The viewer has not yet been run on Windows, macOS or a phone.
 
-The download contains 100 files in 64,349,634 bytes (121,479,020 bytes unpacked).
+The 27 November download contained 100 files in 64,349,634 bytes (121,479,020 bytes unpacked).
 
 ## Note of 2 December 2026
 

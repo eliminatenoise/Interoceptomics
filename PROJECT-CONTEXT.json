@@ -34,15 +34,15 @@
   "atlas_viewer": {
     "edition": "Interoceptomics Atlas Viewer, version of 4 December 2026",
     "archive": "downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip",
-    "bytes": 64353535,
-    "sha256": "8894486958057151c2bac573d096976b32b236e67a3056ce121a322f143d36ab",
+    "bytes": 64353815,
+    "sha256": "c0b2c0d06570f50a14134ce35639b18c01a7bb0823740d87d03d423a667eb3cb",
     "source_and_rights": "RIGHTS.md#the-atlas-viewer-download",
     "regular_files": 102,
-    "uncompressed_bytes": 121489980,
+    "uncompressed_bytes": 121490644,
     "package_manifest": {
       "file": "MANIFEST.json",
       "bytes": 23878,
-      "sha256": "8c4057671ebc6bcde5fd6425fc3129496a487d6e69752b2a0a757fe6bf653ddc",
+      "sha256": "6f30aed9135babb72b71b0dac116b1ea29c6cd3244210670cb3c3dc9c72ffb68",
       "scope": "Sizes and checksums of the 101 other files in the archive, the counts recomputed from its data, and the identities of the upstream files."
     },
     "change": "In Insula exposed or Deep regions, click a region with its own visible surface. Its name appears beside the brain. The model keeps the angle, position and zoom you chose.",
@@ -397,7 +397,7 @@
       "address": "https://eliminatenoise.github.io/Interoceptomics/atlas/",
       "folder": "docs/atlas",
       "files": 98,
-      "bytes": 121486174,
+      "bytes": 121486838,
       "largest_file": {
         "path": "assets/brain-left.glb",
         "bytes": 66100772,

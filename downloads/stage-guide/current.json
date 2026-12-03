@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109425450,
-  "sha256": "a795225be4e4211551225857dd22338a856bf556253e40e81997ca62ae441b8a",
-  "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-reader-pause-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-reader-pause-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-walking-reader-pause-20261204",
+  "bytes": 109425599,
+  "sha256": "c15fa2ebf43aa44db8b909eb5d171dc1f5a7366b80c970c80ea7195f6da06a91",
+  "prior_unmodified_members": 1149,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-parietal-operculum-download-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-parietal-operculum-download-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-parietal-operculum-download-20261204",
   "previous_archive": {
-    "version": "stage-atlas-ruler-marker-20261204",
-    "bytes": 109425403,
-    "sha256": "3bdc11dc5a57fd89fba42e22e4175fc11a87a4cf494763e2bfb06b95912d2576",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-atlas-ruler-marker-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "b352394f36c9eb94822c93fcb025267862fca892"
+    "version": "stage-walking-reader-pause-20261204",
+    "bytes": 109425450,
+    "sha256": "a795225be4e4211551225857dd22338a856bf556253e40e81997ca62ae441b8a",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-reader-pause-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "287b96e9b5e383154eefcd57a9da2bffd369e975"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -25,10 +25,10 @@
   "backslash_atlas": {
     "file": "Backslash-Atlas.zip",
     "members": 177,
-    "bytes": 82883301,
-    "sha256": "d0f345166852bdfd8015d9d8040c9415bd1206d4a27e4d33e23f7e651e6dbda4",
+    "bytes": 82883446,
+    "sha256": "f0495138e60052ed514146865c68896fb8b556911232b0269c831fe59ed179a2",
     "edition": "2026-12-03",
-    "git_blob": "baf66ab48ef0d428e64d4cf9142d0f29e5d84d60",
+    "git_blob": "407a2429b91bd5110ab61e926533db66f424f0b5",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
   }
 }
