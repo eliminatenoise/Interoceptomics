@@ -485,8 +485,8 @@ function cortexSurface(canvas, anatomy, selectSite, camera) {
     const light=direction.map((v,i)=>v*.82+up[i]*.42-right[i]*.25);
     return {mat,light,w,h,shift:[2*camera.x,-2*camera.y]};
   }
-  let drawGpu,release,readSite;
-  if(gl) {
+  let drawGpu,release,readSite,gpuLost=gl?.isContextLost() ?? false;
+  function prepareGpu() {
     const vs=`#version 300 es
     in vec3 aPosition;in vec3 aNormal;in vec3 aColor;in float aFlag;in float aId;
     uniform mat3 uView;uniform vec2 uShift;uniform vec3 uLight;uniform float uMarker;uniform float uPixel;uniform float uSelected;
@@ -553,6 +553,25 @@ function cortexSurface(canvas, anatomy, selectSite, camera) {
     };
     release=()=>{gl.deleteFramebuffer(pickBuffer);gl.deleteTexture(pickColor);gl.deleteRenderbuffer(pickDepth);buffers.forEach(b=>gl.deleteBuffer(b));vaos.forEach(v=>gl.deleteVertexArray(v));shaders.forEach(s=>gl.deleteShader(s));gl.deleteProgram(program);};
   }
+  function rendererAvailable(){return !gl || (!gpuLost && !gl.isContextLost());}
+  function loseContext(event){
+    event.preventDefault();
+    gpuLost=true;
+    cancelAnimationFrame(frame);
+    frame=0;
+    lastView=null;
+  }
+  function restoreContext(){
+    if(disposed || !gpuLost || gl.isContextLost())return;
+    prepareGpu();
+    gpuLost=false;
+    schedule();
+  }
+  if(gl){
+    if(!gpuLost)prepareGpu();
+    canvas.addEventListener('webglcontextlost',loseContext);
+    canvas.addEventListener('webglcontextrestored',restoreContext);
+  }
   function project(array,v) {
     const m=v.mat,out=new Float32Array(array.length);
     for(let i=0;i<array.length;i+=3) {
@@ -581,17 +600,19 @@ function cortexSurface(canvas, anatomy, selectSite, camera) {
     }
   }
   function draw() {
-    if(disposed)return;
+    if(disposed || !rendererAvailable())return;
     const ratio=Math.min(gl?2:1,devicePixelRatio||1);
     const w=Math.max(1,Math.round(canvas.clientWidth*ratio)),h=Math.max(1,Math.round(canvas.clientHeight*ratio));
     if(canvas.width!==w || canvas.height!==h){canvas.width=w;canvas.height=h;}
     lastView=view();if(gl)drawGpu(lastView,false);else drawCpu(lastView);
   }
-  function schedule(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
+  function schedule(){
+    if(!disposed && !frame && rendererAvailable())frame=requestAnimationFrame(()=>{frame=0;draw();});
+  }
   function rotate(dx,dy){az+=dx;el=Math.max(-85,Math.min(85,el+dy));schedule();}
   function reset(){az=initialAz;el=initialEl;schedule();}
   function pick(localX,localY) {
-    if(!lastView)return;
+    if(disposed || !lastView || !rendererAvailable())return;
     const r=canvas.getBoundingClientRect(), x=localX*canvas.width/r.width,y=localY*canvas.height/r.height;
     let id=0;
     if(gl){id=readSite(lastView,x,y);}
@@ -601,7 +622,17 @@ function cortexSurface(canvas, anatomy, selectSite, camera) {
   const resize=new ResizeObserver(schedule);resize.observe(canvas);schedule();
   return {gpu:!!gl,rotate,reset,pick,schedule,
     update(rgb,flags,id,xray){colors=Float32Array.from(rgb);active=Float32Array.from(flags);selected=id;through=xray;schedule();},
-    dispose(){disposed=true;resize.disconnect();cancelAnimationFrame(frame);if(release)release();}
+    dispose(){
+      if(disposed)return;
+      disposed=true;
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      if(gl){
+        canvas.removeEventListener('webglcontextlost',loseContext);
+        canvas.removeEventListener('webglcontextrestored',restoreContext);
+        if(rendererAvailable())release();
+      }
+    }
   };
 }
 
