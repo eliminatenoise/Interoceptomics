@@ -38,7 +38,7 @@ export function colour(v){
   const t=Math.min(1,Math.abs(v)/3), base=[.83,.83,.77],end=v<0?[.18,.63,.90]:[1.,.39,.18];
   return base.map((a,i)=>a+(end[i]-a)*t);
 }
-export function anatomyView(canvas,view,meta,buffer,poses,locations){
+export function anatomyView(canvas,view,meta,buffer,poses,locations,{onCameraChange}={}){
   let gl=canvas.getContext('webgl2',{antialias:true,alpha:false});
   if(!gl){canvas.setAttribute('aria-label','3D graphics unavailable. The signal values and controls remain available.');return {draw(){},available:false};}
   const p=program(gl,vertex,fragment);
@@ -64,11 +64,22 @@ export function anatomyView(canvas,view,meta,buffer,poses,locations){
   const centreOfAxis=i=>(minima[i]+maxima[i])/2;
   const muscleRadius=.55*Math.max(...maxima.map((v,i)=>v-minima[i]));
   let yaw=view==='muscle'?-.48:view==='head'?-.3:.64, tilt=view==='head'?.34:.10, redraw=()=>{};
+  function viewpoint(){
+    return {yaw,tilt,x:camera.x,y:camera.y,zoom:camera.zoom};
+  }
+  function setViewpoint(next){
+    yaw=next.yaw;tilt=next.tilt;
+    Object.assign(camera,{x:next.x,y:next.y,zoom:next.zoom});
+    redraw();
+  }
   const camera=bindStudyCamera(canvas,{
     rotate(x,y){yaw+=x;tilt=Math.max(-1.45,Math.min(1.45,tilt+1*y));},
     rotateDrag(x,y){yaw+=x*0.012;tilt=Math.max(-1.45,Math.min(1.45,tilt+0.009*y));},
     resetView(){yaw=view==='muscle'?-.48:view==='head'?-.3:.64;tilt=view==='head'?.34:.10;},
-    draw(){redraw();}
+    draw(){
+      redraw();
+      onCameraChange?.(viewpoint());
+    }
   });
   function draw(row,state){
     redraw=()=>draw(row,state);
@@ -133,5 +144,5 @@ export function anatomyView(canvas,view,meta,buffer,poses,locations){
     canvas.dataset.drawn='1';
   }
   new ResizeObserver(()=>redraw()).observe(canvas);
-  return {draw,available:true};
+  return {draw,viewpoint,setViewpoint,available:true};
 }

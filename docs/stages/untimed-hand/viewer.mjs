@@ -99,15 +99,27 @@ by('task').onchange=()=>{
   const force=by('task').value==='force';by('motion').hidden=force;by('force').hidden=!force;
   if(force)forceDisplay(true);else draw();
 };
+const linkCameras=by('link-cameras');
+linkCameras.onchange=()=>{
+  if(!linkCameras.checked)return;
+  const [forecast,measured]=hand.views.map(({view})=>view);
+  measured.setViewpoint(forecast.viewpoint());
+};
 await update();
 try{
   const partsResponse=await fetch(new URL('anatomy.json',bones)),meshResponse=await fetch(new URL('anatomy.bin',bones)),rigResponse=await fetch(rigFile);
   if(!partsResponse.ok||!meshResponse.ok||!rigResponse.ok)throw Error('The reference hand could not be opened.');
   const [meta,mesh,rig]=await Promise.all([partsResponse.json(),meshResponse.arrayBuffer(),rigResponse.json()]);
   const parts=meta.parts.filter(p=>p.view==='hand'),scene={...meta,parts,codes:['WH'],steps:0};
-  const views=['forecast-hand','measured-hand'].map(id=>{
+  const views=['forecast-hand','measured-hand'].map((id,index)=>{
     const matrices=new Float32Array(parts.length*16);
-    return {view:anatomyView(by(id),'hand',scene,mesh,matrices,[]),matrices};
+    const view=anatomyView(by(id),'hand',scene,mesh,matrices,[],{
+      onCameraChange(viewpoint){
+        if(linkCameras.checked)hand?.views[1-index].view.setViewpoint?.(viewpoint);
+      }
+    });
+    return {view,matrices};
   });
+  by('camera-comparison').hidden=!views.every(({view})=>view.available);
   hand={parts,views,rig};draw();addEventListener('resize',draw);
 }catch(e){by('status').textContent='The angle table is available. '+e.message;}

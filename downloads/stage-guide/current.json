@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109427511,
-  "sha256": "b0b318b26ee05ff5d9fe99920d84e77cff5e63231e14305240bcb5d3c6101c5e",
+  "bytes": 109427794,
+  "sha256": "ec0f740da3e2c319a134accaec9e121f06f6db8be504a0fe884b636ac86e132b",
   "prior_unmodified_members": 1151,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-rotation-keyboard-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-rotation-keyboard-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-cylinder-rotation-keyboard-20261204",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-linked-hand-camera-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-linked-hand-camera-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-linked-hand-camera-20261204",
   "previous_archive": {
-    "version": "stage-target-reach-keyboard-20261204",
-    "bytes": 109427114,
-    "sha256": "fa14d1e198c9712f72d7e1faa5cc30a94a79f12babfe61a670b56982978d79b0",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-target-reach-keyboard-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "dddc8cc9e9b9135c3d3ce9d7a77905a160d32a29"
+    "version": "stage-cylinder-rotation-keyboard-20261204",
+    "bytes": 109427511,
+    "sha256": "b0b318b26ee05ff5d9fe99920d84e77cff5e63231e14305240bcb5d3c6101c5e",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-rotation-keyboard-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "80578f86ca1be66f3ab2cc787f66577159be4607"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

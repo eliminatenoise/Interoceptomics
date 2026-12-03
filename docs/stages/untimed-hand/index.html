@@ -11,6 +11,7 @@
 <label>Time ahead<select id="lead"><option value="0">100 ms</option><option value="1" selected>300 ms</option><option value="2">600 ms</option></select></label></form>
 <label class="scrub">Time in the excerpt <input type="range" id="issue" min="9" max="424" step="5" value="119"> <output id="time" for="issue"></output></label>
 <p id="feedback"></p>
+<label id="camera-comparison" hidden><input type="checkbox" id="link-cameras" checked> Link cameras</label>
 <div class="hands"><figure><canvas id="forecast-hand" tabindex="0" aria-label="Rotate the hand at its forecast angles"></canvas><figcaption>Forecast hand</figcaption></figure>
 <figure><canvas id="measured-hand" tabindex="0" aria-label="Rotate the hand at the glove angles"></canvas><figcaption id="measured-label">Glove at the selected time</figcaption></figure></div>
 <p>Drag a hand or use its arrow keys to rotate it. The table gives the change in angle at the middle joint of each finger. A positive number means the finger bent further.</p>
