@@ -3,6 +3,7 @@ import {bindRulerWalk} from './ruler-walk.js';
 
 const roles = ['A', 'B'];
 export const pointColours = ['#075d60', '#642984'];
+const rulerColour = '#8b480b';
 
 export function atlasSpace(annotation, origin, spacing) {
   return [annotation, origin.join(','), spacing].join('/');
@@ -22,7 +23,7 @@ export function bindLocationComparison(panel, territory, sendToModel) {
   let previousOverlay;
   let overlay;
   const observer = new ResizeObserver(drawOverlay);
-  const walk = bindRulerWalk(panel.querySelector('#ruler-walk'), () => view, renderModel);
+  const walk = bindRulerWalk(panel.querySelector('#ruler-walk'), () => view, renderMarks);
   const refreshCopy = bindFragmentCopy(panel.querySelector('#distance-save'), () => {
     if (!view || !points.every(point => point?.space === view.space)) return;
     return savedMeasurement(view.space, currentSection(), points.map(point => point.section));
@@ -35,12 +36,14 @@ export function bindLocationComparison(panel, territory, sendToModel) {
   function drawOverlay() {
     if (!overlay) return;
     const projected = points.map(point => point?.space === view.space ? view.project(point.indices) : undefined);
-    overlay.hidden = !projected.some(Boolean);
+    const cursor = walk.cursor();
+    const ruler = cursor && view.project(cursor.indices);
+    overlay.hidden = !ruler && !projected.some(Boolean);
     if (overlay.hidden) return;
     const {width, height} = view.canvas.getBoundingClientRect();
     if (!width || !height) return;
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const painting = JSON.stringify([projected, points.map(point => point?.labelled), width, height, ratio]);
+    const painting = JSON.stringify([projected, points.map(point => point?.labelled), ruler, width, height, ratio]);
     if (painting === previousOverlay) return;
     previousOverlay = painting;
     overlay.width = Math.ceil(width * ratio);
@@ -85,6 +88,24 @@ export function bindLocationComparison(panel, territory, sendToModel) {
       context.fillStyle = colour;
       context.fillText(roles[i], textX, textY);
     }
+    if (ruler) {
+      const [x, y] = [ruler[0] * width, ruler[1] * height];
+      context.beginPath();
+      context.moveTo(x - 10, y);
+      context.lineTo(x - 4, y);
+      context.moveTo(x + 4, y);
+      context.lineTo(x + 10, y);
+      context.moveTo(x, y - 10);
+      context.lineTo(x, y - 4);
+      context.moveTo(x, y + 4);
+      context.lineTo(x, y + 10);
+      context.lineWidth = 4;
+      context.strokeStyle = '#fff';
+      context.stroke();
+      context.lineWidth = 2;
+      context.strokeStyle = rulerColour;
+      context.stroke();
+    }
   }
 
   function renderModel() {
@@ -97,6 +118,11 @@ export function bindLocationComparison(panel, territory, sendToModel) {
       previousModel = key;
       return sendToModel(model, centre);
     }
+  }
+
+  function renderMarks() {
+    drawOverlay();
+    renderModel();
   }
 
   function render() {
@@ -125,8 +151,7 @@ export function bindLocationComparison(panel, territory, sendToModel) {
     if (visibility.textContent !== note) visibility.textContent = note;
     walk.show(complete && a.space === view?.space ? points : undefined);
     refreshCopy();
-    drawOverlay();
-    renderModel();
+    renderMarks();
   }
 
   for (const [i, button] of buttons.entries()) {
