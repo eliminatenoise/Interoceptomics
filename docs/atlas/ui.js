@@ -3,6 +3,7 @@ import {bindAnnotationPlanes, parseAnnotationPoint} from './annotation-planes.js
 import {bindLocationComparison} from './location-comparison.js';
 
 const frame = document.querySelector('#model');
+const modelSelection = document.querySelector('#model-selection');
 const controls = document.querySelector('#model-controls');
 const status = document.querySelector('#controls-status');
 const select = document.querySelector('#label');
@@ -98,7 +99,10 @@ const annotationToggle = document.querySelector('#annotation-toggle');
 const annotationPanel = document.querySelector('#annotation-panel');
 const annotation = bindAnnotationPlanes(annotationPanel, {
   mode(active, restoreFocus = true) {
-    if (active) send({annotationMode: true, annotationPoint: null});
+    if (active) {
+      showModelSelection();
+      send({annotationMode: true, annotationPoint: null});
+    }
     document.body.classList.toggle('has-annotation', active);
     annotationToggle.setAttribute('aria-expanded', String(active));
     if (!active) {
@@ -165,6 +169,10 @@ function name(row) {
   return row.name + ([10361, 10338, 10349].includes(row.id) ? ' (parts not named separately)' : '');
 }
 
+function showModelSelection(label = '') {
+  if (modelSelection && modelSelection.textContent !== label) modelSelection.textContent = label;
+}
+
 function options() {
   const term = search.value.toLowerCase();
   let matches = 0;
@@ -202,6 +210,7 @@ function options() {
 function setIsolation(active) {
   isolated = active;
   document.body.classList.toggle('is-isolated', active || comparing);
+  if (active || comparing) showModelSelection();
   isolate.textContent = isolated ? 'Show the whole brain' : 'Show it alone';
   isolate.disabled = !canIsolate;
   focus.disabled = !canIsolate || (isolationOnlyLabel && !isolated);
@@ -461,7 +470,7 @@ function setComparison(active, moveFocus = true) {
   send({compare: active});
 }
 
-function selection(value, moveFocus = true) {
+function selection(value, {moveFocus = true, fromCanvas = false} = {}) {
   if (controls.disabled) return;
   setComparison(false, moveFocus);
   const wasIsolated = isolated;
@@ -478,12 +487,14 @@ function selection(value, moveFocus = true) {
     ? registry.labels.filter(row => row.state === 'new_per_label_mesh' && row.family === family)
     : registry.labels.filter(row => row.id === Number(current));
   const row = rows[0];
+  const rowName = row ? name(row) : '';
   const meshes = rows.filter(item => available.separate.has(item.id)).length;
   const shared = row && available.shared.has(row.id);
   canIsolate = meshes > 0;
   isolationOnlyLabel = !family && row?.isolation_only ? row : undefined;
 
-  document.querySelector('#name').textContent = family ? familyNames[family] : row ? name(row) : 'No region selected';
+  document.querySelector('#name').textContent = family ? familyNames[family] : row ? rowName : 'No region selected';
+  showModelSelection(fromCanvas && !wasIsolated ? rowName : '');
   const groups = [...new Set(rows.flatMap(item => item.display_tags))].map(tag => ({S: 'somatic', A: 'autonomic', I: 'integration'})[tag] ?? tag);
   // drawn: the region's colour is on a surface in the whole-brain views (the test the old line used)
   const drawn = !isolationOnlyLabel && (meshes || shared);
@@ -519,11 +530,14 @@ function selection(value, moveFocus = true) {
   syncComparisonOffer();
 
   const command = {selection: current};
-  if (wasIsolated || !isolationOnlyLabel) command.isolate = false;
-  if (meshes && !isolationOnlyLabel) {
-    command.view = row.family === 'insula' ? 'InsulaDissection' : 'Deep';
-  } else if (shared && row.existing_group === 'cerebral_surface_parcels' && ['InsulaDissection', 'Deep'].includes(view.value)) {
-    command.view = 'Lateral';
+  // The canvas hit already identifies a surface visible in the current framing.
+  if (!fromCanvas || wasIsolated) {
+    if (wasIsolated || !isolationOnlyLabel) command.isolate = false;
+    if (meshes && !isolationOnlyLabel) {
+      command.view = row.family === 'insula' ? 'InsulaDissection' : 'Deep';
+    } else if (shared && row.existing_group === 'cerebral_surface_parcels' && ['InsulaDissection', 'Deep'].includes(view.value)) {
+      command.view = 'Lateral';
+    }
   }
   if (command.view) view.value = command.view;
   send(command);
@@ -573,7 +587,7 @@ async function restoreSavedView(request) {
     }
     const view = {...saved, ...prepared};
     annotation.close(false);
-    selection(prepared.id, false);
+    selection(prepared.id, {moveFocus: false});
     if (prepared.pao) {
       showPaoSections(view);
     } else {
@@ -642,6 +656,7 @@ function readSavedHash() {
 
 function syncAvailability() {
   const ready = !failed && Boolean(registry && available);
+  if (failed) showModelSelection();
   if (ready && controls.disabled) {
     if (registry.vpl_vpm_comparison) setupComparison();
     options();
@@ -673,6 +688,7 @@ search.oninput = () => {
 };
 select.onchange = () => selection(select.value);
 view.onchange = () => {
+  showModelSelection();
   setComparison(false);
   setIsolation(false);
   send({view: view.value});
@@ -685,6 +701,7 @@ isolate.onclick = () => {
 };
 focus.onclick = () => send({focus: true, viewAction: 'focus'});
 reset.onclick = () => {
+  showModelSelection();
   setIsolation(false);
   send({reset: true, isolate: false, viewAction: 'reset'});
 };
@@ -776,8 +793,7 @@ addEventListener('message', event => {
       if (isolationOnlyLabel.load_on_selection) evidence.closest('details').open = true;
       return;
     }
-    selection(message.id);
-    document.querySelector('#selection').scrollIntoView({block: 'nearest'});
+    selection(message.id, {fromCanvas: true});
   }
 });
 
