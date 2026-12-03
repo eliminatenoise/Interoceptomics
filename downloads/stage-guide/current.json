@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109427051,
-  "sha256": "f75f095fd99c4b2130956571b37589fd3e3a9dc5ec13f78449bb29f6e35c0fc5",
-  "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-organ-labels-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-organ-labels-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-backslash-organ-labels-20261204",
+  "bytes": 109427114,
+  "sha256": "fa14d1e198c9712f72d7e1faa5cc30a94a79f12babfe61a670b56982978d79b0",
+  "prior_unmodified_members": 1153,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-target-reach-keyboard-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-target-reach-keyboard-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-target-reach-keyboard-20261204",
   "previous_archive": {
-    "version": "stage-wrist-torque-guide-state-20261204",
-    "bytes": 109426586,
-    "sha256": "fe1304a9422a073c20fa7d06129408a21e9bed5ca4b230147e23fd08b8089e98",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-torque-guide-state-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "f5b1e9ba9a3233c4f6bc8797f31aa1f6400ae166"
+    "version": "stage-backslash-organ-labels-20261204",
+    "bytes": 109427051,
+    "sha256": "f75f095fd99c4b2130956571b37589fd3e3a9dc5ec13f78449bb29f6e35c0fc5",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-organ-labels-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "b4fa8d5316fb54afef0642f4c4f0ade6c5713668"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -30,5 +30,14 @@
     "edition": "2026-12-04",
     "git_blob": "9f0913dbeab796bbdc9aefee54892150cfa551bc",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
+  },
+  "target_reach": {
+    "file": "target-reach.zip",
+    "members": 36,
+    "bytes": 2124412,
+    "version": "stage-target-reach-keyboard-20261204",
+    "sha256": "0648a44209abd03accf3c6555bab181f636950ccfa334f6d766a12ef13f923e5",
+    "git_blob": "4867b7b0e7a9b7bc763fe07532ce2e518c965a36",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/target-reach.zip"
   }
 }
