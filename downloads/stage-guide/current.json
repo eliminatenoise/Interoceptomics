@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109424390,
-  "sha256": "20e913058f16e5e15d91f0ba18c84f83cd9d1731f8dfe1820d255e3ce2314d0c",
+  "bytes": 109424446,
+  "sha256": "041a0acbbcdb804e33cae2da2360010f03a149e80a1d341a7c6772c1a49ef2f4",
   "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-psibot-graphics-recovery-20261203/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-psibot-graphics-recovery-20261203/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-psibot-graphics-recovery-20261203",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-recording-camera-keyboard-20261203/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-recording-camera-keyboard-20261203/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-recording-camera-keyboard-20261203",
   "previous_archive": {
-    "version": "backslash-organ-gesture-20261203",
-    "bytes": 109424241,
-    "sha256": "d415fe134aa3f872e4e90d8b813b271cf928ee9ae9d4055cc00ae105431cb9ab",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-gesture-20261203/Interoceptomics-Stage-Guide.zip",
-    "commit": "c7bb775369472392abd01465e2b12d2d384be5e9"
+    "version": "stage-psibot-graphics-recovery-20261203",
+    "bytes": 109424390,
+    "sha256": "20e913058f16e5e15d91f0ba18c84f83cd9d1731f8dfe1820d255e3ce2314d0c",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-psibot-graphics-recovery-20261203/Interoceptomics-Stage-Guide.zip",
+    "commit": "0eaf62cd6ef8f87256da7feab40a5a0b919d4208"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
