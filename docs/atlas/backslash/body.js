@@ -170,7 +170,6 @@ export async function createBody(host, onSelect) {
     let selected = 'all', showMeshes = [], width = 1, height = 1, span = 1, ratio = 1, lost = false;
     const box = new THREE.Box3(), target = new THREE.Vector3(), view = new THREE.Vector3();
     const ndc = new THREE.Vector3(), ray = new THREE.Raycaster();
-    let clicks;
     function updateLabels() {
       const markers = [];
       for (const entry of Object.values(labels)) {
@@ -298,9 +297,36 @@ export async function createBody(host, onSelect) {
       else return;
       e.preventDefault();e.stopPropagation();
     });
-    canvas.addEventListener('pointerdown', e => { canvas.focus({preventScroll:true}); clicks = [e.clientX, e.clientY]; });
+    const pressedPointers = new Set();
+    const pointerEvents = new AbortController();
+    let press;
+    const releasePointer = event => {
+      pressedPointers.delete(event.pointerId);
+      if (press?.id === event.pointerId) press = undefined;
+    };
+    const moved = event => Math.hypot(event.clientX - press.x, event.clientY - press.y) > 4;
+    canvas.addEventListener('pointerdown', event => {
+      canvas.focus({preventScroll:true});
+      pressedPointers.add(event.pointerId);
+      press = pressedPointers.size === 1 && event.isPrimary && event.button === 0
+        ? {id: event.pointerId, x: event.clientX, y: event.clientY}
+        : undefined;
+    });
+    canvas.addEventListener('pointermove', event => {
+      if (press?.id === event.pointerId && moved(event)) press = undefined;
+    });
+    canvas.addEventListener('lostpointercapture', releasePointer);
+    const pointerOptions = {signal: pointerEvents.signal};
+    window.addEventListener('pointercancel', releasePointer, pointerOptions);
+    window.addEventListener('pointerup', releasePointer, pointerOptions);
+    window.addEventListener('blur', () => {
+      pressedPointers.clear();
+      press = undefined;
+    }, pointerOptions);
     canvas.addEventListener('pointerup', e => {
-      if (!clicks || Math.hypot(e.clientX-clicks[0],e.clientY-clicks[1]) > 4) return;
+      const pick = press?.id === e.pointerId && pressedPointers.size === 1 && e.button === 0 && !moved(e);
+      releasePointer(e);
+      if (!pick) return;
       const r = canvas.getBoundingClientRect();
       const mouse = new THREE.Vector2(2*(e.clientX-r.left)/r.width-1, 1-2*(e.clientY-r.top)/r.height);
       ray.setFromCamera(mouse,camera);
@@ -313,7 +339,7 @@ export async function createBody(host, onSelect) {
     const observer = new ResizeObserver(resize);
     observer.observe(ui.field);
     canvas.addEventListener('webglcontextlost', e => {
-      e.preventDefault(); lost = true; observer.disconnect(); controls.dispose();
+      e.preventDefault(); lost = true; pointerEvents.abort(); observer.disconnect(); controls.dispose();
       window.setTimeout(() => { engine = stills(ui, selected); }, 0);
     }, {once:true});
     bindInspectionLight(canvas,ui.field,(x,y)=>{
