@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109423308,
-  "sha256": "d8ad8ab5caf163e9a7eb419d173f65de77116e1e00b1c7191e5f554fd47ed48e",
-  "prior_unmodified_members": 1150,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-history-views-20261203/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-history-views-20261203/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-history-views-20261203",
+  "bytes": 109423339,
+  "sha256": "0f1146cca9acae68ee9241447c556a6c12942af06a39c6024f718fcc3385601d",
+  "prior_unmodified_members": 1152,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-landmark-descriptions-20261203/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-landmark-descriptions-20261203/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-landmark-descriptions-20261203",
   "previous_archive": {
-    "version": "stage-pan-keyboard-20261203",
-    "bytes": 109422886,
-    "sha256": "99b903d616a88874ced76d8ab530cdb5f5d666a5d35d15bd6b99bfc80574126f",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-pan-keyboard-20261203/Interoceptomics-Stage-Guide.zip",
-    "commit": "47873b3d84ad972f8d444e5df61ba681bca45e7a"
+    "version": "stage-history-views-20261203",
+    "bytes": 109423308,
+    "sha256": "d8ad8ab5caf163e9a7eb419d173f65de77116e1e00b1c7191e5f554fd47ed48e",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-history-views-20261203/Interoceptomics-Stage-Guide.zip",
+    "commit": "fbfddb971a0183a513fddff2d25b1455fa6965c0"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

@@ -61,7 +61,8 @@ export function bindInspection(source) {
     if(force || active!==current?.key){
       active=current?.key;
       paint(picked,source,current?[current]:[],true);
-      description.textContent=current?current.detail:'Point to a part or choose its label.';
+      const detail=current?`${current.name}. ${current.detail}`:'Point to a part or choose its label.';
+      if(description.textContent!==detail)description.textContent=detail;
       marker.hidden=!current;
       if(current)marker.textContent=current.name;
     }
