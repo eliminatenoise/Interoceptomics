@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109425403,
-  "sha256": "3bdc11dc5a57fd89fba42e22e4175fc11a87a4cf494763e2bfb06b95912d2576",
-  "prior_unmodified_members": 1151,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-atlas-ruler-marker-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-atlas-ruler-marker-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-atlas-ruler-marker-20261204",
+  "bytes": 109425450,
+  "sha256": "a795225be4e4211551225857dd22338a856bf556253e40e81997ca62ae441b8a",
+  "prior_unmodified_members": 1152,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-reader-pause-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-reader-pause-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-walking-reader-pause-20261204",
   "previous_archive": {
-    "version": "stage-contact-forecast-keyboard-pan-20261204",
-    "bytes": 109425282,
-    "sha256": "93766d01520e770ac42e806ce2cdd2767d14fcbadb5cf1ae6434763d4ca7ee47",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-contact-forecast-keyboard-pan-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "7443d39f2dc07d6f8e6419f606e5230081f811a0"
+    "version": "stage-atlas-ruler-marker-20261204",
+    "bytes": 109425403,
+    "sha256": "3bdc11dc5a57fd89fba42e22e4175fc11a87a4cf494763e2bfb06b95912d2576",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-atlas-ruler-marker-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "b352394f36c9eb94822c93fcb025267862fca892"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

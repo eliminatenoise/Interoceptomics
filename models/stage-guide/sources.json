@@ -187,8 +187,8 @@
       "routes": {
         "/walking-instructions/": ""
       },
-      "sha256": "39d935da1bdff3513d353b243deff9323b45dbb8bc6be44d7dedeea3d9a92bbd",
-      "git_blob": "a96e79c6e07d18a3c77f480bbae5fffd6c97c951"
+      "sha256": "bb75371f190fac5f7e56aaf43d0b323b9ff201538e8084e1228f89f3703eed28",
+      "git_blob": "79e9347ceb0fe2aeb3624bad5c4fccc43ad1b8c3"
     }
   },
   "file_blobs": {
@@ -237,7 +237,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "11487605eaf393eccd834ea677072109ae6b2d08",
+    "docs/stages/index.html": "3fd18fa243d4ac358134c66e8df38814a7b82870",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -593,7 +593,7 @@
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "61e34cc49972b435bf8dbc2efe6055d524875127",
+    "docs/START.html": "626e684faf0759b39c8bc8b2219eafe694d99d31",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
@@ -694,7 +694,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "17840fa01c8426fbf701309e580a4c5814e5777a597c2c907b363cbcec980248",
+    "docs/stages/index.html": "f65bbd1c91eddb7f50d95b3e5b852aa9e43fe3774aef2e0e4daa8e1d97197f12",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -1049,7 +1049,7 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "81b1d3d2cfc692e376cb82df32587ec72312aca7d9377bf3a43a52e1a3c43bf7",
+    "docs/START.html": "df5e16d8423ca12e1dce820c0df8010b6b7ddcd472d1b78f1be6b31e35d72680",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
@@ -1524,8 +1524,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "stage-atlas-ruler-marker-20261204",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-atlas-ruler-marker-20261204/Interoceptomics-Stage-Guide.zip"
+    "tag": "stage-walking-reader-pause-20261204",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-reader-pause-20261204/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",

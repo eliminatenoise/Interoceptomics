@@ -159,6 +159,9 @@
     playing=true;$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');
     tick=requestAnimationFrame(step);
   });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && playing) stop();
+  });
   range.addEventListener('input',()=>{stop();render()});
   alignment.addEventListener('change',()=>{stop();configure();render()});
   $('axes').addEventListener('change',render);muscle.addEventListener('change',render);
