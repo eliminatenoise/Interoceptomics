@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109424241,
-  "sha256": "d415fe134aa3f872e4e90d8b813b271cf928ee9ae9d4055cc00ae105431cb9ab",
-  "prior_unmodified_members": 1151,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-gesture-20261203/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-gesture-20261203/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "backslash-organ-gesture-20261203",
+  "bytes": 109424390,
+  "sha256": "20e913058f16e5e15d91f0ba18c84f83cd9d1731f8dfe1820d255e3ce2314d0c",
+  "prior_unmodified_members": 1152,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-psibot-graphics-recovery-20261203/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-psibot-graphics-recovery-20261203/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-psibot-graphics-recovery-20261203",
   "previous_archive": {
-    "version": "stage-pressure-camera-selection-20261203",
-    "bytes": 109423967,
-    "sha256": "c258654071d90a3ac5b233caf969dc519a5c7363590d138c198e795977cb37d6",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-pressure-camera-selection-20261203/Interoceptomics-Stage-Guide.zip",
-    "commit": "881d860927525f7de7058eae7346651cfc68aeb9"
+    "version": "backslash-organ-gesture-20261203",
+    "bytes": 109424241,
+    "sha256": "d415fe134aa3f872e4e90d8b813b271cf928ee9ae9d4055cc00ae105431cb9ab",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-gesture-20261203/Interoceptomics-Stage-Guide.zip",
+    "commit": "c7bb775369472392abd01465e2b12d2d384be5e9"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
