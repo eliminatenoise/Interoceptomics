@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109422709,
-  "sha256": "1ec0aa02efe364619bd8e06429a1788c02fbc31b46aed76acea1dfa7d1211408",
+  "bytes": 109422886,
+  "sha256": "99b903d616a88874ced76d8ab530cdb5f5d666a5d35d15bd6b99bfc80574126f",
   "prior_unmodified_members": 1150,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-surface-recovery-20261203/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-surface-recovery-20261203/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-surface-recovery-20261203",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-pan-keyboard-20261203/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-pan-keyboard-20261203/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-pan-keyboard-20261203",
   "previous_archive": {
-    "version": "stage-wrist-sample-controls-20261203",
-    "bytes": 109422405,
-    "sha256": "97def368cacfb836e93467d4a92591d88ac4788d61662ef13d46d99c919b4801",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-sample-controls-20261203/Interoceptomics-Stage-Guide.zip",
-    "commit": "669dec3ad2db3c0660f7c392cadfe8dd6d4d1534"
+    "version": "stage-surface-recovery-20261203",
+    "bytes": 109422709,
+    "sha256": "1ec0aa02efe364619bd8e06429a1788c02fbc31b46aed76acea1dfa7d1211408",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-surface-recovery-20261203/Interoceptomics-Stage-Guide.zip",
+    "commit": "3c9def6a91db321d42b079e36496c4a8c78d7ae5"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

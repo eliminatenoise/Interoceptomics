@@ -26,9 +26,9 @@ export function bindSceneCamera(canvas, angle, render) {
   document.getElementById('scene-zoom-in').onclick=()=>{zoom(1.23);render();};
   document.getElementById('scene-zoom-out').onclick=()=>{zoom(1/1.23);render();};
   document.getElementById('scene-reset').onclick=reset;
-  canvas.addEventListener('keydown',e=>{
+  const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  function cameraKey(e){
     if(e.ctrlKey||e.metaKey||e.altKey)return;
-    const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
     if(arrows[e.key]) {
       const [a,b]=arrows[e.key];
       if(e.shiftKey||panMode)pan(20*a,20*b);else rotate(8*a,6*b);
@@ -37,6 +37,10 @@ export function bindSceneCamera(canvas, angle, render) {
     else if(e.key==='Home'){reset();e.preventDefault();e.stopPropagation();return;}
     else return;
     e.preventDefault();e.stopPropagation();render();
+  }
+  canvas.addEventListener('keydown',cameraKey);
+  dragButton.addEventListener('keydown',e=>{
+    if(panMode&&Object.hasOwn(arrows,e.key))cameraKey(e);
   });
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-180,180)*.003));render();},{passive:false});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
