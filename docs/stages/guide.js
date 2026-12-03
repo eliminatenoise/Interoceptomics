@@ -1,4 +1,4 @@
-import {backslashDownload,bindCompanions,cameraRestart,neuroSurgeUrl} from './companions.js';
+import {backslashDownload,bindCompanions,cameraRestart,measurementField,neuroSurgeUrl} from './companions.js';
 import {allSteps,groups,visions,technicalPage} from './roadmap.js';
 import {sceneInfo,showScene} from './scene.js';
 import {bindSceneCamera} from './scene-camera.js';
@@ -87,8 +87,8 @@ function captureView(keepPendingWrist=false){
   if(!$('limb-wrap').hidden)view.set('limb',$('limb').value);
   for(const [name,value] of Object.entries(wristView(keepPendingWrist)))view.set(name,value);
   orientation.writeSelection(view);
-  const measurement=companions.limbMeasurement();
-  if(measurement)view.set('limb-measurement',measurement);
+  const measurement=companions.measurement();
+  if(measurement)view.set(...measurement);
   return view;
 }
 function locationFor(step,companion,view){
@@ -209,8 +209,9 @@ function render(directionFocus=false){
   const rawView=new URLSearchParams(validStep?query:undefined);
   const view=new URLSearchParams();
   for(const field of shareFields)if(rawView.has(field))view.set(field,rawView.get(field));
-  const measurement=rawView.get('limb-measurement');
-  if(model==='limbPaths'&&measurement&&measurement.length<=300)view.set('limb-measurement',measurement);
+  const field=measurementField(model);
+  const measurement=field&&rawView.get(field);
+  if(measurement&&measurement.length<=300)view.set(field,measurement);
   if(current.id==='0.4'){
     for(const field of ['orientation-session','orientation-frame']){
       if(rawView.has(field))view.set(field,rawView.get(field));
@@ -272,8 +273,8 @@ function render(directionFocus=false){
     const span=document.createElement('span'),dot=document.createElement('i');
     dot.style.background=color;span.append(dot,title);$('legend').append(span);
   }
-  const selected=companions.showFor(current.id,validStep ? model : undefined,visibleView.get('limb-measurement'));
-  if(!selected)view.delete('limb-measurement');
+  const selected=companions.showFor(current.id,validStep ? model : undefined,field&&visibleView.get(field));
+  if(!selected&&field)view.delete(field);
   const canonical=locationFor(current.id,selected?model:null,view);
   if(canonical!=='#'+fragment)history.replaceState(history.state,'',canonical);
   $('resources').replaceChildren();

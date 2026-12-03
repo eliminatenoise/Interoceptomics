@@ -451,6 +451,12 @@ export const neuroSurgeUrl = models.neuroSurge.url;
 
 const stepShortcut = { handler: 'graspBalanceRecording', mechanics: 'knee', 'movement-model': 'knee', myoception: 'rhythm' };
 
+export function measurementField(companion) {
+  if (companion === 'limbPaths') return 'limb-measurement';
+  if (companion === 'graspLoad') return 'grasp-measurement';
+  return null;
+}
+
 export function bindCompanions(section, shortcut, onSelection) {
   const select=section.querySelector('select');
   const button=section.querySelector('button');
@@ -461,18 +467,25 @@ export function bindCompanions(section, shortcut, onSelection) {
   const choiceLabel=section.querySelector('label');
   let currentStep;
   let focusOnClose;
-  let savedLimbMeasurement;
+  let savedMeasurement;
 
-  function limbMeasurement() {
-    if (select.value !== 'limbPaths') return null;
+  function measurementValue() {
+    const field = measurementField(select.value);
+    if (!field) return null;
     const doc = mount.querySelector('iframe')?.contentDocument;
-    return doc?.body?.dataset.ready === '1' ? doc.body.dataset.limbMeasurement : savedLimbMeasurement;
+    return doc?.body?.dataset.ready === '1' ? doc.body.getAttribute('data-'+field) : savedMeasurement;
+  }
+
+  function measurement() {
+    const value = measurementValue();
+    return value ? [measurementField(select.value), value] : null;
   }
 
   function companionUrl(url) {
-    if (select.value !== 'limbPaths' || !savedLimbMeasurement) return url;
+    if (!measurementField(select.value) || !savedMeasurement) return url;
     const target = new URL(url, location.href);
-    target.hash = savedLimbMeasurement;
+    if (select.value === 'graspLoad') target.search = savedMeasurement;
+    else target.hash = savedMeasurement;
     return target.href;
   }
 
@@ -526,22 +539,22 @@ export function bindCompanions(section, shortcut, onSelection) {
       open();
     }else{
       const opener=focusOnClose || button;
-      savedLimbMeasurement=limbMeasurement();
+      savedMeasurement=measurementValue();
       external.href=companionUrl(models[select.value].url);
       close();
       opener.focus();
     }
   });
   for(const event of ['click','auxclick','contextmenu'])external.addEventListener(event,()=>{
-    if(select.value!=='limbPaths')return;
-    savedLimbMeasurement=limbMeasurement();
-    external.href=companionUrl(models.limbPaths.url);
+    if(!measurementField(select.value))return;
+    savedMeasurement=measurementValue();
+    external.href=companionUrl(models[select.value].url);
   });
   shortcut.addEventListener('click',()=>{
     const reader=stepShortcut[currentStep];
     if(select.value!==reader){
       select.value=reader;
-      savedLimbMeasurement=null;
+      savedMeasurement=null;
       choose();
     }
     rememberSelection();
@@ -551,7 +564,7 @@ export function bindCompanions(section, shortcut, onSelection) {
     section.scrollIntoView({block:'start'});
   });
   select.addEventListener('change',()=>{
-    savedLimbMeasurement=null;
+    savedMeasurement=null;
     choose();
     rememberSelection();
   });
@@ -572,10 +585,10 @@ export function bindCompanions(section, shortcut, onSelection) {
     select.replaceChildren(...choices.map(k=>new Option(models[k].title,k)));
     const hasSelection=choices.includes(requested);
     if(hasSelection)select.value=requested;
-    savedLimbMeasurement=hasSelection&&requested==='limbPaths'?measurement:null;
+    savedMeasurement=hasSelection&&measurementField(requested)?measurement:null;
     choiceLabel.textContent=choices.length===1?'Model for this step':'Model to explore';
     choose();
     return hasSelection;
   }
-  return {showFor,limbMeasurement};
+  return {showFor,measurement};
 }

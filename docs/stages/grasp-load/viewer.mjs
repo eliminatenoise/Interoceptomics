@@ -13,6 +13,15 @@ function selected(){
   return {id:el('recording').value,mode:el('mode').value,method:el('method').value,
     bin:Number(el('issue').value),lead:Number(el('lead').value),context:el('context').checked};
 }
+function measurementQuery(s){
+  return new URLSearchParams({...s,world:el('world-mode').value,later});
+}
+function saveMeasurement(s){
+  const fields=measurementQuery(s), url=new URL(location.href);
+  for(const [field,value] of fields)url.searchParams.set(field,value);
+  if(url.href!==location.href)history.replaceState(history.state,'',url.href);
+  document.body.dataset.graspMeasurement=fields.toString();
+}
 function send(message){if(window.parent!==window) parent.postMessage(message,location.origin);}
 function cell(tag,value){
   const node=document.createElement(tag);node.textContent=value;return node;
@@ -56,6 +65,7 @@ function render(){
 }
 async function update(newCase=false){
   const token=++version;later=false;forecast=null;el('reveal').disabled=true;
+  const initial=!configured;
   const id=el('recording').value;
   try{
     const rec=await openCase(id);
@@ -70,10 +80,19 @@ async function update(newCase=false){
     }
     const s=selected();
     if(!validate(s,rec.meta))throw Error('Choose a time within the recorded movement.');
+    const laterSetting=evidence.get('later');
+    const attemptedRestore=initial&&evidence.has('later');
+    const exact=attemptedRestore&&['true','false'].includes(laterSetting)&&[...measurementQuery(s)].every(
+      ([key,value])=>key==='later'||evidence.get(key)===value);
+    later=exact&&laterSetting==='true';
     forecast=forecastAt(engine,rec,s);configured=true;el('reveal').disabled=false;
     el('status').textContent='Volunteer '+rec.meta.person+' · '+rec.meta.side+' hand · repetition '+rec.meta.repetition+
         '. The forecast uses readings through '+((s.bin+1)*.05).toFixed(2)+' s.';
-    render();send({type:'ns-grasp-load-selection',selection:s});
+    if(attemptedRestore&&!exact)el('status').textContent='The saved comparison is unavailable. Choose a recorded grasp or reveal the current readings.';
+    render();
+    if(!attemptedRestore||exact)saveMeasurement(s);
+    document.body.dataset.ready='1';
+    send({type:'ns-grasp-load-selection',selection:s});
   }catch(error){if(token===version)el('status').textContent=error.message;}
 }
 async function anatomy(){
@@ -96,7 +115,7 @@ el('mode').value='paired';
 for(const id of ['mode','method','lead','context','world-mode'])el(id).addEventListener('change',()=>update());
 el('recording').addEventListener('change',()=>update(true));
 el('issue').addEventListener('input',()=>update());
-el('reveal').addEventListener('click',()=>{later=!later;render();});
+el('reveal').addEventListener('click',()=>{if(forecast){later=!later;render();saveMeasurement(selected());}});
 for(const [key,play] of [['play-forecast','forecast'],['play-measured','measured'],['practice','practice']]){
   el(key).addEventListener('click',()=>{
     if(inGame&&forecast&&(play==='forecast'||later))send({type:'ns-grasp-load-play',selection:selected(),play});
@@ -110,8 +129,8 @@ addEventListener('message',event=>{
 try{
   const list=await catalogue();
   for(const r of list.examples)el('recording').add(new Option(r.object+' · '+r.side+' hand',r.id));
-  for(const id of ['recording','mode','method','lead']){
-    const key=id==='recording'?'id':id,value=evidence.get(key);
+  for(const [id,key] of [['recording','id'],['mode','mode'],['method','method'],['lead','lead'],['world-mode','world']]){
+    const value=evidence.get(key);
     if([...el(id).options].some(o=>o.value===value))el(id).value=value;
   }
   el('context').checked=evidence.get('context')==='true';
