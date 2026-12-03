@@ -103,11 +103,19 @@
         <canvas
           id="trace"
           tabindex="0"
-          aria-label="Time series of all three recorded axes. Click or use arrow keys to select a sample."
+          role="slider"
+          aria-labelledby="traceTitle"
+          aria-describedby="trace-current trace-help"
+          aria-valuemin="0"
         ></canvas>
         <div class="bands">
           <span>200 ms input</span><span>100 ms outcome</span>
         </div>
+        <span id="trace-current" hidden></span>
+        <p class="hint" id="trace-help">
+          Click the chart to pick a sample. Press an arrow key to step by 10 ms.
+          Home goes to the first sample. End goes to the last.
+        </p>
       </section>
       <section class="forecast">
         <div>

@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109427114,
-  "sha256": "fa14d1e198c9712f72d7e1faa5cc30a94a79f12babfe61a670b56982978d79b0",
-  "prior_unmodified_members": 1153,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-target-reach-keyboard-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-target-reach-keyboard-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-target-reach-keyboard-20261204",
+  "bytes": 109427511,
+  "sha256": "b0b318b26ee05ff5d9fe99920d84e77cff5e63231e14305240bcb5d3c6101c5e",
+  "prior_unmodified_members": 1151,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-rotation-keyboard-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-rotation-keyboard-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-cylinder-rotation-keyboard-20261204",
   "previous_archive": {
-    "version": "stage-backslash-organ-labels-20261204",
-    "bytes": 109427051,
-    "sha256": "f75f095fd99c4b2130956571b37589fd3e3a9dc5ec13f78449bb29f6e35c0fc5",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-organ-labels-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "b4fa8d5316fb54afef0642f4c4f0ade6c5713668"
+    "version": "stage-target-reach-keyboard-20261204",
+    "bytes": 109427114,
+    "sha256": "fa14d1e198c9712f72d7e1faa5cc30a94a79f12babfe61a670b56982978d79b0",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-target-reach-keyboard-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "dddc8cc9e9b9135c3d3ce9d7a77905a160d32a29"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -39,5 +39,14 @@
     "sha256": "0648a44209abd03accf3c6555bab181f636950ccfa334f6d766a12ef13f923e5",
     "git_blob": "4867b7b0e7a9b7bc763fe07532ce2e518c965a36",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/target-reach.zip"
+  },
+  "cylinder_rotation": {
+    "file": "cylinder-rotation.zip",
+    "members": 37,
+    "bytes": 1853715,
+    "version": "stage-cylinder-rotation-keyboard-20261204",
+    "sha256": "b347a6c8d7207ebfb52ae5857535397a8fd97b33d5a579547160f17e88a2bc48",
+    "git_blob": "e182305207c35adac4d68c13c3916910712b6a55",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cylinder-rotation.zip"
   }
 }

@@ -6,6 +6,7 @@
     clock = el("clock"),
     cutoff = el("cutoff");
   const trace = el("trace"),
+    traceCurrent = el("trace-current"),
     scene = cylinderScene(el("scene"));
   let clip,
     frame = 0,
@@ -44,7 +45,17 @@
         label.append(key, document.createElement("b"));
         wh.append(label);
       }
-    v.forEach((x, i) => (wh.children[i].lastChild.textContent = fixed(x)));
+    const readings = v.map(value => fixed(value));
+    readings.forEach((value, i) => (wh.children[i].lastChild.textContent = value));
+    const axes = readings.map(
+      (value, i) => "XYZ"[i] + " " + value.replace("−", "minus "),
+    );
+    const units = gyro ? "radians per second" : "metres per second squared";
+    const sampleText = row[0].toFixed(2) + " seconds. " + axes.join(", ") + " " + units + ".";
+    trace.setAttribute("aria-valuenow", frame);
+    trace.setAttribute("aria-valuetext", sampleText);
+    // Some browser accessibility APIs omit the slider's formatted value.
+    traceCurrent.textContent = sampleText;
     el("clockRead").textContent = sec(row[0]);
     clock.setAttribute("aria-valuetext", sec(row[0]));
     el("prev").disabled = frame === 0;
@@ -109,6 +120,7 @@
     el("member").textContent =
       "Original file · " + clip.member.split("/").pop();
     clock.max = clip.rows.length - 1;
+    trace.setAttribute("aria-valuemax", clock.max);
     cutoff.replaceChildren();
     clip.windows.forEach((w) =>
       cutoff.add(new Option(sec(w.cutoff_ms / 1000), w.cutoff_ms)),
@@ -228,11 +240,29 @@
     );
   });
   trace.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-      e.preventDefault();
-      stop();
-      setFrame(frame + (e.key === "ArrowRight" ? 1 : -1));
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    let next;
+    switch (e.key) {
+      case "ArrowLeft":
+      case "ArrowDown":
+        next = frame - 1;
+        break;
+      case "ArrowRight":
+      case "ArrowUp":
+        next = frame + 1;
+        break;
+      case "Home":
+        next = 0;
+        break;
+      case "End":
+        next = clip.rows.length - 1;
+        break;
+      default:
+        return;
     }
+    e.preventDefault();
+    stop();
+    setFrame(next);
   });
   el("play").onclick = () => {
     if (raf) {
