@@ -54,6 +54,20 @@ function showTreadmill() {
 treadmillDetails.addEventListener('toggle',showTreadmill);
 
 const last={small:'map-brain2body',big:'0.1'};
+const historyViews=new Map();
+let historyEntry,latestHistoryEntry=0;
+
+function openHistoryView(){
+  const entry=history.state?.stageGuideEntry;
+  if(Number.isSafeInteger(entry)&&entry>0){
+    historyEntry=entry;
+    latestHistoryEntry=Math.max(latestHistoryEntry,entry);
+  }else{
+    historyEntry=++latestHistoryEntry;
+    history.replaceState({...history.state,stageGuideEntry:historyEntry},'');
+  }
+  return historyViews.get(historyEntry);
+}
 
 function clearShare(){
   copyAttempt++;
@@ -198,6 +212,7 @@ function render(directionFocus=false){
       if(rawView.has(field))view.set(field,rawView.get(field));
     }
   }
+  const visibleView=openHistoryView()??view;
   last[vision]=current.id;
   for(const k of Object.keys(visions)){
     $(k+'-link').href='#'+last[k];
@@ -234,18 +249,18 @@ function render(directionFocus=false){
   showMazeRecording(showWTrack);
   const showOrientation = current.id === '0.4';
   $('orientation').hidden = !showOrientation;
-  orientation.setActive(showOrientation,view);
+  orientation.setActive(showOrientation,visibleView);
   showTreadmill();
-  showWristRecording(current.id === 'map-brain2body',view);
+  showWristRecording(current.id === 'map-brain2body',visibleView);
   $('coverage').hidden=!small;$('recording').hidden=!small;
   $('limb-wrap').hidden=!small && current.scene!=='body';
   $('mode-wrap').hidden=!(current.scene.includes('replay')||current.scene==='guide');
-  $('moment').value=readInteger(view,'time',0,100)??'35';
-  $('angle').value=readInteger(view,'angle',-180,180)??'0';
-  sceneCamera.read(view);
-  const reference=view.get('reference');
+  $('moment').value=readInteger(visibleView,'time',0,100)??'35';
+  $('angle').value=readInteger(visibleView,'angle',-180,180)??'0';
+  sceneCamera.read(visibleView);
+  const reference=visibleView.get('reference');
   $('mode').value=!$('mode-wrap').hidden && referenceOptions.includes(reference)?reference:'matched';
-  if(!$('limb-wrap').hidden && Object.hasOwn(limbs,view.get('limb')))$('limb').value=view.get('limb');
+  if(!$('limb-wrap').hidden && Object.hasOwn(limbs,visibleView.get('limb')))$('limb').value=visibleView.get('limb');
   const meta=sceneInfo(current.scene);
   $('scene-title').textContent=meta.title;
   $('legend').replaceChildren();
@@ -282,7 +297,7 @@ function render(directionFocus=false){
   }
   document.title=$('title').textContent+' · '+visions[vision].name+' · Interoceptomics';
   updateCoverage();renderLocal();renderScene();
-  if(view.has('limb'))selectWalkingLimb($('limb').value);
+  if(visibleView.has('limb'))selectWalkingLimb($('limb').value);
   if(selected && !view.size){
     $('companion-choice').focus({preventScroll:true});
     $('companions').scrollIntoView({block:'start'});
@@ -323,6 +338,11 @@ document.addEventListener('keydown',event=>{
   if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest('input,select,textarea,[contenteditable=true]'))return;
   if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();move(event.key==='ArrowRight'?1:-1);}
 });
-window.addEventListener('hashchange',()=>render(true));
+window.addEventListener('hashchange',event=>{
+  if(event.newURL!==location.href)return;
+  // The previous view is still on screen after navigation has changed the URL.
+  historyViews.set(historyEntry,captureView(true));
+  render(true);
+});
 render();
 new ResizeObserver(renderScene).observe(canvas);
