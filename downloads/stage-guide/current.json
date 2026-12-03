@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109425220,
-  "sha256": "6c0302ffafec7eca7afe710b76655e449c60a4e22c53b8afd2090a4280942d27",
-  "prior_unmodified_members": 1150,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-recorded-cortex-graphics-recovery-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-recorded-cortex-graphics-recovery-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-recorded-cortex-graphics-recovery-20261204",
+  "bytes": 109425282,
+  "sha256": "93766d01520e770ac42e806ce2cdd2767d14fcbadb5cf1ae6434763d4ca7ee47",
+  "prior_unmodified_members": 1151,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-contact-forecast-keyboard-pan-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-contact-forecast-keyboard-pan-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-contact-forecast-keyboard-pan-20261204",
   "previous_archive": {
-    "version": "stage-visual-balance-scalp-priority-20261204",
-    "bytes": 109424691,
-    "sha256": "c424a0758ec1469be4134e9e1d8082c4b26a482910295daeca8cdb3a779fc1c5",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-visual-balance-scalp-priority-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "3f604ac38606dc18d925d6465d396e99a557e15a"
+    "version": "stage-recorded-cortex-graphics-recovery-20261204",
+    "bytes": 109425220,
+    "sha256": "6c0302ffafec7eca7afe710b76655e449c60a4e22c53b8afd2090a4280942d27",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-recorded-cortex-graphics-recovery-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "5645467fba3b5013230666ce95714b5a5156fc96"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
