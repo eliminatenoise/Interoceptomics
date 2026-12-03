@@ -219,9 +219,11 @@ window.bindRecordingCamera = function (canvas, controls, {rotate, rotateDrag, re
     else return;
     draw();
   });
-  canvas.addEventListener('keydown',e=>{
+  const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  function cameraKey(e){
     if(e.altKey||e.metaKey||e.ctrlKey)return;
-    const delta={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    const delta=Object.hasOwn(arrows,e.key)?arrows[e.key]:null;
+    if(e.currentTarget===panButton&&(!panMode||!delta))return;
     if(delta){
       if(e.shiftKey||panMode)pan(delta[0]*18,delta[1]*18);
       else rotate(delta[0]*.12,-delta[1]*.12);
@@ -230,7 +232,9 @@ window.bindRecordingCamera = function (canvas, controls, {rotate, rotateDrag, re
     else if(e.key==='Home')reset();
     else return;
     e.preventDefault();draw();
-  });
+  }
+  canvas.addEventListener('keydown',cameraKey);
+  panButton?.addEventListener('keydown',cameraKey);
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-160,160)*.003));draw();},{passive:false});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   canvas.addEventListener('pointerdown',e=>{

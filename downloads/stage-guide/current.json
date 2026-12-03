@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109424818,
-  "sha256": "aed46a809beecd096f83e8cd61748f407fed8bca3651c705425db04ee65a2125",
-  "prior_unmodified_members": 1150,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-atlas-selection-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-atlas-selection-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-backslash-atlas-selection-20261204",
+  "bytes": 109423929,
+  "sha256": "36cab0b6b59da15f7db0cd479d052406fa10c6ffcabd4360705e18ff87729fb4",
+  "prior_unmodified_members": 1147,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-stride-keyboard-pan-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-stride-keyboard-pan-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-stride-keyboard-pan-20261204",
   "previous_archive": {
-    "version": "stage-companion-keyboard-20261203",
-    "bytes": 109424551,
-    "sha256": "a6a5f68412b2bcaa7c1800b30bde9849d05499903e9aeb1461f648b25dea8329",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-companion-keyboard-20261203/Interoceptomics-Stage-Guide.zip",
-    "commit": "abb2f0feae4b5cbcdc99dfd32739cd60ab1f687a"
+    "version": "stage-backslash-atlas-selection-20261204",
+    "bytes": 109424818,
+    "sha256": "aed46a809beecd096f83e8cd61748f407fed8bca3651c705425db04ee65a2125",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-atlas-selection-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "103af95fae4ca40de5049bf5764cfe11467984a8"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
