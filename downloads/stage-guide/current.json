@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109427956,
-  "sha256": "24b5368c204b1be0bd75091a9b97df34889987812f0074bb15dedb6d6354d1f8",
+  "bytes": 109428932,
+  "sha256": "6b8c21c1a76ce2cd00adb8ce7218648d3d795c7abe277fca2e2ce94a6bfd6078",
   "prior_unmodified_members": 1151,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-selected-anatomy-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-selected-anatomy-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "backslash-selected-anatomy-20261204",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-measurement-links-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-measurement-links-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-measurement-links-20261204",
   "previous_archive": {
-    "version": "stage-limb-paths-camera-reset-20261204",
-    "bytes": 109427806,
-    "sha256": "0e4454b16dc2e3d63e80ead71688be54d87b30ca488e251985f6d16aaf208053",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-limb-paths-camera-reset-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "853b7bc5b3b2a4403810e4b1386b04a697174634"
+    "version": "backslash-selected-anatomy-20261204",
+    "bytes": 109427956,
+    "sha256": "24b5368c204b1be0bd75091a9b97df34889987812f0074bb15dedb6d6354d1f8",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-selected-anatomy-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "75aa3e6fe49d2a49bb442f2d8359e97aa56d7d7b"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

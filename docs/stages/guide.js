@@ -27,7 +27,7 @@ const readerLinks=document.querySelectorAll('[data-stage-reader]');
 const manualLink=$('manual-stage-link'), shareFeedback=$('share-feedback');
 const referenceOptions=['matched','delayed','off'];
 const shareFields=['time','angle','tilt','zoom','x','y','reference','limb','wrist-row','wrist-cutoff','wrist-inputs'];
-const showCompanions=bindCompanions($('companions'), $('walk-reader'),selectCompanion);
+const companions=bindCompanions($('companions'), $('walk-reader'),selectCompanion);
 const canvas=document.querySelector('.scene canvas');
 const inspectScene=bindInspection(canvas);
 const sceneCamera=bindSceneCamera(canvas,$('angle'),renderScene);
@@ -87,6 +87,8 @@ function captureView(keepPendingWrist=false){
   if(!$('limb-wrap').hidden)view.set('limb',$('limb').value);
   for(const [name,value] of Object.entries(wristView(keepPendingWrist)))view.set(name,value);
   orientation.writeSelection(view);
+  const measurement=companions.limbMeasurement();
+  if(measurement)view.set('limb-measurement',measurement);
   return view;
 }
 function locationFor(step,companion,view){
@@ -207,6 +209,8 @@ function render(directionFocus=false){
   const rawView=new URLSearchParams(validStep?query:undefined);
   const view=new URLSearchParams();
   for(const field of shareFields)if(rawView.has(field))view.set(field,rawView.get(field));
+  const measurement=rawView.get('limb-measurement');
+  if(model==='limbPaths'&&measurement&&measurement.length<=300)view.set('limb-measurement',measurement);
   if(current.id==='0.4'){
     for(const field of ['orientation-session','orientation-frame']){
       if(rawView.has(field))view.set(field,rawView.get(field));
@@ -268,7 +272,8 @@ function render(directionFocus=false){
     const span=document.createElement('span'),dot=document.createElement('i');
     dot.style.background=color;span.append(dot,title);$('legend').append(span);
   }
-  const selected=showCompanions(current.id,validStep ? model : undefined);
+  const selected=companions.showFor(current.id,validStep ? model : undefined,visibleView.get('limb-measurement'));
+  if(!selected)view.delete('limb-measurement');
   const canonical=locationFor(current.id,selected?model:null,view);
   if(canonical!=='#'+fragment)history.replaceState(history.state,'',canonical);
   $('resources').replaceChildren();

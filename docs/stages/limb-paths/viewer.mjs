@@ -56,9 +56,10 @@ async function start(){
   const [w,response]=await Promise.all([loadPathModel(),fetch(new URL('examples.json',import.meta.url))]);
   if(!response.ok)throw Error('The movement recordings could not open.');
   const data=await response.json();
+  const recordingKey=r=>r.source_clip??r.name;
+  const defaultRecording=String(data.recordings.findIndex(r=>r.type==='cmu'));
   data.recordings.forEach((r,i)=>el.record.add(new Option(r.name,String(i))));
-  el.record.value=String(data.recordings.findIndex(r=>r.type==='cmu'));
-  let current,cache=new Map();
+  let current,cache=new Map(),measurementNotice='';
   function stop(){clearInterval(timer);timer=null;el.play.textContent='Play';}
   function draw(){
     const index=Number(el.time.value),selected=Number(el.joint.value),slot=current.joints.indexOf(selected);
@@ -75,23 +76,58 @@ async function start(){
     id('later-key').hidden=!revealed;
     el.clock.textContent=sample.t.toFixed(2)+' s · '+(index+1)+' of '+current.samples.length;
     const ok=drawPath(el.scene,sample.body,past,forecast,revealed?observed:[],h,current.span,camera);
-    el.status.textContent=ok?'':'The 3D view is unavailable. Select Show later measurements to read the numerical comparison.';
+    el.status.textContent=measurementNotice||(ok?'':'The 3D view is unavailable. Select Show later measurements to read the numerical comparison.');
     document.body.dataset.frame=String(index);
   }
-  function select(){
+  function saveMeasurement(){
+    if(measurementNotice)return;
+    const sample=current.samples[Number(el.time.value)];
+    const view=new URLSearchParams({recording:recordingKey(current),issue:sample.t,joint:el.joint.value,
+      lead:data.horizons_ms[Number(el.lead.value)],forecast:el.method.value,later:id('reveal').checked?'1':'0'});
+    document.body.dataset.limbMeasurement=view.toString();
+    if(location.hash!=='#'+view)history.replaceState(history.state,'','#'+view);
+  }
+  function drawMeasurement(){measurementNotice='';draw();saveMeasurement();}
+  function select(saved){
     stop();cache=new Map();current=data.recordings[Number(el.record.value)];el.joint.replaceChildren();
     current.joints.forEach(j=>el.joint.add(new Option(data.names[j],String(j))));
-    el.joint.value=String(current.joints.includes(1)?1:current.joints[0]);
-    el.time.max=String(current.samples.length-1);el.time.value='0';
+    el.joint.value=saved?.joint??String(current.joints.includes(1)?1:current.joints[0]);
+    el.time.max=String(current.samples.length-1);el.time.value=saved?.frame??'0';
     el.scope.textContent=current.type==='cmu'?'The grey figure shows twelve measured marker sites from a CMU motion-capture recording. The frame of reference stays fixed as time advances.':
       'This grasp recording contains one wrist sensor. Each path begins at the wrist position at the forecast time, in the laboratory coordinate frame.';
     camera.reset();
+    saveMeasurement();
   }
-  el.record.onchange=select;for(const k of ['joint','lead','method'])el[k].onchange=draw;
-  id('reveal').onchange=draw;
-  el.time.oninput=()=>{stop();draw();};el.reset.onclick=()=>{resetView();draw();};
-  el.play.onclick=()=>{if(timer){stop();return;}if(el.time.value===el.time.max)el.time.value='0';draw();el.play.textContent='Pause';
-    timer=setInterval(()=>{if(el.time.value===el.time.max){stop();return;}el.time.value=String(+el.time.value+1);draw();},400);};
+  function restoreMeasurement(){
+    const view=new URLSearchParams(location.hash.slice(1));
+    const recording=data.recordings.findIndex(r=>recordingKey(r)===view.get('recording'));
+    const source=data.recordings[recording];
+    const frame=source?.samples.findIndex(sample=>String(sample.t)===view.get('issue'))??-1;
+    const joint=view.get('joint'),forecast=view.get('forecast'),later=view.get('later');
+    const lead=data.horizons_ms.findIndex(h=>String(h)===view.get('lead'));
+    const valid=frame>=0&&lead>=0&&source.joints.some(j=>String(j)===joint)&&
+      Array.from(el.method.options).some(option=>option.value===forecast)&&['0','1'].includes(later);
+    const unavailable=!valid&&['recording','issue','joint','lead','forecast','later'].some(field=>view.has(field));
+    const previous=document.body.dataset.limbMeasurement;
+    if(unavailable&&previous){
+      stop();
+      measurementNotice='The saved measurement is unavailable. Showing the previous measurement.';
+      history.replaceState(history.state,'','#'+previous);
+      draw();
+      return;
+    }
+    el.record.value=valid?String(recording):defaultRecording;
+    el.method.value=valid?forecast:'model';el.lead.value=valid?String(lead):'2';
+    id('reveal').checked=valid&&later==='1';
+    measurementNotice=unavailable?'The saved measurement is unavailable. Showing the default recording.':'';
+    select(valid?{frame:String(frame),joint}:undefined);
+  }
+  el.record.onchange=()=>{measurementNotice='';select();};
+  for(const k of ['joint','lead','method'])el[k].onchange=drawMeasurement;
+  id('reveal').onchange=drawMeasurement;
+  el.time.oninput=()=>{stop();drawMeasurement();};
+  el.play.onclick=()=>{if(timer){stop();return;}if(el.time.value===el.time.max)el.time.value='0';drawMeasurement();el.play.textContent='Pause';
+    timer=setInterval(()=>{if(el.time.value===el.time.max){stop();return;}el.time.value=String(+el.time.value+1);drawMeasurement();},400);};
   const camera=bindStudyCamera(el.scene,{
     rotate(x,y){yaw+=x;pitch=Math.max(-1.4,Math.min(1.4,pitch+y));},
     rotateDrag(x,y){yaw+=x*.012;pitch=Math.max(-1.4,Math.min(1.4,pitch+y*.01));},
@@ -99,6 +135,7 @@ async function start(){
   });
   el.reset.onclick=()=>camera.reset();
   window.addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-  select();document.body.dataset.ready='1';
+  window.addEventListener('hashchange',restoreMeasurement);
+  restoreMeasurement();document.body.dataset.ready='1';
 }
 start().catch(e=>{el.status.textContent=e.message;});

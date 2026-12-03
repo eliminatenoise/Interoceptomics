@@ -461,6 +461,20 @@ export function bindCompanions(section, shortcut, onSelection) {
   const choiceLabel=section.querySelector('label');
   let currentStep;
   let focusOnClose;
+  let savedLimbMeasurement;
+
+  function limbMeasurement() {
+    if (select.value !== 'limbPaths') return null;
+    const doc = mount.querySelector('iframe')?.contentDocument;
+    return doc?.body?.dataset.ready === '1' ? doc.body.dataset.limbMeasurement : savedLimbMeasurement;
+  }
+
+  function companionUrl(url) {
+    if (select.value !== 'limbPaths' || !savedLimbMeasurement) return url;
+    const target = new URL(url, location.href);
+    target.hash = savedLimbMeasurement;
+    return target.href;
+  }
 
   function rememberSelection() {
     onSelection(currentStep,select.value);
@@ -478,7 +492,7 @@ export function bindCompanions(section, shortcut, onSelection) {
     close();
     const model=models[select.value];
     caption.textContent=model.reading;
-    external.href=model.url;
+    external.href=companionUrl(model.url);
     button.hidden=model.externalOnly===true;
     const needsAtlasDownload=model.url.startsWith(atlas) && !backslashDownload.stagesWithResource.includes(currentStep);
     const pack=model.download || (needsAtlasDownload ? backslashDownload : null);
@@ -500,7 +514,7 @@ export function bindCompanions(section, shortcut, onSelection) {
     frame.title=model.title;
     frame.setAttribute('allow',"camera 'none'; microphone 'none'; geolocation 'none'");
     frame.referrerPolicy='no-referrer';
-    frame.src=model.url+(model.start || '');
+    frame.src=companionUrl(model.url+(model.start || ''));
     mount.replaceChildren(frame);
     mount.hidden=false;
     button.setAttribute('aria-expanded','true');
@@ -512,14 +526,22 @@ export function bindCompanions(section, shortcut, onSelection) {
       open();
     }else{
       const opener=focusOnClose || button;
+      savedLimbMeasurement=limbMeasurement();
+      external.href=companionUrl(models[select.value].url);
       close();
       opener.focus();
     }
+  });
+  for(const event of ['click','auxclick','contextmenu'])external.addEventListener(event,()=>{
+    if(select.value!=='limbPaths')return;
+    savedLimbMeasurement=limbMeasurement();
+    external.href=companionUrl(models.limbPaths.url);
   });
   shortcut.addEventListener('click',()=>{
     const reader=stepShortcut[currentStep];
     if(select.value!==reader){
       select.value=reader;
+      savedLimbMeasurement=null;
       choose();
     }
     rememberSelection();
@@ -529,10 +551,11 @@ export function bindCompanions(section, shortcut, onSelection) {
     section.scrollIntoView({block:'start'});
   });
   select.addEventListener('change',()=>{
+    savedLimbMeasurement=null;
     choose();
     rememberSelection();
   });
-  return function showFor(stepId, requested) {
+  function showFor(stepId, requested, measurement) {
     currentStep=stepId;
     close();
     const reader=stepShortcut[stepId];
@@ -549,8 +572,10 @@ export function bindCompanions(section, shortcut, onSelection) {
     select.replaceChildren(...choices.map(k=>new Option(models[k].title,k)));
     const hasSelection=choices.includes(requested);
     if(hasSelection)select.value=requested;
+    savedLimbMeasurement=hasSelection&&requested==='limbPaths'?measurement:null;
     choiceLabel.textContent=choices.length===1?'Model for this step':'Model to explore';
     choose();
     return hasSelection;
-  };
+  }
+  return {showFor,limbMeasurement};
 }
