@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1157,
-  "bytes": 109423974,
-  "sha256": "94a461b12c03b95c30b41d87bd95a4bca375d7a3e3d139e6aaeec05575f69179",
-  "prior_unmodified_members": 1150,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-spindle-section-reset-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-spindle-section-reset-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-spindle-section-reset-20261204",
+  "bytes": 109424240,
+  "sha256": "28ae05035ac98084dfc99b7bfd8515d07833f452cd8d7495e85136266c5e1417",
+  "prior_unmodified_members": 1152,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-visual-balance-electrodes-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-visual-balance-electrodes-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-visual-balance-electrodes-20261204",
   "previous_archive": {
-    "version": "stage-stride-keyboard-pan-20261204",
-    "bytes": 109423929,
-    "sha256": "36cab0b6b59da15f7db0cd479d052406fa10c6ffcabd4360705e18ff87729fb4",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-stride-keyboard-pan-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "89aa35764f7246023e5313f2de6f7f23b4d51399"
+    "version": "stage-spindle-section-reset-20261204",
+    "bytes": 109423974,
+    "sha256": "94a461b12c03b95c30b41d87bd95a4bca375d7a3e3d139e6aaeec05575f69179",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-spindle-section-reset-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "1880db28874b1045011094ed906bc64fe1f2ef60"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

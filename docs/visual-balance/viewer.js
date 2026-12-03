@@ -10,7 +10,7 @@ let cursor = cutoff;
 let playing = false;
 let startTime = 0;
 let firstFrame = 0;
-let hits = [], pathHits = [];
+let hits = [], auxiliaryHits = [], pathHits = [];
 const fmt = (n, digits) =>
   Math.abs(n) < 0.5 * 10 ** -digits
     ? (0).toFixed(digits)
@@ -58,6 +58,8 @@ function stroke(ctx, points, color, width = 1, dash = []) {
   ctx.stroke();
   ctx.setLineDash([]);
 }
+const dotBorderWidth = 1.4;
+const auxiliaryRadius = 4.4;
 function dot(ctx, p, r, fill, border, diamond = false) {
   ctx.beginPath();
   if (diamond) {
@@ -72,7 +74,7 @@ function dot(ctx, p, r, fill, border, diamond = false) {
     ctx.fill();
   }
   if (border) {
-    ctx.lineWidth = 1.4;
+    ctx.lineWidth = dotBorderWidth;
     ctx.strokeStyle = border;
     ctx.stroke();
   }
@@ -146,16 +148,6 @@ function drawCap() {
       s.site.good ? "#2b454a" : "#b4c1bf",
     );
   }
-  if (auxiliary) {
-    for (let i = 128; i < 133; i++) {
-      const { p } = sitePoint(sites[i]),
-        eye = i >= 130,
-        color = eye ? "#dba1e2" : "#8cd3b4";
-      dot(ctx, p, 4.4, color, "#102b32", true);
-      if (i === Number($(eye ? "traceSelect1" : "traceSelect2").value))
-        label(ctx, eye ? "Eye" : "Neck", p[0] + 8, p[1] + 4, color, 11);
-    }
-  }
   const hit = hits.find((s) => s.i === selected),
     [x, y] = hit.p;
   const selectedColor = hit.site.good
@@ -180,6 +172,21 @@ function drawCap() {
   ctx.fillRect(lx - 2, ly - 10, 36, 16);
   label(ctx, hit.site.label, lx, ly + 2, "#fff6d2", 12);
   axes(ctx, view, w, h, ["X", "Y", "Z"]);
+
+  auxiliaryHits = [];
+  if (!auxiliary) return;
+  for (let i = 128; i < 133; i++) {
+    const { p } = sitePoint(sites[i]),
+      eye = i >= 130,
+      select = traces[eye ? 1 : 2].select,
+      color = eye ? "#dba1e2" : "#8cd3b4";
+    if (i === Number(select.value))
+      label(ctx, eye ? "Eye" : "Neck", p[0] + 8, p[1] + 4, color, 11);
+    auxiliaryHits.push({ i, p, select, color });
+  }
+  // Paint the selectable diamonds over the scalp annotation and their own labels.
+  for (const { p, color } of auxiliaryHits)
+    dot(ctx, p, auxiliaryRadius, color, "#102b32", true);
 }
 function drawPaths() {
   const { ctx, w, h } = surface($("paths")),
@@ -464,6 +471,17 @@ for (const [key, select, draw] of [
   }
   function pick(x, y) {
     if (key === "cap") {
+      if (x >= 0 && y >= 0 && x < canvas.clientWidth && y < canvas.clientHeight) {
+        // Test the same diamond and mitered border the reader can see, front to back.
+        const reach = auxiliaryRadius + dotBorderWidth / Math.SQRT2;
+        const electrode = auxiliaryHits.slice().reverse().find(({p}) =>
+          Math.abs(x - p[0]) + Math.abs(y - p[1]) <= reach);
+        if (electrode) {
+          electrode.select.value = electrode.i;
+          render();
+          return;
+        }
+      }
       const hit = hits.slice().reverse().find(s => Math.hypot(x - s.p[0], y - s.p[1]) < 10);
       if (hit) {scalp.value = hit.i;render();}
       return;
