@@ -11,6 +11,7 @@ let playing = false;
 let startTime = 0;
 let firstFrame = 0;
 let hits = [], auxiliaryHits = [], pathHits = [];
+let scalpAnnotation;
 const fmt = (n, digits) =>
   Math.abs(n) < 0.5 * 10 ** -digits
     ? (0).toFixed(digits)
@@ -60,6 +61,8 @@ function stroke(ctx, points, color, width = 1, dash = []) {
 }
 const dotBorderWidth = 1.4;
 const auxiliaryRadius = 4.4;
+const selectedScalpRadius = 6;
+const selectedScalpRing = 9;
 function dot(ctx, p, r, fill, border, diamond = false) {
   ctx.beginPath();
   if (diamond) {
@@ -134,16 +137,17 @@ function drawCap() {
   hits = sites
     .slice(0, 128)
     .map((site, i) => {
-      return { i, site, ...sitePoint(site) };
+      const point = sitePoint(site);
+      const radius = Math.max(3.2, Math.min(7.8, 4.9 + point.depth * 24));
+      return { i, site, radius, ...point };
     })
     .sort((a, b) => a.depth - b.depth);
   for (const s of hits) {
-    const r = Math.max(3.2, Math.min(7.8, 4.9 + s.depth * 24)),
-      uv = s.site.good && available ? s.site.uv[cursor] : null;
+    const uv = s.site.good && available ? s.site.uv[cursor] : null;
     dot(
       ctx,
       s.p,
-      r,
+      s.radius,
       s.site.good ? (available ? signedColor(uv) : "#688286") : "#102b32",
       s.site.good ? "#2b454a" : "#b4c1bf",
     );
@@ -155,8 +159,8 @@ function drawCap() {
       ? signedColor(hit.site.uv[cursor])
       : "#688286"
     : "#102b32";
-  dot(ctx, hit.p, 6, selectedColor, "#102b32");
-  dot(ctx, hit.p, 9, null, "#fff5a5");
+  dot(ctx, hit.p, selectedScalpRadius, selectedColor, "#102b32");
+  dot(ctx, hit.p, selectedScalpRing, null, "#fff5a5");
   const right = x > w * 0.48,
     lx = right ? Math.min(w - 45, x + 43) : Math.max(3, x - 69),
     ly = Math.min(h - 38, Math.max(18, y - 18));
@@ -168,8 +172,10 @@ function drawCap() {
     ],
     "#f7e4a1",
   );
+  const box = [lx - 2, ly - 10, 36, 16];
+  scalpAnnotation = { hit, box };
   ctx.fillStyle = "#102b32";
-  ctx.fillRect(lx - 2, ly - 10, 36, 16);
+  ctx.fillRect(...box);
   label(ctx, hit.site.label, lx, ly + 2, "#fff6d2", 12);
   axes(ctx, view, w, h, ["X", "Y", "Z"]);
 
@@ -187,6 +193,42 @@ function drawCap() {
   // Paint the selectable diamonds over the scalp annotation and their own labels.
   for (const { p, color } of auxiliaryHits)
     dot(ctx, p, auxiliaryRadius, color, "#102b32", true);
+}
+function auxiliaryAt(x, y) {
+  const reach = auxiliaryRadius + dotBorderWidth / Math.SQRT2;
+  return auxiliaryHits.slice().reverse().find(({ p }) =>
+    Math.abs(x - p[0]) + Math.abs(y - p[1]) <= reach);
+}
+function paintedScalpAt(x, y) {
+  const { hit, box: [left, top, width, height] } = scalpAnnotation;
+  const border = dotBorderWidth / 2;
+  const selectedDistance = Math.hypot(x - hit.p[0], y - hit.p[1]);
+  if ((x >= left && x < left + width && y >= top && y < top + height) ||
+      selectedDistance <= selectedScalpRadius) return hit;
+  for (let i = hits.length - 1; i >= 0; i--) {
+    const marker = hits[i];
+    if (Math.hypot(x - marker.p[0], y - marker.p[1]) <= marker.radius + border) return marker;
+  }
+  // Selection outlines should remain clickable in a gap without blocking a neighboring glyph.
+  if (selectedDistance <= selectedScalpRadius + border ||
+      Math.abs(selectedDistance - selectedScalpRing) <= border) return hit;
+}
+function pickScalp(x, y, width, height) {
+  const painted = paintedScalpAt(x, y);
+  if (painted) return painted;
+  // A click in a gap can select the nearest exposed center within the same 10 px allowance.
+  let nearest;
+  let limit = 10;
+  for (let i = hits.length - 1; i >= 0; i--) {
+    const marker = hits[i];
+    const [mx, my] = marker.p;
+    const distance = Math.hypot(x - mx, y - my);
+    if (distance >= limit || mx < 0 || my < 0 || mx >= width || my >= height) continue;
+    if (auxiliaryAt(mx, my) || paintedScalpAt(mx, my) !== marker) continue;
+    nearest = marker;
+    limit = distance;
+  }
+  return nearest;
 }
 function drawPaths() {
   const { ctx, w, h } = surface($("paths")),
@@ -471,18 +513,14 @@ for (const [key, select, draw] of [
   }
   function pick(x, y) {
     if (key === "cap") {
-      if (x >= 0 && y >= 0 && x < canvas.clientWidth && y < canvas.clientHeight) {
-        // Test the same diamond and mitered border the reader can see, front to back.
-        const reach = auxiliaryRadius + dotBorderWidth / Math.SQRT2;
-        const electrode = auxiliaryHits.slice().reverse().find(({p}) =>
-          Math.abs(x - p[0]) + Math.abs(y - p[1]) <= reach);
-        if (electrode) {
-          electrode.select.value = electrode.i;
-          render();
-          return;
-        }
+      if (x < 0 || y < 0 || x >= canvas.clientWidth || y >= canvas.clientHeight) return;
+      const electrode = auxiliaryAt(x, y);
+      if (electrode) {
+        electrode.select.value = electrode.i;
+        render();
+        return;
       }
-      const hit = hits.slice().reverse().find(s => Math.hypot(x - s.p[0], y - s.p[1]) < 10);
+      const hit = pickScalp(x, y, canvas.clientWidth, canvas.clientHeight);
       if (hit) {scalp.value = hit.i;render();}
       return;
     }
