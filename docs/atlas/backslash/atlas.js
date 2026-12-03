@@ -3,17 +3,21 @@ import {loadAtlasLabels} from '../atlas-label-runs.js';
 import {arrowSteps, voxelLabel} from '../section-coordinates.js';
 const $=id=>document.getElementById(id);
 const frame=$('brain-frame');
-// On a touch screen or a narrow window the 66 MB brain model (about 37 MB sent) waits for the visitor to ask for it.
-if(frame.dataset.src&&$('brain-load')&&(matchMedia('(max-width: 800px)').matches||matchMedia('(pointer: coarse)').matches)){
-  frame.hidden=true;$('loading-text').hidden=true;$('brain-ask').hidden=false;$('brain-start').classList.add('asking');
-  $('brain-load').onclick=()=>{
-    $('brain-start').classList.remove('asking');$('brain-ask').hidden=true;$('loading-text').hidden=false;
-    frame.hidden=false;frame.src=frame.dataset.src;frame.focus();
-  };
-}else if(frame.dataset.src)frame.src=frame.dataset.src;
-const plates=await (await fetch('plates.json')).json();
-const locations=(await (await fetch('../assets/atlas-region-locations.json')).json()).regions;
-const cuts=await fetch('sections/index.json').then(r=>r.ok?r.json():null).catch(()=>null);
+const brainLoad=$('brain-load');
+function loadBrain(){
+  frame.hidden=false;frame.src=frame.dataset.src;
+}
+function openBrainSurface(){
+  if(frame.hasAttribute('src'))return;
+  // Other anatomy views do not need the full brain. On compact and touch views, wait for an explicit load.
+  if(brainLoad&&(matchMedia('(max-width: 800px)').matches||matchMedia('(pointer: coarse)').matches)){
+    $('loading-text').hidden=true;$('brain-ask').hidden=false;$('brain-start').classList.add('asking');
+  }else loadBrain();
+}
+brainLoad?.addEventListener('click',()=>{
+  $('brain-start').classList.remove('asking');$('brain-ask').hidden=true;$('loading-text').hidden=false;
+  loadBrain();frame.focus();
+});
 const stemKeys=['pag','pbn','medulla36','medulla','medulla38'];
 const tissueKeys=['spindle','receptors','cord','corticospinal','enteric'];
 const first={brain:'medial',stem:'medulla',body:'all',plate:'spindle'};
@@ -52,6 +56,12 @@ window.addEventListener('message',e=>{
 frame.addEventListener('load',()=>{
   if(frame.contentDocument?.body?.dataset.ready==='1'||frame.contentWindow.renderMetrics)readyBrain();
 });
+// A direct surface link can start independently of the pathway and section metadata.
+const opening=new URLSearchParams(location.hash.slice(1));
+if(!location.hash||(opening.get('scene')==='brain'&&!opening.has('cut')))openBrainSurface();
+const plates=await (await fetch('plates.json')).json();
+const locations=(await (await fetch('../assets/atlas-region-locations.json')).json()).regions;
+const cuts=await fetch('sections/index.json').then(r=>r.ok?r.json():null).catch(()=>null);
 function showOrganCaption(key){
   const caption=$('view-caption');
   const text=organs[key][1];
@@ -236,6 +246,7 @@ function show(scene,key,historyMode='push',retryCut=false,savedPoint){
   }else if(scene==='brain'){
     const still=$('brain-start').querySelector('img');still.src='brain/'+landmark+'.webp';still.alt=brain[landmark][0]+' · rendered atlas reference';
     if(brainReady)snapBrain();
+    else openBrainSurface();
   }else if(scene==='body'){
     if(!bodyPromise){
       $('body-status').textContent='Loading the four organ surfaces…';
