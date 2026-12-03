@@ -20,7 +20,9 @@ for(const [key,name] of Object.entries({capsule:'Cut capsule margin 1',fibres:'I
 }
 
 let selected = 'nerve', detail = false, section = false;
-const options = {center:[0,0,.24],span:[10.7,3.36],yaw:13,tilt:16,roll:-10,drawn(project){
+const cutawayAngle = {yaw:13,tilt:16};
+const sliceAngle = {yaw:90,tilt:0};
+const options = {center:[0,0,.24],span:[10.7,3.36],...cutawayAngle,roll:-10,drawn(project){
   const [x,y]=project(section?(sliceCenters[selected]||structures[selected][1]):structures[selected][1]);
   byId('pin').dataset.label=structures[selected][0];
   byId('pin').classList.toggle('west',x>byId('anatomy').clientWidth*.60);
@@ -30,6 +32,7 @@ const view=camera(byId('anatomy'),options);
 function viewMode(closeUp) {
   section=false;byId('across').setAttribute('aria-pressed','false');
   detail=closeUp; options.span=detail?[6.55,3.2]:[10.7,3.36];
+  Object.assign(options,cutawayAngle);
   options.center[1]=detail?.35:0;options.center[2]=detail?.61:.24;
   view.setParts(detail?meshes.filter(m=>!['muscle','tendon'].includes(m.group)):meshes);
   byId('whole').setAttribute('aria-pressed',String(!detail));
@@ -51,7 +54,8 @@ byId('whole').onclick=()=>{viewMode(false);view.reset();};
 byId('detail').onclick=()=>{viewMode(true);view.reset();};
 byId('across').onclick=()=>{
   section=true;detail=false;options.span=[2.5,2.35];options.center[1]=0;options.center[2]=-.04;
-  view.setParts(slice);view.setAngle(90,0);
+  Object.assign(options,sliceAngle);
+  view.setParts(slice);view.setAngle(options.yaw,options.tilt);
   byId('across').setAttribute('aria-pressed','true');
   for(const id of ['whole','detail'])byId(id).setAttribute('aria-pressed','false');
   selectPart('fibres');
