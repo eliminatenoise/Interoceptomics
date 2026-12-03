@@ -7,14 +7,17 @@ function makeScene(canvas, view, controls) {
   const presets = {legs:[-.36,.34],foot:[-.42,.58],body:[-.38,.23],top:[0,Math.PI/2]};
   const marker = document.getElementById('marker');
   const coordinates = document.getElementById('marker-coordinates');
-  let yaw, pitch, last, queued = false, hits = [];
+  let yaw, pitch, last, queued = false, hits = [], labelHits = [];
   function pick(x,y) {
-    let best, distance=12;
+    let markerHit, distance=12;
     for (const hit of hits) {
       const d=Math.hypot(x-hit.x,y-hit.y);
-      if (d<distance || (d===distance && hit.depth<best?.depth)) {best=hit;distance=d;}
+      if (d<distance || (d===distance && hit.depth<markerHit?.depth)) {markerHit=hit;distance=d;}
     }
-    if (best) {marker.value=best.label;schedule();}
+    // A click on a painted marker takes precedence over a nearby label.
+    const labelHit = labelHits.find(box => x >= box.left && x <= box.right && y >= box.top && y <= box.bottom);
+    const target = markerHit && distance <= markerHit.radius ? markerHit : (labelHit ?? markerHit);
+    if (target) {marker.value=target.label;schedule();}
   }
   function updateMarkers() {
     const current = marker.value;
@@ -83,7 +86,17 @@ function makeScene(canvas, view, controls) {
     const scale=camera.zoom*Math.min((w-42)/(maxX-minX||1),(h-58)/(maxY-minY||1));
     function project(p){const [x,y,d]=orient(p);return [w*(.5+camera.x)+(x-(minX+maxX)/2)*scale,h*(.5+camera.y)+(y-(minY+maxY)/2)*scale+2,d];}
     function stroke(a,b,color,width,dash=[]){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
-    function word(label,x,y,colour='#d8e8db',align='left'){ctx.font='600 11px system-ui,sans-serif';ctx.fillStyle=colour;ctx.textAlign=align;ctx.fillText(label,x,y);ctx.textAlign='left';}
+    function word(label,x,y,colour='#d8e8db',align='left',markerLabel){
+      ctx.font='600 11px system-ui,sans-serif';ctx.fillStyle=colour;ctx.textAlign=align;
+      ctx.fillText(label,x,y);
+      if (markerLabel) {
+        const ink=ctx.measureText(label), padding=5;
+        labelHits.push({label:markerLabel,
+          left:x-ink.actualBoundingBoxLeft-padding,right:x+ink.actualBoundingBoxRight+padding,
+          top:y-ink.actualBoundingBoxAscent-padding,bottom:y+ink.actualBoundingBoxDescent+padding});
+      }
+      ctx.textAlign='left';
+    }
     for (const [k,plate] of corners.entries()) {
       if(mode==='foot'&&k===1) continue;
       const poly=plate.map(project);ctx.beginPath();poly.forEach(([x,y],j)=>j?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=k===0?'#25524b':'#243c40';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle=k===0?'#79aa91':'#678185';ctx.stroke();
@@ -94,6 +107,8 @@ function makeScene(canvas, view, controls) {
     }
     const shapes=[];
     hits=[];
+    labelHits=[];
+    const radius=mode==='foot'?4.2:mode==='body'?2.4:3.2;
     const enqueueLine=(p,q,color,width,dash=[])=>{const a=project(p),b=project(q);shapes.push({depth:(a[2]+b[2])/2,draw:()=>stroke(a,b,color,width,dash)});};
     for(const chain of chains){for(let j=1;j<chain.length;j++){
       const a=indices.get(chain[j-1]),b=indices.get(chain[j]);
@@ -111,8 +126,7 @@ function makeScene(canvas, view, controls) {
     frame.forEach((p,i)=>{
       if(!p||!selected[i])return;
       const label=names[i],[x,y,depth]=project(p); const heel=label==='R_FCC',fore=label==='R_FM2';
-      hits.push({x,y,depth,label});
-      const radius=mode==='foot'?4.2:mode==='body'?2.4:3.2;
+      hits.push({x,y,depth,label,radius:heel?radius+3.3:radius+.5});
       const hue=heel?hues.heel:fore?hues.fore:hues[label[0]]||hues.mid;
       shapes.push({depth,draw:()=>{
         ctx.fillStyle=hue;ctx.lineWidth=1;ctx.strokeStyle='#173134';ctx.beginPath();
@@ -124,16 +138,17 @@ function makeScene(canvas, view, controls) {
     if(mode==='foot'||mode==='legs') {
       for(const [id,label,dx,dy,col] of [['R_FCC','Heel',-13,-15,hues.heel],['R_FM2','Forefoot',13,-13,hues.fore]]){
         const [x,y]=project(frame[indices.get(id)]);const tx=x+dx,ty=y+dy;
-        stroke([x,y-3],[tx,ty+3],col,.9);word(label,tx,ty,col,dx<0?'right':'left');
+        stroke([x,y-3],[tx,ty+3],col,.9);word(label,tx,ty,col,dx<0?'right':'left',id);
       }
     }
     const point=frame[indices.get(marker.value)];
     coordinates.value=point
       ? point.map((value,i)=>['X','Y','Z'][i]+' '+value.toFixed(2)+' mm').join(' · ')
       : 'Missing at this frame';
-    if (point && marker.value!=='R_FCC') {
+    if (point) {
       const [x,y]=project(point);
-      ctx.beginPath();ctx.arc(x,y,8,0,2*Math.PI);ctx.lineWidth=1.8;ctx.strokeStyle='#fff';ctx.stroke();
+      const selectedRadius=marker.value==='R_FCC'?radius+5.5:8;
+      ctx.beginPath();ctx.arc(x,y,selectedRadius,0,2*Math.PI);ctx.lineWidth=1.8;ctx.strokeStyle='#fff';ctx.stroke();
     }
     const axisBase=[34,36];
     for(const [p,label] of [[[1,0,0],'X'],[[0,1,0],'Y'],[[0,0,1],'Z']]){
