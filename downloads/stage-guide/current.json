@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109426586,
-  "sha256": "fe1304a9422a073c20fa7d06129408a21e9bed5ca4b230147e23fd08b8089e98",
-  "prior_unmodified_members": 1149,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-torque-guide-state-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-torque-guide-state-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-wrist-torque-guide-state-20261204",
+  "bytes": 109427051,
+  "sha256": "f75f095fd99c4b2130956571b37589fd3e3a9dc5ec13f78449bb29f6e35c0fc5",
+  "prior_unmodified_members": 1152,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-organ-labels-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-organ-labels-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-backslash-organ-labels-20261204",
   "previous_archive": {
-    "version": "stage-parietal-operculum-download-20261204",
-    "bytes": 109425599,
-    "sha256": "c15fa2ebf43aa44db8b909eb5d171dc1f5a7366b80c970c80ea7195f6da06a91",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-parietal-operculum-download-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "4722ea895bd9296390660d46777710784037777a"
+    "version": "stage-wrist-torque-guide-state-20261204",
+    "bytes": 109426586,
+    "sha256": "fe1304a9422a073c20fa7d06129408a21e9bed5ca4b230147e23fd08b8089e98",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-wrist-torque-guide-state-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "f5b1e9ba9a3233c4f6bc8797f31aa1f6400ae166"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -25,10 +25,10 @@
   "backslash_atlas": {
     "file": "Backslash-Atlas.zip",
     "members": 177,
-    "bytes": 82883446,
-    "sha256": "f0495138e60052ed514146865c68896fb8b556911232b0269c831fe59ed179a2",
-    "edition": "2026-12-03",
-    "git_blob": "407a2429b91bd5110ab61e926533db66f424f0b5",
+    "bytes": 82883902,
+    "sha256": "9431d267bfbdeaa8cc33d5ea09de4196e89c4c8c2f946494b3d442050de187c8",
+    "edition": "2026-12-04",
+    "git_blob": "9f0913dbeab796bbdc9aefee54892150cfa551bc",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
   }
 }

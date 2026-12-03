@@ -174,25 +174,49 @@ export async function createBody(host, onSelect) {
       const markers = [];
       for (const entry of Object.values(labels)) {
         ndc.copy(entry.pos).project(camera);
-        markers.push({...entry, x: (ndc.x + 1) * width / 2, y: (1 - ndc.y) * height / 2});
+        markers.push({
+          ...entry, x: (ndc.x + 1) * width / 2, y: (1 - ndc.y) * height / 2,
+          labelHeight: entry.tag.offsetHeight
+        });
       }
       for (const side of ['left', 'right']) {
         const list = markers.filter(m => m.side === side).sort((a,b) => a.y-b.y);
-        let last = 22;
+        const gap = 4;
+        const inset = 26;
+        let topLimit = inset;
+        let remainingHeight = list.reduce((total, m) => total + m.labelHeight + gap, 0);
         for (const m of list) {
           const left = side === 'left';
           const tagWidth = m.tag.offsetWidth || 62;
           const edge = left ? Math.max(4 + tagWidth, width / 2 - Math.min(width * .22, 157))
             : Math.min(width - tagWidth - 4, width / 2 + Math.min(width * .22, 157));
-          const y = Math.min(Math.max(m.y, last + 18), height - 23);
-          const x = Math.min(Math.max(m.x, 0), width);
+          // Leave room for labels farther down this side before clamping this one.
+          remainingHeight -= m.labelHeight + gap;
+          const maxTop = height - inset - m.labelHeight - remainingHeight;
+          const top = Math.max(topLimit, Math.min(m.y - m.labelHeight / 2, maxTop));
+          const y = top + m.labelHeight / 2;
           m.tag.style.left = (left ? edge - tagWidth : edge) + 'px';
-          m.tag.style.top = (y - 10) + 'px';
-          m.line.style.left = x + 'px'; m.line.style.top = m.y + 'px';
-          m.line.style.width = Math.hypot(edge - x, y - m.y) + 'px';
-          m.line.style.transform = 'rotate(' + Math.atan2(y - m.y, edge - x) + 'rad)';
-          m.dot.style.left = x + 'px'; m.dot.style.top = m.y + 'px';
-          last = y;
+          m.tag.style.top = top + 'px';
+          const dx = m.x - edge, dy = m.y - y;
+          const offscreen = m.x < 0 || m.x > width || m.y < 0 || m.y > height;
+          let endX = m.x, endY = m.y;
+          if (offscreen) {
+            // Keep the arrow inside the frame on the line to the projected anchor.
+            const margin = 7;
+            const alongX = dx === 0 ? Infinity : ((dx > 0 ? width - margin : margin) - edge) / dx;
+            const alongY = dy === 0 ? Infinity : ((dy > 0 ? height - margin : margin) - y) / dy;
+            const along = Math.min(alongX, alongY);
+            endX = edge + along * dx;
+            endY = y + along * dy;
+          }
+          m.line.style.left = edge + 'px'; m.line.style.top = y + 'px';
+          m.line.style.width = Math.hypot(endX - edge, endY - y) + 'px';
+          const angle = Math.atan2(dy, dx);
+          m.line.style.transform = 'rotate(' + angle + 'rad)';
+          m.dot.style.left = endX + 'px'; m.dot.style.top = endY + 'px';
+          m.dot.style.clipPath = offscreen ? 'polygon(0 0,100% 50%,0 100%)' : '';
+          m.dot.style.transform = offscreen ? 'rotate(' + angle + 'rad) scale(1.8)' : '';
+          topLimit = top + m.labelHeight + gap;
         }
       }
     }
