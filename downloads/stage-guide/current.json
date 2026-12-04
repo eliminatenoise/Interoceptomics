@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109431703,
-  "sha256": "3ba93fcf3fae8065ee0beb262c6639f83605b9219e14be000384d5306704ab1b",
-  "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-muscle-spindle-offline-atlas-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-muscle-spindle-offline-atlas-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-muscle-spindle-offline-atlas-20261204",
+  "bytes": 109431776,
+  "sha256": "2a7c78782fe08db99ff3afed3e63500ce1a047cfac70930357423fc26a38fa91",
+  "prior_unmodified_members": 1153,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-force-first-load-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-force-first-load-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-walking-force-first-load-20261204",
   "previous_archive": {
-    "version": "stage-spatial-navigation-measured-share-20261204",
-    "bytes": 109431714,
-    "sha256": "f5118167859a215a94de993250848a384ac8e847eb7db0285e762e95fd82149f",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-spatial-navigation-measured-share-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "8573bb7ae8de90ac39b771595134b6980d7732f0"
+    "version": "stage-muscle-spindle-offline-atlas-20261204",
+    "bytes": 109431703,
+    "sha256": "3ba93fcf3fae8065ee0beb262c6639f83605b9219e14be000384d5306704ab1b",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-muscle-spindle-offline-atlas-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "c9c125b9f197904b5301f1ce0f41c2888caa8098"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

@@ -43,7 +43,7 @@
   <p><small>Use the first 200 milliseconds, when the authors report no foot load, to set the force baseline. Try it in walks 2 and 3 to see both effects.</small></p>
   <div class="controls">
     <button id="play" type="button" aria-pressed="false">Play</button>
-    <button id="first" type="button">First loaded frame</button>
+    <button id="first" type="button">First frame at 20 N or higher in the authors’ export</button>
     <output id="time" for="timeline"></output>
   </div>
   <label for="timeline">Time in the recording</label>
@@ -79,6 +79,8 @@
   const select = document.getElementById('walk');
   const zero = document.getElementById('zero');
   const play = document.getElementById('play');
+  const first = document.getElementById('first');
+  const loadThreshold = 20;
   const time = document.getElementById('time');
   const native = document.getElementById('native');
   const author = document.getElementById('author');
@@ -90,6 +92,7 @@
     select.add(new Option(record.label, String(index)));
   }
   let record = data.walks[0];
+  let firstLoadedFrame = -1;
   let playing = false;
   let frameId;
   document.getElementById('download').hidden = location.protocol !== 'https:';
@@ -190,6 +193,8 @@
   function chooseWalk() {
     stop();
     record = data.walks[Number(select.value)];
+    firstLoadedFrame = record.samples.findIndex(([, , published]) => published >= loadThreshold);
+    first.disabled = firstLoadedFrame < 0;
     controls.max = record.samples.length - 1;
     controls.value = record.start;
     readCalibration();
@@ -198,7 +203,7 @@
 
   select.addEventListener('change', chooseWalk);
   zero.addEventListener('change', () => {readCalibration(); show();});
-  document.getElementById('first').addEventListener('click', () => { stop(); controls.value = record.start; show(); });
+  first.addEventListener('click', () => { stop(); controls.value = firstLoadedFrame; show(); });
   controls.addEventListener('input', () => { stop(); show(); });
   addEventListener('resize', show);
   forced.addEventListener('change', show);
