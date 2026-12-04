@@ -4,3 +4,4 @@
 #cortex-camera-controls {flex-wrap:wrap}
 #cortex-camera-controls [aria-pressed="true"] {background:#22545a;color:white}
 #mesh {touch-action:none}
+@media(max-width:580px){.filters label{flex-basis:100%}}
