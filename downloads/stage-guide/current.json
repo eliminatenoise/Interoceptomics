@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109431776,
-  "sha256": "2a7c78782fe08db99ff3afed3e63500ce1a047cfac70930357423fc26a38fa91",
-  "prior_unmodified_members": 1153,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-force-first-load-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-force-first-load-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-walking-force-first-load-20261204",
+  "bytes": 109431798,
+  "sha256": "d6764be2ac222b19aa1a8d5b27bd292734574c8bbf2dc047f2198c8ad5200155",
+  "prior_unmodified_members": 1152,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-one-week-pause-seek-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-one-week-pause-seek-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-one-week-pause-seek-20261204",
   "previous_archive": {
-    "version": "stage-muscle-spindle-offline-atlas-20261204",
-    "bytes": 109431703,
-    "sha256": "3ba93fcf3fae8065ee0beb262c6639f83605b9219e14be000384d5306704ab1b",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-muscle-spindle-offline-atlas-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "c9c125b9f197904b5301f1ce0f41c2888caa8098"
+    "version": "stage-walking-force-first-load-20261204",
+    "bytes": 109431776,
+    "sha256": "2a7c78782fe08db99ff3afed3e63500ce1a047cfac70930357423fc26a38fa91",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-force-first-load-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "d7e20eac4c210802df06cbc50fd3bd04f91b7e63"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

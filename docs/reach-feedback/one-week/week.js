@@ -63,6 +63,10 @@
     $('clock').value = String(step);
     render();
   }
+  function seek(n) {
+    stop();
+    changeStep(n);
+  }
   function positions() {
     const mode = $('motion').value, last = clip.pose[19];
     const delta = last.map((v,i) => (v - clip.pose[15][i]) / 4);
@@ -169,17 +173,17 @@
   $('clip').addEventListener('change',changeClip);
   $('motion').addEventListener('change',render);
   $('channel').addEventListener('change',()=>{selectChannel();cortical();});
-  $('clock').addEventListener('input',e=>changeStep(Number(e.target.value)));
-  $('prev').onclick=()=>changeStep(step-1);
-  $('next').onclick=()=>changeStep(step+1);
-  document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>changeStep(Number(b.dataset.step)));
+  $('clock').addEventListener('input',e=>seek(Number(e.target.value)));
+  $('prev').onclick=()=>seek(step-1);
+  $('next').onclick=()=>seek(step+1);
+  document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>seek(Number(b.dataset.step)));
   $('play').onclick=()=>{
     if (timer) {stop();return;}
     if (step===39) changeStep(0);
     $('play').textContent='Pause';
     timer=setInterval(()=>{changeStep(step+1);if(step===39)stop();},150);
   };
-  $('trace').addEventListener('click',e=>{if(plotArea)changeStep(Math.floor((e.clientX-e.target.getBoundingClientRect().left-plotArea.left)/plotArea.dx));});
+  $('trace').addEventListener('click',e=>{if(plotArea)seek(Math.floor((e.clientX-e.target.getBoundingClientRect().left-plotArea.left)/plotArea.dx));});
   new ResizeObserver(()=>{if(clip&&!clip.reason)trace();}).observe($('trace'));
   if (study.cohort) {
     $('outcome').hidden=false; $('cohort').textContent=study.cohort;

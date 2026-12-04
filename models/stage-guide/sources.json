@@ -124,8 +124,8 @@
       "routes": {
         "/reach-feedback/one-week/": "One week later/one-week/"
       },
-      "sha256": "a7c715714d84db36a2ba651c80212b5b7efbfbadb0c50a7f9a90e6b7c79dbdb5",
-      "git_blob": "fe89d82cfb88ec2fa434c9c3f720b028eab7007e"
+      "sha256": "b8b3fea0d2bca59a5357403dea8170dc189318d25258993854962486201d20e2",
+      "git_blob": "b37244489be0fc29af804292241f792fffd2dd3c"
     },
     "recorded-cortex": {
       "path": "downloads/recorded-cortex.zip",
@@ -238,7 +238,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "4b327f457aa660be78913a770b7a7fe954bf10e7",
+    "docs/stages/index.html": "0f26b8f16c7db894d3bcd44567f41a39559d6910",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -594,7 +594,7 @@
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "4ba90b32771aa68b2e53104961e57cc1ac1b3b6a",
+    "docs/START.html": "fa1af6a249e0731dd24a24d1f46818eab9b7d3a2",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
@@ -696,7 +696,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "67bc3986b72d185e86a6c9ea95ab71e2cdd1dba78d66a64ea5c8a31f9c22ccfb",
+    "docs/stages/index.html": "72d6ff73862205f04ee2913ce603001bc21d2a6f5d8061cc34f578e60a2ee189",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -1051,7 +1051,7 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "7f7b23702b7f0be5c391ccc62123561de368317497f07a322e5c442e9949c483",
+    "docs/START.html": "7a810c0a901e4306e0e0fa5c3e8f7fed917faf73452118e5fb4ea078357364cb",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
@@ -1527,8 +1527,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "stage-walking-force-first-load-20261204",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-walking-force-first-load-20261204/Interoceptomics-Stage-Guide.zip"
+    "tag": "stage-one-week-pause-seek-20261204",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-one-week-pause-seek-20261204/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",
