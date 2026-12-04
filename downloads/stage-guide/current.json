@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109430873,
-  "sha256": "e6849b259753ea16b716d5096098e579475923509f505e6ce0204880d7e24ea3",
+  "bytes": 109430869,
+  "sha256": "d107b3ebc63580f52049080f150ae0b5888eb5d8c163483a932f8c54acdee629",
   "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-reach-comparison-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-reach-comparison-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-offline-reach-comparison-20261204",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-wrist-comparison-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-wrist-comparison-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-offline-wrist-comparison-20261204",
   "previous_archive": {
-    "version": "stage-offline-pressure-colon-20261204",
-    "bytes": 109430892,
-    "sha256": "89c31201335c5e31641a190f1f47b0c2bf8ada8ff460e262a224bec5e8215ba9",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-pressure-colon-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "c08bf9f0f598c2e8ebc70cf7fcd2a4c4464ff2d4"
+    "version": "stage-offline-reach-comparison-20261204",
+    "bytes": 109430873,
+    "sha256": "e6849b259753ea16b716d5096098e579475923509f505e6ce0204880d7e24ea3",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-reach-comparison-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "a713c0941719e1a3b8d68d25f9d3709f27f4b5ee"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
