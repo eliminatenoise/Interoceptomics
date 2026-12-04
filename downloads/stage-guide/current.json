@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109431467,
-  "sha256": "7332b2f77105a69d517d53f523defc79a93ca5b0de32a0a90beb6420a2438c2e",
-  "prior_unmodified_members": 1153,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-visual-balance-path-selection-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-visual-balance-path-selection-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-visual-balance-path-selection-20261204",
+  "bytes": 109431714,
+  "sha256": "f5118167859a215a94de993250848a384ac8e847eb7db0285e762e95fd82149f",
+  "prior_unmodified_members": 1152,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-spatial-navigation-measured-share-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-spatial-navigation-measured-share-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-spatial-navigation-measured-share-20261204",
   "previous_archive": {
-    "version": "stage-offline-reach-back-20261204",
-    "bytes": 109431409,
-    "sha256": "15a103731d8401d244dd6a6872fc100dd9805cae275b95b16ef1eeed481ecf32",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-reach-back-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "047284e9948a7455d7cef28012e25eb73674c6c8"
+    "version": "stage-visual-balance-path-selection-20261204",
+    "bytes": 109431467,
+    "sha256": "7332b2f77105a69d517d53f523defc79a93ca5b0de32a0a90beb6420a2438c2e",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-visual-balance-path-selection-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "a39aed0d831b1306ad6450f03ad92bf0a80aeecf"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

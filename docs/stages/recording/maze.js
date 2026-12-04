@@ -4,6 +4,7 @@ const $ = id => document.getElementById(id);
 const digest = '65d3223f5e2958064711b36dd98abb0f7bd6ee4c8cc556f212fd5891a514e6b7';
 const timeline = {left: 14, right: 286};
 let clip, loading = false;
+let requestedRow = null;
 
 function svg(tag, attrs, text) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -85,6 +86,13 @@ function drawFrame() {
   }
 }
 
+function restoreFrame() {
+  const index = requestedRow === null ? 0 : Number(requestedRow) - clip.first_position_row;
+  $('maze-frame').value = index >= 0 && index < clip.positions.length ? index : 0;
+  $('maze-gap').textContent = '';
+  drawFrame();
+}
+
 function showFirstCA1Spike() {
   const spike = clip.units.find(unit => unit.region === 'CA1').spikes_s[0];
   let closest = 0;
@@ -107,10 +115,9 @@ async function load() {
   try {
     clip = await readPacket('maze-trial.json', digest);
     $('maze-frame').max = clip.positions.length - 1;
-    $('maze-frame').value = 0;
     drawTrack();
     views = drawSpikeRasters();
-    drawFrame();
+    restoreFrame();
     $('maze-data').hidden = false;
     status.textContent = '';
   } catch {
@@ -132,7 +139,15 @@ $('maze-frame').addEventListener('input', () => {
 });
 $('maze-jump').addEventListener('click', showFirstCA1Spike);
 
-export function showMazeRecording(visible) {
+export function mazeViewRow() {
+  if ($('maze').hidden) return null;
+  return clip ? String(clip.first_position_row + Number($('maze-frame').value)) : requestedRow;
+}
+
+export function showMazeRecording(visible, row) {
+  requestedRow = visible ? row : null;
   $('maze').hidden = !visible;
-  if (visible) load();
+  if (!visible) return;
+  if (clip) restoreFrame();
+  else load();
 }

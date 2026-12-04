@@ -5,7 +5,7 @@ import {bindSceneCamera} from './scene-camera.js';
 import {bindInspection} from './scene-inspect.js';
 import {selectWalkingLimb} from './recording/view.js';
 import {mountWTrack} from './recording/wtrack/view.js';
-import {showMazeRecording} from './recording/maze.js';
+import {mazeViewRow,showMazeRecording} from './recording/maze.js';
 import {mountOrientation} from './recording/orientation/view.js';
 import {bindFloorForce} from './recording/treadmill/floor-force/panel.mjs';
 import {showWristRecording,wristView,waitForWristView} from './recording/wrist.js';
@@ -86,6 +86,8 @@ function captureView(keepPendingWrist=false){
   if(!$('mode-wrap').hidden)view.set('reference',$('mode').value);
   if(!$('limb-wrap').hidden)view.set('limb',$('limb').value);
   for(const [name,value] of Object.entries(wristView(keepPendingWrist)))view.set(name,value);
+  const mazeRow=mazeViewRow();
+  if(mazeRow!==null)view.set('maze-row',mazeRow);
   orientation.writeSelection(view);
   const measurement=companions.measurement();
   if(measurement)view.set(...measurement);
@@ -212,6 +214,11 @@ function render(directionFocus=false){
   const field=measurementField(model);
   const measurement=field&&rawView.get(field);
   if(measurement&&measurement.length<=300)view.set(field,measurement);
+  const showWTrack=current.id==='0.2';
+  if(showWTrack){
+    const mazeRow=readInteger(rawView,'maze-row',0,Number.MAX_SAFE_INTEGER);
+    if(mazeRow!==null)view.set('maze-row',mazeRow);
+  }
   if(current.id==='0.4'){
     for(const field of ['orientation-session','orientation-frame']){
       if(rawView.has(field))view.set(field,rawView.get(field));
@@ -245,13 +252,12 @@ function render(directionFocus=false){
       'https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/probe-wheel-clock/'));
   $('script-link').href='../current/Interoceptomics-Script-Technical.pdf#page='+technicalPage(current.slide);
   $('script-link').textContent='Technical script · slide '+current.slide+' ↗';
-  const showWTrack = current.id === '0.2';
   $('wtrack-forecast').hidden = !showWTrack;
   if (showWTrack && !wtrackMounted) {
     wtrackMounted = true;
     mountWTrack($('wtrack-forecast'));
   }
-  showMazeRecording(showWTrack);
+  showMazeRecording(showWTrack,visibleView.get('maze-row'));
   const showOrientation = current.id === '0.4';
   $('orientation').hidden = !showOrientation;
   orientation.setActive(showOrientation,visibleView);
