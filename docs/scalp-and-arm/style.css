@@ -674,3 +674,8 @@ button[data-pair=shifted] .eye-rail span { background:#687c86; }
 @media(max-width: 540px) { .eye-chart { grid-template-columns: 1fr; gap: .4rem; } }
 
 .reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}[tabindex="0"]{touch-action:none}
+@media (max-width: 700px) {
+  .reference-camera-controls button {
+    min-height: 40px;
+  }
+}
