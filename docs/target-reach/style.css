@@ -413,3 +413,16 @@ p {
 #scene-controls button {border:1px solid #aebdb1;padding:5px 8px;min-height:34px;text-decoration:none}
 #scene-controls [aria-pressed="true"] {background:var(--teal);color:white}
 #camera-help {flex-basis:100%;line-height:1.45}
+@media (max-width: 750px) {
+  .cameras button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .targets {
+    aspect-ratio: 2;
+  }
+  .targets button {
+    width: 40px;
+    height: 40px;
+  }
+}
