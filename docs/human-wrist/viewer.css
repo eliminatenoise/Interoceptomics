@@ -12,3 +12,4 @@ body>header{background:#f8faf8}.mast{min-height:54px}.mast a{text-decoration:non
 .recording-camera-controls {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}
 .recording-camera-controls button {min-height:32px}
 .recording-camera-controls [aria-pressed="true"] {outline:2px solid currentColor}
+@media(max-width:760px){.ticks button{min-height:40px}}
