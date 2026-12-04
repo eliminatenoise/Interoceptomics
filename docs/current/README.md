@@ -25,7 +25,7 @@ The names in bold are the talk's own slide titles.
 | 75–82 | **Muscle Function First. Then We Do It In Humans.** Sensing tied to muscle (the talk's word is *myoception*), then sensing tied to the organs (*visceroception*). |
 | 83–89 | **Starting A New Field.** Two proposed papers, and on slides 87 and 88 the field itself: Interoceptomics, interoception plus connectomics. |
 | 90–102 | **Kung Fu THE “EASY” WAY.** Four proposed tasks for people, using recordings from the scalp (EEG), recordings of muscle activity (EMG) and cameras. |
-| 103–111 | **Coming Eventually.** Slide 108 is the still picture of what the [atlas viewer](../../README.md) now lets you turn: the brain regions linked to moving the body, to running its organs, and to both. |
+| 103–111 | **Coming Eventually.** Slide 108 shows the inner surface of the left half of the brain. [Open the Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/) and drag to turn it. The colours mark regions the project associates with movement and touch, automatic organ control, or both, using published sources. |
 
 ## Everything in the scripts is a proposal
 
