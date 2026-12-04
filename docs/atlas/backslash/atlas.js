@@ -175,10 +175,19 @@ picker.addEventListener('pointercancel',()=>{press=undefined;});
 picker.addEventListener('lostpointercapture',event=>{
   if(press?.id===event.pointerId)press=undefined;
 });
+function movedPastTap(event,start){
+  return Math.hypot(event.clientX-start.x,event.clientY-start.y)>5;
+}
+// A drag can leave the section and come back before release.
+window.addEventListener('pointermove',event=>{
+  const start=press;
+  if(start?.id!==event.pointerId)return;
+  if(movedPastTap(event,start)||event.getCoalescedEvents?.().some(sample=>movedPastTap(sample,start)))press=undefined;
+},{capture:true,passive:true});
 picker.addEventListener('pointerup',event=>{
   const start=press;
   press=undefined;
-  if(!cutPoint || !start || start.id!==event.pointerId || Math.hypot(event.clientX-start.x,event.clientY-start.y)>5)return;
+  if(!cutPoint || !start || start.id!==event.pointerId || movedPastTap(event,start))return;
   // The SVG and the verified image share the same aspect-preserving grid cell.
   const screen=picker.getScreenCTM();
   if(!screen)return;
