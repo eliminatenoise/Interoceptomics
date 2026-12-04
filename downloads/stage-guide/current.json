@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109430907,
-  "sha256": "5dd904e1e1e2568fd2603263a9472c50fa5b20e96a1c2a2bc5f38d1ed0af2bd2",
-  "prior_unmodified_members": 1149,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-retaining-lip-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-retaining-lip-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-cylinder-retaining-lip-20261204",
+  "bytes": 109430892,
+  "sha256": "89c31201335c5e31641a190f1f47b0c2bf8ada8ff460e262a224bec5e8215ba9",
+  "prior_unmodified_members": 1152,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-pressure-colon-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-offline-pressure-colon-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-offline-pressure-colon-20261204",
   "previous_archive": {
-    "version": "stage-grasp-measurement-links-20261204",
-    "bytes": 109429397,
-    "sha256": "a05780523d1917ac160dff9adbf699bbbf6448a64aaf8d25415e98a671d4a3a5",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-grasp-measurement-links-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "aa7acfe8c099c3e94e11ec139ca7f8662f0fdbff"
+    "version": "stage-cylinder-retaining-lip-20261204",
+    "bytes": 109430907,
+    "sha256": "5dd904e1e1e2568fd2603263a9472c50fa5b20e96a1c2a2bc5f38d1ed0af2bd2",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-retaining-lip-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "4df7809d0838de1c7b08a5344bdef7346f49e2cd"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
