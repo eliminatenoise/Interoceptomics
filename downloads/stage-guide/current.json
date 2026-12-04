@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109432049,
-  "sha256": "8943e17d96e05356478bb1c9057f846e0cca67898efac8c5cc458131297eb9d9",
+  "bytes": 109432364,
+  "sha256": "44f707bda954684702e22e5fd5ce6b4c065047fd42811f74f58da2e255a9f1fb",
   "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-compact-offline-start-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-compact-offline-start-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "backslash-compact-offline-start-20261204",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-bookmark-recovery-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-bookmark-recovery-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "backslash-bookmark-recovery-20261204",
   "previous_archive": {
-    "version": "stage-backslash-full-brain-camera-20261204",
-    "bytes": 109431963,
-    "sha256": "6389f690c3dea49a034819160f7ffa0951700b480838c2ab06c7f401070a2991",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-backslash-full-brain-camera-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "31606c21997a78c59dd3e0c9baddcd4e91761006"
+    "version": "backslash-compact-offline-start-20261204",
+    "bytes": 109432049,
+    "sha256": "8943e17d96e05356478bb1c9057f846e0cca67898efac8c5cc458131297eb9d9",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-compact-offline-start-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "e1ad84c951b2147a10c57d8a9c0f064537eef19e"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -25,10 +25,10 @@
   "backslash_atlas": {
     "file": "Backslash-Atlas.zip",
     "members": 177,
-    "bytes": 82884309,
-    "sha256": "8ed7ca9e0799ba529b6fbbdb9a05b3e705a08cc057bdb9fc0bb3b2b0d43b6197",
+    "bytes": 82884625,
+    "sha256": "0cbb8b90880979b9fa12efe6d358ff1662fddaf1dd2f2a28728847a3c832d1e0",
     "edition": "2026-12-04",
-    "git_blob": "c1286ea84d9ba0c51736bf15d548c11ae16cee3a",
+    "git_blob": "0e452d39d489b636e969f94c7c77153f68595ac3",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
   },
   "target_reach": {

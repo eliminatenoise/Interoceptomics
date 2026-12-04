@@ -58,9 +58,30 @@ frame.addEventListener('load',()=>{
 });
 // A direct surface link can start independently of the pathway and section metadata.
 const opening=new URLSearchParams(location.hash.slice(1));
-if(!location.hash||(opening.get('scene')==='brain'&&!opening.has('cut')))openBrainSurface();
-const plates=await (await fetch('plates.json')).json();
-const locations=(await (await fetch('../assets/atlas-region-locations.json')).json()).regions;
+if(!location.hash||(opening.get('scene')==='brain'&&!opening.has('cut'))){
+  const savedLandmark=opening.get('landmark');
+  if(Object.hasOwn(brain,savedLandmark))prefs.brain=savedLandmark;
+  openBrainSurface();
+}
+async function fetchMetadata(url,cache='default'){
+  const response=await fetch(url,{cache});
+  if(!response.ok)throw new Error('Atlas metadata request failed');
+  return response.json();
+}
+function readMetadata(url){
+  return fetchMetadata(url).catch(()=>fetchMetadata(url,'reload')).catch(()=>null);
+}
+let plates,locations={},viewRequest=0;
+const platesReady=readMetadata('plates.json').then(index=>plates=index);
+const plateStatus=document.createElement('p');
+plateStatus.className='source';
+plateStatus.setAttribute('role','status');
+plateStatus.hidden=true;
+$('view-title').before(plateStatus);
+readMetadata('../assets/atlas-region-locations.json').then(index=>{
+  locations=index?.regions??{};
+  if(current==='brain'&&!cut)setNativePoint(locations[brain[landmark][2]]?.left);
+});
 const cuts=await fetch('sections/index.json').then(r=>r.ok?r.json():null).catch(()=>null);
 function showOrganCaption(key){
   const caption=$('view-caption');
@@ -233,6 +254,19 @@ async function loadCut(info,slice,retry=false,savedPoint){
   }
 }
 function show(scene,key,historyMode='push',retryCut=false,savedPoint){
+  const request=++viewRequest;
+  const isPlate=scene==='stem'||scene==='plate';
+  plateStatus.hidden=true;
+  if(isPlate&&!plates){
+    plateStatus.textContent='Loading reference plates…';
+    plateStatus.hidden=false;
+    platesReady.then(index=>{
+      if(request!==viewRequest)return;
+      if(index)show(scene,key,historyMode,retryCut,savedPoint);
+      else plateStatus.textContent='Reference plates unavailable. Reload the atlas to try again.';
+    });
+    return;
+  }
   resetCutImage();
   const entries=scene==='brain'?Object.entries(brain).map(([k,v])=>[k,v[0]]):scene==='body'?Object.entries(organs).map(([k,v])=>[k,v[0]]):(scene==='stem'?stemKeys:tissueKeys).map(k=>[k,plates[k].name]);
   current=scene;landmark=entries.some(([k])=>k===key)?key:first[scene];prefs[scene]=landmark;
@@ -240,7 +274,6 @@ function show(scene,key,historyMode='push',retryCut=false,savedPoint){
   $('view-label').textContent={brain:'Brain landmark',stem:'Section level',body:'Organ selection',plate:'Tissue reference'}[scene];
   for(const b of document.querySelectorAll('[data-scene]'))b.setAttribute('aria-pressed',String(b.dataset.scene===scene));
   $('organ-gallery').hidden=scene!=='body';
-  const isPlate=scene==='stem'||scene==='plate';
   for(const id of ['brain','body','plate']){$(id+'-pane').hidden=id==='plate'?!isPlate:scene!==id;$(id+'-controls').hidden=$(id+'-pane').hidden;}
   $('brain-modes').hidden=scene!=='brain'||!cuts?.landmarks[landmark];
   if(scene!=='brain'||!cuts?.landmarks[landmark])cut=false;
@@ -303,7 +336,11 @@ function routeRender(openPlace=true,historyMode='push'){
 }
 $('route').add(new Option('Choose a pathway…',''));
 for(const [id,r] of Object.entries(routes))$('route').add(new Option(r.title,id));
-$('route').onchange=()=>{routeId=$('route').value;stepIndex=0;routeRender();};
+$('route').onchange=()=>{
+  routeId=$('route').value;stepIndex=0;
+  if(!routeId){++viewRequest;plateStatus.hidden=true;}
+  routeRender();
+};
 $('back').onclick=()=>{--stepIndex;routeRender();};$('forward').onclick=()=>{++stepIndex;routeRender();};
 function leaveRoute(){if(routeId){routeId='';stepIndex=0;routeRender(false,'none');}}
 for(const b of document.querySelectorAll('[data-scene]'))b.onclick=()=>{leaveRoute();show(b.dataset.scene,prefs[b.dataset.scene]);};
