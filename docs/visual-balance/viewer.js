@@ -512,21 +512,24 @@ for (const [key, select, draw] of [
     view.pitch = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, view.pitch + dy));
   }
   function pick(x, y) {
+    const {clientWidth: width, clientHeight: height} = canvas;
+    const inView = (px, py) => px >= 0 && py >= 0 && px < width && py < height;
+    if (!inView(x, y)) return;
     if (key === "cap") {
-      if (x < 0 || y < 0 || x >= canvas.clientWidth || y >= canvas.clientHeight) return;
       const electrode = auxiliaryAt(x, y);
       if (electrode) {
         electrode.select.value = electrode.i;
         render();
         return;
       }
-      const hit = pickScalp(x, y, canvas.clientWidth, canvas.clientHeight);
+      const hit = pickScalp(x, y, width, height);
       if (hit) {scalp.value = hit.i;render();}
       return;
     }
     let nearest, distance = 12;
     for (const path of pathHits) {
       path.forEach(([px, py], index) => {
+        if (!inView(px, py)) return;
         const d = Math.hypot(x - px, y - py);
         if (d < distance || (d === distance && index > nearest)) {distance = d;nearest = index;}
       });
