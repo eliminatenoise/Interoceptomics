@@ -54,8 +54,8 @@
       "routes": {
         "/cylinder-rotation/": "cylinder-rotation/"
       },
-      "sha256": "b347a6c8d7207ebfb52ae5857535397a8fd97b33d5a579547160f17e88a2bc48",
-      "git_blob": "e182305207c35adac4d68c13c3916910712b6a55"
+      "sha256": "06fce0642603b3d80be2c6aaa5086c126aae05aef06191af93dc8ecafde1add4",
+      "git_blob": "f9013c1c1c2f3088c873b365acfbc0926222f23d"
     },
     "finger-angle-forecast": {
       "archive_url": "https://raw.githubusercontent.com/eliminatenoise/NeuroTranslation/22065435c14fea1447d83fd9d4b76e736920174c/docs/finger-angle-forecast-offline.zip",
@@ -237,7 +237,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "1bd27bc549eedd6423593aefdf9066875eeae238",
+    "docs/stages/index.html": "f83989968a8547bc73f3f3ad479ca75a3522dd67",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -593,7 +593,7 @@
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "88f64d8fb62f13ef095648c9ab493c85f8e01862",
+    "docs/START.html": "3baeeb765e69eb833d3a40bd047e419b59fc7489",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
@@ -695,7 +695,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "e1ee206ba83d526fc40cdaeb078c7cd62b60b074c541c76046df379d8200d1b8",
+    "docs/stages/index.html": "fb382c0cbe2855b74b14a5659345549707c4478bf552c342fd6f35b27d2faeea",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -1050,7 +1050,7 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "ce0d308f3579b85b0a84dde50edaff92b6416c947053632a043054d7c0f5f74f",
+    "docs/START.html": "ddd320c5663011ba636587090c3d28be6b2019fca3f79d79aa003d13fddb5c29",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
@@ -1526,8 +1526,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "stage-grasp-measurement-links-20261204",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-grasp-measurement-links-20261204/Interoceptomics-Stage-Guide.zip"
+    "tag": "stage-cylinder-retaining-lip-20261204",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-retaining-lip-20261204/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",

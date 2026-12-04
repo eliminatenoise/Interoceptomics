@@ -55,7 +55,37 @@ def mesh():
         disk('Black marker mount',4,cx,cz,[(12.3,7.1),(12.9,7.3),(14,7.2),(14.5,6.6),(14.5,0)],32)
         rings = [(19.6+7*math.sin(a*math.pi/14-math.pi/2),7*math.cos(a*math.pi/14-math.pi/2)) for a in range(15)]
         disk('Optical marker',5,cx,cz,rings,32)
+    parts.append(front_retaining_lip())
     return {'materials':MATERIALS, 'parts':parts}
+
+
+def front_retaining_lip():
+    # Figure 2 shows the front lip on +Z in this pose. Its dimensions are illustrative.
+    steps = 12
+    half_width = 17.5
+    vertices = []
+    faces = []
+    for step in range(steps + 1):
+        span = 2 * step / steps - 1
+        x = half_width * span
+        top = 5.75 + 3.15 * (1 - span**4)
+        outer_base = math.sqrt(24.7**2 - x**2)
+        outer_top = math.sqrt(24.25**2 - x**2)
+        vertices.extend([
+            [x, 5.25, outer_base],
+            [x, top, outer_top],
+            [x, top, 14.6],
+            [x, 5.25, 14.15],
+        ])
+    for section in range(steps):
+        start = section * 4
+        for edge in range(4):
+            a = start + edge
+            b = start + (edge + 1) % 4
+            faces.extend([(a, a + 4, b), (b, a + 4, b + 4)])
+    end = steps * 4
+    faces.extend([(0, 1, 2), (0, 2, 3), (end, end + 2, end + 1), (end, end + 3, end + 2)])
+    return dict(name='Front retaining lip', material=0, vertices=vertices, faces=faces)
 
 
 def mul(a,b):
@@ -124,8 +154,12 @@ def glb(shape,clip,credit):
 if __name__=='__main__':
     records=json.loads((HERE/'recordings.js').read_text().removeprefix('window.CYLINDER = ').removesuffix(';\n'))
     shape=mesh()
+    shape["frontLipModel"] = "right-4"
+    stock_shape = {**shape, "parts": shape["parts"][:-1]}
     (HERE/'apparatus.js').write_text('window.APPARATUS = '+json.dumps(shape,separators=(',',':'))+';\n')
     out=HERE/'models'
     out.mkdir(exist_ok=True)
     for clip in records['clips']:
-        (out/f"{clip['hand']}-{clip['target']}.glb").write_bytes(glb(shape,clip,records['attribution']))
+        model = f"{clip['hand']}-{clip['target']}"
+        model_shape = shape if model == shape["frontLipModel"] else stock_shape
+        (out/f"{model}.glb").write_bytes(glb(model_shape,clip,records['attribution']))

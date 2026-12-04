@@ -34,7 +34,7 @@
   }
   const times = (m, v) => m.map((r) => dot(r, v));
   const lamp = unit([-0.44, 0.86, 0.57]);
-  const parts = APPARATUS.parts.map((part) => {
+  const partsWithLip = APPARATUS.parts.map((part) => {
     const hex = APPARATUS.materials[part.material][1];
     const color = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
     const faces = part.faces
@@ -51,6 +51,8 @@
       shine: part.material === 5 ? 32 : 11,
     };
   });
+
+  const stockParts = partsWithLip.filter((_, i) => APPARATUS.parts[i].name !== "Front retaining lip");
 
   window.cylinderScene = function (canvas) {
     let yaw = -0.52,
@@ -78,8 +80,9 @@
       resetView: reset,
       draw: refresh,
     });
-    function draw(row, first, channel, axes) {
-      last = [row, first, channel, axes];
+    function draw(row, first, channel, axes, frontLip = false) {
+      last = [row, first, channel, axes, frontLip];
+      const parts = frontLip ? partsWithLip : stockParts;
       const width = canvas.clientWidth,
         height = canvas.clientHeight;
       const ratio = Math.min(window.devicePixelRatio || 1, 2);

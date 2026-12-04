@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1158,
-  "bytes": 109429397,
-  "sha256": "a05780523d1917ac160dff9adbf699bbbf6448a64aaf8d25415e98a671d4a3a5",
-  "prior_unmodified_members": 1151,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-grasp-measurement-links-20261204/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-grasp-measurement-links-20261204/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-grasp-measurement-links-20261204",
+  "bytes": 109430907,
+  "sha256": "5dd904e1e1e2568fd2603263a9472c50fa5b20e96a1c2a2bc5f38d1ed0af2bd2",
+  "prior_unmodified_members": 1149,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-retaining-lip-20261204/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-cylinder-retaining-lip-20261204/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-cylinder-retaining-lip-20261204",
   "previous_archive": {
-    "version": "stage-measurement-links-20261204",
-    "bytes": 109428932,
-    "sha256": "6b8c21c1a76ce2cd00adb8ce7218648d3d795c7abe277fca2e2ce94a6bfd6078",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-measurement-links-20261204/Interoceptomics-Stage-Guide.zip",
-    "commit": "d0549ba109c31a5d62cb6020f61638ee42c34597"
+    "version": "stage-grasp-measurement-links-20261204",
+    "bytes": 109429397,
+    "sha256": "a05780523d1917ac160dff9adbf699bbbf6448a64aaf8d25415e98a671d4a3a5",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-grasp-measurement-links-20261204/Interoceptomics-Stage-Guide.zip",
+    "commit": "aa7acfe8c099c3e94e11ec139ca7f8662f0fdbff"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -43,10 +43,10 @@
   "cylinder_rotation": {
     "file": "cylinder-rotation.zip",
     "members": 37,
-    "bytes": 1853715,
-    "version": "stage-cylinder-rotation-keyboard-20261204",
-    "sha256": "b347a6c8d7207ebfb52ae5857535397a8fd97b33d5a579547160f17e88a2bc48",
-    "git_blob": "e182305207c35adac4d68c13c3916910712b6a55",
+    "bytes": 1855280,
+    "version": "stage-cylinder-retaining-lip-20261204",
+    "sha256": "06fce0642603b3d80be2c6aaa5086c126aae05aef06191af93dc8ecafde1add4",
+    "git_blob": "f9013c1c1c2f3088c873b365acfbc0926222f23d",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cylinder-rotation.zip"
   }
 }

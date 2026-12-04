@@ -34,7 +34,8 @@
     const row = clip.rows[frame],
       gyro = channel.value === "gyro",
       v = gyro ? row.slice(4, 7) : row.slice(1, 4);
-    scene.draw(row, clip.rows[0].slice(7), channel.value, true);
+    const model = clip.hand + "-" + clip.target;
+    scene.draw(row, clip.rows[0].slice(7), channel.value, true, model === APPARATUS.frontLipModel);
     const wh = el("readings");
     if (!wh.children.length)
       for (const letter of "XYZ") {
