@@ -126,9 +126,9 @@ The withdrawn prerelease contained an older deck, earlier scripts and 3D models 
 | --- | --- |
 | File | [`Interoceptomics-Atlas-Viewer.zip`](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip), which unpacks to a folder `Interoceptomics-Atlas-Viewer` |
 | Version | 4 December 2026. The file name never carries the version: each new one replaces the last at the same address |
-| Size | 64,353,815 bytes (121,490,644 bytes unpacked) |
+| Size | 64,354,156 bytes (121,491,624 bytes unpacked) |
 | Contents | 102 files. `MANIFEST.json` lists the other 101 with their sizes and checksums |
-| SHA256 | `c0b2c0d06570f50a14134ce35639b18c01a7bb0823740d87d03d423a667eb3cb` ([checksum file](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip.sha256)) |
+| SHA256 | `b9d237e3962e21f86db8d298619c6c88a91cf1170f654223dc88d1701f3d0ca3` ([checksum file](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip.sha256)) |
 
 The website serves the same files, without the four start files, at [eliminatenoise.github.io/Interoceptomics/atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/): the folder `docs/atlas/` of this repository, built from the download's own files. The credit and the conditions on this page apply to that copy exactly as they do to the download. The folder `docs/atlas/backslash/` beside the viewer's files is not part of the copy: it is Backslash of the Brain, a separate anatomy atlas that shows the viewer's 3D model inside its own pages. Its sources, and the terms for reusing its own files, are on [its sources page](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/sources.html).
 

@@ -40,8 +40,8 @@
     },
     {
       "path": "README.html",
-      "bytes": 38346,
-      "sha256": "85ab13fe4ffdbeec5e6da98513845d3a832ada5884dbb403171dda7985688736",
+      "bytes": 38577,
+      "sha256": "4b60ab4b10bf1958749805e89dc05742f1e80581048b6fe28669cd4f6e9745e1",
       "mode_octal": "0644"
     },
     {
@@ -100,8 +100,8 @@
     },
     {
       "path": "simple.html",
-      "bytes": 38346,
-      "sha256": "85ab13fe4ffdbeec5e6da98513845d3a832ada5884dbb403171dda7985688736",
+      "bytes": 38577,
+      "sha256": "4b60ab4b10bf1958749805e89dc05742f1e80581048b6fe28669cd4f6e9745e1",
       "mode_octal": "0644"
     },
     {
@@ -160,8 +160,8 @@
     },
     {
       "path": "technical.html",
-      "bytes": 30585,
-      "sha256": "5ad056381d951634217df047eea2f0efea61751b023c71abce5ef75374c8078e",
+      "bytes": 30801,
+      "sha256": "a5afbaf9a3a8634d27cb7ddc5302888b7d3b73ae3108ec16202cb45b5426332c",
       "mode_octal": "0644"
     },
     {
@@ -580,8 +580,8 @@
     },
     {
       "path": "viewer/ui.js",
-      "bytes": 36184,
-      "sha256": "06f85dc871ac641470bd28a5f570ae7b64a9a7fd01140f0b9d79f215eaac53ff",
+      "bytes": 36486,
+      "sha256": "ce78b69f3b7b3cf0cfef7554f181a7dec380c0f9c026fc973a2deddaf69c356b",
       "mode_octal": "0644"
     },
     {

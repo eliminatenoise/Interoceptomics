@@ -34,18 +34,18 @@
   "atlas_viewer": {
     "edition": "Interoceptomics Atlas Viewer, version of 4 December 2026",
     "archive": "downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip",
-    "bytes": 64353815,
-    "sha256": "c0b2c0d06570f50a14134ce35639b18c01a7bb0823740d87d03d423a667eb3cb",
+    "bytes": 64354156,
+    "sha256": "b9d237e3962e21f86db8d298619c6c88a91cf1170f654223dc88d1701f3d0ca3",
     "source_and_rights": "RIGHTS.md#the-atlas-viewer-download",
     "regular_files": 102,
-    "uncompressed_bytes": 121490644,
+    "uncompressed_bytes": 121491624,
     "package_manifest": {
       "file": "MANIFEST.json",
       "bytes": 23878,
-      "sha256": "6f30aed9135babb72b71b0dac116b1ea29c6cd3244210670cb3c3dc9c72ffb68",
+      "sha256": "56c16a6467feae996402277fc9cddf979b4203f8c2cf5dd4b52b8d3c18657f77",
       "scope": "Sizes and checksums of the 101 other files in the archive, the counts recomputed from its data, and the identities of the upstream files."
     },
-    "change": "In Insula exposed or Deep regions, click a region with its own visible surface. Its name appears beside the brain. The model keeps the angle, position and zoom you chose.",
+    "change": "In Insula exposed or Deep regions, click a region with its own visible surface. Its name appears beside the brain. The model keeps the angle, position and zoom you chose. A named selection also keeps the camera when an individual surface is available in the current preset and isolation is off.",
     "source_comparison": {
       "status": "The region names were compared with the atlas table on an early edition and again on this version (21 November 2026): all 141 match on number, name, abbreviation and ancestry. The comparison with the API response was made once and cannot be repeated from the download.",
       "current_registry_bytes": 308817,
@@ -71,7 +71,7 @@
       "page": "viewer/index.html",
       "controller": "viewer/ui.js",
       "page_sha256": "4db1ded3336a553642063e04d60230cfb194717dc4cbdb19099fc3f21d58793e",
-      "controller_sha256": "06f85dc871ac641470bd28a5f570ae7b64a9a7fd01140f0b9d79f215eaac53ff",
+      "controller_sha256": "ce78b69f3b7b3cf0cfef7554f181a7dec380c0f9c026fc973a2deddaf69c356b",
       "renderer_page": "viewer/render.html",
       "renderer_page_sha256": "3892469c7207e00a68317ce8f9ede95aa0d5960e973895ca6bd4ccd9f8c43a6f",
       "location_comparison": "viewer/location-comparison.js",
@@ -397,7 +397,7 @@
       "address": "https://eliminatenoise.github.io/Interoceptomics/atlas/",
       "folder": "docs/atlas",
       "files": 98,
-      "bytes": 121486838,
+      "bytes": 121487818,
       "largest_file": {
         "path": "assets/brain-left.glb",
         "bytes": 66100772,
@@ -642,7 +642,8 @@
         "cancel_after_drag": true,
         "ignores_right_click": true,
         "same_view_pick_retains_camera": true,
-        "region_name_visible_beside_model": true
+        "region_name_visible_beside_model": true,
+        "named_region_in_active_preset_retains_camera": true
       },
       "section_inspection": {
         "mouse_drag": true,

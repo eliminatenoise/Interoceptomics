@@ -470,8 +470,9 @@ function setComparison(active, moveFocus = true) {
   send({compare: active});
 }
 
-function selection(value, {moveFocus = true, fromCanvas = false} = {}) {
+function selection(value, {moveFocus = true, fromCanvas = false, fromRegionList = false} = {}) {
   if (controls.disabled) return;
+  const keepListCamera = fromRegionList && !comparing;
   setComparison(false, moveFocus);
   const wasIsolated = isolated;
   const spec = registry.parietal_operculum_sections;
@@ -530,11 +531,15 @@ function selection(value, {moveFocus = true, fromCanvas = false} = {}) {
   syncComparisonOffer();
 
   const command = {selection: current};
-  // The canvas hit already identifies a surface visible in the current framing.
-  if (!fromCanvas || wasIsolated) {
+  const regionView = meshes && !isolationOnlyLabel
+    ? (row.family === 'insula' ? 'InsulaDissection' : 'Deep')
+    : null;
+  // A visible single-region selection can keep the current camera without replaying its preset.
+  const keepVisibleView = keepListCamera && !wasIsolated && !family && regionView === view.value;
+  if ((!fromCanvas || wasIsolated) && !keepVisibleView) {
     if (wasIsolated || !isolationOnlyLabel) command.isolate = false;
-    if (meshes && !isolationOnlyLabel) {
-      command.view = row.family === 'insula' ? 'InsulaDissection' : 'Deep';
+    if (regionView) {
+      command.view = regionView;
     } else if (shared && row.existing_group === 'cerebral_surface_parcels' && ['InsulaDissection', 'Deep'].includes(view.value)) {
       command.view = 'Lateral';
     }
@@ -686,7 +691,7 @@ search.oninput = () => {
   invalidateViewAction(true);
   options();
 };
-select.onchange = () => selection(select.value);
+select.onchange = () => selection(select.value, {fromRegionList: true});
 view.onchange = () => {
   showModelSelection();
   setComparison(false);
