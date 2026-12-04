@@ -71,3 +71,4 @@ footer{padding:20px 0 8px;border-top:1px solid var(--edge);font-size:.88rem}
 @media(max-width:440px){.frame-pick{display:block}.frame-pick legend{float:none;padding:0 0 5px}.group span{white-space:normal}}
 
 .reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed=true]{outline:2px solid currentColor;outline-offset:1px}[tabindex="0"]{touch-action:none}
+@media(max-width:780px){.ticks button{min-height:40px}}
