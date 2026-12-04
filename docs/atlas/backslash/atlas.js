@@ -143,10 +143,17 @@ function selectPoint(point,info,manual,write=true){
     if(cutPoint===point)report('Label unavailable. Select the point again to retry.');
   });
 }
+// Another touch, including one outside the section, cancels the pending voxel pick.
+window.addEventListener('pointerdown',event=>{
+  if(press?.type==='touch' && event.pointerType==='touch' && event.pointerId!==press.id)press=undefined;
+},{capture:true});
 picker.addEventListener('pointerdown',event=>{
-  if(event.isPrimary && event.button===0)press={id:event.pointerId,x:event.clientX,y:event.clientY};
+  if(event.isPrimary && event.button===0)press={id:event.pointerId,type:event.pointerType,x:event.clientX,y:event.clientY};
 });
 picker.addEventListener('pointercancel',()=>{press=undefined;});
+picker.addEventListener('lostpointercapture',event=>{
+  if(press?.id===event.pointerId)press=undefined;
+});
 picker.addEventListener('pointerup',event=>{
   const start=press;
   press=undefined;
