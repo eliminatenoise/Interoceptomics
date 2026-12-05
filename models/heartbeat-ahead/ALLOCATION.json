@@ -1,0 +1,1115 @@
+{
+ "TAG": "fea001e88dec152baa769857bb2c997f6ac3919c1dd611765e181134348b0bc0",
+ "fetch_plan_digest": "8603afc4e747bac6f442e86ec24e58611efe9027cf6a8942b164780e819dc45b",
+ "fetch_plan_sha256": "5ba4ba41cd195f8dd4b70afbac164030492cccf74ea3852e4dec47fe25d9cb5b",
+ "folds": "fold = ((rank among development people of the experiment) - 1) mod 5 + 1",
+ "groups": {
+  "experiment2": {
+   "development": null,
+   "eligible": 28,
+   "reserve": [
+    13,
+    28
+   ],
+   "test": [
+    1,
+    12
+   ]
+  },
+  "experiment3": {
+   "development": null,
+   "eligible": 26,
+   "reserve": [
+    13,
+    26
+   ],
+   "test": [
+    1,
+    12
+   ]
+  },
+  "experiment4": {
+   "development": [
+    15,
+    34
+   ],
+   "eligible": 42,
+   "reserve": [
+    35,
+    42
+   ],
+   "test": [
+    1,
+    14
+   ]
+  },
+  "experiment5": {
+   "development": [
+    17,
+    38
+   ],
+   "eligible": 48,
+   "reserve": [
+    39,
+    48
+   ],
+   "test": [
+    1,
+    16
+   ]
+  }
+ },
+ "key_rule": "lower-case hex SHA-256 of the UTF-8 text interoceptomics/heartbeat-ahead/v1|TAG|BBBD-1.2|experimentN|sub-XX; ranked by ascending key within each experiment",
+ "people": {
+  "experiment2": [
+   {
+    "group": "transfer_test",
+    "key": "1533ea96d6c2e1594f131326f6bb975643120c58cd44606b86770095755c1247",
+    "rank": 1,
+    "subject": "sub-20"
+   },
+   {
+    "group": "transfer_test",
+    "key": "1702eddef2f9401da512266b91d6f5f13a4a30200f616e920066b5ee3e736d8d",
+    "rank": 2,
+    "subject": "sub-22"
+   },
+   {
+    "group": "transfer_test",
+    "key": "1709401a1c157e1bc43013f36407ec3a76f2d22589ba562af5fb40f5174bb378",
+    "rank": 3,
+    "subject": "sub-35"
+   },
+   {
+    "group": "transfer_test",
+    "key": "19dd9034ba05e8a8524ccc2c5e2fcb1caab2462532d914dbc8e6655db8e18619",
+    "rank": 4,
+    "subject": "sub-34"
+   },
+   {
+    "group": "transfer_test",
+    "key": "3116a4bbc570e02bcd60e0c8772c130f697a9301f0d6627d4d560c3ec69aeedd",
+    "rank": 5,
+    "subject": "sub-24"
+   },
+   {
+    "group": "transfer_test",
+    "key": "32372a6041fd9a91e6368cac40472eec7eaccb62984f0b0c9d543573fbc0589d",
+    "rank": 6,
+    "subject": "sub-16"
+   },
+   {
+    "group": "transfer_test",
+    "key": "363e6a324745dd896877d35b461c296cfb21de7445eed614b0939cb936c5f4ee",
+    "rank": 7,
+    "subject": "sub-07"
+   },
+   {
+    "group": "transfer_test",
+    "key": "43419f6d1170ed3e7115270a9ec350ec3d9200d34dbea0bde5e966bb347ef93b",
+    "rank": 8,
+    "subject": "sub-18"
+   },
+   {
+    "group": "transfer_test",
+    "key": "484a27048c9f25ee542ce0409b5f86b125c53fcebd51bf5af22fd4854928ec3a",
+    "rank": 9,
+    "subject": "sub-03"
+   },
+   {
+    "group": "transfer_test",
+    "key": "52481c684f7ab07912e5b749e7f6eda3efced550e93e196b32d21f115de5711d",
+    "rank": 10,
+    "subject": "sub-13"
+   },
+   {
+    "group": "transfer_test",
+    "key": "5882ceb48b687c2e911d47769ae672e47ceea7ec09030291a7271bea2a63824c",
+    "rank": 11,
+    "subject": "sub-06"
+   },
+   {
+    "group": "transfer_test",
+    "key": "7030d26adc4b472ab1007371d3e8cd91d277e1c757337c378930cb1971b5efe6",
+    "rank": 12,
+    "subject": "sub-09"
+   },
+   {
+    "group": "reserve",
+    "key": "73cf0b76da32a11ba78318a988b5f6adecb7c088d83cb1e0a1e972291e82e8dc",
+    "rank": 13,
+    "subject": "sub-36"
+   },
+   {
+    "group": "reserve",
+    "key": "80c307c790bbeb8fb1c90e811eb3d236d431aa7dab92153470d78f95192fdd76",
+    "rank": 14,
+    "subject": "sub-14"
+   },
+   {
+    "group": "reserve",
+    "key": "83ef6e73e565157349fdd1f230b8d078da67efaf0ab3c373a66e6957d5335ae2",
+    "rank": 15,
+    "subject": "sub-05"
+   },
+   {
+    "group": "reserve",
+    "key": "984784874651c7afef58c57618a3d234a0c014425fc3609f95d0d7186ecae4a0",
+    "rank": 16,
+    "subject": "sub-25"
+   },
+   {
+    "group": "reserve",
+    "key": "9937f9ac5224a10166afdd9a8e19615acaca9006331cbd5bc3f6b7fec127c7db",
+    "rank": 17,
+    "subject": "sub-15"
+   },
+   {
+    "group": "reserve",
+    "key": "9e503fcabb5a3181b95d551a2d2338095ba3a61700b814d19796e55f8c1e3f23",
+    "rank": 18,
+    "subject": "sub-12"
+   },
+   {
+    "group": "reserve",
+    "key": "9f73f5c304938910e50bef4cd553cd7d575a187a13676e1d367289b037174ad7",
+    "rank": 19,
+    "subject": "sub-23"
+   },
+   {
+    "group": "reserve",
+    "key": "a1ff969c4f25516d3a79567c3adb3e4a2e310001ca90fbe6435de1752d4451d4",
+    "rank": 20,
+    "subject": "sub-19"
+   },
+   {
+    "group": "reserve",
+    "key": "a281ab983491d6bb12dc7377b87246653b4a853e60a97f2fe2be0d4a78e6484a",
+    "rank": 21,
+    "subject": "sub-29"
+   },
+   {
+    "group": "reserve",
+    "key": "af4ed7a5198eef73e8d9c0dac9ef64916a4a6012577bf1122f03b6800223d829",
+    "rank": 22,
+    "subject": "sub-02"
+   },
+   {
+    "group": "reserve",
+    "key": "b145b8a4958e1f6df1b33682978e8fa5ec5f42a2881989edbac29685e2970699",
+    "rank": 23,
+    "subject": "sub-32"
+   },
+   {
+    "group": "reserve",
+    "key": "bc0395f961b1336a955c05e0e3e02474e3da3549e56102f424c9398bffde8a16",
+    "rank": 24,
+    "subject": "sub-33"
+   },
+   {
+    "group": "reserve",
+    "key": "bdd50ab507730af68735534b98558f16fdea2e1e34dbdd1f0db03044984ed338",
+    "rank": 25,
+    "subject": "sub-31"
+   },
+   {
+    "group": "reserve",
+    "key": "c62b9991a7cec1dc10fdd2311f2fb181373783c88023b2a1884ee9db7f3de0a4",
+    "rank": 26,
+    "subject": "sub-30"
+   },
+   {
+    "group": "reserve",
+    "key": "f0f10fe86e00398b6722f2a8c408d82ceabee1967bc8cdd6f117b315cbb67c71",
+    "rank": 27,
+    "subject": "sub-21"
+   },
+   {
+    "group": "reserve",
+    "key": "f827e4b3c6dbb768289ca21f1035b2f1e3e7bb07a174ef1c24a4e10c743f57a3",
+    "rank": 28,
+    "subject": "sub-01"
+   }
+  ],
+  "experiment3": [
+   {
+    "group": "transfer_test",
+    "key": "026990c793f5e45fdd6cc550adc5f46eefb2f69086f70d58035e19231741899f",
+    "rank": 1,
+    "subject": "sub-25"
+   },
+   {
+    "group": "transfer_test",
+    "key": "02b4e62a3db691aba9ccbfb0aa14af9a233bc8980383e9a4dac67997d754c89c",
+    "rank": 2,
+    "subject": "sub-12"
+   },
+   {
+    "group": "transfer_test",
+    "key": "063de425e3803d6d8ede6de7da9bfd06a36c4a2e240b489806eea92c8546d6c8",
+    "rank": 3,
+    "subject": "sub-27"
+   },
+   {
+    "group": "transfer_test",
+    "key": "06f0149950776b1c97828e5e6b1c8007867cf898546560f6f820220ba43a8dd0",
+    "rank": 4,
+    "subject": "sub-04"
+   },
+   {
+    "group": "transfer_test",
+    "key": "0eb614bc0797ae5ab3ae683c3da9457a98abfccb3bd90c02c6dd662dca9b1670",
+    "rank": 5,
+    "subject": "sub-07"
+   },
+   {
+    "group": "transfer_test",
+    "key": "358449604ce33eaf67590c44842587066586503b583221f474c02045fc8bcab0",
+    "rank": 6,
+    "subject": "sub-06"
+   },
+   {
+    "group": "transfer_test",
+    "key": "38af94cf18fabe6676a4a7eb3bb550f374ff4b584e66c1c97f2c7d10912a7a89",
+    "rank": 7,
+    "subject": "sub-26"
+   },
+   {
+    "group": "transfer_test",
+    "key": "5b2ea443f33693dca73ba6b02dbe76d29559e5a000447b32065ae130965d186b",
+    "rank": 8,
+    "subject": "sub-32"
+   },
+   {
+    "group": "transfer_test",
+    "key": "5b308a66d338b7aef580aee2a7f0c429bfa6140115f5299da90ae17e6156f1d4",
+    "rank": 9,
+    "subject": "sub-17"
+   },
+   {
+    "group": "transfer_test",
+    "key": "5f8d832830df6bd5e90e8dab669cc927f8da3b60f4e158356779a57fe7c47b0a",
+    "rank": 10,
+    "subject": "sub-13"
+   },
+   {
+    "group": "transfer_test",
+    "key": "62d2fce7ad1a37c3f41925c3aa84eb78cf9ffca0d907396fe25305ff16982294",
+    "rank": 11,
+    "subject": "sub-30"
+   },
+   {
+    "group": "transfer_test",
+    "key": "699222a1796d41936990456ec26583acab63b42f4519af34e7558a9e9ec56d62",
+    "rank": 12,
+    "subject": "sub-03"
+   },
+   {
+    "group": "reserve",
+    "key": "8573060fcd0c256eb269894543c1c67f563730aa8bbada257a198f215e3e566d",
+    "rank": 13,
+    "subject": "sub-02"
+   },
+   {
+    "group": "reserve",
+    "key": "8ff12ce075d8f9d8638cb9184b1dbfaf74a219480674e91c29e464504dbb413c",
+    "rank": 14,
+    "subject": "sub-21"
+   },
+   {
+    "group": "reserve",
+    "key": "9463330d26de50dabb82badd9ec65812f0b140b3f7aee94d38243da33bfcc377",
+    "rank": 15,
+    "subject": "sub-24"
+   },
+   {
+    "group": "reserve",
+    "key": "99b95713d5c9ef138827d414e5e2a8f72a695b8d587eae8927e6830c6c157b55",
+    "rank": 16,
+    "subject": "sub-28"
+   },
+   {
+    "group": "reserve",
+    "key": "a0742f6b8917a924613990126d4401bdd1c95a745b2349a0dd0acd6aa1d4e0b8",
+    "rank": 17,
+    "subject": "sub-10"
+   },
+   {
+    "group": "reserve",
+    "key": "a1d74ef0f7d4eb0ad9397e9076a6b01ae03021f3b29617080abf2e738647d513",
+    "rank": 18,
+    "subject": "sub-23"
+   },
+   {
+    "group": "reserve",
+    "key": "a382971c8ddfdff201550b4a243f00c0cc097c007ff816ae6d29d2b96146bf8b",
+    "rank": 19,
+    "subject": "sub-11"
+   },
+   {
+    "group": "reserve",
+    "key": "aea04241346cb4730d38bed546290768eb63915b99031ca3adec8760b349d171",
+    "rank": 20,
+    "subject": "sub-09"
+   },
+   {
+    "group": "reserve",
+    "key": "b20eb967af665a32b1ef9490ce23c7e846a4d72b40b3a1cc964a831f2d56eb1d",
+    "rank": 21,
+    "subject": "sub-22"
+   },
+   {
+    "group": "reserve",
+    "key": "c3747fa35c6dcf5f985f277dbd037186a597f4d860d6be767687fe4181db66bc",
+    "rank": 22,
+    "subject": "sub-31"
+   },
+   {
+    "group": "reserve",
+    "key": "d10566703149f0427654a93bd47982d9fa2378c399d9ce56869a082928667caa",
+    "rank": 23,
+    "subject": "sub-29"
+   },
+   {
+    "group": "reserve",
+    "key": "de04faf7d80342bf15b0533b711407f1127a88aba43f6a3e00fefe7c9df3dff4",
+    "rank": 24,
+    "subject": "sub-18"
+   },
+   {
+    "group": "reserve",
+    "key": "ea9702d135765bdf583a4305925085e7b9b919a7b02e02c5ff49e5144261fa19",
+    "rank": 25,
+    "subject": "sub-19"
+   },
+   {
+    "group": "reserve",
+    "key": "f7cfe7d2d5e7e259cf920ed1ba37de9c7a81c9e0748500f2875dba11449351ef",
+    "rank": 26,
+    "subject": "sub-05"
+   }
+  ],
+  "experiment4": [
+   {
+    "group": "test",
+    "key": "01a9325add0201c55d206be768a4bd478afe6df97d417f7f67ec18c578ce4b23",
+    "rank": 1,
+    "subject": "sub-41"
+   },
+   {
+    "group": "test",
+    "key": "047da9beddc76b60ea2a1f592a54df64eaf630231374ed1f56483753e8156281",
+    "rank": 2,
+    "subject": "sub-14"
+   },
+   {
+    "group": "test",
+    "key": "0d1df4511ce4f0df1892ef314a74b60d90451f63aab007b261dec2411cad0b71",
+    "rank": 3,
+    "subject": "sub-22"
+   },
+   {
+    "group": "test",
+    "key": "0ed3ec2451a248f2116dc753a6b4d51db7dcd10b50b1aa5741951c1fa9ed4bc1",
+    "rank": 4,
+    "subject": "sub-34"
+   },
+   {
+    "group": "test",
+    "key": "1114898c5fae6a381f74a1895e7de7361a30a9c44f466ee58cde621eae218d45",
+    "rank": 5,
+    "subject": "sub-08"
+   },
+   {
+    "group": "test",
+    "key": "17add5dff2dd02edf9f9d2cabf88e48131f24485eda4fa7f814675e075ec3f0d",
+    "rank": 6,
+    "subject": "sub-16"
+   },
+   {
+    "group": "test",
+    "key": "185f79da4822722c27189256239f24d69dfb8bc4c93abe3075585cef29688241",
+    "rank": 7,
+    "subject": "sub-18"
+   },
+   {
+    "group": "test",
+    "key": "1a8cdbb71af9299590f82bfc00c447ccad1c9e08de1a029eaaa4e30b7d920268",
+    "rank": 8,
+    "subject": "sub-10"
+   },
+   {
+    "group": "test",
+    "key": "1bc60dd5b740f966783a88a99088f4792a237ec06580e5e6f5cc85ae358f96f5",
+    "rank": 9,
+    "subject": "sub-36"
+   },
+   {
+    "group": "test",
+    "key": "1d5fb0d70714a03a85e48908b9338d2eb59e4bdd3013f2a071cc9e470d364ce2",
+    "rank": 10,
+    "subject": "sub-25"
+   },
+   {
+    "group": "test",
+    "key": "23672dfaa7be0e52566632e73cc16913bae00e26e5a7f160efe16125147cd04e",
+    "rank": 11,
+    "subject": "sub-33"
+   },
+   {
+    "group": "test",
+    "key": "23abc8678f9950d95101d3d10e233ed01138d320f4463d00cc1ab0bed5521e83",
+    "rank": 12,
+    "subject": "sub-42"
+   },
+   {
+    "group": "test",
+    "key": "24cc5e8f37d7d33f9591460b53e53c2ceb86a1b03bc0b84944f836ab9dd06ac7",
+    "rank": 13,
+    "subject": "sub-28"
+   },
+   {
+    "group": "test",
+    "key": "276b3654ff5235b0a07e3d84fed27160c46a20d82009e678a3874f62d16bc02a",
+    "rank": 14,
+    "subject": "sub-23"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "29f643fdb02c1b7e754d983d92205d34429dc5089830e8f76770baf3709a0cd9",
+    "rank": 15,
+    "subject": "sub-19"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "400c93b9205b947e359a5a631a3c19570513e1e8d9f60e2cdee4e9b9a371cc41",
+    "rank": 16,
+    "subject": "sub-06"
+   },
+   {
+    "fold": 3,
+    "group": "development",
+    "key": "4312ce8f95f5db8b5f1ac39d87a06e451d35a9ff42e54d65c36acd32ce8dabe1",
+    "rank": 17,
+    "subject": "sub-13"
+   },
+   {
+    "fold": 4,
+    "group": "development",
+    "key": "546e48126116c4de717b22495e878c109f855179d6c14a6822a00d1d6326d249",
+    "rank": 18,
+    "subject": "sub-21"
+   },
+   {
+    "fold": 5,
+    "group": "development",
+    "key": "579dd4f693a1b353c2c67e1641231d75706d99158e8662f5018fc89cb203a21f",
+    "rank": 19,
+    "subject": "sub-20"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "7f7c4320f60f4ba1449e2ef53e01b1df54f2ea34220e96ea7de47a75b9809655",
+    "rank": 20,
+    "subject": "sub-38"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "80c859a226f031746889889a67d476029519ac0a1922a2dc0b92133de7393609",
+    "rank": 21,
+    "subject": "sub-11"
+   },
+   {
+    "fold": 3,
+    "group": "development",
+    "key": "90179e8382459ec3bec5a75a6eb0bc2f087d615b760e834ddb80745fb69e2e76",
+    "rank": 22,
+    "subject": "sub-35"
+   },
+   {
+    "fold": 4,
+    "group": "development",
+    "key": "a5d33ca3776808497a912ac0985e73ed28f4f630eec4f590b0948fb1e5afb7ff",
+    "rank": 23,
+    "subject": "sub-39"
+   },
+   {
+    "fold": 5,
+    "group": "development",
+    "key": "a720e357e89f8d6a29880c024d9c09081c9af51e1d0efbf2788d7822c28be496",
+    "rank": 24,
+    "subject": "sub-30"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "a8d34e69b1078c2120a567b7dba1e8b6795fa0c11ae6f3a70e59298f07fba3fc",
+    "rank": 25,
+    "subject": "sub-07"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "b03e6f31138bb25f2dc3680e8544d8420f276a7fba153e037d11bcda7e6b44b9",
+    "rank": 26,
+    "subject": "sub-03"
+   },
+   {
+    "fold": 3,
+    "group": "development",
+    "key": "b2b67b441326b06ecde3cbcb13acfd5ec722cff18a193b18af3cdd0bfe245585",
+    "rank": 27,
+    "subject": "sub-43"
+   },
+   {
+    "fold": 4,
+    "group": "development",
+    "key": "b8e65cfb9b921a128ee8a46e8d28d89108654d197308ec2d23a413ddefa47e45",
+    "rank": 28,
+    "subject": "sub-40"
+   },
+   {
+    "fold": 5,
+    "group": "development",
+    "key": "bcdd47e4fc42abe6dbb22909600b5452aa332f668a7cde0852c1097f4fd3be19",
+    "rank": 29,
+    "subject": "sub-27"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "bed522774e82fb8a37519f11ae3406d35bde131f2556af50e0a68e0ccd23ccef",
+    "rank": 30,
+    "subject": "sub-24"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "ca9bf41d74ccb7435a6f763471b3b2a48f3c37f86cea4aa9b4692d4131b6cfac",
+    "rank": 31,
+    "subject": "sub-05"
+   },
+   {
+    "fold": 3,
+    "group": "development",
+    "key": "cb021223002eb5586382fed2527861e483b321be3697b5e2d354b5b62c650266",
+    "rank": 32,
+    "subject": "sub-09"
+   },
+   {
+    "fold": 4,
+    "group": "development",
+    "key": "cddd2f7cb790b7bfed8694040750ad9e78d04c95788868287469f4ba30b46938",
+    "rank": 33,
+    "subject": "sub-17"
+   },
+   {
+    "fold": 5,
+    "group": "development",
+    "key": "cf5d526437d8663f45932493756db9958fadfbefada12664c3a000c9019012c1",
+    "rank": 34,
+    "subject": "sub-31"
+   },
+   {
+    "group": "reserve",
+    "key": "d7189c8f18bbc994cf3f01b613a2f78fccab49a143a086752f4b6d791b0e657a",
+    "rank": 35,
+    "subject": "sub-32"
+   },
+   {
+    "group": "reserve",
+    "key": "d7d22d45fcda6683c4bdadb29d6185640585b334533f94420421bce8982cbc35",
+    "rank": 36,
+    "subject": "sub-02"
+   },
+   {
+    "group": "reserve",
+    "key": "d824750d79fd051024eccd147ab638a4c71706cbddab3a4b2cc5fb173bbbb971",
+    "rank": 37,
+    "subject": "sub-26"
+   },
+   {
+    "group": "reserve",
+    "key": "dab271785a08d20b681a7a6b396bb6b3b5938fbcc7a55f778eb7dfb463f4f43c",
+    "rank": 38,
+    "subject": "sub-12"
+   },
+   {
+    "group": "reserve",
+    "key": "eb3c1b278b9b4bec35c83f6d305bcdcf7b040d30b1703273069c6d5129f272fa",
+    "rank": 39,
+    "subject": "sub-04"
+   },
+   {
+    "group": "reserve",
+    "key": "f0fd12afe90ad347a477c28ea4308288ab5249ae254297882e000bb233656f5d",
+    "rank": 40,
+    "subject": "sub-29"
+   },
+   {
+    "group": "reserve",
+    "key": "f11fdd99e9642e493a22eb0602b2949ad030026ae1396018ac46e7331be59590",
+    "rank": 41,
+    "subject": "sub-37"
+   },
+   {
+    "group": "reserve",
+    "key": "f1bb0369408d85e560387285662bf9ddd9bb6beb839bdf1f741d9e1171c24988",
+    "rank": 42,
+    "subject": "sub-15"
+   }
+  ],
+  "experiment5": [
+   {
+    "group": "test",
+    "key": "10291297032e7c0391d2bcca5ea8e80dfe605b68615a98e73ccfcc406ee02d5a",
+    "rank": 1,
+    "subject": "sub-06"
+   },
+   {
+    "group": "test",
+    "key": "11050ff5e96d6531655b55a98bfec05245de344f255a679aaba68607cb9c73cd",
+    "rank": 2,
+    "subject": "sub-29"
+   },
+   {
+    "group": "test",
+    "key": "146e010ce0ff51b4f4e44e29a4b1e8a212cdcdcdab4b85ca7caf0aedd311966c",
+    "rank": 3,
+    "subject": "sub-28"
+   },
+   {
+    "group": "test",
+    "key": "17aee162a69881a93df4375df2a8f208d80fcaad8402699318832817dad2a31b",
+    "rank": 4,
+    "subject": "sub-08"
+   },
+   {
+    "group": "test",
+    "key": "1e1b5aff27d048780039da3dc81560043ec3ee3c6d9b444111b64bc6125fd616",
+    "rank": 5,
+    "subject": "sub-16"
+   },
+   {
+    "group": "test",
+    "key": "20a5c7573692e7e621ab32ebe609218e60e5bf04aa3fdd5e9580e2e1c5c2d170",
+    "rank": 6,
+    "subject": "sub-22"
+   },
+   {
+    "group": "test",
+    "key": "33de43a1e62658f8a3e1bdfa88512f99db2a977a171456c0fbf5958c50cc2375",
+    "rank": 7,
+    "subject": "sub-14"
+   },
+   {
+    "group": "test",
+    "key": "42a54cb97dd24969fc92cccff35a01874f4b86c6148911821c66c238f99f0e8a",
+    "rank": 8,
+    "subject": "sub-48"
+   },
+   {
+    "group": "test",
+    "key": "44c8cb3c4fc1e527e564fefa0035379a1a1282447fc5caaf7d3b42bc1a7816a7",
+    "rank": 9,
+    "subject": "sub-07"
+   },
+   {
+    "group": "test",
+    "key": "599eacfb4dfea4ccb057a50da90eb0d0a74531919dfbd153fce19f17e66cf2b7",
+    "rank": 10,
+    "subject": "sub-30"
+   },
+   {
+    "group": "test",
+    "key": "5b2a49bd8dbe7d9d50c9fa484a03bfd1d82e2977b24d3548fb1561cc09000318",
+    "rank": 11,
+    "subject": "sub-33"
+   },
+   {
+    "group": "test",
+    "key": "5d65f064d22a1a1952aa70e4608c052b9b5cc6acc60e46806d09eb8f2a06c29d",
+    "rank": 12,
+    "subject": "sub-36"
+   },
+   {
+    "group": "test",
+    "key": "69956e4003e0481dc5de98b493191b11c9b5aa176b90ff3ebe4c4527bf979d3b",
+    "rank": 13,
+    "subject": "sub-13"
+   },
+   {
+    "group": "test",
+    "key": "707bfeaae22e7e2a2ea7fbebeafc69d45cb5640806fde13417f0321060039815",
+    "rank": 14,
+    "subject": "sub-15"
+   },
+   {
+    "group": "test",
+    "key": "726b5c33eff100af2df435d8584daac5b186e305b2b00ac8c053213d684b1adf",
+    "rank": 15,
+    "subject": "sub-42"
+   },
+   {
+    "group": "test",
+    "key": "73f2cdd182f76265329fc30483dac149bb1f1b45a4897866c89e1afc821c4bc6",
+    "rank": 16,
+    "subject": "sub-34"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "73f4f29063bdf2f747525279ea5d331940a9d31319d53978bf971051e7e22b85",
+    "rank": 17,
+    "subject": "sub-38"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "7772531d257f12bc944948ad344c724dd58efcc3f985552c64b220641bb368db",
+    "rank": 18,
+    "subject": "sub-10"
+   },
+   {
+    "fold": 3,
+    "group": "development",
+    "key": "88657ae3a4d68ac7183d009c38ef8cb93b9b4345ff16b976d605d4db018c5020",
+    "rank": 19,
+    "subject": "sub-41"
+   },
+   {
+    "fold": 4,
+    "group": "development",
+    "key": "8cb9d2552fa87169ca54aad2a043c1d49fe710bd3529d589b0d86dda3a5f964d",
+    "rank": 20,
+    "subject": "sub-35"
+   },
+   {
+    "fold": 5,
+    "group": "development",
+    "key": "8f47861c3c18558ed8e1a939838dd7cdb1cc520ce7bf809360043abbf38293b4",
+    "rank": 21,
+    "subject": "sub-21"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "99d4850fbfddc6cf8e2fae208e306e99a8baa35c7f6feb192a33f17f02171513",
+    "rank": 22,
+    "subject": "sub-18"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "9b6df79e5982084b048bb593424f2cc25dfdd14c08c0d03e65f30786bd9f0598",
+    "rank": 23,
+    "subject": "sub-25"
+   },
+   {
+    "fold": 3,
+    "group": "development",
+    "key": "a153c33bd8d9165b0d069a69b315354f4b09e4d60916b6189d2d0fd067da614c",
+    "rank": 24,
+    "subject": "sub-20"
+   },
+   {
+    "fold": 4,
+    "group": "development",
+    "key": "a7125a184ee106e7ead1a235adb806ad4f4c17767ed50741066caa2c0e5f0b8e",
+    "rank": 25,
+    "subject": "sub-49"
+   },
+   {
+    "fold": 5,
+    "group": "development",
+    "key": "a718224dcc8a7a982feac7cfc7e2d6dad8fd9856b7ff185a7f6b7788c8ebaded",
+    "rank": 26,
+    "subject": "sub-47"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "aa187e325adcf0a6c43f14d1efab71bd02bcf3b6dfbf05ef68cba30fdfcd3b0c",
+    "rank": 27,
+    "subject": "sub-37"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "aecfdf513f4f17e90c315ac034bb934fb011500c1e52909bf70f0e36f7821903",
+    "rank": 28,
+    "subject": "sub-03"
+   },
+   {
+    "fold": 3,
+    "group": "development",
+    "key": "b2c1c278a89b2b7dde1457c80cfd505f11659ec80a4249bcd330f04fe62fadf5",
+    "rank": 29,
+    "subject": "sub-31"
+   },
+   {
+    "fold": 4,
+    "group": "development",
+    "key": "b40ed7459c306dbb88ddcb4fe641ec15393b6fd6ac53b7e769860a1ae4fe49a2",
+    "rank": 30,
+    "subject": "sub-23"
+   },
+   {
+    "fold": 5,
+    "group": "development",
+    "key": "bd6c565bbbb3b500807933821b5d0a8f94c610d310439d3665296585e5584038",
+    "rank": 31,
+    "subject": "sub-02"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "be0f9fa1aea7c17044a30d3ed653f40c4ba159b14a6c2e0747e7987bea1ca519",
+    "rank": 32,
+    "subject": "sub-19"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "c068ef17ba5ae3767823bb245b6cba6aada27e3852cadf84ef6ad803ed4d8668",
+    "rank": 33,
+    "subject": "sub-17"
+   },
+   {
+    "fold": 3,
+    "group": "development",
+    "key": "c5df3acf0dfa991828dcbef019548adf5175cdb1a85617ca781dc0d1ecc3a915",
+    "rank": 34,
+    "subject": "sub-11"
+   },
+   {
+    "fold": 4,
+    "group": "development",
+    "key": "cd8a524cd17209bc2811eaeba53b6711b8ad93e334dd6f319f9b08ccb25822ce",
+    "rank": 35,
+    "subject": "sub-32"
+   },
+   {
+    "fold": 5,
+    "group": "development",
+    "key": "d850798ab73a0ffd567ca3e49e922f221b3241f70002b39991dffac7efe67d06",
+    "rank": 36,
+    "subject": "sub-44"
+   },
+   {
+    "fold": 1,
+    "group": "development",
+    "key": "d8f0cf8a8e5e59dfc31b479a5dad1d6b7b45c33a25ce1c1d054879d59db63563",
+    "rank": 37,
+    "subject": "sub-39"
+   },
+   {
+    "fold": 2,
+    "group": "development",
+    "key": "d96f9a1f60c479f02de6e18e39e1d2c9aca51542cfacfd3bd701fb1f1461cc71",
+    "rank": 38,
+    "subject": "sub-27"
+   },
+   {
+    "group": "reserve",
+    "key": "dba8f49bd05cde579c29901e03dde4f79c9a615d4e5960c7b6154441bc1ed7e9",
+    "rank": 39,
+    "subject": "sub-45"
+   },
+   {
+    "group": "reserve",
+    "key": "dfb6604c3b9043f6b4fa1a84db0fba182fb181abeaa5680e577159040ed59f82",
+    "rank": 40,
+    "subject": "sub-01"
+   },
+   {
+    "group": "reserve",
+    "key": "e49d06073b99903d0aa7c9b138a754b9a0e4df78bb9f464d647bbdb826d541c4",
+    "rank": 41,
+    "subject": "sub-43"
+   },
+   {
+    "group": "reserve",
+    "key": "e77fb32d9479f80a4626dbbfcff356214ffe0d6a5fc0efc7f7ac74570be0d359",
+    "rank": 42,
+    "subject": "sub-40"
+   },
+   {
+    "group": "reserve",
+    "key": "eeec11a3db00357a324cb26660bf0d4e6fcc040ab7440edc110012b1dd204187",
+    "rank": 43,
+    "subject": "sub-26"
+   },
+   {
+    "group": "reserve",
+    "key": "f44207a0e2066e4f79a41a70619b1c49f93c31f3818d91c01b078a51e7a8283d",
+    "rank": 44,
+    "subject": "sub-05"
+   },
+   {
+    "group": "reserve",
+    "key": "fa57bb7c741d572f2f8256be239f07cef7c737bdd9c19fcc82787f5226cace24",
+    "rank": 45,
+    "subject": "sub-12"
+   },
+   {
+    "group": "reserve",
+    "key": "fb7f0e97799b2226720b2f5d2330a83243d77fbae0a937c0b94db7e9782029e6",
+    "rank": 46,
+    "subject": "sub-24"
+   },
+   {
+    "group": "reserve",
+    "key": "fbd257b43f3047be00cbabe6ee25aefd1cffc0e052be0c4583b0f74252f02dcd",
+    "rank": 47,
+    "subject": "sub-04"
+   },
+   {
+    "group": "reserve",
+    "key": "fe75dd099215d3516804f1acd463c58bb99453f5448823c4133537f8ac900926",
+    "rank": 48,
+    "subject": "sub-46"
+   }
+  ]
+ },
+ "protocol_version": 1,
+ "schema": "interoceptomics-allocation/1",
+ "seal_C0_commit": "0295eb2bb8edc3ed3e1312c10248de08c78c46c6",
+ "stages": {
+  "D1": {
+   "bound_one_run": 823,
+   "bound_with_one_resume": 848,
+   "member_bytes": 433630180,
+   "member_ranges": 798,
+   "people": {
+    "experiment4": [
+     "sub-03",
+     "sub-05",
+     "sub-06",
+     "sub-07",
+     "sub-09",
+     "sub-11",
+     "sub-13",
+     "sub-17",
+     "sub-19",
+     "sub-20",
+     "sub-21",
+     "sub-24",
+     "sub-27",
+     "sub-30",
+     "sub-31",
+     "sub-35",
+     "sub-38",
+     "sub-39",
+     "sub-40",
+     "sub-43"
+    ],
+    "experiment5": [
+     "sub-02",
+     "sub-03",
+     "sub-10",
+     "sub-11",
+     "sub-17",
+     "sub-18",
+     "sub-19",
+     "sub-20",
+     "sub-21",
+     "sub-23",
+     "sub-25",
+     "sub-27",
+     "sub-31",
+     "sub-32",
+     "sub-35",
+     "sub-37",
+     "sub-38",
+     "sub-39",
+     "sub-41",
+     "sub-44",
+     "sub-47",
+     "sub-49"
+    ]
+   },
+   "pin_requests": 5,
+   "planned_requests": 803
+  },
+  "D2": {
+   "bound_one_run": 1287,
+   "bound_with_one_resume": 1316,
+   "member_bytes": 661006689,
+   "member_ranges": 1258,
+   "people": {
+    "experiment2": [
+     "sub-03",
+     "sub-06",
+     "sub-07",
+     "sub-09",
+     "sub-13",
+     "sub-16",
+     "sub-18",
+     "sub-20",
+     "sub-22",
+     "sub-24",
+     "sub-34",
+     "sub-35"
+    ],
+    "experiment3": [
+     "sub-03",
+     "sub-04",
+     "sub-06",
+     "sub-07",
+     "sub-12",
+     "sub-13",
+     "sub-17",
+     "sub-25",
+     "sub-26",
+     "sub-27",
+     "sub-30",
+     "sub-32"
+    ],
+    "experiment4": [
+     "sub-08",
+     "sub-10",
+     "sub-14",
+     "sub-16",
+     "sub-18",
+     "sub-22",
+     "sub-23",
+     "sub-25",
+     "sub-28",
+     "sub-33",
+     "sub-34",
+     "sub-36",
+     "sub-41",
+     "sub-42"
+    ],
+    "experiment5": [
+     "sub-06",
+     "sub-07",
+     "sub-08",
+     "sub-13",
+     "sub-14",
+     "sub-15",
+     "sub-16",
+     "sub-22",
+     "sub-28",
+     "sub-29",
+     "sub-30",
+     "sub-33",
+     "sub-34",
+     "sub-36",
+     "sub-42",
+     "sub-48"
+    ]
+   },
+   "pin_requests": 9,
+   "planned_requests": 1267,
+   "test_member_ranges": 570,
+   "transfer_test_member_ranges": 688
+  }
+ },
+ "study": "heartbeat-ahead"
+}
