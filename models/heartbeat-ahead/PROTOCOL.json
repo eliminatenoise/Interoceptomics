@@ -1,0 +1,1929 @@
+{
+ "schema": "interoceptomics-protocol/1",
+ "name": "Heartbeat ahead: what a chest belt and an eye tracker add to a 2-second heart-period forecast",
+ "study": "heartbeat-ahead",
+ "folder": "models/heartbeat-ahead",
+ "protocol_version": 1,
+ "date": "2026-12-05",
+ "issue": "fifth draft, 2026-12-05, the fourth draft (admitted in admission round 3) with round 3's minor findings p1 to p5 repaired, not yet admitted",
+ "status": "Written before anybody on this track fetched or opened a byte of any recording of the dataset. Fifth draft: the third draft was not admitted because the lead's answers to L1 to L11 were not yet in it; the fourth draft carried those answers, what the four metadata reads of L10 show and the repairs of eleven minor findings, and was admitted in admission round 3 with five minor findings (p1 to p5). The lead had them repaired before seal C0, and this draft carries the repairs: C-interp tests each recording of the belt, pupil and head against the stream's floor over the development recordings and takes the level of the ECG and the belt about their median; a belt that cannot be checked returns to the lead; the downloader recomputes the allocation with the seal C0 commit's allocate.py, and the D2 lease refuses any person listed in MEMBERS-D1.json; a download run records its end however it stops; three terms of the Simple edition are explained at first use. This PROTOCOL.json has a new SHA-256, which is admitted again before seal C0. The code, its tests on invented data, the timing probe and its record, the fetch plan, NOTICE.md, DEVIATIONS.md and .gitattributes are in this folder, and the C0 fill-ins are made. Numbers that can only be set from development people's files are listed in development_checks with the rule that sets each. Not yet admitted.",
+ "binding": "When a separate reviewer has admitted this protocol and seal C0 is on the public main branch.",
+ "governing_document": "This file governs where PROTOCOL.md or PROTOCOL-SIMPLE.md differs from it. Any change after seal C0 is a numbered deviation in DEVIATIONS.md with its reason and UTC time; a deviation that changes a file names the file's new SHA-256.",
+ "editions": {
+  "technical": "PROTOCOL.md",
+  "simple": "PROTOCOL-SIMPLE.md",
+  "reading": "Both editions are read by a separate reader before seal C0."
+ },
+ "question": {
+  "main": "For a seated adult the models have never met, watching a short educational video: beyond the heart's own recent beats, how much does each further signal add to a forecast of the heart period 2 s ahead, and is what it adds tied to that person at that moment, or only to the person's slow state or to the video everyone saw?",
+  "steps": {
+   "P1": "chest-wall movement under a breathing belt (block B), beyond heart timing (block H)",
+   "P2": "pupil size, blinks and head movement from an eye tracker (block E), beyond heart timing and the belt",
+   "S1": "secondary: heart timing and the eye tracker without a belt, carried unchanged to other people (experiments 2 and 3) in attentive and distracted viewing"
+  },
+  "why": "Earlier tracks each relate one surface signal to one target; none says which of several signals recorded together carry information about an interior organ's next state. A later combined model needs that ranking. Breathing is known to change the heart period within each breath, so the belt step also checks that the method is sensitive.",
+  "not_asked": [
+   "the scalp (EEG) and eye-region electrode (EOG) step: left out by the lead's decision (about 4.94 GB with it, about 1.1 GB without; the project's earlier studies found scalp signals mostly raised forecast error); a scalp step, if any, is a later track on people this track never fetches",
+   "the reverse direction",
+   "gaze position",
+   "questionnaires",
+   "cause"
+  ]
+ },
+ "terms": {
+  "measured": {
+   "ECG": "voltage at the skin, one lead (below the left collarbone to the left lumbar region), 2,048 Hz, released at 128 Hz, mV (recording-ecg_physio)",
+   "belt": "voltage of a SleepSense 1387 effort belt around the chest, same amplifier, released at 128 Hz, mV, sign set by the authors (recording-respiration_physio); chest-wall movement, not airflow or lung volume",
+   "pupil": "eye-tracker pupil measure, camera sensor pixels, 500 Hz released at 128 Hz (pupil_eyetrack); not a nerve recording",
+   "head": "eye-tracker forehead-target position, x and y in camera pixels, z in mm, 500 Hz released at 128 Hz (head_eyetrack)"
+  },
+  "derived": {
+   "reference_R_peaks": "the authors' R-peak times (desc-rpeak_timestamps): algorithm on the filtered 2,048 Hz ECG, corrected by hand; seconds from the recording start",
+   "heart_period": "length in ms of one reference R-R interval",
+   "detected_beats": "this track's causal detector on the released ECG; inputs use these, never the reference peaks",
+   "features": "every input block is derived by this track from measured signals"
+  },
+  "people": {
+   "development": "42 people (experiments 4 and 5) used to set numbers, choose models inside folds and fit; there is no separate selection group",
+   "test": "30 people (experiments 4 and 5) opened once after the freeze, for P1 and P2",
+   "transfer_test": "24 people (experiments 2 and 3) opened once after the freeze, for S1",
+   "reserve": "eligible people never fetched: 18 with the belt, 30 without; kept for one later test of a changed method under a new protocol"
+  },
+  "issue_time": "t, every 0.5 s within a recording",
+  "guard_gap": "g: inputs use only samples stamped at or before t - g",
+  "horizon": "h: 2 s carries the verdicts; 1, 4 and 8 s are descriptive",
+  "return_to_the_lead": "Work stops, the facts are reported, nothing changes without a decision, and no test or transfer-test file is fetched."
+ },
+ "claim_limits": [
+  "A forecast from earlier signals of the same person; no statement about cause. 'Adds' means 'lowers the forecast error'.",
+  "The belt signal is chest-wall movement in voltage, not airflow, lung volume or nerve activity.",
+  "Pupil size is a camera measurement, not a reading of autonomic nerves; head position partly moves with breathing and may carry breathing that the chest belt misses (for example belly breathing).",
+  "The target is derived (hand-corrected reference peaks); inputs come from this track's own detected beats.",
+  "Seated adults aged 18 to 57, recruited through Craigslist (New York City region) and the student mailing lists of the City College of New York and recorded at that college, many students, not screened for health conditions, watching videos. Nothing about other postures, ages, patients, sleep, exercise or care.",
+  "Results carry the labels of this protocol and the words 'forecast' and 'adds information'; never words of proof or confirmation."
+ ],
+ "what_was_seen": {
+  "rule": "Nobody on this track has fetched or opened a byte of any recording, derived signal or event table, except the judge's declared over-read. Every request was logged (UTC time, address, byte range, status, bytes, SHA-256).",
+  "items": [
+   {
+    "who": "designer",
+    "when": "2026-11-28",
+    "what": "project page and llms-full.txt; Zenodo record; central directories of experiment2.zip to experiment5.zip and the last 64 KiB of each archive; in experiments 4 and 5 README.md, dataset_description.json and participants.json by byte range (which also returned a 46-byte local header and the first 18 bytes of participants.tsv in each, most likely within its header row, and 64 bytes of a local header after each README, no data)"
+   },
+   {
+    "who": "judge",
+    "when": "2026-11-28",
+    "what": "Zenodo record, project page, llms-full.txt, the website DOI (a redirect to the same page), and bytes 0 to 17,999 of experiment4.zip (SHA-256 b68a2cd6316cfb28a7c0726f6790a83cd3c973db1d69242e5505e7d5062fa45c): dataset_description.json, participants.json, the whole participants.tsv of experiment 4 (3,268 bytes, one row per person), README.md, a 108-byte local header and the first 546 bytes (archive bytes 17,454 to 17,999) of the 139,276 stored bytes of derivatives/sub-01/ses-01/beh/sub-01_ses-01_task-stim04_desc-breathrate.tsv.gz, recorded as never decompressed or looked at"
+   },
+   {
+    "who": "preparation reader",
+    "when": "2026-12-05",
+    "what": "Zenodo record and its versions; the data descriptor's full text through Europe PMC; the four central directories with the 98 bytes of end records; the experiment 4 README from the judge's saved bytes; llms-full.txt from the judge's saved copy. No member data. 11 requests, 5,084,217 bytes."
+   },
+   {
+    "who": "protocol writer",
+    "when": "2026-12-05",
+    "what": "Saved copies only, no network request: central directories (members, ranges and eligibility recomputed with the writer's own code, equal to the preparation's), both saved Zenodo records (canonical form recomputed, equal), llms-full.txt, the data descriptor's text, the experiment 4 README, the design and the judge's decision."
+   },
+   {
+    "who": "admission reviewer, round 1",
+    "when": "2026-12-05",
+    "what": "saved copies only, no network request: the second draft's three files; the preparation record, the design and the judge's decision; the four central directories, both saved records, the descriptor's text and llms-full.txt; .bidsignore and dataset_description.json decoded from the judge's saved bytes 0 to 17,999 of experiment4.zip (already read by the designer and the judge). No allocation key computed; no participants.tsv opened."
+   },
+   {
+    "who": "protocol writer, repair round",
+    "when": "2026-12-05",
+    "what": "the same saved copies, no member decoded; new requests, each logged: the Zenodo record once (C0 fill-in) and 24 requests to the Python package index and the PyTorch index for the environment; no byte of any archive. Code tested on invented data only; the allocation script ran on invented tags and the downloader's gate tests used an invented PROTOCOL.json, so no key of this protocol has been computed."
+   },
+   {
+    "who": "admission reviewer, round 2",
+    "when": "2026-12-05",
+    "what": "saved copies; one new request, logged: the Zenodo record (status 200, 10,624 bytes, canonical SHA-256 equal to the pin, is_last true); no byte of any archive; no allocation key computed; no participants.tsv opened"
+   },
+   {
+    "who": "protocol writer, round 3",
+    "when": "2026-12-05",
+    "what": "the four metadata reads of L10, each logged: README.md and dataset_description.json of experiments 2 and 3 by their exact member spans, taken from the pinned central directories (each range holds that member's local header and data and nothing else); 8,533 bytes in four requests, each answered 206; local header, sizes and CRC-32 equal the central directory. No participant row and no recording byte. Code tested on invented data only; the causality test's run time measured on invented data."
+   },
+   {
+    "who": "admission reviewer, round 3",
+    "when": "2026-12-05",
+    "what": "saved copies only, no network request; no allocation key of this protocol computed (invented tags and an invented PROTOCOL.json only); no participants.tsv opened"
+   },
+   {
+    "who": "protocol writer, round 4",
+    "when": "2026-12-05",
+    "what": "saved copies only, no network request; the repairs of round 3 tested on invented data only, the downloader's gate tests with an invented PROTOCOL.json; no allocation key of this protocol computed"
+   }
+  ],
+  "per_person_facts_before_allocation": [
+   "every person's file names, sizes and CRC-32 values (central directories)",
+   "experiment 4's participant table (judge's request)"
+  ],
+  "why_they_cannot_choose_the_allocation": "A key depends on the SHA-256 of the sealed PROTOCOL.json. Nobody on this track has computed a key. The admission record names the SHA-256 of the admitted PROTOCOL.json; seal C0 must carry exactly that file; at stage A the allocation reviewer checks that TAG equals it (the downloader's gate can check the commit, not the admission record), and the downloader recomputes every key, rank and group from TAG before each stage, with the allocate.py of the seal C0 commit; allocate.py runs once after seal C0. The timing probe ran once for the fill-ins and PROTOCOL.json carries its times rounded to whole seconds. Residual risk: a writer could have tried wordings or probe runs before the seal (limits).",
+  "experiment4_sub01": "The over-read bytes belong to experiment 4, sub-01. The lead's decision puts this person in development by declaration; the person has no eye-tracker file, is not eligible, is in no group and is never fetched, so the decision changes no group."
+ },
+ "data": {
+  "dataset": "The Brain, Body, and Behavior Dataset (BBBD): Multimodal Recordings during Educational Videos",
+  "version": "1.2",
+  "published": "2026-11-06",
+  "version_doi": "10.5281/zenodo.24024314",
+  "concept_doi": "10.5281/zenodo.19241963",
+  "creators": [
+   "Jens Madsen",
+   "Nikhil Kuppa",
+   "Lucas C. Parra"
+  ],
+  "licence": {
+   "id": "CC BY 4.0",
+   "statements": [
+    "Zenodo licence field cc-by-4.0, open access",
+    "project page",
+    "dataset_description.json in experiments 4 and 5 (read by the designer and the judge) and in experiments 2 and 3 (read before admission under L10): \"License\": \"CC BY 4.0\" in all four"
+   ]
+  },
+  "descriptor": {
+   "citation": "Madsen J, Kuppa N, Parra LC. The Brain, Body, and Behavior Dataset (BBBD): Multimodal Recordings during Educational Videos. Scientific Data 13, 920 (2026).",
+   "doi": "10.1038/s41597-026-07215-1",
+   "pmcid": "PMC13284221",
+   "note": "The project page spells 'Behaviour'."
+  },
+  "people": "178 released in five experiments (186 recruited, 8 excluded by the authors before release); each person in one experiment; subject labels restart in each experiment",
+  "record_url": "https://zenodo.org/api/records/24024314",
+  "archive_url_template": "https://zenodo.org/api/records/24024314/files/experiment{N}.zip/content",
+  "record_pin": {
+   "canonical_sha256": "7f1956e3bc11d21c08ca6705e14f62f8b24418e18cc0519e42b4ebadb3e4d891",
+   "canonical_form": "json.dumps({'access_right': metadata.access_right, 'conceptdoi': conceptdoi, 'doi': doi, 'files': [{'checksum', 'key', 'size'} for each file, sorted by key], 'id': id, 'license': metadata.license.id, 'publication_date': metadata.publication_date, 'version': metadata.version}, sort_keys=True, separators=(',', ':'), ensure_ascii=True), encoded as ASCII",
+   "equal_for": [
+    "the judge's copy of 2026-11-28",
+    "the preparation's copy of 2026-12-05"
+   ],
+   "why_not_the_raw_response": "The raw response carries view and download counters that change.",
+   "is_last": true,
+   "read_again_for_C0_fill_ins": {
+    "utc": "2026-12-05T04:22:53Z",
+    "canonical_sha256_equal": true,
+    "is_last": true
+   },
+   "seal_day": "read once more on the day of seal C0, outside PROTOCOL.json: the seal record keeps the result, and the seal is not pushed if the canonical SHA-256 or is_last differs; read again before each download stage"
+  },
+  "archives": {
+   "experiment2.zip": {
+    "size": 4544057121,
+    "md5": "bdecf4cac89bf9440cf766cf5adec75f",
+    "central_directory": {
+     "offset": 4542871061,
+     "bytes": 1185962,
+     "entries": 9546,
+     "sha256": "bc8e89d61a1bb2d010754bfca566632d5e5449448e98920a60004b7f0ea6ab77"
+    },
+    "tail_98_bytes": {
+     "range": [
+      4544057023,
+      4544057120
+     ],
+     "sha256": "e5b8d0c329f9614fae7ea6b128630d25dd87b6ddb60721e46c2a41cce172660b"
+    },
+    "root_metadata_range": [
+     4019202716,
+     4019204687
+    ],
+    "root_metadata_members": [
+     "dataset_description.json",
+     "participants.json",
+     "participants.tsv"
+    ],
+    "members_deflated": 7422
+   },
+   "experiment3.zip": {
+    "size": 6296694769,
+    "md5": "2c2d306b9b98d73c4181e1e27b9f000f",
+    "central_directory": {
+     "offset": 6295383647,
+     "bytes": 1311024,
+     "entries": 10392,
+     "sha256": "e41b70a08435fb599cc11b7b9eece51e441f90717efdc24abbc122bb176d85d7"
+    },
+    "tail_98_bytes": {
+     "range": [
+      6296694671,
+      6296694768
+     ],
+     "sha256": "d54e1797482ae2b54c57e8e283ab53c80d2fa7dd0d3e91113041f45bb759e2d6"
+    },
+    "root_metadata_range": [
+     5797431049,
+     5797432990
+    ],
+    "root_metadata_members": [
+     "dataset_description.json",
+     "participants.json",
+     "participants.tsv"
+    ],
+    "members_deflated": 8216
+   },
+   "experiment4.zip": {
+    "size": 5466045891,
+    "md5": "545395d1b5fbe9bd02b4b45ac0afe9eb",
+    "central_directory": {
+     "offset": 5464916245,
+     "bytes": 1129548,
+     "entries": 8788,
+     "sha256": "35003998fb399f8a61e3b5c6478ae6729f8bdd0df030bda057b68cf0e7eac9f6"
+    },
+    "tail_98_bytes": {
+     "range": [
+      5466045793,
+      5466045890
+     ],
+     "sha256": "b98006547ad94a54c310c2335e6fe503fad12abdd57e0bbb235eae25067e6026"
+    },
+    "root_metadata_range": [
+     0,
+     17345
+    ],
+    "root_metadata_members": [
+     ".bidsignore",
+     "dataset_description.json",
+     "participants.json",
+     "participants.tsv",
+     "README.md"
+    ],
+    "members_deflated": 0
+   },
+   "experiment5.zip": {
+    "size": 7044792280,
+    "md5": "4702cbf271f875318be51e2f4e6df067",
+    "central_directory": {
+     "offset": 7043506186,
+     "bytes": 1285996,
+     "entries": 9907,
+     "sha256": "89a33002a9cd80130890daca43e9891862d2053d35dc1e282a236ab375e576a1"
+    },
+    "tail_98_bytes": {
+     "range": [
+      7044792182,
+      7044792279
+     ],
+     "sha256": "ea3a044324b2766460e1164c49fadc6539060e639bfdc58bfc4ad8f8ae3823c8"
+    },
+    "root_metadata_range": [
+     0,
+     17646
+    ],
+    "root_metadata_members": [
+     ".bidsignore",
+     "dataset_description.json",
+     "participants.json",
+     "participants.tsv",
+     "README.md"
+    ],
+    "members_deflated": 0
+   },
+   "experiment1.zip": {
+    "size": 893194864,
+    "md5": "10ee25a12247cbf3247453af886e4ea3",
+    "used": false
+   }
+  },
+  "zip_facts": "Every central-directory entry has general flag 0 (no data descriptor): a member's bytes are its local header and data, ending where the next member by offset begins. Experiments 4 and 5 store every member; experiments 2 and 3 deflate most.",
+  "versions": "Version 1.2 is the newest of three; its experiments 2 and 3 archives are 1.06 GB and 1.67 GB smaller than version 1.1's while its notes name no signal change. Versions are never mixed.",
+  "durations_source": {
+   "file": "llms-full.txt of the project page, section 7",
+   "sha256": "914475c8369c13904115da6f26ee1a84af54527aab0ef92843378424e72974a7",
+   "bytes": 17019
+  },
+  "used": [
+   "per eligible person and complete recording: ECG, belt (experiments 4 and 5), pupil and head files with their JSON sidecars, and the reference R-peak table",
+   "root members read with the pins: at D1 only .bidsignore and dataset_description.json of experiments 4 and 5 (bytes 0 to 919 of each); at D2 the root-metadata range of each of the four archives (dataset_description.json, participants.json, participants.tsv, and in experiments 4 and 5 .bidsignore and README.md)"
+  ],
+  "never_fetched": [
+   "EEG, EOG and gaze files",
+   "every derived file other than the R-peak table",
+   "phenotype tables",
+   "incomplete recordings",
+   "any file of a reserve person, of experiment 4 sub-01 or of experiment 1",
+   "any other Zenodo record, in particular 10.5281/zenodo.19388374",
+   "any PhysioNet record"
+  ],
+  "fetched_never_decoded": "In experiments 2 and 3, JSON sidecars (gaze, EOG, incomplete recordings) and empty directory entries that lie between wanted members inside joined ranges.",
+  "participant_tables": "participants.tsv (one row per person, test people included) is fetched only at D2, with the root metadata of each of the four archives (the lead's answer to L8); it is never a model input, is not parsed before stage S4, is read at S4 only if its SHA-256 equals the one in MEMBERS-D2.json, gives only group counts by sex and the median and range of age, and is not committed. The judge's earlier fetch of experiment 4's table is declared and drops nobody.",
+  "metadata_read_before_admission": {
+   "rule": "the lead's answer to L10: four metadata reads by exact byte range, logged; no participant row",
+   "members": [
+    {
+     "archive": "experiment2.zip",
+     "member": "README.md",
+     "range": [
+      3481860845,
+      3481864501
+     ],
+     "method": 8,
+     "compressed": 3618,
+     "size": 10597,
+     "crc32": "f074ba58",
+     "sha256_uncompressed": "833ba74950f549fdc5e28d15e37a28933abfe3e7d773e064b8faf9f60825840c"
+    },
+    {
+     "archive": "experiment2.zip",
+     "member": "dataset_description.json",
+     "range": [
+      4019202716,
+      4019203240
+     ],
+     "method": 8,
+     "compressed": 471,
+     "size": 792,
+     "crc32": "c3c6ac01",
+     "sha256_uncompressed": "c601077768dbb5df4966ee865d1f232b1265af0d2ad923e0710a6ec6e70c2e6f"
+    },
+    {
+     "archive": "experiment3.zip",
+     "member": "README.md",
+     "range": [
+      4633321706,
+      4633325531
+     ],
+     "method": 8,
+     "compressed": 3787,
+     "size": 11138,
+     "crc32": "3ae879dc",
+     "sha256_uncompressed": "298434ab847024cfabd29cafdcc1562242d06d3df038f7ba53bf93be07cafe11"
+    },
+    {
+     "archive": "experiment3.zip",
+     "member": "dataset_description.json",
+     "range": [
+      5797431049,
+      5797431573
+     ],
+     "method": 8,
+     "compressed": 471,
+     "size": 792,
+     "crc32": "de4f65e7",
+     "sha256_uncompressed": "674e30ec9173cca3dfa91203ae5f21d0851afd487ca68d098c36136c361f315a"
+    }
+   ],
+   "note": "the two README.md members lie outside the D2 root-metadata ranges and are not read again; the two dataset_description.json members lie inside them and are read and checked again at D2"
+  }
+ },
+ "descriptor_facts_and_rules": [
+  {
+   "point": "resampling",
+   "fact": "common virtual clock, then downsampling to 128 Hz; first sample = video start, last = video end; filter and interpolation not named",
+   "rule": "guard gap 0.25 s with the development checks C-interp and C-reach"
+  },
+  {
+   "point": "raw belt",
+   "fact": "polarity corrected by detecting peaks and inverting the phase as needed; resampled to 128 Hz; no derived belt waveform",
+   "rule": "used as released; the sign is one value per recording; breath-peak tables not fetched"
+  },
+  {
+   "point": "pupil",
+   "fact": "blinks, artefacts and 100 ms either side linearly interpolated; about 32% (SD 25%) of each pupil file corrected; Table 3, the project page and the README put this in the derived file; no sentence says the raw file was left uninterpolated",
+   "rule": "raw pupil only, under C-interp and C-code's pupil plausibility rule; interpolation tables never used as a mask"
+  },
+  {
+   "point": "raw head",
+   "fact": "500 Hz, then resampled to 128 Hz; no filtering or interpolation stated",
+   "rule": "used as released, under C-interp"
+  },
+  {
+   "point": "ECG",
+   "fact": "high-pass 0.5 Hz and 60 Hz notch on the signal used for the R-peak search and in desc-filteredECG; the raw file is listed as raw",
+   "rule": "raw ECG, only through this track's causal detector"
+  },
+  {
+   "point": "clocks",
+   "fact": "amplifier clock for ECG, belt and R-peak search; eye tracker joined by a linear fit to start and end triggers; residual error not stated",
+   "rule": "the fit moves no sample across time; target interval at h = 2 s starts after t"
+  },
+  {
+   "point": "R peaks",
+   "fact": "findpeaks on the filtered 2,048 Hz ECG, corrected by hand; residual artefacts for some people; times from the video start",
+   "rule": "target rule 2; C-detect reports offset and drift, no correction"
+  },
+  {
+   "point": "exclusions",
+   "fact": "186 recruited, 8 excluded before release without per-person reasons",
+   "rule": "limits"
+  },
+  {
+   "point": "16 Hz",
+   "fact": "some EEG of experiments 4 and 5 carries a 16 Hz electrical component",
+   "rule": "C-detect would show it in the ECG; the belt band-pass ends at 1 Hz"
+  },
+  {
+   "point": "sessions",
+   "fact": "'the experiment lasting between 1 and 2 h' suggests one visit; the READMEs of experiments 2 and 3 say that session 2 shows all the videos again, in the same order as session 1",
+   "rule": "limits"
+  },
+  {
+   "point": "experiments 2 and 3, README.md (read under L10)",
+   "fact": "31 and 29 subjects, two sessions each: ses-01 attentive (questions after the videos); ses-02 distracted, all the videos watched again in the same order while silently counting backwards from a random prime number in steps of 7, no questions. Experiment 2 is called incidental learning in its set-up section and 'knowing they'd be tested' in its summary line; experiment 3 is intentional learning, six videos in three presentation styles. Modalities listed: ECG, EEG, EOG, head, gaze and pupil, no respiration. No units, sampling rates, filtering, interpolation or known problems are stated.",
+   "rule": "eligibility unchanged (the subject counts agree with the central directories: 28 of 31 and 26 of 29 eligible); S1's attentive condition is session 1 and its distracted condition session 2, which is also a second viewing of the same videos (limits); units as in the data descriptor"
+  },
+  {
+   "point": "experiments 2 and 3, dataset_description.json (read under L10)",
+   "fact": "\"License\": \"CC BY 4.0\"; \"DatasetType\": \"derivative\"; named 'The Brain, Body, and Behaviour Dataset (1.2.0) - Experiment N'; generated by a MATLAB conversion of .mat files to .tsv.gz; CRC-32 equal to the pinned central directory",
+   "rule": "the licence statement is the same in all four archives; D2 reads these two members again with the root metadata and checks them as before (a difference stops only the transfer part)"
+  }
+ ],
+ "authors_code": "Not read before this protocol (the lead's answer to L9, 5 December 2026): the development checks of the raw files (C-code, C-interp, C-reach) stand in for it, with their consequences fixed in advance.",
+ "eligibility": {
+  "complete_recording": "the central directory lists, for that person, session and video: ECG file and sidecar, belt file and sidecar (experiments 4 and 5), head file and sidecar, pupil file and sidecar, and the reference R-peak table",
+  "experiments_4_5": "all six recordings complete",
+  "experiments_2_3": "at least 3 complete recordings in each session",
+  "counts": {
+   "experiment4": {
+    "listed": 43,
+    "eligible": 42,
+    "not": {
+     "sub-01": "no eye-tracker file"
+    }
+   },
+   "experiment5": {
+    "listed": 48,
+    "eligible": 48
+   },
+   "experiment2": {
+    "listed": 31,
+    "eligible": 28,
+    "not": {
+     "sub-08": "no R-peak table",
+     "sub-28": "no R-peak table",
+     "sub-27": "1 complete distracted recording"
+    }
+   },
+   "experiment3": {
+    "listed": 29,
+    "eligible": 26,
+    "not": {
+     "sub-15": "2 complete recordings",
+     "sub-01": "no complete distracted recording",
+     "sub-16": "no complete distracted recording"
+    }
+   }
+  },
+  "design_rule_for_comparison": "at least 4 complete recordings: 42, 48, 29, 28"
+ },
+ "allocation": {
+  "TAG": "lower-case hex SHA-256 of PROTOCOL.json as committed in seal C0",
+  "key_text": "interoceptomics/heartbeat-ahead/v1|TAG|BBBD-1.2|experimentN|sub-XX",
+  "key": "lower-case hex SHA-256 of the UTF-8 key text; experimentN as experiment4; sub-XX as in the archive",
+  "order": "ascending key within each experiment; ties by subject label",
+  "groups": {
+   "experiment4": {
+    "test": [
+     1,
+     14
+    ],
+    "development": [
+     15,
+     34
+    ],
+    "reserve": [
+     35,
+     42
+    ]
+   },
+   "experiment5": {
+    "test": [
+     1,
+     16
+    ],
+    "development": [
+     17,
+     38
+    ],
+    "reserve": [
+     39,
+     48
+    ]
+   },
+   "experiment2": {
+    "transfer_test": [
+     1,
+     12
+    ],
+    "reserve": [
+     13,
+     28
+    ]
+   },
+   "experiment3": {
+    "transfer_test": [
+     1,
+     12
+    ],
+    "reserve": [
+     13,
+     26
+    ]
+   }
+  },
+  "folds": "fold = ((rank among the development people of that experiment) - 1) mod 5 + 1; experiment 4: 4 per fold; experiment 5: 5 in folds 1 and 2, 4 in folds 3 to 5",
+  "partners": "the next person in key order, same experiment and group, wrapping round, whose same recording (session and video) was fetched and passed the integrity checks; in fold fits a partner may sit in another fold: the partner's block enters only as an input, and the partner's target is never used for that person's rows",
+  "reserve_purpose": "one later test of a method changed after any result of this track, and people of its own for a scalp step if one is ever designed",
+  "script": "allocate.py, run once after seal C0 is public; reads PROTOCOL.json (for its SHA-256), the seal commit and FETCH-PLAN.json; writes ALLOCATION.json (TAG, seal commit, keys, ranks, groups, folds, fetch lists, planned requests and bytes, request bounds); refuses to overwrite.",
+  "recomputed_by": "a separate reviewer, with code of their own, before seal C1",
+  "wording_repairs": "TAG and the allocation are those of seal C0 for the whole of protocol version 1. A wording repair, or a revision admitted again before the freeze (a rule of development_checks that has to change), edits the three protocol files in place under version 1 and is a numbered deviation whose entry in DEVIATIONS.md names the new SHA-256 of every changed file. The downloader accepts a protocol file, allocate.py or fetch.py that differs from the seal C0 commit only if DEVIATIONS.md names its SHA-256 (a changed allocate.py still cannot change the allocation, which the downloader recomputes with the seal's allocate.py); S2 does the same for every protocol, plan and code file; FREEZE.json then names the files as they stand. After the freeze the protocol files do not change: S3, S4 and the D2 gate refuse a protocol file that differs from FREEZE.json; a wording fault found later is recorded in DEVIATIONS.md and corrected in the outcome.",
+  "reserve_cost": "with 30 instead of 48 test people the interval is about 1.27 times wider",
+  "tag_check": "at stage A the allocation reviewer checks that TAG equals the SHA-256 of the admitted PROTOCOL.json named in the admission record; before every stage the downloader recomputes every key, rank, group, fold and stage list from TAG and FETCH-PLAN.json (with the allocate.py of the seal C0 commit, read with git show, so that no later change to allocate.py can change the allocation) and refuses a mismatch"
+ },
+ "people_counts": {
+  "development": {
+   "experiment4": 20,
+   "experiment5": 22,
+   "all": 42
+  },
+  "test": {
+   "experiment4": 14,
+   "experiment5": 16,
+   "all": 30
+  },
+  "transfer_test": {
+   "experiment2": 12,
+   "experiment3": 12,
+   "all": 24
+  },
+  "reserve": {
+   "experiment4": 8,
+   "experiment5": 10,
+   "experiment2": 16,
+   "experiment3": 14
+  }
+ },
+ "reading": {
+  "decoding": "gzip, tab-separated; signal files without header (columns from the sidecar); the head file's columns taken as x, y, z by the last letter of each name, else in the sidecar's order (names reported); the R-peak table's first line must be exactly 'timestamp', else the table is unreadable (more than 5% of development recordings: return to the lead before any development check); 'n/a', 'NaN', 'nan' and empty are missing; any other non-numeric token makes the file unreadable",
+  "integrity": [
+   "every file decodes",
+   "sidecar SamplingFrequency is 128",
+   "column count equals the sidecar's Columns (ECG 1, belt 1, pupil 1, head 3)",
+   "|n/128 - D| <= 1 s with D the duration in llms-full.txt section 7",
+   "signal files of a recording have the same n (if they differ by 1 or 2 samples all are cut to the shortest)",
+   "R-peak times increase strictly and lie between 0 and (n + 1)/128 s"
+  ],
+  "integrity_failure": "the recording is dropped and listed",
+  "time_base": "sample i at i/128 s from the file start (the video start); R-peak times in seconds from the same start",
+  "missing": {
+   "pupil": "not finite; <= 0; a code found by C-code; outside the pupil's plausible range set by C-code",
+   "head": "any of x, y, z not finite; all three exactly 0; any equal to -32768, 32768, 100000000 or a code found by C-code; any outside its axis's plausible range set by C-code",
+   "ECG_belt": "not finite, or a code found by C-code",
+   "more": "codes and ranges are set at S2 before any other number; resampled codes and smeared blink edges fall outside the range"
+  },
+  "causal_hold": "a missing ECG or belt sample is replaced by the last valid sample before it before any filter runs; an ECG interval spanning more than 0.1 s of missing ECG is invalid (rule 3); more than 10% missing belt samples in the last 16 s makes B invalid (rule 4)",
+  "scaling_interval": "samples 0 to 2047 (first 16 s): belt, SD of the filtered belt; pupil, mean and SD of valid samples; head x, y, z, mean of valid samples. A stream with fewer than half valid there has no scale and its block is invalid in every row of that recording."
+ },
+ "task": {
+  "issue_times": "every 0.5 s from t0 to the last t with t + h inside the recording and a reference peak after t + h",
+  "t0": "the smallest multiple of 0.5 s that is at least 32 s + g (32.5 s at g = 0.25 s)",
+  "rows_expected_h2": {
+   "per_person_experiment4": 2800,
+   "per_person_experiment5": 3330,
+   "development": 129000,
+   "test": 92500,
+   "note": "about, before quality rules"
+  },
+  "guard_gap": {
+   "g": 0.25,
+   "rule": "every input at t uses samples stamped at or before t - g; a window of length W holds samples stamped in (t - g - W, t - g]",
+   "may_rise": "by C-reach (development_checks)"
+  },
+  "horizons_s": {
+   "verdicts": 2,
+   "descriptive": [
+    1,
+    4,
+    8
+   ]
+  },
+  "target": {
+   "definition": "HP(t + h) = R(k+1) - R(k) in ms for the k with R(k) <= t + h < R(k+1), reference R peaks",
+   "modelled": "HP(t + h) - I1; forecast = I1 + model output",
+   "units": "ms",
+   "why_after_t": "a valid target interval is at most 2.0 s long and contains t + h, so at h = 2 s it starts after t"
+  },
+  "blocks": {
+   "H": {
+    "count": 12,
+    "detector": [
+     "polarity: the ECG high-passed at 0.5 Hz (second-order Butterworth, forward only, steady-state start); s = +1 if its 99.5th percentile over the scaling interval exceeds the absolute value of its 0.5th percentile, else -1",
+     "band-pass 5 to 20 Hz of the ECG (second-order Butterworth high-pass and low-pass, forward only, steady-state start), times s",
+     "energy e(i): mean of the squared first difference of the band-passed signal over samples i - 18 to i (zeros before the start)",
+     "threshold: 0.3 times the median of e at the last 8 beats; before 8 beats, 0.3 times the 98th percentile of e over the scaling interval",
+     "candidate m: e(m) > e(m - 1) and e(m) > e(j) for j = m + 1 to m + 19; confirmed at sample m + 19; candidates in order; a beat if e(m) is above the threshold and m is at least 32 samples after the previous beat's m",
+     "beat time: the largest sample of s times the 0.5 Hz high-passed ECG from m - 19 to m + 2, refined by a parabola through it and its neighbours",
+     "a beat is available at t only if its confirmation sample is stamped at or before t - g"
+    ],
+    "inputs": [
+     "last 8 intervals between available beats, ms (I1 most recent)",
+     "their mean",
+     "their SD (divided by 8)",
+     "their least-squares slope against beat order (oldest 0 to newest 7), ms per beat",
+     "time from the last available beat to t, s"
+    ]
+   },
+   "B": {
+    "count": 34,
+    "signal": "belt band-passed 0.05 to 1 Hz (second-order Butterworth high-pass and low-pass, forward only, steady-state start), divided by its scaling SD",
+    "inputs": [
+     "means of 32 bins of 32 samples over the last 1,024 samples",
+     "SD (divided by the count) over the last 2,048 samples",
+     "mean absolute difference of consecutive samples within the last 2,048, times 128"
+    ]
+   },
+   "E": {
+    "count": 69,
+    "inputs": [
+     "pupil part (19): (pupil - scaling mean) / scaling SD, means of valid samples in 16 bins of 64 samples over the last 1,024; an empty bin takes the previous bin's value or 0; share of missing pupil samples over the last 256 and 1,024 samples; blink count: runs of 11 to 64 missing pupil samples whose first valid sample after the run lies in the last 1,024",
+     "head part (50): head x, y, z minus scaling means, own units, means of valid samples in 16 bins of 64 samples over the last 1,024 (same fill rule); head speed over the last 256 and 1,024 samples: mean of sqrt(dx^2 + dy^2) * 128 over pairs of consecutive valid samples whose later sample lies in the window, 0 if none (camera pixels per second)",
+     "if C-interp removes a part, E is the other part alone"
+    ]
+   },
+   "sequence_form": {
+    "bins": "64 bins of 32 samples over the last 2,048 samples",
+    "B_channels": [
+     "bin mean of the scaled filtered belt"
+    ],
+    "E_channels": [
+     "scaled pupil (bin mean of valid samples, fill rule)",
+     "share of missing pupil samples in the bin",
+     "blink runs whose first valid sample after the run lies in the bin",
+     "head x",
+     "head y",
+     "head z (bin means of valid samples, fill rule)",
+     "head speed (mean over the bin's valid consecutive pairs, 0 if none)"
+    ],
+    "removed_parts": "a part removed by C-interp removes its channels",
+    "H": "joined after the recurrent layer"
+   }
+  },
+  "never_an_input": [
+   "reference R peaks or any derived file of the authors",
+   "participant tables",
+   "condition",
+   "experiment number",
+   "subject label",
+   "video identity, except through arm 7's template and the choice of partner",
+   "any sample after t - g"
+  ]
+ },
+ "quality_rules": {
+  "rule_1_integrity": "reading.integrity",
+  "rule_2_target": "a reference interval counts if 300 to 2,000 ms long and within 30% of the median of its neighbours: the 5 intervals before and the 5 after that exist, at least 4 of them; target side only",
+  "rule_3_heart_input": "the 8 intervals of H each 300 to 2,000 ms and valid (reading.causal_hold); the last available beat at most 2.5 s before t",
+  "rule_4_belt": "SD of the scaled filtered belt over the last 16 s between 0.05 and 20, and at most 10% of the belt samples in that window missing",
+  "rule_5_eye_tracker": "pupil and head each valid in at least half of the last 8 s; if C-interp removes one of them from E, the rule applies to the other alone",
+  "applied_where_read": "rules 4 and 5 apply to a block wherever it is read: at t, at t - 16 s (delayed), at the drawn time (shuffled), and in the partner's recording at t (swapped)",
+  "none_reads_a_forecast_or_error": true
+ },
+ "masks": {
+  "M1": {
+   "verdict": "P1",
+   "arms": [
+    "0",
+    "0t",
+    "1",
+    "2",
+    "2d",
+    "2s",
+    "2r",
+    "7 (where its template exists)"
+   ],
+   "conditions": "rules 1 to 3; B valid at t, at t - 16 s, at the shuffled time, and in the partner's recording at t",
+   "note": "M1 also requires B valid at the shuffled time (a descriptive control), keeping the shuffled control on the verdict's rows; a rule that reads no output"
+  },
+  "M2": {
+   "verdict": "P2",
+   "arms": [
+    "0",
+    "0t",
+    "1",
+    "2",
+    "3",
+    "3d",
+    "3s",
+    "3r",
+    "3p",
+    "3h"
+   ],
+   "conditions": "rules 1 to 3; B valid at t; E valid at t, at t - 16 s, at the shuffled time, and in the partner's recording at t"
+  },
+  "M6": {
+   "verdict": "S1 (transfer test) and descriptive rows on test people",
+   "arms": [
+    "0",
+    "0t",
+    "1",
+    "6",
+    "6d",
+    "6s",
+    "6r"
+   ],
+   "conditions": "rules 1 to 3; E valid at t, at t - 16 s, at the shuffled time, and in the partner's recording at t"
+  },
+  "M2(h)": {
+   "use": "horizon curve, h = 1, 4, 8 s",
+   "arms": [
+    "0",
+    "1",
+    "2",
+    "3"
+   ],
+   "conditions": "as M2 with the target at t + h"
+  },
+  "fitting": "every arm of a mask is fitted and scored on that mask's rows; arms 1 and 2 are fitted separately for each mask they belong to; P1 has its own mask so that eye-tracker losses remove no row from it (L7)",
+  "person_rule": "rows of a mask count only from recordings that give at least 50 rows of that mask (other recordings' rows are neither fitted nor scored for that person and mask); at least 600 such rows from at least 3 recordings",
+  "verdict_floor": {
+   "P1_P2": "24 of 30 test people",
+   "S1": "20 of 24 transfer-test people in each condition"
+  },
+  "below_floor": "Not assessable; nothing replaces it"
+ },
+ "arms": {
+  "0": {
+   "inputs": "none",
+   "forecast": "I1",
+   "role": "persistence baseline"
+  },
+  "0t": {
+   "inputs": "none",
+   "forecast": "I1 + slope * m, m = round((t + h - last beat time) / I1), at least 1",
+   "role": "trend baseline, descriptive"
+  },
+  "1": {
+   "inputs": "H",
+   "role": "reference of P1 and S1"
+  },
+  "2": {
+   "inputs": "H + B",
+   "role": "P1 arm; P2 reference"
+  },
+  "2d": {
+   "inputs": "H + B delayed 16 s",
+   "role": "P1 delayed twin"
+  },
+  "2s": {
+   "inputs": "H + partner's B",
+   "role": "P1 swapped twin"
+  },
+  "2r": {
+   "inputs": "H + B shuffled",
+   "role": "shuffled control"
+  },
+  "3": {
+   "inputs": "H + B + E",
+   "role": "P2 arm"
+  },
+  "3d": {
+   "inputs": "H + B + E delayed 16 s",
+   "role": "P2 delayed twin"
+  },
+  "3s": {
+   "inputs": "H + B + partner's E",
+   "role": "P2 swapped twin"
+  },
+  "3r": {
+   "inputs": "H + B + E shuffled",
+   "role": "shuffled control"
+  },
+  "3p": {
+   "inputs": "H + B + pupil and blinks",
+   "role": "descriptive"
+  },
+  "3h": {
+   "inputs": "H + B + head",
+   "role": "descriptive"
+  },
+  "6": {
+   "inputs": "H + E",
+   "role": "S1 arm; descriptive on test people"
+  },
+  "6d": {
+   "inputs": "H + E delayed 16 s",
+   "role": "S1 delayed twin"
+  },
+  "6s": {
+   "inputs": "H + partner's E",
+   "role": "S1 swapped twin"
+  },
+  "6r": {
+   "inputs": "H + E shuffled",
+   "role": "shuffled control"
+  },
+  "7": {
+   "inputs": "H + video template",
+   "role": "descriptive"
+  }
+ },
+ "controls": {
+  "persistence": "arm 0",
+  "trend": "arm 0t",
+  "stale_input": {
+   "name": "delayed twin",
+   "rule": "the block computed at issue time t - 16 s (samples end at t - 16 s - g), in fitting and testing; keeps the slow state, removes the present moment",
+   "caveat": "for a very regular breather 16 s can span a whole number of breaths and keep the breathing phase, which makes the comparison conservative; the belt's autocorrelation at 16 s on development people is reported"
+  },
+  "swapped_twin": {
+   "rule": "the block from the partner at the same issue time of the same session and video, in fitting and testing; keeps what the video does to everyone at that moment, removes what is personal"
+  },
+  "shuffled": {
+   "name": "shuffled twin",
+   "rule": "the block computed at issue time t - 16 s - V; with j the issue-time index (t = t0 + 0.5 j), V = 0.25 * rng.integers(0, 2j + 1), one call for each j = 0, 1, 2, ... in order while t <= (n - 1)/128, whether or not the row is masked; rng = numpy.random.default_rng([20261207, N, S, session, stim]) with N the experiment number (2 to 5), S the subject number, session 1 or 2, stim the NN of task-stimNN; the same V for every shuffled block of the row",
+   "role": "descriptive control with the flag 'gain without timing'; not part of a verdict"
+  },
+  "video_template": "for each experiment, session, video and issue time: the mean target of the people in the fit who have a valid target there (each once) minus that template's mean over the video; training folds in fold fits, all development people in final fits; it exists where at least 5 people contribute; arm 7 is fitted and scored on the M1 rows where it exists and compared with arm 1 on the same rows; it never changes M1",
+  "equal_treatment": "an arm and its twins use the same rows, family, tuning grid, updates and seeds"
+ },
+ "fitting": {
+  "families": {
+   "ridge": "inputs standardised by person-weighted mean and SD over the fit's rows; target divided by its person-weighted SD; minimise the mean over people of each person's mean squared error plus (k / N) * sum of squared weights, N the mean rows per person in the fit, k from {0.1, 1, 10, 100, 1000} by the folds; offset unpenalised; closed form",
+   "small_network": "two hidden layers of 64 ReLU units; squared error; Adam, learning rate 0.001, with a coupled L2 penalty on the weights (not the biases) from {0.0001, 0.01} by the folds, as the design specified; batch 512; exactly 4,000 updates",
+   "sequence_model": "one GRU layer of 32 units over the series (64 steps of 0.25 s); last state joined with standardised H, one hidden layer of 32 ReLU units, one output; squared error; Adam, learning rate 0.002, no penalty; batch 256; exactly 3,000 updates; arms without a series use the head alone"
+  },
+  "people_weigh_equally": "ridge: row weight 1 / person's rows; networks: a batch draws a person with equal chance, then one of their rows with equal chance, with replacement",
+  "seeds": [
+   20261201,
+   20261202,
+   20261203
+  ],
+  "seed_use": "library seed set before a model is built; a generator with the same seed draws batches; a network forecast is the mean of the three seeds; no early stopping",
+  "threads": "single-threaded (numerical libraries limited to one thread before they load), deterministic algorithms, eight processes side by side on CPUs 8 to 15",
+  "budget": {
+   "arm_mask_fits": 28,
+   "list": {
+    "M1": [
+     "1",
+     "2",
+     "2d",
+     "2s",
+     "2r",
+     "7"
+    ],
+    "M2": [
+     "1",
+     "2",
+     "3",
+     "3d",
+     "3s",
+     "3r",
+     "3p",
+     "3h"
+    ],
+    "M6": [
+     "1",
+     "6",
+     "6d",
+     "6s",
+     "6r"
+    ],
+    "M2(h) for h = 1, 4, 8": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "small_network_fits": 924,
+   "sequence_model_fits": 504,
+   "family_choice_fits": {
+    "small_network": 30,
+    "sequence_model": 15
+   },
+   "nothing_else_tuned": true
+  },
+  "export": "final network weights as NumPy arrays; scoring by a NumPy forward pass checked against the library within 1e-4 ms on every 25th mask row before the freeze",
+  "standardisation": "from the fit's rows only: small network, inputs and target (HP - I1) by person-weighted mean and SD, forecasts mapped back; sequence model, each series channel by its person-weighted mean and SD over all 64 bins of the fit's rows, H (and arm 7's template) and the target as the small network; SD 0 left unscaled",
+  "l2_acts": {
+   "weight_norm_at_0.0001": 10.9,
+   "weight_norm_at_0.01": 1.7,
+   "source": "TIMING-PROBE.json"
+  }
+ },
+ "model_choice": {
+  "where": "inside the 42 development people, five folds; fit on four, forecast the fifth; fold error of an arm = mean over development people meeting the person rule of their RMSE on the mask",
+  "family": "decided once from arm 3 on M2 at h = 2 s: ridge unless the small network's fold error <= 0.99 x ridge's; the sequence model replaces the winner only if its fold error <= 0.99 x the winner's; every arm, twin and control then uses that family",
+  "penalties": "per arm and mask, lowest fold error; ties (equal in 64-bit) to the larger penalty",
+  "final_fits": "all development people meeting the person rule on that mask",
+  "ridge_descriptive": "if not chosen, ridge also for arms 1 and 2 on M1 and arms 2 and 3 on M2, scored on test people as a descriptive row",
+  "fold_tables": "published, labelled fold errors on development people, not test results"
+ },
+ "development_checks": {
+  "rule": "On development people's files only, at stage S2, before any test or transfer-test file is fetched; each number set by its rule and recorded in FREEZE.json. A rule that has to change makes a revision of protocol version 1, admitted again before the freeze; it keeps the C0 TAG and allocation and is a numbered deviation naming the new SHA-256 of every changed file (allocation.wording_repairs). Before any check S2 stops if PROTOCOL.json lacks the lead's answer and date for any of L1 to L11, or records an answer other than the one the code implements, or if a protocol, plan or code file differs from the seal C0 commit without a deviation that names its SHA-256.",
+  "order": [
+   "C-code",
+   "C-interp",
+   "C-reach (sets g and t0)",
+   "C-detect",
+   "C-length",
+   "masks and C-mask",
+   "folds, family and penalties",
+   "final fits",
+   "gates",
+   "operating characteristics",
+   "freeze"
+  ],
+  "C-code": {
+   "codes": "a further code is a single finite value occurring in runs of at least 13 samples in more than half of the development people and, for each of them, outside the 0.1 to 99.9 percentile range of that person's other values of the stream (finite, not a fixed code, above 0 for the pupil; the candidate value itself left out, so that a frequent code cannot widen the range that should exclude it); the share of samples not finite, zero or a code is reported per stream",
+   "plausible_ranges": "pupil and each head axis: [A - W, B + W], A and B the medians over development people of each person's 2nd and 98th percentiles of the stream's finite samples (above 0 for the pupil, fixed codes excluded), W = B - A",
+   "pupil_plausibility": "each development person's missing share and blink rate (runs of 11 to 64 missing samples per minute); if the median blink rate is below 1 per minute or the median missing share below 0.25%, the raw pupil file is treated as filled (C-interp's pupil consequence); the descriptor's 32% is the corrected share of the derived file (saccades and 100 ms padding included) and does not set this threshold",
+   "order": "set before any other S2 number"
+  },
+  "C-interp": {
+   "window": "17 consecutive valid samples; s = RMS of its 15 second differences",
+   "fill_level": "eps = max(1.5e-5 x L, 2 q): q = 10^-d with d the largest number of printed decimals in the column; L the level, for the pupil and the head the median absolute value of the recording's valid samples, for the ECG and the belt the median absolute difference of the valid samples from their median. A straight line stays below eps after a common resampler (ripple measured at up to 1.06e-5 of the level for a 32/125 polyphase filter, essentially 0 for linear interpolation to 2,048 Hz with decimation) and after printing (about 0.7 q). The level term is there for the eye tracker's resampling from 500 Hz: a polyphase filter's phases differ slightly in gain, so its ripple on a line grows with the value. The ECG and the belt were recorded at 2,048 Hz, 16 times 128 Hz; brought to 128 Hz by a decimation by that integer factor, which applies a single filter phase, they keep no ripple on a line (limits: if they were resampled otherwise), so their level is taken about the median and a DC offset does not raise eps (with L = median |x| an invented belt with 0.5 uV of noise could not be checked at an offset of 2 mV or more; admission round 3, p2)",
+   "reference": "nu, the recording's floor = 25th percentile of s over the clean windows: first differences not all 0, s >= eps, and no sample shared with a window below eps or with a window of equal values. Fills whose roughness is below eps, and their edges, are kept out of nu whatever share of the recording they cover; fills whose roughness is at or above eps (a resampler whose ripple on a line exceeds eps) count as clean windows and, from about a quarter of them, pull nu down towards their own roughness (admission round 3, p1)",
+   "stream_floor": "for the belt, the pupil and each head axis: nu_S = median of nu over the stream's development recordings (a first pass), and each recording is tested against nu* = max(nu, nu_S), so that heavy fills cannot pull a recording's reference below its stream's floor. The ECG keeps nu* = nu: quiet stretches between its waves fall below a raised reference (invented ECGs tested against a floor 2 to 4.9 times their own: up to 6.3% of samples flagged), and the ECG under C-interp is reported only",
+   "too_smooth": "first differences all 0, or (decidable) s < 0.1 nu*; with nu >= 0.2 nu_S, 0.1 nu* is at most half of nu",
+   "stretch": "maximal run of samples covered by too-smooth windows; at least 33 samples counts as filled, sloped or flat (a flat run holds its source sample at one end; forward hold and backward fill cannot be told apart)",
+   "decidable": "nu >= 10 eps, so nu >= 20 print steps and nu >= 1.5e-4 x L; for the belt, pupil and head also nu >= 0.2 nu_S (a recording far below its stream's floor cannot be told from one whose floor heavy fills pulled down); otherwise only windows of equal values are found",
+   "why_the_floor": "the third draft's reference, the 75th percentile of s, measured the waves of an ECG and the transients of a pupil rather than their noise, so quiet stretches of real, unfilled streams fell below 0.1 nu (admission round 2)",
+   "rules": {
+    "interpolated": "filled stretches cover more than 1% of valid samples in more than a fifth of development people",
+    "cannot_be_checked": "the noise test cannot decide in more than half of the recordings of more than a fifth of development people"
+   },
+   "consequences": {
+    "pupil": "interpolated, not checkable, or filled by C-code's rule: pupil and blink inputs leave E; P2 asks of head movement",
+    "head": "any of x, y, z interpolated or not checkable: head inputs leave E",
+    "split_arms": "either way arms 3p and 3h are dropped",
+    "both": "return to the lead",
+    "belt_interpolated": "return to the lead",
+    "belt_not_checkable": "return to the lead (admission round 3, p2): a belt that cannot be checked would stay in block B unexamined, and a belt fill carries later breathing into arm 2's inputs but not into its delayed or swapped twins', so it would favour P1; the amplifier has no tracking loss and the descriptor names no filling of the belt, but it mentions missing data in the ECG, which shares the amplifier",
+    "ECG_interpolated_or_not_checkable": "reported only: block H reads the ECG only through the detector, and a straight stretch has no QRS energy, so a fill cannot place a beat; C-detect would show beats lost to a fill"
+   },
+   "tested_on": "invented data (tests/test_cinterp.py). Fills: 500 Hz signals with gaps filled by straight lines and 100 ms each side, resampled to 128 Hz by a polyphase filter and by linear interpolation to 2,048 Hz with decimation, printed with 12 or 17 significant digits or 4 decimals, with about 7% or about 30% of the samples filled: found (more than 3% and more than 25% flagged). Unfilled: the same signals; an ECG with P, QRS and T waves at 0.25 to 2 uV of noise, with and without 60 Hz hum and a 15 mV offset (at most 0.5% flagged; the third draft's rule flagged about 2%); a pupil with saccade-like transients of 2% to 13% of the level, 20 or 40 ms long, every 0.15 to 0.5 s (nothing flagged; the third draft's rule flagged up to 75%), and its filled version (found); a head-like stream at level 600: decidable at noise 0.1 (fills found, nothing flagged unfilled), not decidable at 0.05 (reported as not checkable). Stream floor (round 3, p1): a pupil at level 3,000, noise SD 3.0 at 500 Hz, resampled by polyphase 512/125 to 2,048 Hz then 1/16 (ripple 6.6e-5 of the level, above eps); four people about 7% filled, one about 30%: against its own floor the 30% recording passes (0% flagged), against the stream's floor all five people are over 1%. Unfilled belt-like (15 mV offset), pupil-like and head-like recordings tested against a stream floor 1 to 4.9 times their own: nothing flagged; at 5.1 times, not decidable. Level about the median (round 3, p2): a belt with offsets of 0, 2, 15 and 50 mV and 0.5 uV of noise, decimated 1/16 from 2,048 Hz: decidable at every offset, nothing flagged unfilled, all five filled people found (eight 1 s straight fills each); the fourth draft's level could not decide from 2 mV on. The ECG-shaped stream with offsets of 15 and 50 mV: decidable in every case with the level about the median, at most 0.5% flagged, a 60-sample straight fill found. The first draft's rule (second differences within +-2q) found none of the polyphase-resampled fills.",
+   "reported": "the outcome states every stream removed and every stream reported only"
+  },
+  "C-reach": {
+   "edge": "around every run of at least 13 missing samples (ECG and belt: missing or exactly 0) following at least 128 valid samples: d2(i) = x(i) - 2x(i-1) + x(i-2); m and r = median and 1.4826 x MAD of d2 over the samples 128 to 65 before the run; edge length = distance from the run's first sample back to the furthest of the 64 samples before it with |d2 - m| > 4r (0 if none)",
+   "person_reach": "90th percentile of edge lengths over the person's runs, s",
+   "stream_reach": "median over development people with at least 10 runs; otherwise not measurable",
+   "profiles": "mean |d2 - m| / r over the 64 samples before onsets and after offsets, reported",
+   "transition": "ECG and belt: per development recording the Welch spectrum (segments of 1,024), its median over 30 to 50 Hz, and the lowest frequencies above 50 Hz (58 to 62 Hz left out) 3 dB and 20 dB below it; if both are found in more than half of a stream's recordings, implied reach 3 / max(f20 - f3, 0.125 Hz) s enters R",
+   "R": "largest reach found",
+   "g_rule": "g = max(0.25 s, R + 0.10 s), rounded up to a multiple of 0.05 s, the same for every stream, arm and mask; t0 follows; nothing measurable: g = 0.25 s and the outcome says so",
+   "tested_on": "invented gaps: 0 without a filter, about 0.07 s with a polyphase resampler, unaffected by drift",
+   "caveat": "may overstate the reach (eyelid before a blink); a larger g only makes every forecast less fresh",
+   "stop": "g above 1.0 s: return to the lead"
+  },
+  "C-detect": {
+   "match": "each reference peak from 16 s to the end of the recording matched to the nearest detected beat within 0.1 s",
+   "reported": [
+    "share missed",
+    "share extra",
+    "median and IQR of the time difference",
+    "drift (least-squares slope, ms per minute)"
+   ],
+   "repair_rule": "more than 2% missed or extra in more than a fifth of development people: repair with development data only, a numbered deviation, check again before the freeze",
+   "offset": "reported, never corrected"
+  },
+  "C-length": "per experiment, session and video, the median n over development recordings; a recording is off if |n - median| > 128 samples; the distribution of n - 128 D is reported; if more than a fifth of development recordings are off, the swapped twins and arm 7 are dropped at the freeze, P1 and P2 rest on the reference and the delayed twin, the operating characteristics are simulated with those two comparisons, and both outcome editions say so",
+  "C-mask": "share of development people meeting the person rule on each mask; P(fewer than 24 of 30) as a binomial tail at that share is recorded (0.026 at 0.90, 0.073 at 0.875, 0.15 at 0.85); above 10% the freeze says the verdict may be Not assessable; a share below 0.8 for M1 or M2 returns to the lead",
+  "facts_reported": [
+   "belt autocorrelation at 16 s (median over development people)",
+   "rows removed by each quality rule",
+   "per-person rows per mask",
+   "family fold errors",
+   "chosen penalties"
+  ]
+ },
+ "gates_before_the_freeze": {
+  "sensitivity": "on M1, the HL of development fold values of ln(RMSE(arm 1) / RMSE(arm 2)) is at least T_ref; if not, look for a fault with development data only; if none, publish 'pipeline not sensitive'; no test person is fetched",
+  "causality": "for each development person the rows of the union of their masks in order of session, stim and j; up to 200 drawn by numpy.random.default_rng([20261206, N, S]).choice(number of rows, size=min(200, number of rows), replace=False); for each, with E = floor((t - g) x 128), every sample after E of every stream of the person's and the partner's recording is (a) replaced by noise from numpy.random.default_rng([20261206, N, S, session, stim, j]) (the partner's own N, S, session, stim), normal with the raw stream's mean and SD over the scaling interval's finite samples, and (b) cut off; every input of every block (present, delayed, shuffled, partner's, and their series if the sequence model is chosen) within 1e-9 in its units and every forecast of every arm and mask within 1e-6 ms; a computation that fails for lack of the removed samples is a failure; repeated on test and transfer-test people at S3 before any error; the tests plant a future sample into each block kind and check it is found; people are tested side by side in eight single-threaded processes, each person's record being the same as in one process",
+  "export": "fitting.export",
+  "tests": "the tests on invented data pass",
+  "lead_answers": "S2 stops before any check if PROTOCOL.json lacks the lead's answer and date for any of L1 to L11, or records an answer other than the one the code implements (pipeline/constants.py, LEAD_ANSWERS)",
+  "seal_comparison": "S2 stops before any check if a protocol, plan or code file differs from the seal C0 commit named in ALLOCATION.json and DEVIATIONS.md does not name its SHA-256; the files that differ are listed in FREEZE.json"
+ },
+ "operating_characteristics": {
+  "source": "development fold values of each verdict's comparisons, as per-person vectors: reference, delayed twin and swapped twin, or reference and delayed twin when C-length drops the swapped twins",
+  "simulation": "n ~ Binomial(30, that verdict's C-mask share), a draw below 24 counting as Not assessable; n people drawn with replacement as per-person vectors; normal jitter SD 1e-9; every reference component shifted by the amount that moves its pseudo-median to delta, twin components (two, or one) unchanged; labels with the verdict alone at level 0.05, Holm's worst case (level 0.025) reported apart; 20,000 replicates per point; seeds numpy.random.default_rng([20261205, verdict, point]), verdict 1 (P1) or 2 (P2), point 0 fold values, 1 delta = T_ref, 2 delta = 0, 3 delta = 0.3, 4 to 15 bisection steps",
+  "recorded": [
+   "pseudo-medians",
+   "P(Supported) at the fold values",
+   "P(Supported) at delta = T_ref",
+   "P(Supported) at delta = 0",
+   "P(Bounded no) at delta = 0",
+   "delta with 80% power, by bisection over [0, 0.3] in 12 steps (none if P(Supported) at 0.3 < 0.8)",
+   "median half-width of the reference interval"
+  ],
+  "half_width_rule": "if the median half-width exceeds T_ref, the freeze says in advance that the verdict cannot separate 2% from nothing",
+  "caveat": "optimistic: from the folds that chose the family",
+  "gate": false
+ },
+ "statistics": {
+  "per_person_error": "RMSE(a, p) in ms of arm a's forecasts of HP(t + 2 s) over p's rows of the verdict's mask; final fits",
+  "comparison": "L(p) = ln(RMSE(c, p) / RMSE(a, p)); positive favours a",
+  "estimate": "HL = median of the n(n+1)/2 Walsh averages (L_i + L_j)/2, i <= j (mean of the two middle values when their number is even); reported as exp(-HL) and 1 - exp(-HL)",
+  "test": "W+ = sum of ranks of |L| over people with L > 0; zeros dropped from the ranking and counted as not positive; ties mid-ranked, null enumerated over doubled mid-ranks; p = min(1, 2 min(P(W+ <= w), P(W+ >= w))) under the exact null, dynamic programming with 64-bit integer counts; no random numbers",
+  "interval": "[w(k), w(N+1-k)], k - 1 the largest c with P(W+ <= c) <= 0.025 under the null without ties for n people; 95%",
+  "k_95": {
+   "24": 82,
+   "25": 90,
+   "26": 99,
+   "27": 108,
+   "28": 117,
+   "29": 127,
+   "30": 138
+  },
+  "k_97_5": {
+   "20": 46,
+   "21": 52,
+   "22": 58,
+   "23": 65,
+   "24": 73
+  },
+  "thresholds": {
+   "T_ref": 0.02020270731751947,
+   "T_twin": 0.010050335853501506,
+   "meaning": "2% and 1% lower error for the typical person"
+  },
+  "comparison_passes": "HL >= its threshold, p < 0.05, and L > 0 in at least ceil(2n/3) assessable people (16 of 24, 20 of 30)",
+  "threshold_scale": "if the persistence error were near 50 ms (a guess, not measured), 2% would be about 1 ms",
+  "verdict_p": "the largest of the verdict's three p values (intersection-union)",
+  "multiplicity": "Holm over P1 and P2 at family level 0.05: the smaller p doubled; the larger becomes the larger of itself and the doubled smaller; both capped at 1; a Not assessable verdict enters with p = 1",
+  "assessable": "meets the person rule on the verdict's mask and every RMSE of the verdict's arms is finite and above 0; one set per verdict"
+ },
+ "verdicts": {
+  "P1": {
+   "arm": "2",
+   "reference": "1",
+   "twins": [
+    "2d",
+    "2s"
+   ],
+   "mask": "M1",
+   "thresholds": {
+    "reference": "T_ref",
+    "twins": "T_twin"
+   }
+  },
+  "P2": {
+   "arm": "3",
+   "reference": "2",
+   "twins": [
+    "3d",
+    "3s"
+   ],
+   "mask": "M2",
+   "thresholds": {
+    "reference": "T_ref",
+    "twins": "T_twin"
+   }
+  }
+ },
+ "labels": {
+  "order": [
+   "Not assessable",
+   "Supported",
+   "Bounded no",
+   "Not supported"
+  ],
+  "Not assessable": "fewer than 24 assessable people",
+  "Supported": "all three comparisons pass and the verdict's Holm-adjusted p < 0.05",
+  "Bounded no": "the upper end of the reference comparison's 95% interval < T_ref; for P2 also the sensitivity condition: P1's reference comparison passes",
+  "Not supported": "anything else; the label names each failed condition",
+  "failed_conditions": [
+   "reference",
+   "delayed twin",
+   "swapped twin",
+   "correction for two verdicts (all three pass, adjusted p >= 0.05)",
+   "sensitivity (P2: interval below T_ref but P1's reference comparison does not pass)"
+  ],
+  "not_at_95_percent_confidence": "Supported is not 'at least 2% with 95% confidence'; whether the whole reference interval lies above T_ref is reported beside the label",
+  "bounded_no_error": "each Bounded no rests on one end of a 95% interval (wrong at most 2.5% of the time per verdict)",
+  "supported_error": "the chance of any false Supported over P1 and P2 is held at 0.05",
+  "design_label_mapping": {
+   "adds, current and personal": "Supported",
+   "adds, but not shown to be current": "Not supported (delayed twin), reference comparison reported beside it",
+   "adds, but not shown to be personal": "Not supported (swapped twin), reference comparison reported beside it",
+   "not shown": "Not supported (reference)",
+   "bounded no": "Bounded no"
+  }
+ },
+ "outcome_meanings": {
+  "P1 Supported": "For seated adults like these, the typical person's 2 s heart-period forecast error with the belt is estimated at least 2% below that with the heart's own beats alone, at least 1% below that with the belt read 16 s earlier, and at least 1% below that with another viewer's belt; each test finds a difference and the belt helps at least two thirds of the people in each comparison.",
+  "P2 Supported": "The same for the eye tracker, beyond the heart's own beats and the belt.",
+  "Not supported, reference": "The added signal was not shown to lower the error by the 2% that counts.",
+  "Not supported, delayed twin": "The gain was not shown to come from the present moment.",
+  "Not supported, swapped twin": "The gain was not shown to be personal; it may be what the video does to everyone.",
+  "Not supported, correction": "Each comparison passed on its own, but not after the correction for asking two questions.",
+  "Bounded no": "The whole 95% interval of the reference comparison lies below 2% lower error; not a statement that the signal adds nothing.",
+  "Not supported, sensitivity": "P2's interval lies below 2%, but the belt's own gain was not shown on these test people, so it is not read as a bound.",
+  "Not assessable": "Too few test people could be scored."
+ },
+ "replay": "An independent replay with separate code reads the test and transfer-test members itself and rebuilds, with its own code, the targets, the rows of every mask and the assessable lists; it takes only the forecasts from the files locked at S3, recomputes every error and statistic, and must agree within 1e-9 ms on every per-person error and give identical labels; a disagreement is a numbered deviation and results.json is not re-issued.",
+ "one_scoring_run": "results.json is written once and never re-issued.",
+ "mandatory_rows": {
+  "prominence": "beside each verdict, with the same prominence as its label; no label",
+  "counts": [
+   "L_r > 0 (helped)",
+   "L_r <= -T_ref (at least 2% worse than the reference)",
+   "RMSE(arm) > RMSE(arm 0) (worse than persistence)"
+  ],
+  "count_intervals": "exact Clopper-Pearson 95%, NumPy and the standard library only",
+  "errors_ms": "mean and median RMSE of arms 0, 0t, the reference, the arm and both twins",
+  "size_ms": "HL of RMSE(reference) - RMSE(arm) with its Walsh interval",
+  "twins_in_full": "HL, 95% interval, p and count with L > 0 for each twin comparison"
+ },
+ "equal_prominence": [
+  "The outcome's first paragraph gives P1 and P2 side by side, each with label, reference estimate and interval, twin estimates, counts and errors in ms, whatever the labels; neither is put first in a title or summary because of its label.",
+  "A Not supported or a Bounded no is stated as plainly and as early as a Supported.",
+  "Twin comparisons stand beside the reference comparison in every summary; 'adds' is never stated without whether it was shown to be current and personal.",
+  "S1 comes after P1 and P2, marked secondary, and never restates them.",
+  "Absolute errors in ms stand beside every relative figure.",
+  "Descriptive rows and flags are named as such and never stated as verdicts."
+ ],
+ "simple_sentences": {
+  "first_sentence": "The chest-belt question (P1) reads {label_P1} and the eye-tracker question (P2) reads {label_P2}.",
+  "transfer_sentence": "The secondary transfer check, which cannot change either answer, reads {label_attentive} for attentive viewing and {label_distracted} for distracted viewing, in other people without a belt.",
+  "leads": {
+   "P1": {
+    "Supported": "The chest belt added to the forecast: the error was at least 2% lower than with the heart's own beats alone, the gain was tied to the present moment and to the person, and the tests found a difference.",
+    "Not supported": "The chest belt was not shown to add to the forecast in the way the question requires.",
+    "Bounded no": "The chest belt added less than the 2% that counts: the whole 95% interval lies below a 2% lower error.",
+    "Not assessable": "Too few test people could be scored (fewer than 24 of 30), so there is no answer."
+   },
+   "P2": {
+    "Supported": "The eye tracker added to the forecast beyond the heart's beats and the chest belt: the error was at least 2% lower, the gain was tied to the present moment and to the person, and the tests found a difference.",
+    "Not supported": "The eye tracker was not shown to add beyond the heart's beats and the chest belt in the way the question requires.",
+    "Bounded no": "The eye tracker added less than the 2% that counts beyond the heart's beats and the chest belt: the whole 95% interval lies below a 2% lower error.",
+    "Not assessable": "Too few test people could be scored (fewer than 24 of 30), so there is no answer."
+   }
+  },
+  "reasons": {
+   "reference": "The error with the added signal was not shown to be at least 2% lower than without it.",
+   "delayed twin": "The added signal did not do clearly better than the same signal read 16 seconds earlier, so the gain was not shown to come from the present moment.",
+   "swapped twin": "The added signal did not do clearly better than the same signal taken from another person watching the same video, so the gain was not shown to be personal.",
+   "correction": "Each comparison passed on its own, but not after the correction for asking two questions.",
+   "sensitivity": "The interval lies below 2%, but the chest belt's own gain was not shown on these test people, so this is not read as a bound: the method may not have been sensitive enough."
+  },
+  "template": "For the typical seated adult like these, the 2-second heart-period forecast with {signal} had an estimated {size} {lower_or_higher} error than {reference} (95% interval {interval}); {signal} helped {a} of {n} people, made the error at least 2% worse for {b}, and the forecast was worse than repeating the last beat-to-beat interval for {c}. Against the same model fed {signal} from 16 seconds earlier the error was {size_d} {lower_or_higher_d}, and against {signal} of another person watching the same video it was {size_s} {lower_or_higher_s}.",
+  "rule": "The Simple sentence of an outcome is its lead, then each reason that applies, then the filled template. The freeze holds these texts; stage S4 writes them, filled in, into results.json."
+ },
+ "secondary_S1": {
+  "arms": "final fits of 1, 6, 6d, 6s, 6r on M6 from development people, applied unchanged with every number set at S2 (g, missing codes, streams kept)",
+  "partner": "the next transfer-test person in key order in the same experiment, wrapping round, whose same recording was fetched and passed the integrity checks",
+  "conditions": {
+   "attentive": "session 1: the videos watched with focus, questions after",
+   "distracted": "session 2: all the videos watched again, in the same order, while silently counting backwards from a random prime number in steps of 7; no questions (READMEs of experiments 2 and 3)"
+  },
+  "person_rule": "the M6 person rule within that session's recordings",
+  "floor": 20,
+  "comparisons": "arm 6 against 1 (T_ref), 6d and 6s (T_twin)",
+  "multiplicity": "condition p = largest of three; Bonferroni over two conditions: Supported needs p < 0.025",
+  "interval": "97.5% (tail 0.0125); k = 46, 52, 58, 65, 73 for n = 20 to 24",
+  "count_rule": "ceil(2n/3)",
+  "bounded_no": "upper end of the 97.5% interval < T_ref and P1's reference comparison passes",
+  "role": "cannot change P1 or P2; other people, videos, screens, conditions and no belt at once, and session 2 is also a second viewing of the same videos; missing codes and stream decisions come from experiments 4 and 5",
+  "not_run": "if a root member or licence statement of experiment 2 or 3 differs at D2, no transfer-test member is fetched and S1 is reported as not run"
+ },
+ "descriptive_rows": [
+  "absolute RMSE in ms of every arm, mean and median",
+  "horizon curve: arms 0, 1, 2, 3 at h = 1, 2, 4, 8 s on M2(h); 2 vs 1, 3 vs 2, each vs 0; h = 1 s may use an interval that began before t",
+  "P1 and P2 comparisons within experiment 4, within experiment 5 and within each session",
+  "arm 7 vs arm 1 on the rows where the template exists; arm 6 vs arm 1 on test people; arms 3p and 3h vs arm 2",
+  "shuffled twins: arm vs shuffled twin; shuffled twin vs reference",
+  "ridge for arms 1, 2, 3 when not the chosen family",
+  "design's statistic: for each comparison of P1 and P2, mean over people of d = 100 (1 - RMSE(a)/RMSE(c)) and the count d > 0; paired bootstrap within experiment: U = numpy.random.default_rng(20261205).random((10000, 30)); assessable people ordered by experiment (4 then 5) and subject label; resample b draws for experiment 4 (m4 people) positions floor(U[b, j] * m4), j = 0..m4-1, and for experiment 5 (m5 people) positions floor(U[b, m4 + j] * m5); 95% interval from the 2.5th to the 97.5th percentile by numpy.percentile with its default method; labelled 'design's statistic, no verdict'",
+  "robustness of reference comparisons: 20% trimmed mean of L (floor(0.2 n) dropped at each end); label recomputed without the two largest and without the two smallest L, with Holm against the other verdict's unadjusted p and without the floor",
+  "development facts, rows removed per rule, assessable lists",
+  "counts by sex, median and range of age per group from participants.tsv, never per person"
+ ],
+ "exploratory_rule": "A method tried after a test result has been seen is a new method and is labelled exploratory.",
+ "flags": {
+  "rule": "never change a label; reported beside every result",
+  "sensitivity_not_shown": "P1's reference comparison does not pass on test people; blocks Bounded no for P2 and S1",
+  "gain_without_timing": "for a verdict, the lower end of the 95% Walsh interval of ln(RMSE(reference) / RMSE(shuffled twin)) is above 0"
+ },
+ "stages_and_seals": [
+  {
+   "name": "C0",
+   "kind": "seal",
+   "what": "one public-main commit adding models/heartbeat-ahead/ with exactly these files and no other: .gitattributes ('* -text', so that git keeps the bytes the SHA-256 gates check), the three protocol files (PROTOCOL.json with the SHA-256 named in the admission record), NOTICE.md, DEVIATIONS.md (no deviation), FETCH-PLAN.json, make_fetch_plan.py, allocate.py, fetch.py, run.py, timing_probe.py, TIMING-PROBE.json, pipeline/*.py and tests/*.py (no cache files); pushed by the lead after the admission review, once the record has been read again that day; no recording byte exists before this",
+   "opens": "the allocation",
+   "files": [
+    ".gitattributes",
+    "PROTOCOL.md",
+    "PROTOCOL-SIMPLE.md",
+    "PROTOCOL.json",
+    "NOTICE.md",
+    "DEVIATIONS.md",
+    "FETCH-PLAN.json",
+    "make_fetch_plan.py",
+    "allocate.py",
+    "fetch.py",
+    "run.py",
+    "timing_probe.py",
+    "TIMING-PROBE.json",
+    "pipeline/*.py (13 files)",
+    "tests/*.py (11 files)"
+   ]
+  },
+  {
+   "name": "A",
+   "kind": "stage",
+   "what": "allocate.py once; ALLOCATION.json; recomputed by a separate reviewer with own code; the reviewer checks that TAG equals the SHA-256 of the admitted PROTOCOL.json named in the admission record"
+  },
+  {
+   "name": "C1",
+   "kind": "seal",
+   "what": "ALLOCATION.json on the public main branch",
+   "opens": "the development people's members"
+  },
+  {
+   "name": "D1",
+   "kind": "stage",
+   "what": "dry run, then fetch.py --stage D1: 798 member requests and 5 pin requests"
+  },
+  {
+   "name": "S2",
+   "kind": "stage",
+   "what": "checks of the lead's answers and of the folder against the seal C0 commit; then in the order of development_checks.order: reading, quality, development checks, folds, family, penalties, final fits, gates, operating characteristics, FREEZE.json; a separate reviewer checks the freeze, rerunning reading, masks, detector check and the ridge fits of arms 1 and 2 with own code"
+  },
+  {
+   "name": "C2",
+   "kind": "seal",
+   "what": "FREEZE.json, MEMBERS-D1.json, weights, fold tables and the S2 record on the public main branch",
+   "opens": "the test and transfer-test people's members"
+  },
+  {
+   "name": "D2",
+   "kind": "stage",
+   "what": "dry run, then fetch.py --stage D2: 570 test member requests, 630 to 751 transfer-test member requests (fixed by the allocation), 9 pin requests"
+  },
+  {
+   "name": "S3",
+   "kind": "stage",
+   "what": "checks of the folder (three protocol files, ALLOCATION.json, FETCH-PLAN.json, every code file, the lead's answers) and of the weights against FREEZE.json; reading and integrity; QUALITY-REPORT.json with the masks and assessable lists, written and hashed before any forecast; causality test (CAUSALITY.json); forecasts of every arm with rows and targets, private; SCORE-LOCK.json (SHA-256 of quality report, causality record, freeze, every forecast file, MEMBERS-D2.json, and whether the causality test passed); no error computed"
+  },
+  {
+   "name": "C3",
+   "kind": "seal",
+   "what": "QUALITY-REPORT.json, SCORE-LOCK.json and MEMBERS-D2.json on the public main branch",
+   "opens": "scoring"
+  },
+  {
+   "name": "S4",
+   "kind": "stage",
+   "what": "refuses until C3 is public: the git ls-remote tip of main equals the fetched local copy, and FREEZE.json, QUALITY-REPORT.json, SCORE-LOCK.json and MEMBERS-D2.json (and DEVIATIONS.md if the causality test failed) in that commit's tree equal the folder's blob for blob; before any error, the folder against FREEZE.json as at S3 (without the weights) and against SCORE-LOCK.json: FREEZE.json, QUALITY-REPORT.json, MEMBERS-D2.json in the folder and in the data, CAUSALITY.json and every forecast file; a failed causality test needs a deviation in DEVIATIONS.md that names CAUSALITY.json's SHA-256, and then its failing people and rows go into results.json and the labelling is labelling_if_causality_failed; one scoring run; results.json once, labelling copied from FREEZE.json; independent replay; outcome editions with separate readers"
+  },
+  {
+   "name": "C4",
+   "kind": "seal",
+   "what": "results.json, per-person error tables (experiment and subject labels, no participant columns), both outcome editions"
+  }
+ ],
+ "labelling": "held-out test under protocol version 1",
+ "who_pushes": "The lead pushes each seal.",
+ "fetch_lease": {
+  "host": "zenodo.org only",
+  "addresses": [
+   "https://zenodo.org/api/records/24024314",
+   "https://zenodo.org/api/records/24024314/files/experiment{2,3,4,5}.zip/content (byte ranges)"
+  ],
+  "redirects": "never followed; a redirect halts the stage",
+  "members_per_complete_recording": {
+   "experiments_4_5": [
+    "sub-XX/ses-0Y/beh/sub-XX_ses-0Y_task-stimNN_recording-ecg_physio.json",
+    "...recording-ecg_physio.tsv.gz",
+    "...recording-respiration_physio.json",
+    "...recording-respiration_physio.tsv.gz",
+    "sub-XX/ses-0Y/eyetrack/sub-XX_ses-0Y_task-stimNN_head_eyetrack.json",
+    "..._head_eyetrack.tsv.gz",
+    "..._pupil_eyetrack.json",
+    "..._pupil_eyetrack.tsv.gz",
+    "derivatives/sub-XX/ses-0Y/beh/sub-XX_ses-0Y_task-stimNN_desc-rpeak_timestamps.tsv.gz"
+   ],
+   "experiments_2_3": "the same without the two respiration members"
+  },
+  "plan": {
+   "file": "FETCH-PLAN.json",
+   "written_by": "the plan script at C0, from the four pinned central directories alone",
+   "lists": "for every eligible person: each member's name, local-header offset, last byte, compressed and uncompressed size, CRC-32, method; the joined ranges",
+   "digest_rule": "SHA-256 of json.dumps({experimentN: {sub-XX: {'members': [[name, offset, last_byte, compressed_size, size, crc32 as eight lower-case hex digits, method], ...] in offset order, 'ranges': [[first, last], ...]}}} over all eligible people, sort_keys=True, separators=(',', ':'), ensure_ascii=True), ASCII",
+   "digest": "8603afc4e747bac6f442e86ec24e58611efe9027cf6a8942b164780e819dc45b",
+   "independent_check": "recomputed by the protocol writer with own code from the pinned central directories; the preparation's plan is equal in every person"
+  },
+  "totals_all_eligible": {
+   "experiment2": {
+    "eligible": 28,
+    "ranges": 739,
+    "bytes": 331814244
+   },
+   "experiment3": {
+    "eligible": 26,
+    "ranges": 814,
+    "bytes": 455383480
+   },
+   "experiment4": {
+    "eligible": 42,
+    "ranges": 798,
+    "bytes": 401118094
+   },
+   "experiment5": {
+    "eligible": 48,
+    "ranges": 912,
+    "bytes": 535654922
+   }
+  },
+  "joining": "spans of one person joined where one ends exactly where the next begins (19 ranges per person in experiments 4 and 5); in experiments 2 and 3 also across members that are only JSON sidecars or empty directory entries, fetched and never decoded; never across a member holding samples of another kind",
+  "per_stage": {
+   "D1": {
+    "people": "42 development (20 of experiment 4, 22 of experiment 5)",
+    "member_ranges": 798,
+    "bytes_expected": 436500000.0,
+    "bytes_range_by_draw": [
+     424100000.0,
+     448000000.0
+    ],
+    "pin_requests": 5,
+    "planned_requests": 803,
+    "root_range": [
+     0,
+     919
+    ]
+   },
+   "D2": {
+    "people": "30 test (14, 16) and 24 transfer test (12 of experiment 2, 12 of experiment 3)",
+    "member_ranges_test": 570,
+    "member_ranges_transfer_expected": 693,
+    "member_ranges_transfer_range_by_draw": [
+     630,
+     751
+    ],
+    "bytes_test_expected": 312300000.0,
+    "bytes_test_range": [
+     298300000.0,
+     321300000.0
+    ],
+    "bytes_transfer_expected": 352400000.0,
+    "bytes_transfer_range": [
+     329900000.0,
+     371800000.0
+    ],
+    "pin_requests": 9,
+    "planned_requests_range": [
+     1209,
+     1330
+    ]
+   }
+  },
+  "pins_before_members": [
+   "record: canonical SHA-256 equals the pin; licence cc-by-4.0; is_last reported (false: continue on 1.2 and report)",
+   "last 98 bytes of each archive used: SHA-256 equals the pin",
+   "root members: D1, bytes 0 to 919 of experiments 4 and 5 (.bidsignore, dataset_description.json; no participant table before the freeze); D2, bytes 0 to 17,345 of experiment 4, 0 to 17,646 of experiment 5, 4,019,202,716 to 4,019,204,687 of experiment 2 and 5,797,431,049 to 5,797,432,990 of experiment 3; each root member's local header, method, sizes and CRC-32 equal the plan; each dataset_description.json is valid JSON with \"License\": \"CC BY 4.0\" (anything else counts as a licence difference)",
+   "a difference in the record, a tail, or a root member or licence statement of experiment 4 or 5 stops the stage before any member request; a difference in a root member or licence statement of experiment 2 or 3 at D2 stops only the transfer part (no transfer-test member requested; S1 not run)"
+  ],
+  "request_bound": {
+   "one_run": "P + 20, P the stage's planned requests",
+   "retries": "on status 429 or 5xx, a dropped connection or a short body: ask again after the time the server names (or 60 s), doubled at each repeat; at most 3 per range and 20 per run; three failures in a row stop the run",
+   "resume": "a halted stage may be resumed once with the same downloader (the lead's answer to L11), under fixed conditions: the stage has stopped; the lead records the decision in RESUME-DECISION.json in the stage's directory (decision 'resume', by, reason, and a UTC time after the halted run's end and not in the future) before the resume; the downloader records the end of every run however it stops (a halt, an uncaught error or an interrupt), and for a process killed before it could record one the end is the last time the run saved its state; the downloader checks that record and the SHA-256 of every file already received, and refuses if any differs; it then reads the pins again and asks only for ranges not yet received and checked. Both runs together make at most P + S + 40 requests, S the stage's pin requests. The resume and the lead's record are kept in the stage record; it is not a deviation. A second halt returns to the lead."
+  },
+  "response_checks": [
+   "status and headers checked before any body byte is read",
+   "status 206 with Content-Range equal to the requested range and the archive size, and Content-Length (when sent) equal to the range length",
+   "body length equal to the range length",
+   "status 200 to a range request, or any redirect: the connection is closed before any body byte is read; nothing kept; halt",
+   "the record request expects status 200"
+  ],
+  "member_checks": [
+   "local-header signature",
+   "name, method and compressed size equal to the plan",
+   "stored data or inflated data of exactly the uncompressed size",
+   "CRC-32 equal to the plan",
+   "a member that fails is asked again once (counted as a retry); if it fails again its recording is dropped and listed"
+  ],
+  "recorded": "SHA-256 of each range body and of each member's uncompressed bytes (MEMBERS-D1.json, MEMBERS-D2.json)",
+  "pacing": "one connection, one request at a time, at least 3 s between requests; a user agent that names the project's public repository; about 40 minutes for D1 and 64 for D2",
+  "logging": "a line in the private request log before every request (UTC time, address, byte range) and after it (status, bytes, SHA-256 of the body); destination and log outside the repository; each stage in its own new directory; code that reads the files lives elsewhere and runs with python3 -I",
+  "gates": {
+   "D1": [
+    "PROTOCOL.md, PROTOCOL-SIMPLE.md, PROTOCOL.json, DEVIATIONS.md, FETCH-PLAN.json, ALLOCATION.json, allocate.py and fetch.py on the public main branch byte for byte",
+    "ALLOCATION.json names the seal C0 commit, which is on the public main branch and whose PROTOCOL.json has the SHA-256 used as TAG",
+    "each of the three protocol files, allocate.py and fetch.py is byte for byte as in the seal C0 commit, or DEVIATIONS.md names its SHA-256",
+    "FETCH-PLAN.json has the pinned digest and the SHA-256 that ALLOCATION.json names",
+    "every key, rank, group, fold and stage list of ALLOCATION.json follows from TAG and FETCH-PLAN.json, recomputed with the allocate.py of the seal C0 commit (read with git show), so that no later change to allocate.py can change the allocation"
+   ],
+   "D2": [
+    "the D1 conditions",
+    "FREEZE.json and MEMBERS-D1.json on the public main branch byte for byte",
+    "FREEZE.json: schema interoceptomics-freeze/1, study heartbeat-ahead, protocol_version 1, the SHA-256 of ALLOCATION.json and of the three protocol files as in this folder",
+    "the D2 lease refuses any person with a member listed in MEMBERS-D1.json (a person received at D1), before any request"
+   ],
+   "network_on_refusal": "the gates are evaluated on the local copy of the public main branch (refs/remotes/origin/main), fetched by the operator just before the run (logged in the stage record), comparing each file blob for blob with that commit's tree; a real run then asks the public repository once for the tip of main (git ls-remote, logged) and refuses unless it equals the local copy; a dry run asks nothing; a run whose local checks fail asks nothing",
+   "list": "from ALLOCATION.json and FETCH-PLAN.json alone; no member of a person outside the stage's group, of a reserve person or of experiment 1 can be requested, nor at D2 a member of a person listed in MEMBERS-D1.json",
+   "disk": "stops if less than 5 GB is free",
+   "limit": "the gates guard against mistakes, not against a person who edits the script; the reviews are the check"
+  },
+  "stop_rules": [
+   "a pin or licence statement differs (except a root member or licence statement of experiment 2 or 3 at D2): stop before any member request, report, return to the lead",
+   "a root member or licence statement of experiment 2 or 3 differs at D2: the transfer part is not fetched; S1 not run",
+   "a response is not 206 with the requested range, a redirect, or status 200: halt",
+   "the request bound would be passed: halt, return to the lead",
+   "more than 5% of a stage's recordings fail their member checks: return to the lead",
+   "a resume without the lead's RESUME-DECISION.json, or with a received file whose SHA-256 differs: refused; return to the lead",
+   "a file of the seal that differs from the C0 commit without a deviation naming its SHA-256, an allocation that does not follow from TAG with the seal C0 commit's allocate.py, or at D2 a person with a member listed in MEMBERS-D1.json: refused"
+  ],
+  "root_metadata_of_experiments_2_and_3": "their dataset_description.json members were read before admission under L10 (CRC-32 equal to the plan; \"License\": \"CC BY 4.0\"); at D2 they are read again inside the root-metadata ranges and checked as before"
+ },
+ "freeze": {
+  "file": "FREEZE.json",
+  "schema": "interoceptomics-freeze/1",
+  "holds": [
+   "SHA-256 of the three protocol files, ALLOCATION.json, FETCH-PLAN.json and every code file",
+   "the files that differ from the seal C0 commit, with their SHA-256 (each named in DEVIATIONS.md)",
+   "SHA-256 of MEMBERS-D1.json",
+   "g and t0",
+   "missing codes and plausible ranges",
+   "detector version",
+   "streams kept in E",
+   "whether the swapped twins and arm 7 stand",
+   "family and every chosen penalty",
+   "SHA-256 of every weight file, the fold tables and TEMPLATE.json",
+   "the environment's package list",
+   "operating characteristics",
+   "simple sentences",
+   "a copy of lead_answers from PROTOCOL.json",
+   "labelling, and the labelling if the causality test fails at S3"
+  ],
+  "review": "a separate reviewer checks it before seal C2",
+  "checked_at_S3_and_S4": "S3, before it reads a recording: the three protocol files, ALLOCATION.json, FETCH-PLAN.json, every code file (pipeline/statistics.py and pipeline/results.py included) and the lead's answers in PROTOCOL.json equal FREEZE.json, and so do the weights. S4, before it computes any error: the same folder check (without the weights), and SCORE-LOCK.json names this FREEZE.json, this QUALITY-REPORT.json, this MEMBERS-D2.json (folder and data), CAUSALITY.json and every forecast file. Any difference stops the stage."
+ },
+ "stop_rules": [
+  {
+   "if": "a pin or licence statement differs at a stage (except a root member or licence statement of experiment 2 or 3 at D2)",
+   "then": "stop before any member request; report; return to the lead"
+  },
+  {
+   "if": "a root member or licence statement of experiment 2 or 3 differs at D2",
+   "then": "no transfer-test member is fetched; S1 is reported as not run; P1 and P2 go on"
+  },
+  {
+   "if": "S2 finds PROTOCOL.json without the lead's answer or date for one of L1 to L11, or with an answer the code does not implement",
+   "then": "S2 stops before any check"
+  },
+  {
+   "if": "S2 finds a protocol, plan or code file that differs from the seal C0 commit and is not named, with its SHA-256, in DEVIATIONS.md",
+   "then": "S2 stops before any check"
+  },
+  {
+   "if": "a wording repair is needed after the freeze",
+   "then": "the protocol files are not changed; the repair is recorded in DEVIATIONS.md and made in the outcome"
+  },
+  {
+   "if": "a rule of the development checks has to change",
+   "then": "a revision of protocol version 1, admitted again before the freeze; it keeps the C0 TAG and allocation; DEVIATIONS.md names the new SHA-256 of every changed file"
+  },
+  {
+   "if": "a response is not 206 with the requested range; a redirect; status 200",
+   "then": "halt"
+  },
+  {
+   "if": "the request bound would be passed",
+   "then": "halt; return to the lead"
+  },
+  {
+   "if": "a member fails its checks twice",
+   "then": "its recording is dropped and listed; more than 5% of a stage's recordings: return to the lead"
+  },
+  {
+   "if": "somebody views a test or transfer-test person's data before seal C2 is public",
+   "then": "that person is dropped and the event is recorded"
+  },
+  {
+   "if": "a development check trips 'return to the lead'",
+   "then": "return to the lead before the freeze"
+  },
+  {
+   "if": "the sensitivity gate fails",
+   "then": "look for a fault with development data only; if none, publish 'pipeline not sensitive'; no test person is fetched"
+  },
+  {
+   "if": "the causality test fails",
+   "then": "before D2: correct the code, run S2 again, freeze again. After D2 (at S3): a numbered deviation in DEVIATIONS.md that names the SHA-256 of CAUSALITY.json; S4 refuses until it is public, then copies the failing people and rows into results.json and labels the results with labelling_if_causality_failed"
+  },
+  {
+   "if": "the timing probe predicts more than 3 hours for the sequence model's fits",
+   "then": "the sequence model is dropped before C0 (C0 fill-in)"
+  },
+  {
+   "if": "a fit at S2 takes more than twice its probe time",
+   "then": "that family's updates are halved once for every fit of the family, a numbered deviation; if still over, the family leaves the choice"
+  },
+  {
+   "if": "fewer than 24 test people assessable for a verdict; fewer than 20 transfer-test people in a condition",
+   "then": "Not assessable"
+  },
+  {
+   "if": "at S3 or S4 the protocol files, ALLOCATION.json, FETCH-PLAN.json, the code or the lead's answers differ from FREEZE.json (at S3 also the weights); at S4 a file named in SCORE-LOCK.json differs",
+   "then": "the stage stops before it reads a recording (S3) or computes an error (S4)"
+  },
+  {
+   "if": "the independent replay disagrees",
+   "then": "a numbered deviation; results.json is not re-issued"
+  },
+  {
+   "if": "a resume is wanted without the lead's recorded decision, or a received file's SHA-256 differs",
+   "then": "the downloader refuses; return to the lead"
+  }
+ ],
+ "deviations": "Any change after seal C0 is a numbered deviation in DEVIATIONS.md with its reason and UTC time; a deviation that changes a file names the file's new SHA-256, which the downloader's gates and stage S2 look for. Numbers set at S2 by their rules are not deviations; a detector repair is. A method changed after any test result is a new method: exploratory, testable only on the reserve people under a new protocol.",
+ "environment": {
+  "venv": "a virtual environment of this track, installed without network from wheels fetched from the Python package index and the PyTorch index (each fetch logged, each wheel's SHA-256 checked against the index)",
+  "interpreter": "CPython 3.14.8",
+  "packages": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "torch": "2.15.0+cpu"
+  },
+  "package_list": [
+   "Jinja2==3.1.6",
+   "MarkupSafe==3.0.3",
+   "filelock==4.2.4",
+   "fsspec==2026.9.0",
+   "mpmath==1.3.0",
+   "networkx==3.7",
+   "numpy==2.5.5",
+   "pip==26.2.1",
+   "scipy==1.18.1",
+   "setuptools==78.1.0",
+   "sympy==1.14.0",
+   "torch==2.15.0+cpu",
+   "typing_extensions==4.16.0"
+  ],
+  "package_list_rule": "sorted lines Name==version of every installed package, one per line with a final newline, as run.py writes into FREEZE.json",
+  "package_list_sha256": "653dd800b31602b282ce11188f2e03e7cab50bb7e5d2d84e1740ae84776fee98",
+  "cpus": [
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "processes": "eight single-threaded processes",
+  "gpu": false,
+  "determinism": "fixed seeds; torch.use_deterministic_algorithms(True); one thread per process, numerical libraries limited to one thread before they load",
+  "c0_fill_in": true
+ },
+ "compute_estimate": {
+  "note": "fits from the timing probe; the causality test measured once on invented data; the rest estimated",
+  "causality_test": {
+   "measured": "one invented person of experiment 4 (six recordings, 1,609 s), 200 drawn rows, the forecasts of all 28 arm-and-mask fits with three seeds each: 18 s with the small network, 44 s with the sequence model, on one CPU",
+   "S2": "42 development people: about 13 min (small network) or 31 min (sequence model) in one process; about 1.6 or 3.8 min on eight processes",
+   "S3": "54 test and transfer-test people: about 16 or 39 min in one process; about 2.1 or 4.9 min on eight processes",
+   "how": "run in eight processes side by side (the third draft ran it in one process)"
+  },
+  "reading_features_checks": "under an hour (estimated)",
+  "total": "under 3 hours on eight processes",
+  "memory": "under 8 GB",
+  "private_disk": "under 3 GB"
+ },
+ "publication": {
+  "where": "models/heartbeat-ahead/ in the Interoceptomics repository; the lead pushes",
+  "files": [
+   ".gitattributes ('* -text')",
+   "PROTOCOL.md",
+   "PROTOCOL-SIMPLE.md",
+   "PROTOCOL.json",
+   "FETCH-PLAN.json",
+   "ALLOCATION.json",
+   "allocate.py",
+   "fetch.py",
+   "code and tests",
+   "timing_probe.py and TIMING-PROBE.json",
+   "FREEZE.json",
+   "the S2 record and TEMPLATE.json",
+   "MEMBERS-D1.json",
+   "MEMBERS-D2.json",
+   "weights as NumPy arrays",
+   "fold tables",
+   "QUALITY-REPORT.json",
+   "SCORE-LOCK.json",
+   "results.json",
+   "per-person error tables (experiment and subject labels, no participant columns)",
+   "Technical and Simple editions of the outcome",
+   "NOTICE.md",
+   "DEVIATIONS.md"
+  ],
+  "never": "no recording, waveform, per-sample forecast or participant table",
+  "rights": "code under the repository's CC0 1.0 dedication; weights and results derive from the dataset (CC BY 4.0) and keep its attribution; the lead adds a row to RIGHTS.md",
+  "c0_file_list": [
+   ".gitattributes",
+   "PROTOCOL.md",
+   "PROTOCOL-SIMPLE.md",
+   "PROTOCOL.json",
+   "NOTICE.md",
+   "DEVIATIONS.md",
+   "FETCH-PLAN.json",
+   "make_fetch_plan.py",
+   "allocate.py",
+   "fetch.py",
+   "run.py",
+   "timing_probe.py",
+   "TIMING-PROBE.json",
+   "pipeline/*.py (13 files)",
+   "tests/*.py (11 files)"
+  ]
+ },
+ "limits": [
+  "One release and one laboratory: one college, one amplifier, one eye tracker; the release was converted from the authors' files (DatasetType 'derivative'); version 1.2 is weeks old.",
+  "Adults aged 18 to 57, many students, not screened for health conditions; 8 of 186 excluded before release without per-person reasons; nothing about older people, children or patients.",
+  "The belt is chest-wall movement in voltage; pupil size is a camera measure; head position partly follows breathing, and a P2 gain from head movement may still carry breathing that the chest belt misses; none is a nerve recording.",
+  "The resampling filter and the clock join's residual error are undocumented; the development checks measure what the files can show and cannot exclude every look-ahead; the target at h = 2 s starts after t. C-interp cannot see: a fill shorter than 0.26 s; a fill in a recording that is not decidable (nu below 1.5e-4 of the level or 20 print steps, or, for the belt, pupil and head, below 0.2 nu_S), which in more than a fifth of development people makes the stream not checkable; or a fill left by a resampler whose ripple on a straight line exceeds both eps and a tenth of the reference nu*. Fills of the last kind count as clean windows and, where they cover about a quarter or more of a recording's clean windows, lower its nu: for the belt, pupil and head the reference then stays at nu_S unless most development recordings are filled that heavily; the ECG keeps its own floor. The level of the ECG and the belt is taken about the median on the ground that a decimation from 2,048 Hz by an integer factor leaves no ripple on a line; a resampler whose phases differ in gain would leave a ripple growing with the DC offset, and a fill in a stream with a large offset could then pass. A stream whose floor varies more than fivefold between development people can be declared not checkable without any fill, which removes a part of block E or, for the belt, returns to the lead.",
+  "The target is derived and hand-corrected with residual artefacts; detected beats are a second derived signal.",
+  "The estimand is the typical person (pseudo-median of person-level log error ratios), not the mean error.",
+  "30 test people: a true effect near 2% will often read Not supported; the 2% and 1% thresholds are judgements fixed before any data.",
+  "A 16 s delay can keep the breathing phase of a very regular breather; the comparison with the delayed twin is conservative; the shuffled twin is reported beside it.",
+  "'Personal' means 'beyond what the same video does to another viewer at the same moment'.",
+  "Rows of one person are not independent; people are the unit.",
+  "S1 changes people, videos, screen, conditions and removes the belt at once, and its distracted condition is also the second viewing of the same videos; its missing codes and stream decisions come from other experiments.",
+  "File names, sizes and CRC values of everyone, and experiment 4's participant table, were known before the allocation; a writer could have tried wordings of PROTOCOL.json before the seal. The allocation reviewer checks that TAG is the admitted SHA-256; only the writer's conduct rules out trials of wordings or probe runs.",
+  "Both sessions were probably on one visit; this is not stated (in experiments 2 and 3 session 2 repeats the videos of session 1).",
+  "Version 1.2 changed the compression of experiments 2 and 3 without naming a signal change; only 1.2 is used."
+ ],
+ "lead_decisions_made": [
+  "Design 2 without the scalp step",
+  "experiment 4 sub-01 to development by declaration (not eligible; changes no group)",
+  "rules carried from the chest and belly track: protocol, code and allocation sealed and public before any test byte; numbered deviations; one scoring run and an independent replay; Technical and Simple editions with separate readers; separate admission before any data fetch; a fetch lease in the protocol; metadata reads allowed before admission and logged request by request",
+  "environment: own virtual environment, CPUs 8 to 15, no GPU",
+  "rights: CC BY 4.0, credit in NOTICE.md"
+ ],
+ "rules_completed_by_the_protocol_writer": [
+  "canonical record pin",
+  "eligibility per experiment and the treatment of sub-01",
+  "TAG at the C0 commit, the admitted SHA-256, and independence from wording repairs",
+  "partners for people missing a recording",
+  "reading, integrity, missing codes, the causal hold, scaling-interval validity",
+  "t0 = 32.5 s",
+  "detector steps",
+  "E bins, fill rule, blinks, head speed",
+  "target edge rules; 10 neighbours as 5 before and 5 after",
+  "50 rows per recording in the person rule",
+  "per-verdict masks",
+  "arm 0t and the shuffled twins",
+  "template within experiment, session and video, and where it exists",
+  "ridge penalty scale, sequence-model head",
+  "fold errors as mean RMSE",
+  "the order of S2 and the checks C-code, C-interp, C-reach, C-detect, C-length, C-mask",
+  "causality test draws and noise",
+  "label order and Not supported reasons",
+  "mapping of the design's labels",
+  "equal prominence and fixed sentences",
+  "S1 Bonferroni and k table",
+  "the design's statistic's index matrix",
+  "flags",
+  "request bound and resume",
+  "plausible ranges, pupil plausibility rule, C-code run length in samples",
+  "C-interp relative to the stream's own noise, decidability, flat runs",
+  "C-reach on second differences, transition estimate of ECG and belt, g = 0.25 s when nothing is measurable",
+  "polarity and beat time on the 0.5 Hz high-passed ECG; detector steps in samples",
+  "every window in samples",
+  "R-peak header rule; order of the head columns",
+  "50-row recordings of the person rule",
+  "encodings of every seed",
+  "the design's coupled L2 penalty; standardisation of the networks",
+  "C-length reference length",
+  "operating characteristics without a floor",
+  "record read again outside PROTOCOL.json on the seal day",
+  "TAG check by the allocation reviewer",
+  "root members per stage; transfer part stopping alone; status and headers before any body byte",
+  "blob comparison with the public main branch",
+  "the replay's scope",
+  "a revision keeps the C0 TAG and allocation",
+  "the lead's answers in the protocol and the freeze",
+  "C-interp referenced to the noise floor (25th percentile of clean windows), the fill level eps and its decidability",
+  "the ECG reported only when C-interp flags it",
+  "C-code judging a candidate code against the same person's other values of the stream",
+  "operating characteristics with two comparisons when the swapped twins are dropped",
+  "S3 and S4 checks of the folder against FREEZE.json, and S4's checks against SCORE-LOCK.json, before any error",
+  "a failed causality test at S3: deviation naming CAUSALITY.json's SHA-256, its rows in results.json, its labelling",
+  "wording repairs and revisions in place, each changed file's SHA-256 named in DEVIATIONS.md; S2 and the gates compare with the seal C0 commit",
+  "the downloader recomputes the allocation from TAG; a description that is not valid JSON counts as a licence difference",
+  "the conditions of the one resume (the lead's recorded decision, every received file checked)",
+  "participants.tsv read at S4 only if its SHA-256 equals MEMBERS-D2.json",
+  "the C0 file list with .gitattributes",
+  "the causality test in eight processes",
+  "C-interp: each recording of the belt, pupil and head tested against max(nu, nu_S), nu_S the median nu over the stream's development recordings, and not decidable below 0.2 nu_S; the level of the ECG and the belt about the median",
+  "the belt not checkable returns to the lead",
+  "the allocation recomputed by the downloader with the seal C0 commit's allocate.py; the D2 lease refuses people listed in MEMBERS-D1.json",
+  "the end of every download run recorded, however it stops, for the resume check"
+ ],
+ "where_the_judges_points_are_applied": {
+  "1 descriptor read, guard gap": "descriptor_facts_and_rules, development_checks",
+  "2 scalp step decided": "question.not_asked",
+  "3 members joined": "fetch_lease.joining (about 2,075 requests in all instead of about 3,680)",
+  "4 version re-checked, version DOI pinned": "data.record_pin, fetch_lease.pins_before_members, c0_fill_ins",
+  "5 546-byte over-read declared": "what_was_seen, with the participant table found in the same request",
+  "strengths kept": "swapped twin inside each verdict, allocation from the protocol's hash, reserve, Bounded no, stop rule on the belt step"
+ },
+ "c0_fill_ins": {
+  "environment": {
+   "interpreter": "CPython 3.14.8",
+   "packages": 13,
+   "package_list_sha256": "653dd800b31602b282ce11188f2e03e7cab50bb7e5d2d84e1740ae84776fee98"
+  },
+  "timing_probe": {
+   "seconds_rounded": {
+    "ridge": 1,
+    "mlp_1e-4": 4,
+    "mlp_1e-2": 3,
+    "seq": 49
+   },
+   "predicted_hours_on_8_processes": {
+    "mlp": 0.13,
+    "seq": 0.89
+   },
+   "sequence_model_kept": true
+  },
+  "fetch_plan_sha256": "5ba4ba41cd195f8dd4b70afbac164030492cccf74ea3852e4dec47fe25d9cb5b",
+  "record_read_again": {
+   "utc": "2026-12-05T04:22:53Z",
+   "canonical_sha256": "7f1956e3bc11d21c08ca6705e14f62f8b24418e18cc0519e42b4ebadb3e4d891",
+   "is_last": true
+  }
+ },
+ "code": {
+  "make_fetch_plan.py": "FETCH-PLAN.json from the four central directories and end records (each checked against its pin); refuses unless the digest equals the pin; --check rebuilds and compares byte for byte",
+  "allocate.py": "the allocation, once after seal C0 (--commit; the commit on the local copy of the public main branch with this folder's PROTOCOL.json, FETCH-PLAN.json and allocate.py); refuses to overwrite; --self-test on 20 invented tags",
+  "fetch.py": "the downloader; standard library only; gates (files on the public main branch, the C0 commit and DEVIATIONS.md, the allocation recomputed from TAG with the seal C0 commit's allocate.py); the lease (at D2 refusing people listed in MEMBERS-D1.json); the end of every run recorded however it stops; one resume after the lead's RESUME-DECISION.json with every received file checked; --dry-run evaluates the gates and lists the requests without any request",
+  "run.py": "stages S2 (the lead's answers and the comparison with the seal C0 commit first), S3 (the folder and the weights against FREEZE.json first) and S4 (the folder against FREEZE.json and the files against SCORE-LOCK.json first; a causality failure only with its deviation)",
+  "pipeline/": {
+   "constants.py": "every fixed number, the answers to L1 to L11 that the code implements, and the two labellings",
+   "reading.py": "decoding, integrity, missing samples",
+   "blocks.py": "filters, detector, blocks H, B, E and the series",
+   "rows.py": "issue times, targets, shuffled times, partners, masks, person rule",
+   "dataset.py": "groups, row tables, arm inputs, template",
+   "models.py": "the three families and their NumPy forward passes",
+   "fitting.py": "folds, family, penalties, final fits, export check",
+   "checks.py": "C-code, C-interp, C-reach, C-detect, C-length, C-mask",
+   "causality.py": "causality test, people side by side in up to eight processes",
+   "opchar.py": "operating characteristics",
+   "statistics.py": "statistics",
+   "results.py": "verdicts, rows, flags, sentences"
+  },
+  "tests/": "invented data only: statistics (exact null against brute force for n <= 14 with zeros and ties, k tables, labels, Holm, Clopper-Pearson, scoring, operating characteristics with and without the swapped twins); signals (detector with known beats and inverted polarity, blocks against hand computation, issue times, shuffled draws, target rule, partners, person rule); development checks (C-interp on resampled and printed invented data, on an ECG-shaped stream, a pupil with transients, a head-like stream near the level bound and heavily filled streams, a heavily filled recording against the stream's floor, quiet recordings against it, a belt with a DC offset, the belt not checkable returning to the lead; C-reach with and without a resampling filter and the transition constants; C-code with a rare and a frequent code, C-detect, C-length, C-mask); causality (passes; finds a planted future sample in each of the present, delayed, shuffled and partner's blocks; side by side equals one by one); fitting (arm inputs, the three families saved and reloaded, export check, the L2 penalty acting); stages S2 to S4 end to end on invented people, then S4 refusing after a change to a scoring file or the quality report, and a causality failure refused without its deviation and carried into results.json with it; S2's checks of the lead's answers and of the folder against the seal; participants.tsv read only at S4; downloader (a whole stage without network, 200 and redirect halting before any body byte, repeats, three failures in a row, request bound, a member failing twice, licence differences, a description that is not valid JSON, one resume only after the lead's record and with every received file checked, also after a run stopped by an uncaught error (its end recorded) or killed (its last saved state), the D2 lease refusing people listed in MEMBERS-D1.json, refusals of reserve, other group, experiment 1 and transfer people in D1, gates in a throwaway repository with an invented PROTOCOL.json: a protocol file or fetch.py changed after the seal, with and without its deviation, an allocation that does not follow from TAG, and an allocate.py changed after the seal, which cannot change the allocation); plan and allocation (digest, totals, root ranges, joining, self-test)",
+  "timing_probe.py": "one fit of each family on invented arrays of the expected size; writes TIMING-PROBE.json",
+  "commands": {
+   "tests": "python3 -I -B -m unittest discover -s tests -t . (in this folder, with the track's environment)",
+   "plan": "python3 -I make_fetch_plan.py --cd2 F2 --cd3 F3 --cd4 F4 --cd5 F5 --check FETCH-PLAN.json",
+   "allocation_self_test": "python3 -I allocate.py --self-test",
+   "downloader_dry_run": "python3 -I fetch.py --stage D1 --dry-run",
+   "timing_probe": "taskset -c 8 python -I timing_probe.py --out TIMING-PROBE.json"
+  }
+ },
+ "timing_probe": {
+  "script": "timing_probe.py",
+  "record": "TIMING-PROBE.json",
+  "setup": "each family fitted once with its full budget on invented arrays of 129,000 rows (42 invented people; 115 inputs; 64 bins of 8 channels), one CPU, one thread",
+  "seconds_rounded": {
+   "ridge": 1,
+   "mlp_1e-4": 4,
+   "mlp_1e-2": 3,
+   "seq": 49
+  },
+  "predicted_hours_on_8_processes": {
+   "mlp": 0.13,
+   "seq": 0.89
+  },
+  "fits": {
+   "small_network": 954,
+   "sequence_model": 519
+  },
+  "rule": "the sequence model is dropped before C0 if its fits are predicted to take more than 3 hours",
+  "sequence_model_kept": true,
+  "c0_fill_in": true
+ },
+ "lead_decisions": {
+  "L1": {
+   "decision": "statistic: HL of the per-person log error ratio with the exact signed-rank test and interval, chosen before any data, instead of the design's mean gain with a bootstrap; the design's statistic is a descriptive row",
+   "recommended": "yes",
+   "otherwise": "statistics, labels and S1 rewritten before admission"
+  },
+  "L2": {
+   "decision": "Holm over P1 and P2 with each verdict's largest p, instead of the design's Bonferroni over three or the preparation's fixed order (P2 only if P1's reference comparison passes); P2 always tested; its 'no' made readable by the sensitivity condition",
+   "recommended": "yes",
+   "otherwise": "statistics rewritten"
+  },
+  "L3": {
+   "decision": "count rule two thirds rounded up, as the chest and belly track, instead of the one-sided binomial-tail rule (equal at n = 26, 28, 29, 30; the binomial rule at 0.05 one person stricter at 24, 25, 27; the design's rule at 0.05/3 asks 22 of 30 and 18 of 24)",
+   "recommended": "yes",
+   "otherwise": "statistics and S1 change"
+  },
+  "L4": {
+   "decision": "transfer eligibility: at least 3 complete recordings in each session (28 and 26 eligible)",
+   "recommended": "yes",
+   "otherwise": "eligibility and the transfer group change"
+  },
+  "L5": {
+   "decision": "keep the reserve (8, 10 with belt; 16, 14 without); interval about 1.27 times wider than with 48 test people",
+   "recommended": "yes",
+   "otherwise": "allocation changes"
+  },
+  "L6": {
+   "decision": "shuffled twin as a descriptive control with a flag, not part of a verdict",
+   "recommended": "yes",
+   "otherwise": "arms, statistics and flags change"
+  },
+  "L7": {
+   "decision": "one mask per verdict, so that P1 does not lose rows to eye-tracker losses",
+   "recommended": "yes",
+   "otherwise": "masks change"
+  },
+  "L8": {
+   "decision": "participants.tsv fetched only at D2, with the root metadata of the four archives, and parsed only at S4 for group counts; the judge's earlier fetch of experiment 4's table leads to no exclusion",
+   "recommended": "yes",
+   "otherwise": "data, descriptive rows and the fetch lease change"
+  },
+  "L9": {
+   "decision": "the authors' code repository is not read before this protocol; the development checks of the raw files stand in for it",
+   "recommended": "yes",
+   "otherwise": "it is read, its account of resampling is added to the descriptor table, and the development checks are checked against it before admission"
+  },
+  "L10": {
+   "decision": "before admission, four small metadata requests: README.md and dataset_description.json of experiments 2 and 3, each by its exact member span (no participant rows)",
+   "recommended": "no",
+   "otherwise": "the four reads are made and logged before admission, and what they show is added to the descriptor table and the fetch lease",
+   "why_no": "the recommendation was no: a difference in the root members or licence statements of experiments 2 and 3 stops only the transfer part at D2, so these reads protect only S1, and they are made at D2 in any case; the lead answered yes, so the reads were made and this draft carries what they show"
+  },
+  "L11": {
+   "decision": "one resume of a halted download stage allowed by the protocol",
+   "recommended": "yes",
+   "otherwise": "a resume becomes a numbered deviation"
+  }
+ },
+ "lead_answers": {
+  "L1": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "The verdicts use the typical person's log error ratio with an exact signed-rank test and interval; the design's mean gain with a bootstrap stays as a descriptive row. Reason: in the chest and belly track a few extreme people pulled the mean around."
+  },
+  "L2": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "Holm's correction over P1 and P2, not the fixed order; both questions are answered. The eye-tracker question is worth an answer even if the belt adds nothing, and Holm controls the chance of any false Supported at the stated level. P2's 'no' is read with the belt's own result beside it."
+  },
+  "L3": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "A comparison needs at least two thirds of the people helped, as in the chest and belly track, so that the two tracks read alike."
+  },
+  "L4": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "A transfer person is eligible with at least 3 complete recordings in each session (28 and 26 eligible)."
+  },
+  "L5": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "The reserve is kept (18 with the belt, 30 without): the intervals are about 1.27 times wider, and a later changed method keeps people it has never seen."
+  },
+  "L6": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "The shuffled twin is descriptive, with a warning flag, and not part of a verdict."
+  },
+  "L7": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "Each verdict has its own set of scored moments."
+  },
+  "L8": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "Each experiment's participants.tsv is fetched with its root metadata and read only at S4, for group counts. The judge's earlier fetch of experiment 4's table is declared and drops nobody."
+  },
+  "L9": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "The authors' code repository is not read. The development checks of the raw files stand in for it, with their consequences fixed in advance."
+  },
+  "L10": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": false,
+   "note": "Before admission, the four small metadata reads (README and dataset_description.json of experiments 2 and 3, by exact byte range), logged like every other request. Not the recommended answer: the fourth draft re-issued the protocol with what they show."
+  },
+  "L11": {
+   "answer": "yes",
+   "date": "2026-12-05",
+   "as_recommended": true,
+   "note": "One resume of a halted download stage under fixed conditions (the stage stops, every received file's SHA-256 is checked, the lead records the decision with its time before the resume), so a resume is not a deviation."
+  }
+ },
+ "lead_answers_status": "answered by the lead on 5 December 2026 (about 05:10 UTC); L10 not as recommended, so the fourth draft re-issued the protocol",
+ "lead_answers_rule": "Admission needs the lead's answer and date for each of L1 to L11 in lead_answers, traceable to the lead's own dated record. FREEZE.json copies lead_answers. S2 stops if an answer or date is missing or if an answer differs from the one the code implements (pipeline/constants.py, LEAD_ANSWERS); S3 and S4 stop if the copy in FREEZE.json differs from PROTOCOL.json.",
+ "labelling_if_causality_failed": "held-out test under protocol version 1, with a failed causality test at stage S3 (a numbered deviation)"
+}

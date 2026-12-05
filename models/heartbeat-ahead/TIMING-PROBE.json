@@ -1,0 +1,26 @@
+{
+ "mlp_weight_norms_by_l2": {
+  "0.0001": 10.938224644934515,
+  "0.01": 1.7419061557342774
+ },
+ "numpy": "2.5.5",
+ "people": 42,
+ "predicted_hours_on_8_processes": {
+  "mlp": 0.13,
+  "seq": 0.89
+ },
+ "python": "3.14.8",
+ "rows": 129000,
+ "rule": "the sequence model is dropped before C0 if its fits are predicted to take more than 3 hours",
+ "schema": "interoceptomics-timing-probe/1",
+ "seconds": {
+  "mlp_l2_0.0001": 3.95,
+  "mlp_l2_0.01": 3.16,
+  "ridge": 0.82,
+  "seq": 49.29
+ },
+ "sequence_model_kept": true,
+ "study": "heartbeat-ahead",
+ "threads": 1,
+ "torch": "2.15.0+cpu"
+}
