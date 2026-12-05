@@ -27,8 +27,13 @@ DURATION = {
 }
 DURATION_TOLERANCE = 1.0                  # |n/128 - D| <= 1 s
 LENGTH_CUT_SAMPLES = 2                    # signal files of a recording may differ by this; cut to shortest
+EYE_EXCESS_PER_MILLION = 100              # revision 1: the eye-tracker files may be longer than the amplifier files
+                                          # by 2 samples plus 100 ppm of the recording's n, rounded up
+AMPLIFIER_STREAMS = ("ecg", "belt")       # recorded by the amplifier (one clock)
+EYE_STREAMS = ("pupil", "head")           # recorded by the eye tracker, joined to the amplifier's clock
 MISSING_TOKENS = ("n/a", "NaN", "nan", "")
 HEAD_CODES = (-32768.0, 32768.0, 100000000.0)
+PUPIL_MIN = 1.0                           # revision 1: a pupil value below 1 camera-sensor pixel is missing
 COLUMNS = {"ecg": 1, "belt": 1, "pupil": 1, "head": 3}
 
 # Detector (section 9, block H)
@@ -114,15 +119,18 @@ CODE_RUN_SECONDS = 0.1
 CODE_PEOPLE_SHARE = 0.5
 CODE_PERCENTILES = (0.1, 99.9)
 RANGE_PERCENTILES = (2.0, 98.0)           # plausible range: [A - W, B + W], W = B - A
+RANGE_STREAMS = ("pupil", "head_x", "head_y", "head_z")   # the streams with a plausible range (not the ECG or belt)
 INTERP_WINDOW = 17                        # samples (0.133 s) of the noise-relative smoothness test
 INTERP_FRACTION = 0.1                     # a window is too smooth below 0.1 x max(nu, nu_S)
 INTERP_REFERENCE_PERCENTILE = 25.0        # nu: this percentile of s over the clean windows (the noise floor)
 INTERP_RUN = 33                           # samples (0.258 s): the shortest stretch that counts
-INTERP_RIPPLE_SHARE = 1.5e-5              # eps >= this x L (median |value|): above the ripple of a common resampler
+INTERP_RIPPLE_SHARE = 1.5e-5              # eps >= this x L (the level): above the ripple of a common resampler
                                           # on a straight line (1.06e-5 of the level for a 32/125 polyphase filter)
 INTERP_PRINT_STEPS = 2.0                  # eps >= 2 print steps (a straight line rounded to the print leaves ~0.7 step)
 INTERP_DECIDABLE = 10.0                   # decidable if nu >= 10 eps (so nu >= 20 print steps and >= 1.5e-4 x level)
-INTERP_CENTRED = ("ecg", "belt")          # integer decimation, no ripple on a line: level L taken about the median
+INTERP_CENTRED = ("ecg", "belt", "head_x", "head_y", "head_z")   # level L taken about the median: the ECG and the
+                                          # belt (integer decimation, no ripple on a line) and, by revision 1, the
+                                          # head coordinates (large fixed offsets that carry no signal)
 INTERP_STREAM_FLOOR = ("belt", "pupil", "head_x", "head_y", "head_z")   # tested against max(nu, nu_S), nu_S the
                                           # stream's floor (median nu over development recordings); not the ECG
 INTERP_STREAM_FLOOR_SHARE = 0.2           # with nu_S: decidable only if nu >= 0.2 nu_S

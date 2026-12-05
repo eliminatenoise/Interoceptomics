@@ -11,13 +11,14 @@ S2 first checks the lead's answers in PROTOCOL.json and compares this folder wit
 (a changed file must be named, with its SHA-256, in DEVIATIONS.md); it reads only development people's
 members, runs the development checks in the order of section 14, chooses the family and penalties
 inside the folds, fits the final models, runs the gates and the operating characteristics, and writes
-FREEZE.json (or a record that returns to the lead). S3 checks this folder (protocol files, allocation,
-fetch plan, code, lead's answers) and the weights against FREEZE.json, reads the test and
-transfer-test members, writes the quality report before any forecast, runs the causality test, writes
-every forecast and SCORE-LOCK.json; it computes no error. S4 refuses until seal C3 is on the public
-main branch, makes the same folder check against FREEZE.json and checks the quality report, the
-member list, the causality record and every forecast file against SCORE-LOCK.json before it computes
-any error; a failed causality test needs a deviation in DEVIATIONS.md that names CAUSALITY.json's
+FREEZE.json (or a record that returns to the lead); its record holds every fit's own time beside its
+family's time in TIMING-PROBE.json (revision 1), for the rule of section 22. S3 checks this folder
+(protocol files, allocation, fetch plan, code, lead's answers) and the weights against FREEZE.json,
+reads the test and transfer-test members, writes the quality report before any forecast, runs the
+causality test, writes every forecast and SCORE-LOCK.json; it computes no error. S4 refuses until seal
+C3 is on the public main branch, makes the same folder check against FREEZE.json and checks the quality
+report, the member list, the causality record and every forecast file against SCORE-LOCK.json before
+it computes any error; a failed causality test needs a deviation in DEVIATIONS.md that names CAUSALITY.json's
 SHA-256, and then reaches results.json and the labelling. S4 scores once and writes results.json,
 never re-issued. Every output directory must be new.
 """
@@ -191,6 +192,25 @@ def baseline_forecasts(table, h):
 
 
 LEAD_DECISIONS = tuple(f"L{i}" for i in range(1, 12))
+FIT_TIME_RULE = ("section 22: a fit at S2 that takes more than twice its probe time (TIMING-PROBE.json) halves that "
+                 "family's updates once, as a numbered deviation; if still over, the family leaves the choice")
+
+
+def note_fit_times(record, log, results, probe):
+    """Revision 1 (R4): each fit's own time, beside its family's time per fit in the timing probe, written into
+    the S2 record so that section 22's rule can be judged from it. results: outputs of fitting.run or
+    fitting.task; probe: TIMING-PROBE.json's 'seconds' (ridge, mlp_l2_<penalty>, seq)."""
+    for (mask, arm, family, penalty, seed, train, predict, tk), *_, timing in results:
+        p = probe.get(f"mlp_l2_{penalty}" if family == "mlp" else family)
+        log.append({"mask": mask, "arm": arm, "family": family, "penalty": penalty, "seed": seed,
+                    "fit": f"fold {tk[2]}" if predict else "final", "rows": timing["rows"],
+                    "seconds": timing["seconds"], "probe_seconds": p,
+                    "over_twice_the_probe": p is not None and timing["seconds"] > 2 * p})
+    over = [f for f in log if f["over_twice_the_probe"]]
+    ratios = [f["seconds"] / f["probe_seconds"] for f in log if f["probe_seconds"]]
+    record["fit_times"] = {"rule": FIT_TIME_RULE, "probe_seconds": probe, "fits": len(log),
+                           "over_twice_the_probe": len(over), "families_over": sorted({f["family"] for f in over}),
+                           "largest_ratio_to_the_probe": max(ratios) if ratios else None, "per_fit": log}
 
 
 def check_lead_answers(protocol):
@@ -225,6 +245,7 @@ def stage_s2(args):
     out = new_dir(args.out)
     record = {"stage": "S2", "started": utc(), "return_to_lead": None}
     allocation, plan = load("ALLOCATION.json"), load("FETCH-PLAN.json")
+    probe, fit_log = load("TIMING-PROBE.json")["seconds"], []
     protocol = load("PROTOCOL.json")
     check_lead_answers(protocol)
     record["changed_since_C0"] = changed_since_c0(allocation)
@@ -295,6 +316,7 @@ def stage_s2(args):
         if family == "seq" and not k.SEQUENCE_KEPT:
             continue
         res = fitting.run(fitting.fold_specs("M2", "3", family, folds, fit_people["M2"]), args.processes)
+        note_fit_times(record, fit_log, res, probe)
         fold_results[("M2", "3", family)] = res
         errors, _ = fitting.fold_errors(tables["M2"], res)
         choice[family] = {"errors": {str(p): e for p, e in errors.items()}, "best": min(errors.values())}
@@ -313,6 +335,7 @@ def stage_s2(args):
             if key not in fold_results:
                 fold_results[key] = fitting.run(fitting.fold_specs(mask, arm, family, folds, fit_people[mask]),
                                                 args.processes)
+                note_fit_times(record, fit_log, fold_results[key], probe)
             errors, per = fitting.fold_errors(tables[mask], fold_results[key])
             best = fitting.choose_penalty(errors)
             penalties[f"{mask}:{arm}"] = best
@@ -329,18 +352,22 @@ def stage_s2(args):
                 final_specs.append((mask, arm, family, penalties[f"{mask}:{arm}"], seed,
                                     tuple(fit_people[mask]), tuple(), tk))
     finals = fitting.run(final_specs, args.processes)
+    note_fit_times(record, fit_log, finals, probe)
     models, export_diff = {}, 0.0
-    for (mask, arm, fam, pen, seed, train, _, tk), _, _, model, check in finals:
+    for (mask, arm, fam, pen, seed, train, _, tk), _, _, model, check, _ in finals:
         models.setdefault(f"{mask}:{arm}", []).append(model)
         export_diff = max(export_diff, check)
     ridge_desc = {}
     if family != "ridge":
         for mask, arm in (("M1", "1"), ("M1", "2"), ("M2", "2"), ("M2", "3")):
             res = fitting.run(fitting.fold_specs(mask, arm, "ridge", folds, fit_people[mask]), 1)
+            note_fit_times(record, fit_log, res, probe)
             errors, _ = fitting.fold_errors(tables[mask], res)
             pen = fitting.choose_penalty(errors)
             spec = (mask, arm, "ridge", pen, None, tuple(fit_people[mask]), tuple(), None)
-            ridge_desc[f"ridge-{mask}:{arm}"] = [fitting.task(spec)[3]]
+            final = fitting.task(spec)
+            note_fit_times(record, fit_log, [final], probe)
+            ridge_desc[f"ridge-{mask}:{arm}"] = [final[3]]
         models.update(ridge_desc)
 
     record["export_check_ms"] = export_diff

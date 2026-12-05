@@ -27,7 +27,8 @@ def stream_decimals(rec, name):
 
 def c_code(people_recordings):
     """Further missing codes, plausible ranges and the pupil's missing share and blink rate.
-    people_recordings: {person: [Recording, ...]} of development people."""
+    people_recordings: {person: [Recording, ...]} of development people. Plausible ranges are set for the
+    pupil and each head axis only; the ECG and the belt have none (revision 1: none is listed for them)."""
     out = {"codes": {}, "ranges": {}, "shares": {}, "pupil": {}}
     for name in STREAMS:
         found = {}
@@ -39,14 +40,15 @@ def c_code(people_recordings):
             x = np.concatenate(values)
             ok = np.isfinite(x)
             if name == "pupil":
-                ok &= x > 0
+                ok &= x >= k.PUPIL_MIN                         # below 1 pixel is missing (revision 1)
             if name.startswith("head"):
                 for code in k.HEAD_CODES:
                     ok &= x != code
             if ok.sum() == 0:
                 continue
-            lows.append(np.percentile(x[ok], k.RANGE_PERCENTILES[0]))
-            highs.append(np.percentile(x[ok], k.RANGE_PERCENTILES[1]))
+            if name in k.RANGE_STREAMS:
+                lows.append(np.percentile(x[ok], k.RANGE_PERCENTILES[0]))
+                highs.append(np.percentile(x[ok], k.RANGE_PERCENTILES[1]))
             # a value repeated in runs of at least 0.1 s, outside the 0.1 to 99.9 percentile range of the
             # same person's other values of the stream (the candidate itself left out, so that a frequent code
             # cannot widen the range that should exclude it)
@@ -121,7 +123,8 @@ def _roughness(x, valid, window):
 
 def fill_level(x, valid, q, centred=False):
     """eps = max(1.5e-5 x L, 2 q), with L the median absolute value of the valid samples, or for a centred
-    stream (the ECG and the belt) the median absolute difference from their median."""
+    stream (the ECG, the belt and, by revision 1, the head coordinates) the median absolute difference from
+    their median."""
     if not valid.any():
         return k.INTERP_PRINT_STEPS * q
     v = x[valid]
@@ -135,7 +138,8 @@ def smooth_stretches(x, missing, q, window=k.INTERP_WINDOW, fraction=k.INTERP_FR
     filled, sloped or flat (a flat run cannot be told from a backward fill by its values).
 
     For every window of `window` consecutive valid samples, s = RMS of its second differences. eps =
-    fill_level (max(1.5e-5 x L, 2 q), q = 10^-d the print step): a straight line after a common resampler
+    fill_level (max(1.5e-5 x L, 2 q), q = 10^-d the print step, d the most decimals printed, for e-notation
+    those of the mantissa): a straight line after a common resampler
     (ripple up to about 1.1e-5 of the level) and after printing (about 0.7 q) stays below eps. A window is
     clean if its first differences are not all 0, s >= eps, and it shares no sample with a window below eps
     or with a window of equal values; fills whose roughness is below eps, and their edges, are thus kept

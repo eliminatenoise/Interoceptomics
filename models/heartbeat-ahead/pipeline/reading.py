@@ -66,6 +66,8 @@ def member_names(experiment, subject, session, stim):
 
 
 def parse_number(token):
+    """(value, decimals printed): the digits after the decimal point, and for a number in e-notation (such as
+    1.5e-05) those of its mantissa, before the e (section 14, C-interp's print step)."""
     if token in k.MISSING_TOKENS:
         return math.nan, 0
     try:
@@ -79,7 +81,8 @@ def parse_number(token):
 
 
 def read_table(data, columns):
-    """Rows of a headerless signal file; returns (array (n, columns), largest decimals per column)."""
+    """Rows of a headerless signal file; returns (array (n, columns), largest decimals per column). A line
+    ends with LF or CRLF: the carriage return is removed before the line is read (section 8, item 2)."""
     text = gzip.decompress(data).decode("utf-8")
     lines = text.split("\n")
     if lines and lines[-1] == "":
@@ -99,7 +102,8 @@ def read_table(data, columns):
 
 
 def read_rpeaks(data):
-    """The R-peak table: first line exactly 'timestamp' (section 8, item 2), then one time per line."""
+    """The R-peak table: first line exactly 'timestamp' once the carriage return of a CRLF line end and any
+    spaces around it are removed (section 8, item 2), then one time per line."""
     text = gzip.decompress(data).decode("utf-8")
     lines = [line.rstrip("\r") for line in text.split("\n")]
     if lines and lines[-1] == "":
@@ -144,8 +148,8 @@ def read_recording(root, experiment, subject, session, stim):
         arrays[stream] = table if stream == "head" else table[:, 0]
         decimals[stream] = d
         lengths[stream] = table.shape[0]
-    n = min(lengths.values())
-    if max(lengths.values()) - n > k.LENGTH_CUT_SAMPLES:
+    n = kept_length(lengths)
+    if n is None:
         raise Unreadable(f"signal files differ in length: {lengths}")
     duration = k.DURATION.get((experiment, stim))
     if duration is None or abs(n / k.FS - duration) > k.DURATION_TOLERANCE:
@@ -161,6 +165,27 @@ def read_recording(root, experiment, subject, session, stim):
                      rpeaks, decimals, head_columns, lengths)
 
 
+def kept_length(lengths):
+    """The recording's n under section 8, item 3 (revision 1), or None if its signal files may not be cut to a
+    common length. lengths: {stream: number of samples}. The amplifier's files (ECG, belt) may differ from each
+    other by at most 2 samples, and so may the eye tracker's (pupil, head). An eye-tracker file may be shorter
+    than an amplifier file by at most 2 samples, and longer by at most 2 samples plus 100 ppm of n, rounded up
+    (the eye tracker's clock is joined to the amplifier's). n is the shortest file; every file is cut to it,
+    the files being aligned at their first sample."""
+    n = min(lengths.values())
+    allowance = k.LENGTH_CUT_SAMPLES + -(-n * k.EYE_EXCESS_PER_MILLION // 1_000_000)
+    amplifier = [lengths[s] for s in k.AMPLIFIER_STREAMS if s in lengths]
+    eye = [lengths[s] for s in k.EYE_STREAMS if s in lengths]
+    for files in (amplifier, eye):
+        if files and max(files) - min(files) > k.LENGTH_CUT_SAMPLES:
+            return None
+    for e in eye:
+        for a in amplifier:
+            if not -k.LENGTH_CUT_SAMPLES <= e - a <= allowance:
+                return None
+    return n
+
+
 def head_order(columns):
     """Column order x, y, z: by the last character of each name, else as listed (section 8)."""
     ends = [str(c).strip().lower()[-1:] for c in columns]
@@ -173,8 +198,9 @@ def head_order(columns):
 
 
 def pupil_missing(pupil, numbers):
-    """numbers: the frozen S2 numbers (codes, plausible range); None before they exist."""
-    bad = ~np.isfinite(pupil) | (pupil <= 0)
+    """numbers: the frozen S2 numbers (codes, plausible range); None before they exist. A value below 1
+    (camera-sensor pixel) is missing (revision 1): a pupil smaller than one pixel is not a measurement."""
+    bad = ~np.isfinite(pupil) | (pupil < k.PUPIL_MIN)
     if numbers:
         for code in numbers["codes"].get("pupil", []):
             bad |= pupil == code

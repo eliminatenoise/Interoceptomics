@@ -1,14 +1,25 @@
-"""C-reach, C-code, C-detect and C-length on invented data."""
+"""C-reach, C-code, C-detect and C-length on invented data; and the changes of revision 1 to reading and
+C-code: the eye-tracker files a little longer than the amplifier's (R1), pupil values below 1 counted as
+missing (R2), plausible ranges for the pupil and the head only, and the header, line-end and decimals rules
+as worded (R5)."""
 
+import dataclasses
+import gzip
+import shutil
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import numpy as np
 from scipy import signal
 
 from pipeline import checks
 from pipeline import constants as k
+from pipeline import reading
 from pipeline.blocks import build_streams
-from tests.invented import recording
+from pipeline.reading import Recording, Unreadable, parse_number, pupil_missing, read_recording, read_rpeaks
+from tests.invented import recording, write_recording
 
 
 def blinks_500(seed, seconds=200, drift=30.0, noise=2.0):
@@ -124,6 +135,119 @@ class OtherChecks(unittest.TestCase):
     def test_c_mask(self):
         self.assertTrue(checks.c_mask(0.75)["return_to_lead"])
         self.assertAlmostEqual(checks.c_mask(0.9)["p_not_assessable"], 0.026, places=3)
+
+
+def pupil_with_ringing_blinks(rng, seconds):
+    """An invented 128 Hz pupil (camera pixels) whose blinks are runs of 13 to 45 samples mixing exact zeros
+    with values of either sign below 1, as a resampling filter's ringing leaves them and a file prints them
+    (in e-notation): the pattern stage S2 found in the development files (revision 1, R2)."""
+    n = int(seconds * k.FS)
+    t = np.arange(n) / k.FS
+    x = 350 + 20 * np.sin(2 * np.pi * 0.05 * t + rng.uniform(0, 6)) + rng.normal(0, 1.0, n)
+    i = k.FS
+    while True:
+        i += int((1.5 + rng.exponential(1.5)) * k.FS)
+        length = int(rng.integers(13, 46))
+        if i + length >= n - k.FS:
+            break
+        kind = rng.random(length)
+        tiny = 10.0 ** rng.uniform(-7, np.log10(0.9), length)
+        x[i:i + length] = np.where(kind < 0.15, 0.0, np.where(kind < 0.65, tiny, -tiny))
+    return np.array([float("%.12g" % v) for v in x])
+
+
+class RevisionOne(unittest.TestCase):
+    """Revision 1 of protocol version 1 (DEVIATIONS.md, deviation 1)."""
+
+    def test_eye_tracker_files_longer_by_the_clock_allowance_are_cut(self):
+        """R1. Eye-tracker files 3 samples longer than the ECG and belt files of a 70 s recording (n = 8,960,
+        allowance 2 + ceil(0.896) = 3) are kept and cut to the amplifier's length, aligned at their first
+        sample; 4 samples longer, the recording is dropped. The sealed rule (1 or 2 samples) dropped both."""
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            with mock.patch.dict(k.DURATION, {(4, 4): 70.0, (4, 5): 70.0}):
+                for stim, extra, kept in ((4, 3, True), (5, 4, False)):
+                    rec = recording(4, 1, 1, stim, 70.0)
+                    longer = dataclasses.replace(rec, pupil=np.concatenate([rec.pupil, np.full(extra, 1500.0)]),
+                                                 head=np.vstack([rec.head, rec.head[-extra:]]))
+                    write_recording(tmp, longer)
+                    if not kept:
+                        with self.assertRaises(Unreadable):
+                            read_recording(tmp, 4, 1, 1, stim)
+                        continue
+                    back = read_recording(tmp, 4, 1, 1, stim)
+                    self.assertEqual(back.n, rec.n)
+                    self.assertEqual(back.lengths, {"ecg": rec.n, "belt": rec.n, "pupil": rec.n + extra,
+                                                    "head": rec.n + extra})
+                    self.assertEqual((back.pupil.size, back.head.shape[0], back.ecg.size), (rec.n,) * 3)
+                    np.testing.assert_allclose(back.pupil, rec.pupil, rtol=1e-11)
+                    np.testing.assert_allclose(back.head, rec.head, rtol=1e-11)
+        finally:
+            shutil.rmtree(tmp)
+
+    def test_length_rule(self):
+        """R1. At 389 s (n = 49,761) the eye-tracker files may be up to 7 samples longer (2 + ceil(4.98)); every
+        other difference keeps the sealed rule of at most 2 samples."""
+        rule = reading.kept_length
+        def lengths(ecg, belt, pupil, head):
+            return {"ecg": ecg, "belt": belt, "pupil": pupil, "head": head}
+        n = 49761
+        self.assertEqual(rule(lengths(n, n, n + 7, n + 7)), n)
+        self.assertIsNone(rule(lengths(n, n, n + 8, n + 8)))
+        self.assertEqual(rule(lengths(n, n + 1, n + 4, n + 3)), n)
+        self.assertEqual(rule(lengths(n, n, n, n)), n)
+        self.assertEqual(rule(lengths(n + 2, n + 2, n, n)), n)          # eye tracker shorter by 2: as sealed
+        self.assertIsNone(rule(lengths(n + 3, n + 3, n, n)))           # shorter by 3: dropped, as sealed
+        self.assertIsNone(rule(lengths(n, n + 3, n + 3, n + 3)))       # ECG and belt differ by 3
+        self.assertIsNone(rule(lengths(n, n, n + 6, n + 3)))           # pupil and head differ by 3
+        self.assertEqual(rule({"ecg": 18297, "pupil": 18301, "head": 18301}), 18297)   # no belt: 2 + ceil(1.83)
+        self.assertIsNone(rule({"ecg": 18297, "pupil": 18302, "head": 18302}))
+        self.assertEqual(rule(lengths(18297, 18297, 18299, 18299)), 18297)
+
+    def test_pupil_below_one_pixel_is_missing(self):
+        """R2. A pupil value below 1 camera-sensor pixel is missing, before and after C-code's numbers."""
+        x = np.array([np.nan, -2.0, 0.0, 3.2e-05, 0.99, 1.0, 350.0])
+        self.assertEqual(pupil_missing(x, None).tolist(), [True, True, True, True, True, False, False])
+        numbers = {"codes": {}, "ranges": {"pupil": [-400.0, 800.0]}}
+        self.assertEqual(pupil_missing(x, numbers).tolist(), [True, True, True, True, True, False, False])
+
+    def test_ringing_blinks_are_counted(self):
+        """R2. Blinks that mix zeros with values below 1 of either sign: under the sealed rule the values below 1
+        widen the plausible range below 0 (A, the median 2nd percentile of the positive values, falls below 1),
+        count as valid and cut each blink into runs of a few samples, so the median blink rate is 0 and the pupil
+        counts as filled. With values below 1 missing, the range is set from values of at least 1, the blinks
+        are counted and the pupil is not treated as filled."""
+        rng = np.random.default_rng(20261205)
+        people = {}
+        for s in range(1, 8):
+            rec = recording(4, s, 1, 1, 120.0)
+            people[(4, s)] = [dataclasses.replace(rec, pupil=pupil_with_ringing_blinks(rng, 120.0))]
+        out = checks.c_code(people)
+        self.assertGreater(out["ranges"]["pupil"][0], 1.0)
+        self.assertGreater(out["pupil"]["median_blink_rate_per_minute"], 10.0)
+        self.assertFalse(out["pupil"]["filled_suspected"])
+
+    def test_ranges_only_for_the_pupil_and_the_head(self):
+        """R5. The C-code record lists plausible ranges for the pupil and each head axis, none for the ECG and
+        the belt, which the protocol does not define."""
+        people = {(4, s): [recording(4, s, 1, 1, 60.0)] for s in range(1, 5)}
+        out = checks.c_code(people)
+        self.assertEqual(sorted(out["ranges"]), ["head_x", "head_y", "head_z", "pupil"])
+        self.assertEqual(sorted(out["codes"]), sorted(checks.STREAMS))
+
+    def test_header_line_ends_and_decimals_as_worded(self):
+        """R5 (wording; the code is unchanged). CRLF line ends: the carriage return is removed before a line is
+        read, and the R-peak header is then 'timestamp'. A number in e-notation prints the decimals of its
+        mantissa."""
+        table = gzip.compress(b"timestamp\r\n0.5\r\n1.25\r\n", mtime=0)
+        np.testing.assert_allclose(read_rpeaks(table), [0.5, 1.25])
+        with self.assertRaises(Unreadable):
+            read_rpeaks(gzip.compress(b"time\r\n0.5\r\n", mtime=0))
+        rows, decimals = reading.read_table(gzip.compress(b"3.2e-05\r\n412.25\r\n", mtime=0), 1)
+        np.testing.assert_allclose(rows[:, 0], [3.2e-05, 412.25])
+        self.assertEqual(decimals, [2])
+        self.assertEqual(parse_number("1.523456e-05"), (1.523456e-05, 6))
+        self.assertEqual(parse_number("5e-07"), (5e-07, 0))
 
 
 if __name__ == "__main__":

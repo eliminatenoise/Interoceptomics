@@ -4,7 +4,8 @@ Budgets, durations and floors are made small for the test; the public-branch che
 comparison of S2 with the seal C0 commit and the test gate of S2 are replaced; everything else runs as
 at a real stage. Then S4 is run again: it refuses after a change to a code file or to the quality
 report, and a causality failure at S3 stops it until DEVIATIONS.md names CAUSALITY.json's SHA-256, after
-which results.json and the labelling carry the failure."""
+which results.json and the labelling carry the failure. Revision 1: the S2 record holds every fit's time
+beside its family's probe time (R4), and plausible ranges for the pupil and the head only (R5)."""
 
 import hashlib
 import json
@@ -137,6 +138,30 @@ class StagesEndToEnd(unittest.TestCase):
             self.assertEqual(len(freeze["lead_answers"]), 11)
             s2 = json.loads((tmp / "work" / "S2" / "S2-RECORD.json").read_text())
             self.assertTrue(all(g["passed"] for g in s2["gates"].values()))
+            # revision 1, R4: every fit's time beside its family's probe time
+            times = s2["fit_times"]
+            probe = json.loads((HERE / "TIMING-PROBE.json").read_text())["seconds"]
+            self.assertEqual(times["probe_seconds"], probe)
+            per_fit = times["per_fit"]
+            self.assertEqual(times["fits"], len(per_fit))
+            family = freeze["family"]
+            # the family choice: 5 folds x (5 ridge penalties + 2 network penalties x 3 seeds + 3 sequence seeds);
+            # with a network chosen, ridge's descriptive fold fits of arm 3 on M2 run again
+            self.assertEqual(sum(1 for f in per_fit if (f["mask"], f["arm"]) == ("M2", "3") and f["fit"] != "final"),
+                             5 * (5 + 2 * 3 + 3) + (0 if family == "ridge" else 5 * 5))
+            finals = [f for f in per_fit if f["fit"] == "final" and f["family"] == family]
+            self.assertEqual(len(finals), sum(len(arms) for arms in freeze["fits"].values()) *
+                             (1 if family == "ridge" else 3))
+            for f in per_fit:
+                self.assertGreater(f["seconds"], 0.0)
+                self.assertGreater(f["rows"], 0)
+                key = f"mlp_l2_{f['penalty']}" if f["family"] == "mlp" else f["family"]
+                self.assertEqual(f["probe_seconds"], probe[key])
+                self.assertEqual(f["over_twice_the_probe"], f["seconds"] > 2 * probe[key])
+            self.assertEqual(times["over_twice_the_probe"], sum(f["over_twice_the_probe"] for f in per_fit))
+            # revision 1, R5: plausible ranges only for the pupil and the head axes
+            self.assertEqual(sorted(s2["C-code"]["ranges"]), ["head_x", "head_y", "head_z", "pupil"])
+            self.assertEqual(sorted(freeze["numbers"]["ranges"]), ["head_x", "head_y", "head_z", "pupil"])
             lock = json.loads((tmp / "work" / "S3" / "SCORE-LOCK.json").read_text())
             self.assertTrue(lock["causality_passed"])
             res = json.loads((tmp / "work" / "S4" / "results.json").read_text())

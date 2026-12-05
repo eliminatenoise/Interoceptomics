@@ -2,9 +2,12 @@
 family, the penalties, final fits, forecasts and the export check.
 
 Fits run in up to eight processes (fork), each single-threaded. A task is one fit: (mask, arm,
-family, penalty, seed, training people, people to forecast)."""
+family, penalty, seed, training people, people to forecast). Each task also returns the fit's own time
+in seconds and its training rows (revision 1), so that section 22's rule on fit times can be judged from
+the S2 record."""
 
 import multiprocessing as mp
+import time
 
 import numpy as np
 
@@ -66,7 +69,9 @@ def predict_rows(model, d, idx):
 
 def task(spec):
     """One fit and its forecasts (residuals HP - I1) for the rows of the people to forecast. A final fit
-    (no people to forecast) of a network also runs the export check on every 25th training row."""
+    (no people to forecast) of a network also runs the export check on every 25th training row. Returns
+    (spec, forecast rows, forecasts, exported model, export difference, timing), timing = {'seconds': wall
+    time of the fit alone, without its inputs, forecasts or export check; 'rows': training rows}."""
     mask, arm, family, penalty, seed, train, predict, template_key = spec
     table = _CTX["tables"][mask]
     d = _inputs(mask, arm, template_key, family == "seq")
@@ -77,10 +82,12 @@ def task(spec):
     tr = tr[valid[tr]]
     pr = rows_of(table, predict)
     pr = pr[valid[pr]]
+    started = time.perf_counter()
     model = fit_rows(family, d, table.y, table.pid, tr, penalty, seed)
+    timing = {"seconds": time.perf_counter() - started, "rows": int(tr.size)}
     out = predict_rows(model, d, pr) if pr.size else np.zeros(0)
     check = export_check(model, d, tr) if not predict and family != "ridge" else 0.0
-    return spec, pr, out, export(model), check
+    return spec, pr, out, export(model), check, timing
 
 
 def run(specs, processes=8):
@@ -135,7 +142,7 @@ def fold_errors(table, results):
     """Fold error of each penalty: mean over people of their RMSE, the network forecast being the
     mean over seeds. results: outputs of run() for one (mask, arm, family)."""
     by_penalty = {}
-    for (mask, arm, family, penalty, seed, train, test, tk), rows, out, _, _ in results:
+    for (mask, arm, family, penalty, seed, train, test, tk), rows, out, *_ in results:
         slot = by_penalty.setdefault(penalty, {})
         for r, v in zip(rows, out):
             slot.setdefault(int(r), []).append(v)

@@ -7,7 +7,8 @@ transients; a head-like stream near the level bound) give no false alarm, while 
 are found or the stream is reported as not checkable. A recording with heavy fills left by a resampler
 whose ripple is above the fill level is tested against the stream's floor over development recordings;
 a belt with a DC offset stays checkable (its level is taken about the median); a belt that cannot be
-checked returns to the lead."""
+checked returns to the lead. Revision 1 (R3): head coordinates with large fixed offsets stay checkable,
+their level being taken about the median too."""
 
 import unittest
 
@@ -158,6 +159,29 @@ def development_people(pupils, belts, rng):
 
 NUMBERS = {"codes": {}, "ranges": {"pupil": [1.0, 1e9], "head_x": [-1e9, 1e9], "head_y": [-1e9, 1e9],
                                    "head_z": [-1e9, 1e9]}}
+
+HEAD_OFFSETS = (5000.0, 2630.0, 650.0)      # about the development files' median |x|, |y| (px) and |z| (mm)
+
+
+def head_people(method, fill, noise, people=5):
+    """{person: [Recording]} whose head x, y and z sit on the offsets above, with noise of SD `noise` at 500 Hz,
+    slow movement, and gaps that are left as missing rows (fill=False) or filled by straight lines with 100 ms
+    on each side (fill=True), resampled to 128 Hz by `method` and printed with 12 significant digits."""
+    rng = np.random.default_rng(11)
+    out = {}
+    for i in range(1, people + 1):
+        cols, decs = [], []
+        for j, level in enumerate(HEAD_OFFSETS):
+            y, d = printed(to_128(invented_500(100 * i + j, level=level, noise=noise, fill=fill), method), "%.12g")
+            cols.append(y)
+            decs.append(d)
+        n = min(c.size for c in cols)
+        head = np.column_stack([c[:n] for c in cols])
+        head[np.any(head < 100.0, axis=1)] = np.nan
+        out[(4, i)] = [Recording(4, i, 1, 4, n, np.round(rng.normal(0, 0.05, n), 6),
+                                 np.round(0.3 + rng.normal(0, 0.05, n), 6), np.round(1500 + rng.normal(0, 3.0, n), 4),
+                                 head, np.array([]), decimals={"ecg": [6], "belt": [6], "pupil": [4], "head": decs})]
+    return out
 
 
 class TestCInterp(unittest.TestCase):
@@ -336,6 +360,34 @@ class TestCInterp(unittest.TestCase):
             self.assertTrue(checks.interp_decision(streams, False)["return_to_lead"])
         self.assertTrue(streams["belt"]["level_about_the_median"] and streams["ecg"]["level_about_the_median"])
         self.assertFalse(streams["pupil"]["level_about_the_median"])
+
+    def test_head_with_large_offsets_stays_checkable(self):
+        """Revision 1 (R3). Head coordinates on offsets of 5,000 px, 2,630 px and 650 mm with noise of SD 0.3 at
+        500 Hz. With the level taken as the median absolute value (the sealed rule) eps is about 0.075 and 0.039
+        for x and y, so their noise test cannot decide in any of five people (z can); with the level about the
+        median the test
+        decides for every person, flags nothing unfilled, and finds straight fills after linear interpolation to
+        2,048 Hz and decimation in all five people. After a polyphase resampler, whose ripple on a line grows with
+        the offset, fills are found in 2, 5 and 5 of the 5 people (x, y, z) at noise 0.3 and in 0, 1 and 5 at
+        noise 0.1: the blind spot stated in section 25."""
+        heads = ("head_x", "head_y", "head_z")
+        for person, (rec,) in head_people("fast clock", False, 0.3).items():
+            for axis, sealed_decides in ((0, False), (1, False), (2, True)):
+                y = rec.head[:, axis]
+                miss, q = ~np.isfinite(y), 10.0 ** -rec.decimals["head"][axis]
+                self.assertEqual(checks.smooth_stretches(y, miss, q, centred=False)[2], sealed_decides, (person, axis))
+                self.assertTrue(checks.smooth_stretches(y, miss, q, centred=True)[2], (person, axis))
+        for fill, over in ((False, (0, 0, 0)), (True, (5, 5, 5))):
+            streams = checks.c_interp(head_people("fast clock", fill, 0.3), NUMBERS)
+            self.assertEqual(tuple(streams[h]["people_noise_test_undecidable"] for h in heads), (0, 0, 0), fill)
+            self.assertEqual(tuple(streams[h]["people_over_1_percent"] for h in heads), over, fill)
+            self.assertTrue(all(streams[h]["level_about_the_median"] for h in heads))
+            self.assertFalse(any(streams[h]["cannot_be_checked"] for h in heads))
+        self.assertFalse(streams["pupil"]["level_about_the_median"])
+        for noise, over in ((0.3, (2, 5, 5)), (0.1, (0, 1, 5))):
+            streams = checks.c_interp(head_people("polyphase", True, noise), NUMBERS)
+            self.assertEqual(tuple(streams[h]["people_noise_test_undecidable"] for h in heads), (0, 0, 0), noise)
+            self.assertEqual(tuple(streams[h]["people_over_1_percent"] for h in heads), over, noise)
 
     def test_belt_not_checkable_returns_to_the_lead(self):
         """Admission round 3, p2: a belt that cannot be checked in more than a fifth of development people
