@@ -66,6 +66,36 @@
         "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/organ-source.json",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "name": "Explore the heartbeat forecast clock and results",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/heartbeat-ahead/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "name": "Read the technical heartbeat forecast results",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/heartbeat-ahead/technical.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "name": "Read the heartbeat forecast study values",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/heartbeat-ahead/study-data.json",
+        "contentType": "application/json"
+      }
     }
   ]
 }

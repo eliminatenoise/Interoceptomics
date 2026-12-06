@@ -1,0 +1,47 @@
+{
+  "study_version": 1,
+  "development_people": 42,
+  "forecast_times": 128723,
+  "outside_stage": 102,
+  "guard_seconds": 0.6,
+  "horizon_seconds": 2.0,
+  "first_issue_seconds": 33.0,
+  "step_seconds": 0.5,
+  "typical_log_ratio": 0.0032955172830382,
+  "typical_reduction": 0.0032900930261702266,
+  "typical_threshold": 0.02,
+  "mean_rmse_ms": {
+    "repeat": 71.53,
+    "heart": 60.198,
+    "belt": 60.003
+  },
+  "penalties": {
+    "heart": 100,
+    "belt": 10
+  },
+  "study_gate": "stopped at the development sensitivity check",
+  "source": {
+    "repo": "eliminatenoise/Interoceptomics",
+    "commit": "aac6818ca37e5e2bbe68169b43c2bea73f03b44e",
+    "reports": {
+      "OUTCOME-V1.md": {
+        "url": "https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/OUTCOME-V1.md",
+        "git_blob": "72316d37db0941d170b7be7ce1d0928e06aab1fb",
+        "sha256": "9f5c4763188254acea203fb5703f090b74967f433916ac697b73c1c7f2c71750",
+        "bytes": 42089
+      },
+      "OUTCOME-V1-SIMPLE.md": {
+        "url": "https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/OUTCOME-V1-SIMPLE.md",
+        "git_blob": "28e391a8e44978b5c6b045e9470ce12989a3a2ff",
+        "sha256": "7c86223852017ac3ab8b66c4670e84dc449b4285c2e6f87695c1fb8f9d87b379",
+        "bytes": 57317
+      },
+      "NOTICE.md": {
+        "url": "https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/NOTICE.md",
+        "git_blob": "38519c51cdc689eb1de1d18c5acc5df8a8ffcc7a",
+        "sha256": "8cbdb27c773ea3d4517e29cc57de48856bb0f5ec6cb5405196103bd2a8e99e5e",
+        "bytes": 3137
+      }
+    }
+  }
+}

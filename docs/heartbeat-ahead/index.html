@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore the clock and the development results for a forecast of the interval between heartbeats.">
+  <title>Heartbeat ahead · Interoceptomics</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="viewer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#clock">Skip to the forecast clock</a>
+  <header class="masthead">
+    <a class="wordmark" href="../">Interoceptomics</a>
+    <nav aria-label="Page editions"><span aria-current="page">Simple</span><a data-edition-link href="technical.html">Technical</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="label">Heartbeat forecast · Protocol 1</p>
+        <h1>Heartbeat ahead</h1>
+        <p class="lead">Adding a breathing belt to heart timing reduced typical forecast error by <strong>0.33%</strong> in the development group. The protocol required a 2% reduction before moving to the planned tests of the belt and eye tracker.</p>
+      </div>
+      <dl class="cohort">
+        <div><dt>Development participants</dt><dd>42</dd></div>
+        <div><dt>Forecast times compared</dt><dd>128,723</dd></div>
+      </dl>
+    </section>
+
+    <div class="workspace">
+      <section class="panel clock" id="clock" tabindex="-1" aria-labelledby="clock-title">
+        <div class="panel-head">
+          <h2 id="clock-title">Forecast clock</h2>
+          <p class="small">Illustration in seconds from the start of a recording.</p>
+        </div>
+        <p>Move the time of the forecast. The model can use readings through the cutoff. Its target is the interval between heartbeats that contains the point two seconds ahead.</p>
+        <div class="track" aria-hidden="true">
+          <div id="eligible-track" class="eligible"></div>
+          <div id="gap-track" class="gap"></div>
+          <div id="horizon-track" class="horizon"></div>
+          <i id="cutoff-mark" class="marker marker-cutoff"></i>
+          <i id="issue-mark" class="marker marker-issue"></i>
+          <i id="target-mark" class="marker marker-target"></i>
+        </div>
+        <div class="ticks" aria-hidden="true"><span>30 s</span><span>32</span><span>34</span><span>36</span><span>38</span><span>40</span><span>42</span><span>44 s</span></div>
+        <label class="slider-label" for="issue">Time of forecast</label>
+        <input id="issue" type="range" min="33" max="40" step="0.5" value="33" aria-describedby="clock-reading">
+        <dl class="clock-values" id="clock-reading">
+          <div class="time-cutoff"><dt>Input cutoff</dt><dd><output id="cutoff">32.40 s</output></dd></div>
+          <div class="time-issue"><dt>Forecast made</dt><dd><output id="issue-value" for="issue">33.00 s</output></dd></div>
+          <div class="time-target"><dt>Target time</dt><dd><output id="target">35.00 s</output></dd></div>
+        </dl>
+        <div class="example-interval">
+          <h3>Example heartbeat interval</h3>
+          <div class="beat-lane" id="example-beats" aria-hidden="true">
+            <span id="example-target" class="beat-window"></span>
+            <i id="example-time" class="beat-target"></i>
+          </div>
+          <p class="small">These beats are made up to show how the target is chosen. The forecast scores use recorded data. <output id="example-period">35.00 s lies between beats at 34.60 s and 35.42 s. The interval is 820 ms.</output></p>
+        </div>
+        <p class="small">The analysis leaves 0.60 seconds between the input cutoff and the forecast to allow for smoothing in the released signals.</p>
+      </section>
+
+      <section class="panel result" id="result" aria-labelledby="result-title">
+        <div class="panel-head">
+          <h2 id="result-title">Forecast errors</h2>
+          <p class="small">The average of each person’s root mean squared error, in milliseconds. Lower is better.</p>
+        </div>
+        <fieldset>
+          <legend>Forecast rule</legend>
+          <label><span><input type="radio" name="method" value="repeat"> Repeat the last interval</span><strong>71.53 ms</strong></label>
+          <label><span><input type="radio" name="method" value="heart"> Heart timing</span><strong>60.198 ms</strong></label>
+          <label><span><input type="radio" name="method" value="belt" checked> Heart timing and belt</span><strong>60.003 ms</strong></label>
+        </fieldset>
+        <output class="active-method" id="method-readout" role="status">Uses recent heartbeats and measurements of chest motion.</output>
+        <section class="gate" aria-labelledby="gate-title">
+          <h3 id="gate-title">Study threshold</h3>
+          <div class="gate-values"><span><strong>0.33%</strong> typical reduction</span><span><strong>2%</strong> required</span></div>
+          <div class="gate-track" aria-hidden="true"><i class="gate-observed"></i><i class="gate-required"></i></div>
+          <p class="small">The study stopped at this development check. The planned belt, eye-tracker and transfer tests remain open. The records of 102 people assigned to later tests or held in reserve stayed unopened.</p>
+        </section>
+      </section>
+    </div>
+
+    <div class="share">
+      <button id="copy" type="button">Copy link to this view</button>
+      <label id="copy-fallback" hidden>Link address <input id="share-url" type="url" readonly></label>
+      <span id="copy-status" role="status"></span>
+      <p id="local-share-note" class="small" hidden>This local link works while the launcher is running.</p>
+    </div>
+
+    <section class="methods" aria-labelledby="methods-title">
+      <h2 id="methods-title">What was compared</h2>
+      <p>A heart period is the time between two heartbeats. The study used the electrical signal of the heart, called an ECG, to identify earlier beats. The target came from heartbeat times that the dataset authors checked by hand. The participants sat and watched short educational videos.</p>
+<p>The first rule repeats the last heart period it could see. The next two rules learn how to combine measurements. One uses the timing of the recent beats. The other also uses readings from the belt, which measures chest movement during breathing. Each rule was tested within a group of 42 people used to develop the method. The model that forecast a person used only the other development groups when it was fitted.</p>
+<p>For each person, the study squared the errors, averaged them and took the square root to put the score back in milliseconds. The average of those person-level scores is the number beside each rule. The threshold check used paired scores instead. It compared the two fitted rules within each person and summarized a typical change across people. That is the source of the 0.33% figure.</p>
+<p>The belt comparison was a check that the chosen method could detect an improvement before it evaluated an eye tracker. The result describes these recordings and the study’s rules. A separate test of transfer to new people remains open.</p>
+    </section>
+    <section class="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Study and data</h2>
+      <p>Online study files include the <a href="https://github.com/eliminatenoise/Interoceptomics/blob/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/OUTCOME-V1-SIMPLE.md">Simple results</a>, the <a href="https://github.com/eliminatenoise/Interoceptomics/blob/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/OUTCOME-V1.md">Technical results</a> and the <a href="https://github.com/eliminatenoise/Interoceptomics/blob/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/PROTOCOL.json">machine-readable protocol</a>. The <a href="study-data.json">values used in this view</a> are included here.</p>
+      <p>Jens Madsen, Nikhil Kuppa and Lucas C. Parra. <i>The Brain, Body, and Behavior Dataset</i>, version 1.2. The recordings were made at the City College of New York. This view uses the published study summaries and illustrates the protocol’s clock. <a href="https://doi.org/10.5281/zenodo.24024314">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://github.com/eliminatenoise/Interoceptomics/blob/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/NOTICE.md">Study attribution</a></p>
+      <p><a href="../stages/">Back to the experiment guide</a></p>
+    </section>
+  </main>
+  <script id="study-data" type="application/json">{"study_version":1,"development_people":42,"forecast_times":128723,"outside_stage":102,"guard_seconds":0.6,"horizon_seconds":2.0,"first_issue_seconds":33.0,"step_seconds":0.5,"typical_log_ratio":0.0032955172830382,"typical_reduction":0.0032900930261702266,"typical_threshold":0.02,"mean_rmse_ms":{"repeat":71.53,"heart":60.198,"belt":60.003},"penalties":{"heart":100,"belt":10},"study_gate":"stopped at the development sensitivity check","source":{"repo":"eliminatenoise/Interoceptomics","commit":"aac6818ca37e5e2bbe68169b43c2bea73f03b44e","reports":{"OUTCOME-V1.md":{"url":"https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/OUTCOME-V1.md","git_blob":"72316d37db0941d170b7be7ce1d0928e06aab1fb","sha256":"9f5c4763188254acea203fb5703f090b74967f433916ac697b73c1c7f2c71750","bytes":42089},"OUTCOME-V1-SIMPLE.md":{"url":"https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/OUTCOME-V1-SIMPLE.md","git_blob":"28e391a8e44978b5c6b045e9470ce12989a3a2ff","sha256":"7c86223852017ac3ab8b66c4670e84dc449b4285c2e6f87695c1fb8f9d87b379","bytes":57317},"NOTICE.md":{"url":"https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/NOTICE.md","git_blob":"38519c51cdc689eb1de1d18c5acc5df8a8ffcc7a","sha256":"8cbdb27c773ea3d4517e29cc57de48856bb0f5ec6cb5405196103bd2a8e99e5e","bytes":3137}}}}</script>
+</body>
+</html>

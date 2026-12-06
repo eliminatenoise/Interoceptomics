@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "members": 1158,
-  "bytes": 109432763,
-  "sha256": "7d4aee7fe762ad8b8bfeda9ed257930b21787aa59fa7b931877557bbc7e00ae7",
+  "members": 1163,
+  "bytes": 109446810,
+  "sha256": "33dd01551716f352edbf36d4cc3ad442b24f669f8740d35a13bee93f527aba3e",
   "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-section-pointer-20261205/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-section-pointer-20261205/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "backslash-section-pointer-20261205",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/heartbeat-forecast-clock-20261206/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/heartbeat-forecast-clock-20261206/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "heartbeat-forecast-clock-20261206",
   "previous_archive": {
-    "version": "backslash-narrow-section-20261205",
-    "bytes": 109432641,
-    "sha256": "86bf1b7c27240aee2903b043049a2bf651e563e93afa0e11d2cea056bb9019ed",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-narrow-section-20261205/Interoceptomics-Stage-Guide.zip",
-    "commit": "8465bc97cb5fa911824bf5f54ac9331e8e373643"
+    "version": "backslash-section-pointer-20261205",
+    "bytes": 109432763,
+    "sha256": "7d4aee7fe762ad8b8bfeda9ed257930b21787aa59fa7b931877557bbc7e00ae7",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-section-pointer-20261205/Interoceptomics-Stage-Guide.zip",
+    "commit": "f4d949a740d41dc285493954429f9d93e3776e30"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
