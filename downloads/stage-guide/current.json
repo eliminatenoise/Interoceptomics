@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "members": 1163,
-  "bytes": 109446810,
-  "sha256": "33dd01551716f352edbf36d4cc3ad442b24f669f8740d35a13bee93f527aba3e",
-  "prior_unmodified_members": 1152,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/heartbeat-forecast-clock-20261206/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/heartbeat-forecast-clock-20261206/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "heartbeat-forecast-clock-20261206",
+  "members": 1169,
+  "bytes": 109493534,
+  "sha256": "19c87a510f0d5499c87c3c8c96f211faba23773558ebbe5eddf283e85e14c0f8",
+  "prior_unmodified_members": 1155,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/myoception-muscle-pressure-20261206/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/myoception-muscle-pressure-20261206/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "myoception-muscle-pressure-20261206",
   "previous_archive": {
-    "version": "backslash-section-pointer-20261205",
-    "bytes": 109432763,
-    "sha256": "7d4aee7fe762ad8b8bfeda9ed257930b21787aa59fa7b931877557bbc7e00ae7",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-section-pointer-20261205/Interoceptomics-Stage-Guide.zip",
-    "commit": "f4d949a740d41dc285493954429f9d93e3776e30"
+    "version": "heartbeat-forecast-clock-20261206",
+    "bytes": 109446810,
+    "sha256": "33dd01551716f352edbf36d4cc3ad442b24f669f8740d35a13bee93f527aba3e",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/heartbeat-forecast-clock-20261206/Interoceptomics-Stage-Guide.zip",
+    "commit": "06136e4dd638319d2ec72b29d60c2dec1bf5d7dd"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

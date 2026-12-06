@@ -96,6 +96,36 @@
         "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/heartbeat-ahead/study-data.json",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "name": "Compare nerve firing during pressure and release",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/muscle-pressure/",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "name": "Technical muscle pressure and nerve firing",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/muscle-pressure/technical.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "name": "Values for muscle pressure and nerve firing",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/muscle-pressure/study-data.json",
+        "contentType": "application/json"
+      }
     }
   ]
 }

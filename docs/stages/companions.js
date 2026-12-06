@@ -330,6 +330,11 @@ const models = {
     url: '../muscle-spindle/',
     reading: 'Rotate the cutaway, then count the spikes recorded from one sensory axon during passive stretch of a rat’s calf. Use the trial clock to compare five past intervals with the next 20 milliseconds.'
   },
+  forearmPressure: {
+    title: 'Compare nerve firing during pressure and release',
+    url: 'muscle-pressure/',
+    reading: 'Choose a press or a release to compare nerve responses in a still hand and a moving hand. Follow the probe force and firing together in the still-hand recording.'
+  },
   muscle: {
     title: 'Trace a signal from a muscle',
     url: atlas + '#route=muscle&step=0',
@@ -442,7 +447,7 @@ const choicesByStep = {
   'composite': ['exercise', 'overground', 'trip'],
   'mechanics': ['contactForecast', 'reachFeedback', 'reachWeek', 'corticalReach', 'area2Force', 'handForecasts', 'muscleChange', 'walkingForceGaps', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'stride', 'spindle', 'reflex', 'knee', 'overground', 'pedal'],
   'movement-model': ['fingerFeedback', 'pressurePad', 'cameraContact', 'graspLoad', 'continuousHand', 'gloveStudy', 'motorCues', 'limbPaths', 'graspBalanceForecast', 'reachPaths', 'handForecasts', 'gripCues', 'wristLabForecasts', 'jointBendReplay', 'phoneKneeMotion', 'jointRecordedMovement', 'birdsongForecasts', 'graspSignals', 'spatialMotion', 'fingerAngleTest', 'pinchHook', 'muscleChange', 'runReachForecast', 'kuopioLift', 'kuopioTurning', 'chairDirections', 'standSitForce', 'squatMarkerGaps', 'squatSensors', 'georgiaSquatSensors', 'runningStrideForecast', 'bathInclineForecast', 'walkingFloorForce', 'walkingForceGaps', 'walkingPassCount', 'forceWaist', 'forceForecast', 'insolePressure', 'targetReach', 'cylinderRotation', 'graspBalanceRecording', 'stride', 'words', 'trip', 'knee', 'overground', 'utahForceForecast'],
-  'myoception': ['muscle', 'muscleChange', 'spindle', 'muscleBalance', 'reflex', 'wrist', 'rhythm', 'overground', 'exercise'],
+  'myoception': ['muscle', 'forearmPressure', 'muscleChange', 'spindle', 'muscleBalance', 'reflex', 'wrist', 'rhythm', 'overground', 'exercise'],
   'visceroception': ['visceral', 'pelvic', 'visceralClock', 'vibrationV2', 'vibration', 'heartBreathing', 'exercise'],
   'humans': ['humanWrist', 'fingertipTouch', 'macaqueTouch', 'crossPersonWrist', 'wrist', 'stride', 'cortex', 'coverage', 'scalp']
 };
@@ -454,6 +459,7 @@ const stepShortcut = { handler: 'graspBalanceRecording', mechanics: 'knee', 'mov
 export function measurementField(companion) {
   if (companion === 'limbPaths') return 'limb-measurement';
   if (companion === 'graspLoad') return 'grasp-measurement';
+  if (companion === 'forearmPressure') return 'forearm-pressure-view';
   return null;
 }
 

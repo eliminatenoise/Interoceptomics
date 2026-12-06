@@ -1,0 +1,7 @@
+# Muscle pressure and nerve firing
+
+The data come from Frida Torell and Michael Dimitriou, *Local muscle pressure stimulates the principal receptors for proprioception*, Mendeley Data, version 2, June 2024. The publisher lists CC BY 4.0 for the workbook. The article appeared in *Cell Reports* 43, 114699. [Workbook and terms](https://doi.org/10.17632/549wt8drc7.2) · [Article](https://doi.org/10.1016/j.celrep.2024.114699) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+The reader copies numeric values from the workbook with SHA-256 `c4ab5e71e4e8aca4c966904302a088e10fa61b6eeed94d603a28631008e72800`. The two dot plots use the five epoch columns in `Fig2d_Isometric_NormFRQ` and `Fig3b_Sinusoidal_NormFRQ_Rebase`. The aligned still-hand traces use the `Non-z Force` and `z afferent firing rate` columns from `Fig2fg_Isometric_PopReg_100ms`. Fibre numbers follow the published workbook. The underlying person assignments are unavailable in these sheets.
+
+The project added emphasis by phase and fibre, summary counts and a 100 ms recording cursor. The model section reports a linear comparison on the first and second halves of the same published ensemble. The simulated-contact section uses the same fitted coefficients with either commanded or simulated contact force. The fixtures are three virtual grippers under two response settings at two numerical time steps. The displayed data file includes the exact values for each figure and the additional error comparison. [Values for this reader](study-data.json)
