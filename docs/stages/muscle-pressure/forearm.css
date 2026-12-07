@@ -18,6 +18,19 @@
 }
 #forearm-canvas:active { cursor:grabbing; }
 #forearm-canvas:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+.forearm-viewport:has(#forearm-canvas:focus-visible)::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:calc(var(--forearm-height) / 2);
+  width:12px;
+  height:12px;
+  transform:translate(-50%,-50%);
+  border:1.5px solid #eaf9ff;
+  box-shadow:0 0 0 1px #102126;
+  border-radius:50%;
+  pointer-events:none;
+}
 #forearm-probe { position:absolute; inset:0 0 auto; width:100%; pointer-events:none; }
 .forearm-viewport .study-camera-controls { display:flex; flex-wrap:wrap; gap:.35rem; margin:.55rem 0; }
 .forearm-readout {

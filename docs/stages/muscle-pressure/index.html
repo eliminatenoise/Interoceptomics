@@ -20,7 +20,7 @@
     <div class="grid inspection-grid">
       <section class="panel" id="forearm-model" aria-labelledby="forearm-heading">
         <div class="forearm-heading"><h2 id="forearm-heading">Right forearm</h2><p>Reference anatomy</p></div>
-        <p>Choose a muscle region and drag to turn the forearm. Move the time slider to see the contact light brighten as the measured probe force rises.</p>
+        <p id="forearm-controls">Drag to turn the forearm. Select a visible muscle or bone to highlight it in blue and see its name. Press Enter with the model focused to inspect the center. The muscle-region buttons move the amber light between three example probe sites. Use the time slider to follow the measured force.</p>
         <div class="forearm-sites" role="group" aria-label="Muscle regions">
           <button type="button" data-study-site="radial" data-structure="Wrist extensors on the thumb side" aria-pressed="false">Thumb side</button>
           <button type="button" data-study-site="fingers" data-structure="Muscle that straightens the fingers" aria-pressed="true">Finger extensor</button>
@@ -28,7 +28,7 @@
           <button id="forearm-bones" type="button" aria-pressed="false" disabled>Bone view</button>
         </div>
         <div class="forearm-viewport">
-          <canvas id="forearm-canvas" aria-label="Rotatable right forearm with muscles and bones"></canvas>
+          <canvas id="forearm-canvas" aria-label="Rotatable right forearm with muscles and bones" aria-describedby="forearm-controls"></canvas>
           <canvas id="forearm-probe" aria-hidden="true"></canvas>
         </div>
         <p id="forearm-status" role="status">Loading the reference forearm.</p>

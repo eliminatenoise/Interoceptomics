@@ -31,6 +31,7 @@ export function mountForearm(panel,onSelection) {
   let site=defaultSite,force=0;
   let painter=null, contacts={}, model, camera, renderFrame=0;
   let yaw=Math.PI+.51,pitch=.2,bonesOnly=false;
+  let inspected=null;
   let context;
 
   function indicator() {
@@ -84,11 +85,19 @@ export function mountForearm(panel,onSelection) {
     if (!painter||renderFrame) return;
     renderFrame=requestAnimationFrame(()=>{
       renderFrame=0;
-      painter.draw(yaw,pitch,camera,sites[site],bonesOnly);
+      painter.draw(yaw,pitch,camera,sites[site],bonesOnly,inspected?.id);
       panel.dataset.camera=[yaw,pitch,camera.x,camera.y,camera.zoom]
         .map(v=>v.toFixed(5)).join(',');
       indicator();
     });
+  }
+
+  function inspect(mesh) {
+    inspected=mesh;
+    panel.dataset.inspected=mesh?.id||'';
+    structureView.value=mesh?.name||
+      panel.querySelector('[data-study-site="'+site+'"]').dataset.structure;
+    draw();
   }
 
   function select(next,emit=false) {
@@ -96,10 +105,17 @@ export function mountForearm(panel,onSelection) {
     panel.dataset.site=site;
     for (const button of controls)
       button.setAttribute('aria-pressed',String(button.dataset.studySite===site));
-    structureView.value=panel.querySelector('[data-study-site="'+site+'"]').dataset.structure;
-    draw();
+    if (!inspected) inspect(null);
+    else draw();
     if (emit) onSelection(site);
   }
+
+  function pick(x,y) {
+    const px=x*canvas.width/canvas.clientWidth,py=y*canvas.height/canvas.clientHeight;
+    const mesh=painter.at(px,py)?.mesh||null;
+    inspect(mesh);
+  }
+
   function setReading(bin,newtons) {
     force=newtons;
     panel.dataset.bin=String(bin);
@@ -111,7 +127,8 @@ export function mountForearm(panel,onSelection) {
   layer.addEventListener('click',()=>{
     bonesOnly=!bonesOnly;
     layer.setAttribute('aria-pressed',String(bonesOnly));
-    draw();
+    if (bonesOnly&&inspected?.kind==='muscle') inspect(null);
+    else draw();
   });
   select(site);
   loadReference().then(value=>{
@@ -127,14 +144,12 @@ export function mountForearm(panel,onSelection) {
       rotateDrag(dx,dy){yaw+=dx*.009;pitch=Math.max(-1.44,Math.min(1.44,pitch+dy*.009));},
       resetView(){yaw=startYaw;pitch=.2;},
       draw,
-      pick(x,y){
-        const px=x*canvas.width/canvas.clientWidth,py=y*canvas.height/canvas.clientHeight;
-        const item=painter.at(px,py)?.mesh;
-        if (!item) return;
-        const match=Object.keys(sites).find(key=>sites[key].includes(item.id));
-        if (match) select(match,true);
-        else structureView.value=item.name;
-      },
+      pick,
+    });
+    canvas.addEventListener('keydown',event=>{
+      if (event.key!=='Enter'||event.altKey||event.ctrlKey||event.metaKey) return;
+      event.preventDefault();
+      pick(canvas.clientWidth/2,canvas.clientHeight/2);
     });
     panel.dataset.meshes=String(model.meshes.length);
     panel.dataset.source=sourceDigest;

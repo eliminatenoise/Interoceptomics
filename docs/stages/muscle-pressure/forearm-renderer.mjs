@@ -127,7 +127,7 @@ export function forearmPainter(canvas,model) {
       }
     }
   }
-  function draw(yaw,pitch,camera,selected,bonesOnly) {
+  function draw(yaw,pitch,camera,selected,bonesOnly,inspected) {
     const density=Math.min(1.7,window.devicePixelRatio||1);
     const w=Math.max(1,Math.round(canvas.clientWidth*density)),h=Math.max(1,Math.round(canvas.clientHeight*density));
     if (!pixels||w!==canvas.width||h!==canvas.height) {
@@ -144,7 +144,9 @@ export function forearmPainter(canvas,model) {
     for (const mesh of model.meshes) {
       if (bonesOnly&&mesh.kind==='muscle') continue;
       const tint=(mesh.n*13)%12-6;
-      const pigment=selected.includes(mesh.id)?[236,158,104]:mesh.kind==='bone'?[226,213,185]:[171+tint,93+tint,84+tint];
+      let pigment=mesh.kind==='bone'?[226,213,185]:[171+tint,93+tint,84+tint];
+      if (mesh.id===inspected) pigment=[141,212,230];
+      else if (selected.includes(mesh.id)) pigment=[236,158,104];
       cache(mesh,pigment); raster(mesh);
     }
     context.putImageData(pixels,0,0);

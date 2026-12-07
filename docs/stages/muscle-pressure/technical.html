@@ -20,7 +20,7 @@
     <div class="grid inspection-grid">
       <section class="panel" id="forearm-model" aria-labelledby="forearm-heading">
         <div class="forearm-heading"><h2 id="forearm-heading">Right forearm</h2><p>Reference anatomy</p></div>
-        <p>Select a muscle region and rotate the atlas. The contact light follows the measured force in the pooled still-hand trace.</p>
+        <p id="forearm-controls">Select a visible muscle or bone to highlight it in blue. Press Enter in the focused atlas to inspect the center. The region buttons move the amber light between illustrative probe contacts. Its brightness follows the pooled still-hand force trace.</p>
         <div class="forearm-sites" role="group" aria-label="Muscle regions">
           <button type="button" data-study-site="radial" data-structure="Extensor carpi radialis longus and brevis" aria-pressed="false">Radial wrist extensors</button>
           <button type="button" data-study-site="fingers" data-structure="Extensor digitorum communis" aria-pressed="true">Finger extensor</button>
@@ -28,7 +28,7 @@
           <button id="forearm-bones" type="button" aria-pressed="false" disabled>Bone view</button>
         </div>
         <div class="forearm-viewport">
-          <canvas id="forearm-canvas" aria-label="Rotatable right forearm with muscles and bones"></canvas>
+          <canvas id="forearm-canvas" aria-label="Rotatable right forearm with muscles and bones" aria-describedby="forearm-controls"></canvas>
           <canvas id="forearm-probe" aria-hidden="true"></canvas>
         </div>
         <p id="forearm-status" role="status">Loading the reference forearm.</p>
