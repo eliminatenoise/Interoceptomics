@@ -205,7 +205,7 @@
     "docs/stages/chest-vibration-v2/results.json": "63ce797fea6673abe71f30d84762e0c048302407",
     "docs/stages/chest-vibration-v2/style.css": "78e20010a5550257d2a1d1df15d961b012c6428c",
     "docs/stages/chest-vibration-v2/technical.html": "9bc76b5b8c0831f3a15e4b4f660b86d887f91ecf",
-    "docs/stages/companions.js": "de96b9279adc48d179619c2a4d30a13949440211",
+    "docs/stages/companions.js": "910531fb1636e863f0d3ca26243fbbf2fb2e4c21",
     "docs/stages/finger-angle-test/NOTICE.md": "02076ce687dfe97d66662629b42725ee1a71917f",
     "docs/stages/finger-angle-test/index.html": "a9a70af6b088989d48be48416d675831e3ca669c",
     "docs/stages/finger-angle-test/results.json": "dec210be846067bbffe73b9c7499eb90afce89b5",
@@ -238,7 +238,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "da65d75dc25cc7830d903e7d8b0f4bd8cf02be21",
+    "docs/stages/index.html": "0dfa3a43445ddce18e98f568756a503d30c16893",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -594,7 +594,7 @@
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "a018ce86544251a590eeab8b622bb5e6975ff101",
+    "docs/START.html": "3053e5e9d11c0a315b363c395d6557a09ef0ee80",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
@@ -637,11 +637,15 @@
     "docs/heartbeat-ahead/technical.html": "957c8d84c2ae8364e213808fc6fd216fc8bb71dd",
     "docs/heartbeat-ahead/viewer.js": "58c61cd6c45b78db1f214323ffbafccf9f38b380",
     "docs/stages/muscle-pressure/pressure.css": "d4907e62d010b07379def98e1ea47bb3e6445413",
-    "docs/stages/muscle-pressure/pressure.js": "3cff2f1476452d5e9ddef015166ada5b5dc685d5",
+    "docs/stages/muscle-pressure/pressure.js": "d516e9d1dd7f374dddb04f86e7a2c3fa2a7d03f8",
     "docs/stages/muscle-pressure/study-data.json": "4128cad4a150d58a7d4ceedc3e3468451bc2cfcc",
-    "docs/stages/muscle-pressure/NOTICE.md": "5df2618fee50aa1887b3918784cdc7439d2fa5a0",
-    "docs/stages/muscle-pressure/index.html": "0e88ee025ded2ebdd08014f4d8e8fcbf64ce101b",
-    "docs/stages/muscle-pressure/technical.html": "591af9fa63746e5cec07d94f55cd1d92d65ac876"
+    "docs/stages/muscle-pressure/NOTICE.md": "b2294f4f126e3dcdbe50c74502870d538438e023",
+    "docs/stages/muscle-pressure/index.html": "473f3d652acaa9ae4d06a498089a2c7ce2b43277",
+    "docs/stages/muscle-pressure/technical.html": "ee4a47bca1d6e9dcc170659ddcd16dea625904e9",
+    "docs/stages/muscle-pressure/forearm-renderer.mjs": "f0a16b31770841712e4508164c450d7e13070867",
+    "docs/stages/muscle-pressure/forearm.css": "3039cf4c4a2c5219797a2eaa4b27aaeaed1b93c5",
+    "docs/stages/muscle-pressure/forearm.json": "c509ebff4b50ac2e7a8c9a85feb8cb0cc5b78d4a",
+    "docs/stages/muscle-pressure/forearm.mjs": "b70b1f7f33a65979099ed5093e4256aa47b6fd58"
   },
   "files": {
     "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -674,7 +678,7 @@
     "docs/stages/chest-vibration-v2/results.json": "4d418dc5f0f667f2d5b7efe5e84f9ce58a349f687883133b8973db52352f377e",
     "docs/stages/chest-vibration-v2/style.css": "c452f741b08fad08dd5018d0aa68f63705564f1ee385c307f71216417733daed",
     "docs/stages/chest-vibration-v2/technical.html": "bdd621aaf0173e25ff1bbd0259358cab621b7fd3397a6261fdc495bca3ca12c8",
-    "docs/stages/companions.js": "0a39479e8b26b9528c700e92410a0cbde2295d277a64fea87554a31c65d327c0",
+    "docs/stages/companions.js": "b6bb2a33006509f83f48cc5a261ef3704125292be3c533f667af437511759b70",
     "docs/stages/finger-angle-test/NOTICE.md": "f299b19f56aea960140f0220fa0eb59e8398e168165d22874a5dc09831fa8ce5",
     "docs/stages/finger-angle-test/index.html": "86e72ecda184366fd0e9dbb89bc00a3b5135df12e0f8046fb9b0630d318cfa9e",
     "docs/stages/finger-angle-test/results.json": "f838dadebbc6a1f1536204ac63e7a7fa82ba604ff8d57a2f75802944023e014b",
@@ -707,7 +711,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "0310f606f68d9681862d752e57ba7f3d3a142e5229695f4d0f4519b40ba00f99",
+    "docs/stages/index.html": "6f361050017e2448585e8176d87da7626135079db32332d6eeb74b8a0e7d7ccc",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -1062,7 +1066,7 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "316868e60acc066e3f0c749414a521e2fb7784ce61d0611a64a7e577615d9bbf",
+    "docs/START.html": "ad9f78000231e9cb72ce0889911e657560a2c4ca9a757308a33d9460793c59de",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
@@ -1105,11 +1109,15 @@
     "docs/heartbeat-ahead/technical.html": "52546756b00854aaa780fce9911faa065128376cce220b0cc9c1f40a3dc34f50",
     "docs/heartbeat-ahead/viewer.js": "ec87a1efaae96bd7b2af648f23147806889e816fe0108cb37cb501db2e26fee3",
     "docs/stages/muscle-pressure/pressure.css": "5a724b5102c2888b79719535516bb0398d37db546b662258af47b820ae7db179",
-    "docs/stages/muscle-pressure/pressure.js": "d1741f57c844e68d12e090de717ff09c5ac5abd83d689c236b7b7a7bfae98823",
+    "docs/stages/muscle-pressure/pressure.js": "557fd51e127dbec891c3b82848c5618378ce8849cd1e614d111bbbbb459c9d58",
     "docs/stages/muscle-pressure/study-data.json": "84e3cd3d46e58130ca74821cd9fd8b0cbe06af6297b8f7a98f635ce11c24c7b6",
-    "docs/stages/muscle-pressure/NOTICE.md": "c8e015f1fa54ee16d828663de23bbbf4b3925e815fd835e1ef5970f6802c9793",
-    "docs/stages/muscle-pressure/index.html": "8b824b7b9cb767737b9abded718bb786f812156b4a0af9603efd15b0301b9c7b",
-    "docs/stages/muscle-pressure/technical.html": "a5a9ff3b1943e5a977c8d315bbca59916b325a7ec7de7287822a4b97fcdf72eb"
+    "docs/stages/muscle-pressure/NOTICE.md": "c370ab804f36bfb2c55c3798e5299b4591890aa6257fbcbca070afd7825f4688",
+    "docs/stages/muscle-pressure/index.html": "efe58dcd648b6d289b83740ee610a9565ec01894c875a4055ee8ac09209d691b",
+    "docs/stages/muscle-pressure/technical.html": "3b6e3ec323ba4858222e5862c6c6b253cc470749856dc731ec2836b46a4136f8",
+    "docs/stages/muscle-pressure/forearm-renderer.mjs": "82603c08795206302f7a4427f9f9dfa379063934aff28453664eb627c2fe3afc",
+    "docs/stages/muscle-pressure/forearm.css": "7288bd6b50260a4e09058d0edae9483435ee93511fb9c8f01924c5c9a415f4f4",
+    "docs/stages/muscle-pressure/forearm.json": "f9b8340494b41e2d6de78c4b6dea9cd38c36e9887aab16c6445c1a090cebbeb5",
+    "docs/stages/muscle-pressure/forearm.mjs": "7edc84077a7a420f6779e41afa75e7a85a58817276d9b0acd0972702ef90fe8d"
   },
   "finger_angle_two_person_test": {
     "horizon_milliseconds": 320,
@@ -1549,8 +1557,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "myoception-muscle-pressure-20261206",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/myoception-muscle-pressure-20261206/Interoceptomics-Stage-Guide.zip"
+    "tag": "myoception-forearm-study-atlas-20261207",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/myoception-forearm-study-atlas-20261207/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",
@@ -1598,6 +1606,8 @@
     "simple": "docs/stages/muscle-pressure/index.html",
     "technical": "docs/stages/muscle-pressure/technical.html",
     "data": "docs/stages/muscle-pressure/study-data.json",
-    "packaged_companion_registry_sha256": "ff68063b45ddf4cd0e6e4de4754a039825c7cbeaf0b1ac760523e4493f796a9c"
+    "packaged_companion_registry_sha256": "fc4aabed081153da68961fa2da42a3a682ab3349dcd00c7810ef1aa422b38029",
+    "reference_anatomy": "docs/stages/muscle-pressure/forearm.json",
+    "renderer": "docs/stages/muscle-pressure/forearm-renderer.mjs"
   }
 }

@@ -1,4 +1,4 @@
-    'use strict';
+import {mountForearm} from './forearm.mjs';
     const data = JSON.parse(document.getElementById('recording').textContent);
     const phases = document.querySelectorAll('#phases button');
     const slider = document.getElementById('frame');
@@ -8,6 +8,10 @@
     const force = data.trace.force_newtons;
     const firing = data.trace.normalized_firing;
     const state = { bin: 475, phase: null, fibre: 0 };
+    const forearm = mountForearm(document.getElementById('forearm-model'), () => {
+      setEditionLink();
+      rememberBin();
+    });
     const dash = value => value.toFixed(3).replace(/^-/, '−');
     const side = 32;
     const endPadding = 12;
@@ -103,6 +107,7 @@
       document.getElementById('firing').value = dash(firing[state.bin]);
       showPhase(phase);
       showFibre();
+      forearm.setReading(state.bin, force[state.bin]);
       setEditionLink();
       drawChart();
       if (updateLink) rememberBin();
@@ -117,7 +122,8 @@
     }
 
     function currentHash() {
-      return '#bin=' + state.bin + (state.fibre ? '&fibre=' + state.fibre : '');
+      return '#bin=' + state.bin + (state.fibre ? '&fibre=' + state.fibre : '') +
+        (forearm.site === 'fingers' ? '' : '&site=' + forearm.site);
     }
 
     function setEditionLink() {
@@ -153,6 +159,7 @@
       const settings = new URLSearchParams(location.hash.slice(1));
       const bin = settings.get('bin');
       const selected = settings.get('fibre');
+      forearm.select(settings.get('site'));
       state.fibre = /^([1-9]|1[0-4])$/.test(selected ?? '') ? Number(selected) : 0;
       showBin(/^\d{1,3}$/.test(bin ?? '') && Number(bin) < 600 ? Number(bin) : 475, false);
     }

@@ -126,6 +126,16 @@
         "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/muscle-pressure/study-data.json",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "name": "Inspect the right forearm and the measured probe force",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/muscle-pressure/#bin=350&site=radial",
+        "httpMethod": "GET",
+        "contentType": "text/html"
+      }
     }
   ]
 }

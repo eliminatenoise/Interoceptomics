@@ -333,7 +333,7 @@ const models = {
   forearmPressure: {
     title: 'Compare nerve firing during pressure and release',
     url: 'muscle-pressure/',
-    reading: 'Choose a press or a release to compare nerve responses in a still hand and a moving hand. Follow the probe force and firing together in the still-hand recording.'
+    reading: 'Inspect three forearm muscle regions. Move through the still-hand recording to see the contact light follow the same probe force shown on the trace. The fibre plots also show the moving-hand condition.'
   },
   muscle: {
     title: 'Trace a signal from a muscle',
