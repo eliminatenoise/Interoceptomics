@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Follow a recorded macaque reach and compare two forecasts of later sensory-cortex activity, seven days after training.">
-  <title>One week later · Interoceptomics</title>
+  <title>One week later · Simple · Interoceptomics</title>
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="week.css">
   <script src="recordings.js" defer></script>
@@ -20,14 +20,16 @@
 </nav></header>
 <main>
   <section class="intro">
-    <div><h1>One week later</h1>
-    <p>A macaque grasps a handle and reaches. A week after the model learned from that animal’s movements, can another glimpse of its arm improve a forecast of the next spikes in sensory cortex?</p></div>
+    <div><nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
+    <h1>One week later</h1>
+    <p>A macaque monkey held a handle and reached towards targets while electrodes recorded spikes, the brief electrical pulses of brain cells, in the part of the brain that senses the arm. Forecasting models learned from this animal’s movements on one day. A week later, this reader tests whether one more look at how the arm actually moved makes the forecast of the next spikes better. It helped for the near targets and made the forecast worse for the far targets. The test required it to help in both, so it did not pass.</p></div>
     <div class="source"><span>Rhesus macaque C</span><span>7 &amp; 14 September 2017</span><a href="#contact">Inspect a recording contact ↓</a></div>
   </section>
   <section aria-labelledby="replay">
     <div class="case"><div><h2 id="replay">Replay the reach</h2><span id="identity"></span></div><label>Recording<select id="clip"></select></label></div>
     <p id="missing" hidden></p>
     <div id="viewer">
+      <p>Choose one of five recorded reaches. The first comes from 7 September, the day the models learned from. The other four come from 14 September, one week later, and were held back from training. That day had two recording blocks, marked B1 and B2 (block 1 and block 2). Each block had reaches to a near area of targets and to a far area of targets, which the study calls the near and far workspaces.</p>
       <div class="panels">
         <article class="optical">
           <div class="panel-title"><h3>Hand and forearm</h3><span>XYZ · metres</span></div>
@@ -40,12 +42,14 @@
               <button type="button" data-camera="reset">Reset view</button>
             </div>
           <p class="hint" id="marker-camera-help">Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. The camera followed paint on the hand and the forearm near the elbow.</p>
+          <p class="hint">The two dots are paint marks the camera tracked: one on the hand and one on the proximal ulna, the end of the forearm bone nearest the elbow. Positions are in metres in three dimensions. Frame picks which marks to centre on, and View picks the direction you look from.</p>
         </article>
         <article class="encoder">
           <div class="panel-title"><h3>Robot handle</h3><span>XY · centimetres</span></div>
           <canvas id="handle" aria-label="Recorded robot handle path in the apparatus plane"></canvas>
           <div class="key"><span class="measure">Recorded</span><span class="forecast">Forecast</span></div>
           <p class="hint">The handle’s encoders measured its position in a separate plane, with their own origin and scale.</p>
+          <p class="hint">Encoders are sensors in the robot arm that report where the handle is. They use their own flat map in centimetres, so the handle path cannot be laid directly over the camera positions.</p>
         </article>
       </div>
       <div class="timeline">
@@ -55,43 +59,49 @@
         <div class="transport"><button id="prev">← Back</button><button id="next">Next →</button><output id="row"></output></div>
         <p id="phaseNote"></p>
       </div>
+      <p>The replay covers 400 milliseconds, cut into forty bins of 10 milliseconds each. Time zero is the moment of the forecast, called the cutoff. The three coloured bands are the three phases. In the earlier history, from −200 to 0 ms, the models see the arm and the spikes. While observing the reach, from 0 to +100 ms, the arm keeps moving and its positions are measured. In the last phase, from +100 to +200 ms, the spikes that the forecasts tried to predict are counted. Press Play slowly, use Back and Next, or drag the slider to choose a bin.</p>
+      <p>The labels under the replay use the recording’s own terms. The go word is the signal from the controlling computer that tells the animal to move; it comes 50 ms before the cutoff. A native row is a row of the original data file, one every 10 milliseconds, and the cutoff row k is the row at time zero.</p>
       <div class="data-block">
-        <div class="section-title"><h3>Where was the arm?</h3><label>Compare with<select id="motion"><option value="velocity">Constant velocity</option><option value="stationary">Stationary position</option><option value="motor">Transformer + contact counts</option><option value="motorPose">Transformer + pose correction</option><option value="none">Recorded only</option></select></label></div>
+        <div class="section-title"><h3>Where the arm was and where the forecasts put it</h3><label>Compare with<select id="motion"><option value="velocity">Constant velocity</option><option value="stationary">Stationary position</option><option value="motor">Transformer + contact counts</option><option value="motorPose">Transformer + pose correction</option><option value="none">Recorded only</option></select></label></div>
+        <p>The dashed path shows one movement forecast beside the measured path. Constant velocity keeps the arm moving at its recent speed and direction. Stationary position keeps every mark where it last was. The two Transformer options are learned movement models. Both start from a Transformer, a model that learns which earlier readings deserve the most weight, whose learned values were then frozen, meaning they were no longer changed. A small correction is added on top: one learned from the earlier body position and the go signal alone, the other also from earlier spike counts. Recorded only hides the forecast.</p>
         <p id="motionNote"></p>
         <table><thead><tr><th>Site</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody id="positions"></tbody></table>
       </div>
       <div class="data-block" id="contact">
-        <div class="section-title"><h3>What did the electrode record?</h3><label>Acquisition contact<select id="channel"></select></label></div>
+        <div class="section-title"><h3>What one electrode contact recorded</h3><label>Acquisition contact<select id="channel"></select></label></div>
+        <p>The electrode array in the brain has many recording points, called contacts. Choose a contact to see its spike counts, one bar for each 10 ms bin.</p>
         <p id="coverage"></p>
         <div class="contact-plot"><canvas id="trace" aria-label="Spike counts at the selected acquisition contact across forty bins. Each bar is a 10 ms interval."></canvas></div>
         <p id="selectedCount"></p>
-        <table><thead><tr><th>Local sort label</th><th>7 Sep</th><th>14 Sep · B1</th><th>14 Sep · B2</th><th>Selected bin</th></tr></thead><tbody id="sorts"></tbody></table>
-        <p class="hint">The sorter put unassigned spikes in label 0. Positive numbers distinguish clusters within a recording. An electrode number lets us compare acquisition channels across dates. Matching sort numbers cannot identify a neuron across dates.</p>
+        <table><thead><tr><th>Local sort label</th><th>7 Sep</th><th>14 Sep · block 1</th><th>14 Sep · block 2</th><th>Selected bin</th></tr></thead><tbody id="sorts"></tbody></table>
+        <p class="hint">The sorter put unassigned spikes in label 0. Positive numbers distinguish clusters within one recording. An electrode number lets us compare acquisition channels across dates. Matching sort numbers cannot identify a neuron across dates.</p>
+        <p>After the recording, sorting software split the spikes on each contact into groups called sorts. Sort 0 holds the spikes it did not assign to any group. Sorts numbered 1 and up, the positive sorts, are groups the software separated within that one recording. The contact number means the same channel on both dates, but sort numbers are set afresh in each recording. Sort 1 on 7 September and sort 1 on 14 September may be different cells, so these recordings cannot follow one neuron from one week to the next.</p>
       </div>
       <div class="data-block">
         <h3>Forecast the next 100 milliseconds</h3>
-        <p id="countCaption">Both forecasts target the same ten later bins. The first uses history through −10 ms. At +100 ms, the update adds the difference between the arm’s measured endpoint at +90 ms and the endpoint expected from its earlier velocity.</p>
+        <p id="countCaption">Both forecasts predict how many spikes this contact will record in the same ten later bins, from +100 to +200 ms. The earlier forecast is made from the history up to −10 ms. The motion update is made at +100 ms. It takes the arm’s measured end point at +90 ms, works out where the arm would have been if it had kept its earlier speed and direction, and gives the difference between the two to a second model that otherwise has the same inputs as the earlier forecast.</p>
         <div class="table-wrap"><table><thead><tr><th>Count at this contact</th><th>Recorded</th><th>Earlier forecast</th><th>Motion update</th></tr></thead><tbody id="predictions"></tbody></table></div>
+        <p>The rows count different groups of spikes: all exported sorts together, sort 0 alone, and the positive sorts. A forecast is an expected count, so it can be a fraction such as 1.250; the recorded count is a whole number of spikes.</p>
         <p class="hint" id="predictionNote"></p>
-        <details><summary>What if the model also heard the latest spikes?</summary>
-          <p>A second pair of models gets the spike counts right up to +100 ms. One also gets the measured change in position at +40 and +90 ms. Both predict only the later positive-sort total on this contact.</p>
+        <details><summary>Forecasts that also receive the most recent spikes</summary>
+          <p>A second pair of models receives the spike counts right up to +100 ms, so it knows the most recent activity. One of the two also receives how far the arm had moved at +40 and +90 ms. Both predict only one number: the later total of the positive sorts on this contact.</p>
           <p id="recent"></p>
         </details>
       </div>
-      <div class="data-block" id="outcome" hidden><h3>Across the held recordings</h3><p id="cohort"></p><p id="otherOutcomes"></p><p><a href="https://eliminatenoise.github.io/NeuroTranslation/papers/reach-feedback/one-week/">Read the cross-date study ↗</a></p></div>
-      <div class="download"><div><h3>Keep this recording</h3><p>Each animated model carries 30 measured positions. The complete reader also includes the counts, forecasts and source figures.</p></div>
+      <div class="data-block" id="outcome" hidden><h3>Across the held recordings</h3><p>The example above is a single reach. The result below covers every held reach that met the study’s rules. It uses Poisson deviance, a score of how far the forecast counts were from the recorded counts: lower means closer, and the cross-date study gives the exact formula. A negative change means the motion update scored lower, that is closer, than the forecast it is compared with. The mismatched-movement control gives the update the movement of a different reach, to check that the real movement is what matters. Each 95% interval is a range of plausible values found by redrawing groups of eight original trials many times.</p><p id="cohort"></p><p id="otherOutcomes"></p><p>Two further tests are reported here. The movement model that also used earlier spike counts had to improve the forecasts of both the hand and the elbow in both workspaces. A separate count model that already had the most recent spikes was given the movement as well, and it had to improve its forecast in both workspaces. Neither model passed its test.</p><p><a href="https://eliminatenoise.github.io/NeuroTranslation/papers/reach-feedback/one-week/">Read the cross-date study ↗</a></p></div>
+      <div class="download"><div><h3>Keep this recording</h3><p>Each animated model carries 30 measured positions. The complete reader also includes the counts, forecasts and source figures.</p><p>The two 3D files hold the selected recording’s marks and handle path as animated models. The complete offline reader is a ZIP file that opens this page, with every recording, on your own computer.</p></div>
         <div class="files"><a id="markers" download>Hand and forearm ↓</a><a id="encoder" download>Planar handle ↓</a><a id="offline" href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/reach-feedback-one-week.zip">Complete offline reader ↓</a></div>
       </div>
     </div>
   </section>
   <section id="data"><h2>Two days on the same apparatus</h2>
-    <p>Chowdhury, Glaser and Miller recorded rhesus macaque C reaching to targets in two workspaces. The models learned from the near workspace on 7 September. The test uses the near and far workspaces from two recording blocks on 14 September. Each replay is the first eligible original reach in its block and workspace, selected by controller timing before reading its measurements.</p>
+    <p>Chowdhury, Glaser and Miller recorded rhesus macaque C reaching to targets in two workspaces. The models learned from the near workspace on 7 September. The test uses the near and far workspaces from two recording blocks on 14 September. Each replay is the first eligible original reach in its block and workspace. It was chosen from the controller’s timing alone, before any of its measurements were read, so the choice could not favour a reach that suited the forecasts.</p>
     <div class="refs">
       <figure><a href="../reference/figure-2.webp"><img src="../reference/figure-2.webp" loading="lazy" alt="The reaching apparatus, macaque, optical arm markers and camera."></a><figcaption><b>Capture.</b> A camera follows the arm while the animal guides a cursor with a handle. Figure 2.</figcaption></figure>
       <figure><a href="../reference/figure-3.webp"><img src="../reference/figure-3.webp" loading="lazy" alt="Reaches in the near and far workspaces and example spike activity in each."></a><figcaption><b>Workspaces.</b> Near and far targets change the posture of the arm. Figure 3.</figcaption></figure>
       <figure><a href="../reference/figure-1.webp"><img src="../reference/figure-1.webp" loading="lazy" alt="Array locations and somatosensory receptive-field maps in the original study."></a><figcaption><b>Recording site.</b> The array samples area 2 of sensory cortex. These maps come from the original mapping sessions. Figure 1.</figcaption></figure>
     </div>
-    <p>The processed recordings share a 10 ms clock. Optical interpolation, filtering and offline spike sorting limit real-time interpretation. The export gives a spike count in each bin; it supplies neither a voltage trace nor the instant of each spike. These recordings cannot establish which peripheral nerves produced a response or whether a movement caused it.</p>
+    <p>All of the processed recordings share one clock with 10 ms steps. The camera positions were filled in between frames and filtered, and the spikes were sorted afterwards, so the timing does not show what a live system would see. The data give a spike count for each bin. They hold neither the electrical voltage trace nor the exact moment of each spike. Although the electrodes sit in a sensory area of the brain, these recordings cannot show which nerves in the arm produced a response, or whether a movement caused it.</p>
     <p class="refs-links"><a href="https://doi.org/10.5061/dryad.nk98sf7q7">Dryad data · CC0 ↗</a><a href="https://doi.org/10.7554/eLife.48198">Original paper &amp; figures ↗</a><a href="NOTICE.md">Methods and rights</a><a href="READ-ME.txt">Offline instructions</a></p>
   </section>
 </main></body></html>

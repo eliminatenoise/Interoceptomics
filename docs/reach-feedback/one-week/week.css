@@ -9,6 +9,12 @@
 #viewer .bands button:nth-child(3) {background-color: #e4e5f2}
 #viewer .bands button[aria-current="step"] {outline: 2px solid #244f48; outline-offset: -2px}
 #viewer .bands span {display: block}
+.intro nav.editions {width: auto; height: auto; margin: 0 0 .9rem; padding: 0; justify-content: flex-start; gap: 16px; font-size: .86rem}
+.intro nav.editions a {text-decoration: underline}
+@media(max-width: 520px) {
+  header nav[aria-label="Main navigation"] {height: auto; min-height: 54px; flex-wrap: wrap; justify-content: flex-start; column-gap: 16px; row-gap: 2px; padding-block: 8px}
+  header nav[aria-label="Main navigation"] > a {white-space: nowrap}
+}
 @media(max-width: 460px) {
   #viewer .bands button {font-size: .72rem; padding: .35rem .1rem}
   #viewer .bands span {font-size: .66rem}
