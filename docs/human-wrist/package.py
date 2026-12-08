@@ -4,7 +4,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 HERE = Path(__file__).resolve().parent
 FILES = (
-    "index.html", "recording-camera.js", "viewer.css", "viewer.js", "practice.js", "load.js", "prepare.py",
+    "index.html", "technical.html", "recording-camera.js", "viewer.css", "viewer.js", "practice.js", "load.js", "prepare.py",
     "range_reader.py", "requirements.txt", "array-digests.json", "READ-ME.txt",
     "LICENSE.txt", "Open on Linux.sh", "Open on macOS.command", "Open on Windows.cmd",
 )
@@ -20,7 +20,7 @@ def build():
             member.compress_type = ZIP_DEFLATED
             source = HERE.parent / "viewer" / name if name=="recording-camera.js" else HERE / name
             data = source.read_bytes()
-            if name=="index.html": data=data.replace(b"../viewer/recording-camera.js",b"recording-camera.js")
+            if name in ("index.html", "technical.html"): data=data.replace(b"../viewer/recording-camera.js",b"recording-camera.js")
             archive.writestr(member,data,compresslevel=9)
     return destination
 

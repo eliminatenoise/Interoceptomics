@@ -24,7 +24,7 @@
 
   async function readFile(file, ticket) {
     if (file.size !== byteLength) throw Error("This file differs from the one-second format. Use the converter below.");
-    if (!globalThis.crypto?.subtle) throw Error("File verification needs a current browser. Open the offline edition or the secure live page.");
+    if (!globalThis.crypto?.subtle) throw Error("File verification needs a current browser. Open the offline copy or the secure live page.");
     const bytes = await file.arrayBuffer();
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
     const hex = Array.from(digest, n => n.toString(16).padStart(2,"0")).join("");
