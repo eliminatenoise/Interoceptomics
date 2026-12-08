@@ -61,17 +61,23 @@ function shell(host) {
   return {root, field, orientation, callouts, scale, scaleText, scaleBar, readout, toolbar, label, parts, note};
 }
 
-function stills(ui, initial = 'all') {
+function stills(ui, initial, recover) {
   ui.field.querySelector('canvas')?.remove();
   ui.toolbar.querySelector('.hra-camera')?.remove();
-  ui.orientation.hidden = ui.scale.hidden = ui.parts.hidden = ui.label.hidden = ui.readout.hidden = true;
+  ui.scale.hidden = ui.parts.hidden = ui.label.hidden = ui.readout.hidden = true;
   ui.callouts.replaceChildren();
   ui.toolbar.hidden = false;
-  ui.note.textContent = 'Saved model views · rotate to switch between front and back.';
+  ui.note.setAttribute('role', 'status');
+  ui.note.textContent = 'Saved views show the whole organ. Use the turn buttons to see its front or back.';
+  const cameraTools = element('div', 'hra-camera', ui.toolbar);
+  const retry = element('button', '', cameraTools, 'Try 3D again');
+  retry.type = 'button';
+  retry.style.minHeight = '44px';
   const img = element('img', '', ui.field);
   ui.field.prepend(img);
-  let key = initial, back = false;
+  let state = initial;
   function show() {
+    const {key, back} = state;
     const view = back ? 'back' : 'front';
     const name = organs[key]?.name || 'Cord, heart, colon and bladder';
     const {width, height} = ui.field.getBoundingClientRect();
@@ -86,21 +92,57 @@ function stills(ui, initial = 'all') {
   const observer = new ResizeObserver(show);
   observer.observe(ui.field);
   show();
-  return {
-    select(next) { if (keys.includes(next)) { key = next; back = false; show(); } },
-    orbit(delta) { if (delta) { back = !back; show(); } },
-    reset() { back = false; show(); }, resize: show
+  const fallback = {
+    select(key) { if (keys.includes(key)) { state = {key, part: 0}; show(); } },
+    orbit(delta) {
+      if (delta) { state = {...state, back: !state.back, camera: null}; show(); }
+    },
+    reset() { state = {...state, back: false, camera: null}; show(); },
+    resize: show,
+    snapshot() { return state; },
+    dispose() { observer.disconnect(); }
   };
+  retry.onclick = async () => {
+    const restoreFocus = document.activeElement === retry;
+    retry.disabled = true;
+    ui.note.textContent = 'Opening the 3D model…';
+    if (await recover(fallback, retry, restoreFocus)) return;
+    ui.note.textContent = '3D is still unavailable. You can keep using these saved views.';
+    retry.disabled = false;
+  };
+  return fallback;
 }
 
 export async function createBody(host, onSelect) {
   const ui = shell(host);
   let engine;
+
+  async function recover(fallback, retry, restoreFocus) {
+    const next = shell(document.createElement('div'));
+    let candidate;
+    try {
+      candidate = await createInteractive(next);
+      candidate.restore(fallback.snapshot());
+    } catch (error) {
+      candidate?.dispose();
+      console.info('Cord and organ model could not reopen in 3D.', error);
+      return false;
+    }
+    const focus = restoreFocus && (document.activeElement === retry || document.activeElement === document.body) &&
+      host.getClientRects().length > 0;
+    fallback.dispose();
+    engine = candidate;
+    host.replaceChildren(next.root);
+    engine.resize();
+    if (focus) next.field.querySelector('canvas').focus({preventScroll:true});
+    return true;
+  }
+
   try {
     engine = await createInteractive(ui);
   } catch (error) {
     console.info('Cord and organ model opened as saved views.', error);
-    engine = stills(ui);
+    engine = stills(ui, {key:'all', part:0}, recover);
   }
   return {
     select(key) { engine.select(key); },
@@ -139,6 +181,7 @@ export async function createBody(host, onSelect) {
         organAsset(local('organ-source.json'), response => response.json())
       ]);
       const asset = await new GLTFLoader().parseAsync(file, new URL('./', modelUrl).href);
+      if (renderer.getContext().isContextLost()) throw new Error('Graphics context lost while loading');
       model = {scene: asset.scene, meta};
     } catch (error) {
       controls.dispose(); renderer.dispose(); throw error;
@@ -310,6 +353,26 @@ export async function createBody(host, onSelect) {
       ui.note.textContent = 'Drag to rotate. Use two fingers or select Pan to move the view. Tap an organ to identify it.';
       frame(0);
     }
+    function snapshot() {
+      return {key:selected, part:Number(ui.parts.value), back:camera.position.z < controls.target.z,
+        camera:{position:camera.position.toArray(), target:controls.target.toArray(), zoom:camera.zoom}};
+    }
+    function restore(state) {
+      select(state.key);
+      ui.parts.value = String(state.part);
+      frame(state.part);
+      if (state.camera) {
+        camera.position.fromArray(state.camera.position);
+        controls.target.fromArray(state.camera.target);
+        camera.zoom = state.camera.zoom;
+        camera.updateProjectionMatrix();
+        controls.update();
+      } else {
+        const startsFromBack = camera.position.z < controls.target.z;
+        if (Boolean(state.back) !== startsFromBack) orbit(Math.PI);
+      }
+      resize();
+    }
     function orbit(delta) {
       if (!Number.isFinite(delta)) return;
       view.copy(camera.position).sub(controls.target).applyAxisAngle(new THREE.Vector3(0,1,0), delta);
@@ -386,15 +449,30 @@ export async function createBody(host, onSelect) {
     controls.addEventListener('change', draw);
     const observer = new ResizeObserver(resize);
     observer.observe(ui.field);
-    canvas.addEventListener('webglcontextlost', e => {
-      e.preventDefault(); lost = true; pointerEvents.abort(); observer.disconnect(); controls.dispose();
-      window.setTimeout(() => { engine = stills(ui, selected); }, 0);
-    }, {once:true});
-    bindInspectionLight(canvas,ui.field,(x,y)=>{
+    const disposeLight = bindInspectionLight(canvas,ui.field,(x,y)=>{
       keyLight.position.set(-2+2.8*x,3.4+2.2*y,3);
       renderer.render(world,camera);
     });
+    function dispose() {
+      if (lost) return;
+      lost = true;
+      pointerEvents.abort();
+      observer.disconnect();
+      controls.dispose();
+      disposeLight();
+      for (const geometry of new Set(Object.values(meshes).flat().map(mesh => mesh.geometry))) geometry.dispose();
+      for (const material of materials.values()) material.dispose();
+      renderer.dispose();
+    }
+    const interactive = {select, orbit, restore, dispose,
+      reset() { frame(Number(ui.parts.value)); }, resize};
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault();
+      const state = snapshot();
+      dispose();
+      if (engine === interactive) engine = stills(ui, state, recover);
+    }, {once:true});
     select('all');
-    return {select, orbit, reset() { frame(Number(ui.parts.value)); }, resize};
+    return interactive;
   }
 }

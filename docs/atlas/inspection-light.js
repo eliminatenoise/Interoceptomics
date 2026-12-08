@@ -91,4 +91,5 @@ export function bindInspectionLight(canvas, host, illuminate) {
   window.addEventListener('pagehide', event => {
     if (!event.persisted) dispose();
   }, options);
+  return dispose;
 }
