@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 HERE = Path(__file__).resolve().parent
 FILES = (
     "recording-camera.js",
-    "index.html", "style.css", "surface.js", "geometry.js", "body.js", "viewer.js",
+    "index.html", "technical.html", "style.css", "surface.js", "geometry.js", "body.js", "viewer.js",
     "METHODS.md", "LICENSE.txt", "MAKEHUMAN-CC0.txt", "derive_surface.py",
     "Open on Linux.sh", "Open on macOS.command", "Open on Windows.cmd",
 )
@@ -16,7 +16,7 @@ def offline_contents(name):
     if name == 'recording-camera.js':
         return (HERE.parent/'viewer'/name).read_bytes()
     data=(HERE/name).read_bytes()
-    if name == 'index.html':
+    if name in ('index.html', 'technical.html'):
         return data.replace(b'../viewer/recording-camera.js', b'recording-camera.js')
     return data
 
