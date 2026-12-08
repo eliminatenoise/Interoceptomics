@@ -353,7 +353,7 @@ export async function createBody(host, onSelect) {
       canvas.focus({preventScroll:true});
       pressedPointers.add(event.pointerId);
       press = pressedPointers.size === 1 && event.isPrimary && event.button === 0
-        ? {id: event.pointerId, x: event.clientX, y: event.clientY}
+        ? {id: event.pointerId, type: event.pointerType, x: event.clientX, y: event.clientY}
         : undefined;
     });
     canvas.addEventListener('pointermove', event => {
@@ -361,6 +361,10 @@ export async function createBody(host, onSelect) {
     });
     canvas.addEventListener('lostpointercapture', releasePointer);
     const pointerOptions = {signal: pointerEvents.signal};
+    // A second finger can land on the controls or page while the model has the first finger captured.
+    window.addEventListener('pointerdown', event => {
+      if (press?.type === 'touch' && event.pointerType === 'touch' && event.pointerId !== press.id) press = undefined;
+    }, {...pointerOptions, capture:true});
     window.addEventListener('pointercancel', releasePointer, pointerOptions);
     window.addEventListener('pointerup', releasePointer, pointerOptions);
     window.addEventListener('blur', () => {
