@@ -82,7 +82,40 @@ readMetadata('../assets/atlas-region-locations.json').then(index=>{
   locations=index?.regions??{};
   if(current==='brain'&&!cut)setNativePoint(locations[brain[landmark][2]]?.left);
 });
-const cuts=await fetch('sections/index.json').then(r=>r.ok?r.json():null).catch(()=>null);
+let cuts, cutsPending=false, cutsFailed=false;
+const sectionIndexHash='cddd03b2d6fbcd0bb2edaa543a095f262a261b4d4b78c58f517917e5e06b970a';
+
+async function hashBytes(bytes){
+  const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+  return Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');
+}
+
+function showBrainModes(){
+  $('brain-modes').hidden=current!=='brain'||!cuts?.landmarks[landmark];
+}
+
+async function prepareSections(retry=false){
+  if(cuts||cutsPending||(cutsFailed&&!retry))return;
+  cutsPending=true;
+  cutsFailed=false;
+  const request=new AbortController();
+  const timeout=setTimeout(()=>request.abort(),10000);
+  try{
+    const response=await fetch('sections/index.json',{signal:request.signal,cache:retry?'reload':'default'});
+    if(!response.ok)throw Error('Section index request failed');
+    const bytes=await response.arrayBuffer();
+    if(await hashBytes(bytes)!==sectionIndexHash)throw Error('Section index differs from the atlas release');
+    cuts=JSON.parse(new TextDecoder().decode(bytes));
+  }catch{
+    cutsFailed=true;
+  }finally{
+    clearTimeout(timeout);
+    cutsPending=false;
+  }
+  // Read the current bookmark only if the visitor is still looking at a section.
+  if(current==='brain'&&cut)readFragment();
+  else showBrainModes();
+}
 function showOrganCaption(key){
   const caption=$('view-caption');
   const text=organs[key][1];
@@ -124,7 +157,10 @@ function refreshHash(mode='push'){
   }
   if(routeId){q.set('route',routeId);q.set('step',stepIndex);}
   const fragment='#'+q;
-  if(onlineSelection)onlineSelection.href=onlineAtlas+fragment;
+  if(onlineSelection){
+    onlineSelection.href=onlineAtlas+fragment;
+    onlineSelection.hidden=current==='brain'&&cut&&!cutPoint;
+  }
   if(current==='body')$('organ-gallery').querySelector('a').href='organ/index.html'+fragment;
   if(fragment===location.hash)return;
   if(mode==='push')history.pushState(null,'',fragment);
@@ -231,9 +267,7 @@ async function loadCut(info,slice,retry=false,savedPoint){
     const response=await fetch(slice.image,{signal:request.signal,cache:retry?'reload':'default'});
     if(!response.ok)throw Error('Section request failed');
     const bytes=await response.arrayBuffer();
-    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-    const hash=Array.from(digest,n=>n.toString(16).padStart(2,'0')).join('');
-    if(hash!==slice.sha256)throw Error('Section differs from the atlas index');
+    if(await hashBytes(bytes)!==slice.sha256)throw Error('Section differs from the atlas index');
     if(request.signal.aborted)return;
     const image=$('cut-image');
     imageURL=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
@@ -284,14 +318,16 @@ function show(scene,key,historyMode='push',retryCut=false,savedPoint){
   for(const b of document.querySelectorAll('[data-scene]'))b.setAttribute('aria-pressed',String(b.dataset.scene===scene));
   $('organ-gallery').hidden=scene!=='body';
   for(const id of ['brain','body','plate']){$(id+'-pane').hidden=id==='plate'?!isPlate:scene!==id;$(id+'-controls').hidden=$(id+'-pane').hidden;}
-  $('brain-modes').hidden=scene!=='brain'||!cuts?.landmarks[landmark];
-  if(scene!=='brain'||!cuts?.landmarks[landmark])cut=false;
+  if(scene==='brain')void prepareSections(retryCut);
+  showBrainModes();
+  const sectionInfo=cuts?.landmarks[landmark];
+  if(scene!=='brain'||(cuts&&!sectionInfo))cut=false;
   const showCut=scene==='brain'&&cut;
   $('cut-pane').hidden=!showCut;$('cut-controls').hidden=!showCut;
   $('surface').setAttribute('aria-pressed',String(!showCut));$('section').setAttribute('aria-pressed',String(showCut));
   if(showCut){
     $('brain-pane').hidden=true;$('brain-controls').hidden=true;
-    $('cut-back').disabled=cutIndex===0;$('cut-forward').disabled=cutIndex===2;
+    $('cut-back').disabled=!sectionInfo||cutIndex===0;$('cut-forward').disabled=!sectionInfo||cutIndex===2;
   }else if(scene==='brain'){
     const still=$('brain-start').querySelector('img');still.src='brain/'+landmark+'.webp';still.alt=brain[landmark][0]+' · rendered atlas reference';
     if(brainReady)snapBrain();
@@ -314,8 +350,13 @@ function show(scene,key,historyMode='push',retryCut=false,savedPoint){
   const parcel=scene==='brain'?brain[landmark][2]:null;
   $('native-point').textContent=showCut?'Open the marked voxel in all three planes':'Inspect this atlas voxel in all three planes';
   if(showCut){
-    const info=cuts.landmarks[landmark];
-    loadCut(info,info.slices[cutIndex],retryCut,savedPoint);
+    if(sectionInfo)loadCut(sectionInfo,sectionInfo.slices[cutIndex],retryCut,savedPoint);
+    else{
+      $('cut-position').textContent=cutsFailed?'The section list could not be verified.':'Loading the section list…';
+      $('cut-retry').hidden=!cutsFailed;
+      $('view-caption').textContent='';
+      setNativePoint(null);
+    }
   }else setNativePoint(locations[parcel]?.left);
   refreshHash(historyMode);
 }
