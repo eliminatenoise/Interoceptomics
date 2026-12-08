@@ -68,6 +68,21 @@ def offline_rights(data, prefix):
     return data.replace(original, local)
 
 
+def local_companion_links(slug, name, data):
+    """Link to the wrist and cortex viewers included in the guide."""
+    routes = {
+        ('cross-person-wrist', 'cross-person-wrist/index.html'): ('human-wrist/', 'atlas/'),
+        ('human-wrist', 'human-wrist/index.html'): ('cross-person-wrist/', 'recorded-cortex/'),
+    }
+    host = 'https://eliminatenoise.github.io/Interoceptomics/'
+    for route in routes.get((slug, name), ()):
+        online = f'href="{host}{route}"'.encode()
+        if data.count(online) != 1:
+            raise ValueError('A companion navigation link changed.')
+        data = data.replace(online, f'href="/{route}"'.encode())
+    return data
+
+
 def companion_bytes(product, commit, override, fetch):
     url = product.get('archive_url')
     if url is None:
@@ -136,7 +151,7 @@ def main():
                         name = checked_name(member.filename)
                         if stat.S_ISLNK(member.external_attr >> 16):
                             raise ValueError('Unexpected symlink in ' + product['path'])
-                        data = original.read(member)
+                        data = local_companion_links(slug, name, original.read(member))
                         mode = 0o755 if member.external_attr >> 16 & 0o111 else 0o644
                         add(f'www/packages/{slug}/{name}', data, mode)
                     for prefix, folder in product['routes'].items():

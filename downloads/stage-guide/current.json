@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1173,
-  "bytes": 109797220,
-  "sha256": "06199f5a3b2623eaf9e2ef51b2f4f4c25974ffc6e12ffbb44ba8f7fe2e2b8a7c",
-  "prior_unmodified_members": 1163,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-circuit-navigation-20261208/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-circuit-navigation-20261208/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "backslash-circuit-navigation-20261208",
+  "bytes": 109797293,
+  "sha256": "793f5616ce5f9129974ed27615ebca2b1f564f9ed3a7eabfd69c047b66771dc2",
+  "prior_unmodified_members": 1160,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-mobile-layouts-20261208/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-mobile-layouts-20261208/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-mobile-layouts-20261208",
   "previous_archive": {
-    "version": "backslash-organ-touch-selection-20261208",
-    "sha256": "f29229940a81e5436bb741cf99c4837ad054f1c40cd6650890e096d56a76b36f",
-    "bytes": 109796327,
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-touch-selection-20261208/Interoceptomics-Stage-Guide.zip",
-    "commit": "6fdeedb24651f1ecf1ea94dce25d2bee1d50070e"
+    "version": "backslash-circuit-navigation-20261208",
+    "sha256": "06199f5a3b2623eaf9e2ef51b2f4f4c25974ffc6e12ffbb44ba8f7fe2e2b8a7c",
+    "bytes": 109797220,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-circuit-navigation-20261208/Interoceptomics-Stage-Guide.zip",
+    "commit": "6baa3e61dc8dd11cb19c29af8c58701e738d36c5"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

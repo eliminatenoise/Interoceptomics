@@ -46,8 +46,8 @@
       "routes": {
         "/cross-person-wrist/": "cross-person-wrist/"
       },
-      "sha256": "e405f7107997122cb65a5523f5ae60d3fb374725a96614ef39a08fa81598868a",
-      "git_blob": "818b711d1e239fa324c414ba9976f56e942c08c1"
+      "sha256": "dea440d188f6f88063c8254b7ca87a6a0862e57ea6d444b058d27d22da2efb7e",
+      "git_blob": "5d46653cf69cbb8da49f29622daf1d08041d67bf"
     },
     "cylinder-rotation": {
       "path": "downloads/cylinder-rotation.zip",
@@ -84,8 +84,8 @@
       "routes": {
         "/human-wrist/": "human-wrist/"
       },
-      "sha256": "e53d8a468a59212be967bff18adfa94832586a6467bb0c9f19429b8829be0be9",
-      "git_blob": "e30b7f8d25f944929c42f588a0a3bd8fea395c3b"
+      "sha256": "d0adff5bb861231aba6731932f818c8b3122f85a652bb2f2ea9000c9362c47bd",
+      "git_blob": "30758f6ec9ac900ee5077bf8ff1ad703ae0a35c3"
     },
     "muscle-and-motion": {
       "path": "downloads/muscle-and-motion.zip",
@@ -133,16 +133,16 @@
         "/cortex-coverage/": "docs/cortex-coverage/",
         "/recorded-cortex/": "docs/recorded-cortex/"
       },
-      "sha256": "fa5b2fd1974ee108dbba9509ed0f3163540eb70733162edcbb7a1cad1884d7f4",
-      "git_blob": "99ce9fdad8284a7bd7c02aa6df3c0d43b1934bd6"
+      "sha256": "de1b6ae611a098ba83cf12856fbb0b84df5580a5b76a61b451be7b283a862e54",
+      "git_blob": "1b5654a74a5defe25b45d39fc80f9e0409ad1347"
     },
     "scalp-and-arm": {
       "path": "downloads/scalp-and-arm.zip",
       "routes": {
         "/scalp-and-arm/": ""
       },
-      "sha256": "5ef2c249f8095dec3a7151559a26a86148585cc0445739f4173d980965385dc2",
-      "git_blob": "bf09658e6d36234771895c1a32d8edf3d2586952"
+      "sha256": "087a595cbbad4566d8fcb5bcfc064c6752519171bd0d45e68b6ebbcb0858715b",
+      "git_blob": "98af13efaba13e0cb8825987aa12db169603fbaa"
     },
     "stride-signals": {
       "path": "downloads/stride-signals.zip",
@@ -157,8 +157,8 @@
       "routes": {
         "/target-reach/": "target-reach/"
       },
-      "sha256": "0648a44209abd03accf3c6555bab181f636950ccfa334f6d766a12ef13f923e5",
-      "git_blob": "4867b7b0e7a9b7bc763fe07532ce2e518c965a36"
+      "sha256": "5f2df8a107fa1e7fafaf7586f90776d15cac650c5c80d3e87877b40a8073705a",
+      "git_blob": "6ff3de1b061c1c00c525bf3f87eb6f0991a0f7b4"
     },
     "visceral-clock": {
       "path": "downloads/visceral-clock.zip",
@@ -238,7 +238,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "3543f2acd7f32ccefb25cad4d3e315c5e2e815a4",
+    "docs/stages/index.html": "9df92959470c29bfef7ca99dac4ba011c9b9fd5a",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -594,7 +594,7 @@
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "8831a4d4569b1becba856b5835f93d5a1e0998f4",
+    "docs/START.html": "e7835e519166adb872c1486dfc8a449d879a38ef",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
@@ -711,7 +711,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "45ebec48f84fcba5c28b3466776bea4e4e62f0e0a120a873c2f097e7560a4eb9",
+    "docs/stages/index.html": "f89756a04a7ea40b8ea091ad0452e254122ad1b297dfcb82d9b9070cfd00e985",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -1066,7 +1066,7 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "fc90a0000b4c93fce5fae2b3a749390b5b6e073ae858daa586a569439ea61bfd",
+    "docs/START.html": "87d3e4549e6d54ef1a1089d5767112065e8b55eff5a99f3eafea12d3096377c9",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
@@ -1557,8 +1557,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "backslash-circuit-navigation-20261208",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-circuit-navigation-20261208/Interoceptomics-Stage-Guide.zip"
+    "tag": "stage-guide-mobile-layouts-20261208",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-mobile-layouts-20261208/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",
