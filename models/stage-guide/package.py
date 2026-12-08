@@ -65,9 +65,13 @@ def offline_companions(data, archives, game_archive):
 
 
 def offline_rights(data, prefix):
-    original = b'(docs/stages/recording/treadmill/SOURCES.md)'
-    local = f'({prefix}stages/recording/treadmill/SOURCES.md)'.encode('ascii')
-    return data.replace(original, local)
+    guide_paths = ('stages/recording/treadmill/SOURCES.md', 'heartbeat-ahead/',
+                   'stages/muscle-pressure/', 'stages/muscle-pressure/NOTICE.md')
+    for path in guide_paths:
+        data = data.replace(f'(docs/{path})'.encode('ascii'), f'({prefix}{path})'.encode('ascii'))
+    heartbeat_notice = ('https://github.com/eliminatenoise/Interoceptomics/blob/'
+                        'aac6818ca37e5e2bbe68169b43c2bea73f03b44e/models/heartbeat-ahead/NOTICE.md')
+    return data.replace(b'(models/heartbeat-ahead/NOTICE.md)', f'({heartbeat_notice})'.encode('ascii'))
 
 
 def local_companion_links(slug, name, data):

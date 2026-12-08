@@ -418,7 +418,7 @@ const models = {
     offlineReading: 'Keep the game ZIP beside the extracted guide or its launcher. Restart the launcher after adding the ZIP. Press F in the game to type a movement. Choose Move or press Enter. Press C to open the camera controls, then select Start camera to request video. ' + cameraRestart,
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-permission-focus-20261208/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-forecast-camera-focus-20261209/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },

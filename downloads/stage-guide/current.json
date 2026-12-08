@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1173,
-  "bytes": 109798905,
-  "sha256": "2f4960bf4c8471635c89655196a9e571b4a268544d36c065e2e8ce4245142475",
-  "prior_unmodified_members": 1163,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-current-neurosurge-20261208/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-current-neurosurge-20261208/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-current-neurosurge-20261208",
+  "bytes": 109801279,
+  "sha256": "6a0ad07378912c51e30b1a826edcf9ea723044b74a6585bc617a39395be3c3c4",
+  "prior_unmodified_members": 1155,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-movement-forecast-20261209/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-movement-forecast-20261209/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-movement-forecast-20261209",
   "previous_archive": {
-    "version": "backslash-organ-3d-recovery-20261208",
-    "sha256": "6d7b6149fed7972b4406d7d87a0343236e78cddb68fd47dafae83d5db0ed380a",
-    "bytes": 109798365,
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-3d-recovery-20261208/Interoceptomics-Stage-Guide.zip",
-    "commit": "4e9fbbfccb644eb07d4cfc219bd5b6379d40d1f2"
+    "version": "stage-guide-current-neurosurge-20261208",
+    "sha256": "2f4960bf4c8471635c89655196a9e571b4a268544d36c065e2e8ce4245142475",
+    "bytes": 109798905,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-current-neurosurge-20261208/Interoceptomics-Stage-Guide.zip",
+    "commit": "38319447fe58a0aa040f1573c1cfdad78c6d6def"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
