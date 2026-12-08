@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1173,
-  "bytes": 109801817,
-  "sha256": "ba0f56a82682f1fa16b97949aa1c911a1d653a7f898e7541d889d90b1b6bb060",
-  "prior_unmodified_members": 1165,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-download-progress-20261209/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-download-progress-20261209/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "backslash-organ-download-progress-20261209",
+  "bytes": 109801968,
+  "sha256": "cdd13b030303e4833bc8462f0fae7868466b0f35961d71f3258368c04787e74d",
+  "prior_unmodified_members": 1167,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-graphics-recovery-20261209/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-graphics-recovery-20261209/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "backslash-organ-graphics-recovery-20261209",
   "previous_archive": {
-    "version": "stage-guide-movement-forecast-20261209",
-    "sha256": "6a0ad07378912c51e30b1a826edcf9ea723044b74a6585bc617a39395be3c3c4",
-    "bytes": 109801279,
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-movement-forecast-20261209/Interoceptomics-Stage-Guide.zip",
-    "commit": "e98d26d58c60a7bf670c272aee70e3dc475e7ccc"
+    "version": "backslash-organ-download-progress-20261209",
+    "sha256": "ba0f56a82682f1fa16b97949aa1c911a1d653a7f898e7541d889d90b1b6bb060",
+    "bytes": 109801817,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-download-progress-20261209/Interoceptomics-Stage-Guide.zip",
+    "commit": "48e471084efd9049c39fade996a54724d41b7ca9"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -25,10 +25,10 @@
   "backslash_atlas": {
     "file": "Backslash-Atlas.zip",
     "members": 177,
-    "bytes": 82888215,
-    "sha256": "a36b41ceb682b807cf2da083f179844498e2ab21e809b73f264b28931f49b512",
+    "bytes": 82888350,
+    "sha256": "c1fdc90d243d8ffc89e4dbdd2e25d78b0bb871f8070cdfdd7286f2e3e0b982e2",
     "edition": "2026-12-04",
-    "git_blob": "a6b2c6169b4fe1f14325f1a70bf5c44ab42e424e",
+    "git_blob": "0e1e91a266d08a4084e8f1ecbab5914c2f049706",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
   },
   "target_reach": {

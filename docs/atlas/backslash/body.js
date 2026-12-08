@@ -6,7 +6,7 @@ const keys = ['all', ...Object.keys(organs)];
 const background = 0xf5f4ed;
 const forward = [0, 0, 1];
 
-async function organAsset(url, read) {
+async function organAsset(url, read, refresh) {
   // Keep a download alive as long as it keeps delivering bytes.
   async function attempt(options) {
     const request = new AbortController();
@@ -37,7 +37,7 @@ async function organAsset(url, read) {
   const lost = error => error instanceof TypeError || error?.name === 'NetworkError' || error?.name === 'AbortError';
   let result;
   try {
-    result = await attempt();
+    result = await attempt(refresh ? {cache: 'reload'} : undefined);
   } catch (error) {
     if (!lost(error)) throw error;
   }
@@ -152,7 +152,7 @@ export async function createBody(host, onSelect) {
     const next = shell(document.createElement('div'));
     let candidate;
     try {
-      candidate = await createInteractive(next);
+      candidate = await createInteractive(next, true);
       candidate.restore(fallback.snapshot());
     } catch (error) {
       candidate?.dispose();
@@ -183,21 +183,57 @@ export async function createBody(host, onSelect) {
     resize() { engine.resize(); }
   };
 
-  async function createInteractive(ui) {
+  async function createInteractive(ui, refresh = false) {
     const [THREE, {GLTFLoader}, {OrbitControls}] = await Promise.all([
       import('three'), import('../vendor/three/examples/jsm/loaders/GLTFLoader.js'),
       import('../vendor/three/examples/jsm/controls-OrbitControls.js')
     ]);
     const renderer = new THREE.WebGLRenderer({antialias: true, alpha: false});
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(background);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.03;
+    const cleanup = [];
+    const listeners = new AbortController();
+    function dispose() {
+      if (listeners.signal.aborted) return;
+      listeners.abort();
+      try {
+        for (const release of cleanup.reverse()) release();
+      } finally {
+        renderer.dispose();
+        if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
+      }
+    }
+    try {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setClearColor(background);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.03;
+      const modelUrl = local('organs.glb');
+      const [file, meta] = await Promise.all([
+        organAsset(modelUrl, response => response.arrayBuffer(), refresh),
+        organAsset(local('organ-source.json'), response => response.json(), refresh)
+      ]);
+      const {scene} = await new GLTFLoader().parseAsync(file, new URL('./', modelUrl).href);
+      const loaded = new Set();
+      scene.traverse(mesh => {
+        if (!mesh.isMesh) return;
+        loaded.add(mesh.geometry);
+        for (const material of [mesh.material].flat()) if (material) loaded.add(material);
+      });
+      cleanup.push(() => { for (const resource of loaded) resource.dispose(); });
+      if (renderer.getContext().isContextLost()) throw new Error('Graphics context lost while loading');
+      return mountInteractive(ui, {scene, meta}, {THREE, OrbitControls, renderer, signal:listeners.signal, cleanup, dispose});
+    } catch (error) {
+      dispose();
+      throw error;
+    }
+  }
+
+  function mountInteractive(ui, model, {THREE, OrbitControls, renderer, signal, cleanup, dispose}) {
     const canvas = renderer.domElement;
     const world = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, .001, 5);
     const controls = new OrbitControls(camera, canvas);
+    cleanup.push(() => controls.dispose());
     controls.enablePan = true;
     renderer.domElement.tabIndex = 0;
     controls.listenToKeyEvents(renderer.domElement);
@@ -205,19 +241,6 @@ export async function createBody(host, onSelect) {
     controls.maxZoom = 8;
     controls.minPolarAngle = .07;
     controls.maxPolarAngle = Math.PI - .07;
-    let model;
-    try {
-      const modelUrl = local('organs.glb');
-      const [file, meta] = await Promise.all([
-        organAsset(modelUrl, response => response.arrayBuffer()),
-        organAsset(local('organ-source.json'), response => response.json())
-      ]);
-      const asset = await new GLTFLoader().parseAsync(file, new URL('./', modelUrl).href);
-      if (renderer.getContext().isContextLost()) throw new Error('Graphics context lost while loading');
-      model = {scene: asset.scene, meta};
-    } catch (error) {
-      controls.dispose(); renderer.dispose(); throw error;
-    }
     canvas.setAttribute('aria-label', 'Female Human Reference Atlas organ surfaces. Drag to rotate, scroll to magnify, or tap a surface for its source name.');
     canvas.setAttribute('role', 'img');
     ui.field.prepend(canvas);
@@ -233,6 +256,7 @@ export async function createBody(host, onSelect) {
     camera.add(lightTarget);
     keyLight.target = fill.target = lightTarget;
     const groups = {}, meshes = {}, bounds = new Map(), materials = new Map(), labels = {};
+    cleanup.push(() => { for (const material of materials.values()) material.dispose(); });
     model.scene.updateMatrixWorld(true);
     for (const [key, name] of Object.entries(model.meta.groupNames)) {
       const group = model.scene.getObjectByName(name);
@@ -262,7 +286,7 @@ export async function createBody(host, onSelect) {
       labels[key] = {pos, line, dot, tag, side: organs[key].side};
     }
 
-    let selected = 'all', showMeshes = [], width = 1, height = 1, span = 1, ratio = 1, lost = false;
+    let selected = 'all', showMeshes = [], width = 1, height = 1, span = 1, ratio = 1;
     const box = new THREE.Box3(), target = new THREE.Vector3(), view = new THREE.Vector3();
     const ndc = new THREE.Vector3(), ray = new THREE.Raycaster();
     function updateLabels() {
@@ -316,7 +340,7 @@ export async function createBody(host, onSelect) {
       }
     }
     function draw() {
-      if (lost) return;
+      if (signal.aborted) return;
       camera.updateMatrixWorld();
       const direction = view.copy(camera.position).sub(controls.target).normalize();
       const angle = Math.round(Math.atan2(direction.x, direction.z) / (Math.PI / 4));
@@ -334,7 +358,7 @@ export async function createBody(host, onSelect) {
       renderer.render(world,camera);
     }
     function resize() {
-      if (lost) return;
+      if (signal.aborted) return;
       const rect = ui.field.getBoundingClientRect();
       if (rect.width < 2 || rect.height < 2) return;
       width = Math.round(rect.width); height = Math.round(rect.height);
@@ -435,9 +459,8 @@ export async function createBody(host, onSelect) {
       else if(e.key==='Home')frame(Number(ui.parts.value));
       else return;
       e.preventDefault();e.stopPropagation();
-    });
+    }, {signal});
     const pressedPointers = new Set();
-    const pointerEvents = new AbortController();
     let press;
     const releasePointer = event => {
       pressedPointers.delete(event.pointerId);
@@ -450,22 +473,21 @@ export async function createBody(host, onSelect) {
       press = pressedPointers.size === 1 && event.isPrimary && event.button === 0
         ? {id: event.pointerId, type: event.pointerType, x: event.clientX, y: event.clientY}
         : undefined;
-    });
+    }, {signal});
     canvas.addEventListener('pointermove', event => {
       if (press?.id === event.pointerId && moved(event)) press = undefined;
-    });
-    canvas.addEventListener('lostpointercapture', releasePointer);
-    const pointerOptions = {signal: pointerEvents.signal};
+    }, {signal});
+    canvas.addEventListener('lostpointercapture', releasePointer, {signal});
     // A second finger can land on the controls or page while the model has the first finger captured.
     window.addEventListener('pointerdown', event => {
       if (press?.type === 'touch' && event.pointerType === 'touch' && event.pointerId !== press.id) press = undefined;
-    }, {...pointerOptions, capture:true});
-    window.addEventListener('pointercancel', releasePointer, pointerOptions);
-    window.addEventListener('pointerup', releasePointer, pointerOptions);
+    }, {signal, capture:true});
+    window.addEventListener('pointercancel', releasePointer, {signal});
+    window.addEventListener('pointerup', releasePointer, {signal});
     window.addEventListener('blur', () => {
       pressedPointers.clear();
       press = undefined;
-    }, pointerOptions);
+    }, {signal});
     canvas.addEventListener('pointerup', e => {
       const pick = press?.id === e.pointerId && pressedPointers.size === 1 && e.button === 0 && !moved(e);
       releasePointer(e);
@@ -476,26 +498,17 @@ export async function createBody(host, onSelect) {
       const mesh = ray.intersectObjects(showMeshes, false)[0]?.object;
       ui.readout.hidden = !mesh;
       if (mesh) ui.readout.textContent = mesh.userData.label || mesh.name.replace(/^VH_F_/, '').replaceAll('_',' ');
-    });
-    ui.parts.addEventListener('change', () => frame(Number(ui.parts.value)));
+    }, {signal});
+    ui.parts.addEventListener('change', () => frame(Number(ui.parts.value)), {signal});
     controls.addEventListener('change', draw);
     const observer = new ResizeObserver(resize);
     observer.observe(ui.field);
+    cleanup.push(() => observer.disconnect());
     const disposeLight = bindInspectionLight(canvas,ui.field,(x,y)=>{
       keyLight.position.set(-2+2.8*x,3.4+2.2*y,3);
       renderer.render(world,camera);
     });
-    function dispose() {
-      if (lost) return;
-      lost = true;
-      pointerEvents.abort();
-      observer.disconnect();
-      controls.dispose();
-      disposeLight();
-      for (const geometry of new Set(Object.values(meshes).flat().map(mesh => mesh.geometry))) geometry.dispose();
-      for (const material of materials.values()) material.dispose();
-      renderer.dispose();
-    }
+    cleanup.push(disposeLight);
     const interactive = {select, orbit, restore, dispose,
       reset() { frame(Number(ui.parts.value)); }, resize};
     canvas.addEventListener('webglcontextlost', e => {
@@ -503,7 +516,7 @@ export async function createBody(host, onSelect) {
       const state = snapshot();
       dispose();
       if (engine === interactive) engine = stills(ui, state, recover);
-    }, {once:true});
+    }, {once:true, signal});
     select('all');
     return interactive;
   }
