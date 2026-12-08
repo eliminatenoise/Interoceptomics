@@ -20,7 +20,7 @@
       <div>
         <p class="label">Heartbeat forecast · Protocol 1</p>
         <h1>Heartbeat ahead</h1>
-        <p class="lead">Adding a breathing belt to heart timing reduced typical forecast error by <strong>0.33%</strong> in the development group. The protocol required a 2% reduction before moving to the planned tests of the belt and eye tracker.</p>
+        <p class="lead">Adding a breathing belt to heart timing reduced typical forecast error by <strong>0.33%</strong> in the development group. The protocol required a 2% reduction before moving to the planned tests of the belt and eye tracker. The check was not passed. The outcome, in the words the protocol fixed in advance, is <strong>“The method is not sensitive enough.”</strong></p>
       </div>
       <dl class="cohort">
         <div><dt>Development participants</dt><dd>42</dd></div>
@@ -78,7 +78,7 @@
           <h3 id="gate-title">Study threshold</h3>
           <div class="gate-values"><span><strong>0.33%</strong> typical reduction</span><span><strong>2%</strong> required</span></div>
           <div class="gate-track" aria-hidden="true"><i class="gate-observed"></i><i class="gate-required"></i></div>
-          <p class="small">The study stopped at this development check. The planned belt, eye-tracker and transfer tests remain open. The records of 102 people assigned to later tests or held in reserve stayed unopened.</p>
+          <p class="small">The study stopped at this development check, and its outcome is “The method is not sensitive enough.” The belt, eye-tracker and transfer questions were not answered. The records of 102 people assigned to later tests or held in reserve were never downloaded, and none will be under this version of the protocol.</p>
         </section>
       </section>
     </div>
@@ -93,9 +93,9 @@
     <section class="methods" aria-labelledby="methods-title">
       <h2 id="methods-title">What was compared</h2>
       <p>A heart period is the time between two heartbeats. The study used the electrical signal of the heart, called an ECG, to identify earlier beats. The target came from heartbeat times that the dataset authors checked by hand. The participants sat and watched short educational videos.</p>
-<p>The first rule repeats the last heart period it could see. The next two rules learn how to combine measurements. One uses the timing of the recent beats. The other also uses readings from the belt, which measures chest movement during breathing. Each rule was tested within a group of 42 people used to develop the method. The model that forecast a person used only the other development groups when it was fitted.</p>
+<p>The first rule repeats the last heart period it could see. The next two rules learn how to combine measurements. One uses the timing of the recent beats. The other also uses readings from the belt, which measures chest movement during breathing. Each rule was tested within a group of 42 people used to develop the method. The model that forecast a person used only the other development groups when it was fitted. The same 42 people were also used to choose the kind of model and its settings, so the scores of the two fitted rules, if anything, flatter the method. Nobody kept apart for testing was scored.</p>
 <p>For each person, the study squared the errors, averaged them and took the square root to put the score back in milliseconds. The average of those person-level scores is the number beside each rule. The threshold check used paired scores instead. It compared the two fitted rules within each person and summarized a typical change across people. That is the source of the 0.33% figure.</p>
-<p>The belt comparison was a check that the chosen method could detect an improvement before it evaluated an eye tracker. The result describes these recordings and the study’s rules. A separate test of transfer to new people remains open.</p>
+<p>The belt comparison was a check that the chosen method could detect an improvement before it evaluated an eye tracker. The check did not reach its threshold, so the study’s three questions stay unanswered: what the belt adds, what the eye tracker adds, and whether a model carries over to other people without a belt. The result describes these recordings and the study’s rules. It is not a claim about people in general.</p>
     </section>
     <section class="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Study and data</h2>

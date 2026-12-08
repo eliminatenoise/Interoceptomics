@@ -20,7 +20,7 @@
       <div>
         <p class="label">Heartbeat forecast · Protocol 1</p>
         <h1>Heartbeat ahead</h1>
-        <p class="lead">Adding a breathing belt to heart timing reduced typical forecast error by <strong>0.33%</strong> in the development group. The protocol required a 2% reduction before moving to the planned tests of the belt and eye tracker.</p>
+        <p class="lead">Adding a breathing belt to heart timing reduced typical forecast error by <strong>0.33%</strong> in the development group. The protocol required a 2% reduction before moving to the planned tests of the belt and eye tracker. The gate was not met. The protocol’s fixed outcome label is <strong>pipeline not sensitive</strong>.</p>
       </div>
       <dl class="cohort">
         <div><dt>Development participants</dt><dd>42</dd></div>
@@ -78,7 +78,7 @@
           <h3 id="gate-title">Study threshold</h3>
           <div class="gate-values"><span><strong>0.33%</strong> typical reduction</span><span><strong>2%</strong> required</span></div>
           <div class="gate-track" aria-hidden="true"><i class="gate-observed"></i><i class="gate-required"></i></div>
-          <p class="small">The study stopped at this development check. The planned belt, eye-tracker and transfer tests remain open. The records of 102 people assigned to later tests or held in reserve stayed unopened.</p>
+          <p class="small">The study stopped at this development check with the outcome “pipeline not sensitive”. The belt (P1), eye-tracker (P2) and transfer (S1) questions were not answered. The records of 102 people assigned to later tests or held in reserve were never fetched, and none will be under protocol version 1.</p>
         </section>
       </section>
     </div>
@@ -93,9 +93,9 @@
     <section class="methods" aria-labelledby="methods-title">
       <h2 id="methods-title">What was compared</h2>
       <p>The target at issue time <i>t</i> is the duration in milliseconds of the authors’ corrected R–R interval containing <i>t</i> + 2 s. Inputs have timestamps at or before <i>t</i> − 0.60 s. The issue grid starts at 33 s and advances in 0.5 s steps. The development set covers 252 recordings across experiments 4 and 5 of BBBD v1.2.</p>
-<p>Arm 0 persists the last permissible detected interval. Arm 1 fits ridge regression to 12 features from past ECG beats with penalty 100. Arm 2 adds 34 features from the forward-filtered belt and uses penalty 10. Models forecast the residual from the last detected interval. The five development folds hold whole people apart and give each participant equal weight.</p>
+<p>Arm 0 persists the last permissible detected interval. Arm 1 fits ridge regression to 12 features from past ECG beats with penalty 100. Arm 2 adds 34 features from the forward-filtered belt and uses penalty 10. Models forecast the residual from the last detected interval. The five development folds hold whole people apart and give each participant equal weight. The same folds chose the model family and the penalties, so the fold values are, if anything, optimistic. They are not a held-out result.</p>
 <p>The table reports mean participant root mean squared error in milliseconds on the matched mask for the belt comparison. The sensitivity check uses a paired statistic. For each person let <i>L</i> be the natural logarithm of heart-only error divided by heart-and-belt error. The check takes the median of all 903 pairwise averages, including a pair of each person with themselves. The resulting value was 0.003295517283 and the threshold was ln(1/0.98). Transforming back to the error ratio gives a 0.33% typical reduction.</p>
-<p>Version 1 stopped at the development threshold. The pupil and transfer questions remain open. The development comparison concerns predictive value under this clock and scoring rule.</p>
+<p>Version 1 stopped at the development threshold with the outcome “pipeline not sensitive”. The belt (P1), eye-tracker (P2) and transfer (S1) questions are not answered. The development comparison concerns predictive value under this clock and scoring rule. It is not a claim about people in general.</p>
     </section>
     <section class="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Study and data</h2>
