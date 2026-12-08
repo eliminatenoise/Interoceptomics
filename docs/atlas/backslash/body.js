@@ -7,20 +7,35 @@ const background = 0xf5f4ed;
 const forward = [0, 0, 1];
 
 async function organAsset(url, read) {
+  // A request that has had no answer for 20 seconds is stopped, so the view cannot wait without end.
   async function attempt(options) {
-    const response = await fetch(url, options);
+    const request = new AbortController();
+    const timer = setTimeout(() => request.abort(), 20000);
+    let response;
+    try {
+      response = await fetch(url, {...options, signal: request.signal});
+    } finally {
+      clearTimeout(timer);
+    }
     return response.ok ? {data: await read(response)} : {status: response.status};
   }
+  const failed = cause => Object.assign(new Error('Organ asset ' + cause + ': ' + url), {organDownload: true});
+  const lost = error => error instanceof TypeError || error?.name === 'NetworkError' || error?.name === 'AbortError';
   let result;
   try {
     result = await attempt();
   } catch (error) {
-    if (!(error instanceof TypeError) && error?.name !== 'NetworkError') throw error;
+    if (!lost(error)) throw error;
   }
   if (!result || [500, 502, 503, 504].includes(result.status)) {
-    result = await attempt({cache: 'reload'});
+    try {
+      result = await attempt({cache: 'reload'});
+    } catch (error) {
+      if (!lost(error)) throw error;
+      throw failed(error.name === 'AbortError' ? 'timed out' : 'unreachable');
+    }
   }
-  if ('status' in result) throw new Error('Organ asset ' + result.status + ': ' + url);
+  if ('status' in result) throw failed(result.status);
   return result.data;
 }
 
@@ -143,6 +158,7 @@ export async function createBody(host, onSelect) {
   } catch (error) {
     console.info('Cord and organ model opened as saved views.', error);
     engine = stills(ui, {key:'all', part:0}, recover);
+    if (error?.organDownload) ui.note.textContent = 'The 3D model did not download. ' + ui.note.textContent;
   }
   return {
     select(key) { engine.select(key); },
