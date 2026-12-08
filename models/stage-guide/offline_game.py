@@ -6,6 +6,7 @@ from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
 from pathlib import PurePosixPath
+from re import fullmatch
 from shutil import copyfileobj
 from threading import Thread
 from urllib.parse import quote, unquote, urlsplit
@@ -30,6 +31,8 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 
        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 WORKER_CSP = ("default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; "
               "object-src 'none'; base-uri 'none'; frame-ancestors 'none'")
+POSE_FRAME_CSP = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; "
+                  "object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'")
 
 
 class GameHandler(BaseHTTPRequestHandler):
@@ -68,7 +71,17 @@ class GameHandler(BaseHTTPRequestHandler):
                 self.send_error(404)
             return
         playable = member in (ENTRY, 'movement-mirror.html')
-        policy = WORKER_CSP if member == 'scene/src/camera/pose-worker.js' else CSP
+        wasm_worker = fullmatch(r'scene/src/camera/(?:pose-worker|hand-crop-worker)(?:-[0-9a-f]{64})?\.js', member)
+        wasm_worker = wasm_worker or member == 'scene/voice-offline/voice-worker.js'
+        pose_frame = fullmatch(r'scene/src/camera/pose-frame(?:-[0-9a-f]{64})?\.html', member) is not None
+        if wasm_worker:
+            policy = WORKER_CSP
+        elif pose_frame:
+            policy = POSE_FRAME_CSP
+        else:
+            policy = CSP
+        if member == ENTRY:
+            policy = policy.replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval'")
         name = PurePosixPath(member)
         study = (
             str(name.parent) in STUDY_DIRS and name.name in ('index.html','simple.html','technical.html','credits.html')
@@ -87,7 +100,7 @@ class GameHandler(BaseHTTPRequestHandler):
         self.send_header('Cross-Origin-Opener-Policy', 'same-origin')
         self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
         self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('X-Frame-Options', 'SAMEORIGIN' if study else 'DENY')
+        self.send_header('X-Frame-Options', 'SAMEORIGIN' if study or pose_frame else 'DENY')
         self.send_header('Cache-Control', 'no-cache')
         self.send_header('ETag', tag)
         if not fresh:

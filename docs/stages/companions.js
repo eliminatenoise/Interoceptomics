@@ -1,6 +1,6 @@
 const atlas = '../atlas/backslash/';
 
-export const cameraRestart = 'If the camera permission prompt takes focus, return to the game and select Start camera again.';
+export const cameraRestart = 'Keep the game tab visible while you allow video. If the game asks you to return, you have 15 seconds to bring it into focus. Choose Start camera again if you switched tabs during setup or the camera is off. Leaving the game while it is tracking stops the camera.';
 
 export const backslashDownload = {
   label: 'Download Backslash circuits and PDF (ZIP)',
@@ -415,10 +415,10 @@ const models = {
     title: 'Play NeuroSurge',
     url: neuro + 'previews/neurosurge/',
     reading: 'Choose Full or Lite. Press F to type a movement or open Browse movements. Press Move or Enter to submit. The simulated glow spreads from the active point and fades back towards it. Press C to open the motion recorder. Choose a limb under Follow, then select Start camera to request video. ' + cameraRestart,
-    offlineReading: 'Open NeuroSurge Lite in its own tab. If you still need the game ZIP, the tab shows where to get it. In the current Lite, press F and open Browse movements, then choose Move or press Enter to run the command. Press C to open the camera controls.',
+    offlineReading: 'Keep the game ZIP beside the extracted guide or its launcher. Restart the launcher after adding the ZIP. Press F in the game to type a movement. Choose Move or press Enter. Press C to open the camera controls, then select Start camera to request video. ' + cameraRestart,
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-mirror-20261201-activation-wave/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-camera-permission-focus-20261208/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },
