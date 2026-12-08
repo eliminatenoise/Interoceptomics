@@ -2,22 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When glass slips under a fingertip · Interoceptomics</title>
+<title>When glass slips under a fingertip · Simple · Interoceptomics</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="finger.js"></script><script defer src="shading.js"></script><script defer src="scene.js"></script><script defer src="../viewer/recording-camera.js"></script><script defer src="viewer.js"></script><script defer src="clock.js"></script>
 </head>
 <body>
-<header><a href="https://eliminatenoise.github.io/Interoceptomics/">Interoceptomics</a><a href="#sources">Sources &amp; methods ↓</a></header>
+<header><a href="https://eliminatenoise.github.io/Interoceptomics/">Interoceptomics</a><nav aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav><a href="#sources">Sources &amp; methods ↓</a></header>
 <main>
 <h1>When glass slips under a fingertip</h1>
-<p class="lead">Hold the finger still and move the glass. A force sensor reads the load across the whole contact. A camera sees the skin move in patches. An electrode in the median nerve listens to one sensory fibre.</p>
+<p class="lead">This atlas shows how touch on a fingertip is measured while a sheet of glass slides under a finger that is held still. Three instruments record at the same time. A force sensor reads the load across the whole area where finger and glass touch. A camera looks at the contact through the glass and sees the skin move in small patches. A thin electrode placed in the median nerve, one of the main nerves of the arm, records the electrical impulses of one sensory nerve fibre. That is a direct recording from a nerve, unlike sensors on the skin that pick up muscle activity.</p>
 <p class="lead"><a href="https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/main/downloads/fingertip-touch.zip">Download the fingertip atlas (ZIP)</a></p>
 <section class="pair" aria-label="Passive touch illustration">
 <article class="scene panel">
 <div class="heading"><h2>At the glass</h2><span>3D illustration</span></div>
 <div class="reference-camera-controls" data-camera-for="scene" aria-label="Model camera"><button type="button" data-camera="pan" aria-pressed="false">Pan</button> <button type="button" data-camera="farther">Zoom out</button> <button type="button" data-camera="closer">Zoom in</button> <button type="button" data-camera="reset">Reset view</button></div><canvas tabindex="0" id="scene" width="640" height="356" aria-label="Rotatable right index finger resting at an angle on a transparent glass plate">Right index finger above the moving glass. The finger pad faces the glass and the finger stays still.</canvas>
 <div class="scene-tools"><label for="angle">Rotate</label><input type="range" id="angle" min="-180" max="180" value="-13"><button id="side" type="button">Side view</button></div>
-<p>The robot pressed the glass against the finger with a target of <strong>4 N</strong>, then slid it along the skin. The illustration shows where contact occurs. The study located each fibre’s sensitive patch by testing the skin.</p>
+<p>This drawing is an illustration, not a measurement. It shows a right index finger above the glass, with the soft pad facing it. The finger stays still and the glass moves. Drag the finger or use the Rotate slider to turn it, and press Side view to see it from the side. Pan, Zoom out, Zoom in and Reset view move the view. Pin light holds the round examination light where you last pointed, and Pause light stops its slow sweep; neither changes the drawing itself.</p>
+<p>In the experiment, a robot pressed the glass straight onto the finger pad, aiming for a force of <strong>4 N</strong> (four newtons, about the weight of a 400 g object resting on the finger), and then slid the glass along the skin. The drawing shows where the finger and the glass touch.</p>
+<p>Each sensory nerve fibre responds to touch on its own small patch of skin, called its receptive field. The researchers found each fibre’s patch by testing the skin to see which spot affected its firing.</p>
 </article>
 <article class="panel traces">
 <div class="heading"><h2>Force and firing</h2><span>Invented example</span></div>
@@ -26,22 +28,24 @@
 <div class="ends"><span>Window 1</span><span>Window 71</span></div>
 <div class="scrub"><label for="frame">Window</label><input id="frame" type="range" min="1" max="71" value="36"><output for="frame" id="frame-value">36 / 71</output></div>
 <div class="controls"><button type="button" id="play">Play</button><button type="button" id="next">Next spike</button></div>
-<p>Slide along the flat part of the force curve. At the same load, one later window can contain a spike and the next can be quiet. Here the values and timing were invented to make that difference visible.</p>
+<p>This panel is an invented example. Time is cut into 71 counting windows, each 20 milliseconds long. For each window the panel shows two numbers. The first is the tangential load just before the window: the sideways force of the glass pulling along the skin. The second is how many spikes, brief electrical impulses, the nerve fibre fired in the window just after.</p>
+<p>Move the Window slider, press Play to step through the windows, or press Next spike to jump to the next window that holds a spike. Along the flat part of the force curve the load stays the same, yet one window can hold a spike while the next one is quiet. The values and their timing were invented to make that difference easy to see. The measured example behind them is described at the end of the page.</p>
 </article>
 </section>
 <section class="patch-section panel" aria-labelledby="patch-title">
 <div class="patch-words"><div class="heading"><h2 id="patch-title">What the camera adds</h2></div>
-<p>Pick three features on the skin and join them into a triangle. If two approach each other, that patch shortens along the line between them. A plate force in newtons can’t tell you how much shorter that line became.</p>
-<p>Move the two points in this drawing. The dotted outline keeps their starting positions. This control has its own scale, separate from the force and spike windows.</p>
+<p>The force sensor gives one reading for the whole contact. The camera can show what happens inside it. Pick three features on the skin and join them into a triangle. If two of them move towards each other, the patch of skin between them has become shorter along the line that joins them. A force measured by the plate, in newtons, cannot tell you how much shorter that line became.</p>
+<p>Move the slider to bring the two points closer together or push them apart. The dotted outline keeps their starting positions, and the number shows the change in width as a percentage: −12%, for example, means the width shrank by 12%. This drawing has its own scale. It is not linked to the force and spike windows.</p>
 </div>
 <div class="patch-graph"><canvas id="patch" width="525" height="153" aria-label="Original and deformed triangles overlaid, with the selected change in width reported below."></canvas>
 <div class="scrub"><label for="strain">Change in width</label><input id="strain" type="range" min="-24" max="24" value="-12"><output for="strain" id="strain-value">−12%</output></div>
 </div>
 </section>
 <section class="panel clock-section" aria-labelledby="clock-heading">
-<h2 id="clock-heading">Which camera frame came before the spike?</h2>
-<p>The archive gives force readings and spike times on a 1 ms grid. The camera recorded at 50 frames per second, one frame every 20 ms. Two inspected recordings each list <strong>310 camera frames</strong> and contain <strong>220 processed optical slices</strong>. The available files do not say where those slices land on the spike clock.</p>
-<p>Slide the camera clock in this invented example. A picture can move from before a spike to after it without changing the camera’s frame rate.</p>
+<h2 id="clock-heading">Camera pictures and spikes are timed on different clocks</h2>
+<p>To connect what the camera saw with a spike, you need to know which picture was taken just before that spike. That requires a shared clock. The archive gives the force readings and the spike times on a grid of 1 millisecond steps. The camera took 50 pictures, called frames, every second: one every 20 milliseconds.</p>
+<p>We inspected two of the recordings. Each lists <strong>310 camera frames</strong> but contains <strong>220 processed optical slices</strong>, the camera data that remain after processing. The available files do not say where those slices fall on the spike clock, so there is no checked way to line the pictures up with the spikes.</p>
+<p>The slider shifts the camera clock in an invented example. A shift of a few milliseconds can move a picture from before a spike to after it, even though the camera still takes one picture every 20 milliseconds.</p>
 <div class="scrub"><label for="camera-offset">Example camera offset</label><input type="range" id="camera-offset" min="-30" max="30" step="1" value="0"><output id="camera-offset-value" for="camera-offset">0 ms</output></div>
 <canvas id="camera-clock" width="720" height="180" role="img" aria-label="Example timeline with a spike at 44 milliseconds. Example camera frames are 20 milliseconds apart."></canvas>
 <p id="camera-clock-result" role="status"></p>
@@ -49,7 +53,7 @@
 <details class="panel nerve-replay" id="nerve-replay">
 <summary>Replay one macaque fingertip recording</summary>
 <div class="replay-body">
-<p id="macaque-touch-history">In a separate experiment, a drum drew satin across a macaque’s fingertip at 80 mm/s. A single sensory nerve fibre fired once in the four intervals below. Each spike is a brief electrical impulse. How many will the next 20 milliseconds hold?</p>
+<p id="macaque-touch-history">This replay comes from a separate experiment, in a macaque monkey. A turning drum drew a piece of satin across the monkey’s fingertip at 80 millimetres per second while an electrode recorded one sensory nerve fibre. Each spike is one brief electrical impulse. The table counts the spikes in four 20 millisecond intervals, from 100 to 180 milliseconds after the stored response begins: one spike in the second interval and none in the others. A model then forecast how many spikes the next 20 milliseconds would hold.</p>
 <div class="replay-columns">
 <table class="replay-history">
 <caption>Recorded spikes in the preceding 80 ms</caption>
@@ -65,14 +69,15 @@
 </details>
 </div>
 </div>
-<p>A model trained on human fingertip recordings used the four earlier counts. Its forecast of 0.32 means it would expect about 32 spikes in total across 100 windows with this history. The clock here belongs to the stored macaque recording. The camera and force illustrations above have separate clocks.</p>
+<p>The model was trained on recordings from human fingertips. For this forecast it was given nothing but the four earlier counts. A fibre fires only whole impulses, so a forecast of 0.32 is an average: across 100 windows with this same history, the model would expect about 32 spikes in total. Open Show recorded count to see what the fibre actually did. The times here belong to the stored macaque recording. The camera and force illustrations above use their own, separate clocks.</p>
 <a class="replay-source" href="methods.html#macaque-recording">Recording, forecast and data licence</a>
 </div>
 </details>
 <section class="basis" id="sources">
-<h2>What was measured?</h2>
-<p>Delhaye and colleagues recorded electrical impulses from individual human sensory fibres during passive fingertip loading. In one development example, six spikes fell in 71 successive 20 ms counting windows. The force-and-firing illustration keeps that total. It uses a constructed load curve and places the six spikes in invented windows. Each mark represents a count within a window. It gives no exact firing time.</p>
-<p>The load is the mean tangential force over 20 samples on a 1 kHz grid. Relative to the last load sample, the count covers samples 13 through 32 ms later. The camera in the experiment imaged the contact at 50 frames per second. Matching a patch in the archived optical files to a particular fibre and spike would require the patch location, strain-column definitions and a verified frame-to-event clock.</p>
+<h2>What the study measured</h2>
+<p>Delhaye and colleagues recorded electrical impulses from individual sensory nerve fibres in people while a fingertip was loaded passively: the finger rested still and the apparatus applied the load. In one development example, six spikes fell in 71 back-to-back counting windows of 20 milliseconds each. The force-and-firing illustration keeps that total of six. Its load curve, however, is constructed, and it places the six spikes in invented windows. Each mark stands for a count within a window. It does not give the exact moment the fibre fired.</p>
+<p>The windows follow the same recipe as the measured example. The load for a window is the average sideways (tangential) force over 20 readings, taken once every millisecond. The spike count for that window covers the period from 13 to 32 milliseconds after the last of those load readings. In the experiment, the camera filmed the contact at 50 frames per second.</p>
+<p>Matching a patch in the archived camera files to a particular fibre and spike would need three things: where the patch lies on the skin, what each strain column in the files means (strain is the change in length of a patch compared with its starting length), and a checked clock that links every camera frame to the force and spike times.</p>
 <div class="sources"><a href="https://doi.org/10.7554/eLife.64679">The recording experiment ↗</a><a href="https://zenodo.org/records/4818439">Original recordings ↗</a><a href="methods.html">Methods, references and licences</a></div>
 </section>
 </main>

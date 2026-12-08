@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 HERE = Path(__file__).resolve().parent
 FILES = (
     "recording-camera.js",
-    "index.html", "style.css", "finger.js", "shading.js", "scene.js", "viewer.js", "clock.js",
+    "index.html", "technical.html", "style.css", "finger.js", "shading.js", "scene.js", "viewer.js", "clock.js",
     "methods.html", "LICENSE.txt", "MAKEHUMAN-CC0.txt", "derive_finger.py",
     "BENSMAIA-DATA-CC-BY.txt", "check_recorded_bins.py",
     "Open on Linux.sh", "Open on macOS.command", "Open on Windows.cmd",
@@ -17,12 +17,12 @@ def offline_contents(name):
     if name == 'recording-camera.js':
         return (HERE.parent/'viewer'/name).read_bytes()
     data = (HERE / name).read_bytes()
-    if name == 'index.html':
+    if name in ('index.html', 'technical.html'):
         data = data.replace(b'../viewer/recording-camera.js', b'recording-camera.js')
     link = (b'<a href="https://raw.githubusercontent.com/eliminatenoise/'
             b'Interoceptomics/main/downloads/fingertip-touch.zip">'
             b'Download the fingertip atlas (ZIP)</a>')
-    if name == "index.html":
+    if name in ("index.html", "technical.html"):
         return data.replace(b'<p class="lead">' + link + b'</p>\n', b'', 1)
     if name == "methods.html":
         hosted = (link + b' and extract all the files. Open the launcher for Windows, '
