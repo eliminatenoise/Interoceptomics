@@ -10,12 +10,12 @@
   },
   "companion_archives": {
     "backslash": {
-      "git_blob": "7912ea582d5f59d62948a5f791675adbca60a602",
+      "git_blob": "90b089035c3a1542da420d7d0d6ba0f712d642da",
       "path": "downloads/backslash/Backslash-Atlas.zip",
       "routes": {
         "/atlas/": "Backslash-Atlas/viewer/"
       },
-      "sha256": "d048b5309c9cab3db7dea9ee2e864bc7c0174ea1bc613c58bf08e9fa9c67d9be"
+      "sha256": "a1fc9a68898ba5282fb0683861832b20213395506d2d96b681516e0e42954822"
     },
     "contact-forecast": {
       "path": "downloads/contact-forecast/Interoceptomics-Contact-Forecast.zip",
@@ -238,7 +238,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "d8316e334553b1de11cf492a65eb33adae93e378",
+    "docs/stages/index.html": "3543f2acd7f32ccefb25cad4d3e315c5e2e815a4",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -594,7 +594,7 @@
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "06a9bdf1e3b1b33731ca83f868216387073bd341",
+    "docs/START.html": "8831a4d4569b1becba856b5835f93d5a1e0998f4",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
@@ -711,7 +711,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "e76c4aca9dd1292a57bde4b993a11bb34ab1046f2b537544b7e3d16d428fffe6",
+    "docs/stages/index.html": "45ebec48f84fcba5c28b3466776bea4e4e62f0e0a120a873c2f097e7560a4eb9",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -1066,7 +1066,7 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "312bb214745eaa1259b07bfc80b5a6410ce1cd034644bac0079dd201bcef61b4",
+    "docs/START.html": "fc90a0000b4c93fce5fae2b3a749390b5b6e073ae858daa586a569439ea61bfd",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
@@ -1557,8 +1557,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "backslash-organ-touch-selection-20261208",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-touch-selection-20261208/Interoceptomics-Stage-Guide.zip"
+    "tag": "backslash-circuit-navigation-20261208",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-circuit-navigation-20261208/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",

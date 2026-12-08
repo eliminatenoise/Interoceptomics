@@ -194,6 +194,27 @@ h2 { margin: .75rem 0 .4rem; font-size: clamp(1.4rem, 2vw, 1.85rem); line-height
 #family { margin-top: .25rem; color: var(--accent); font-size: .94rem; font-weight: 650; }
 .wayfinding { margin: 1.25rem 0 .85rem; justify-content: space-between; }
 #progress { font-weight: 600; font-variant-numeric: tabular-nums; }
+#route-navigation {
+  padding: .6rem .65rem;
+  margin-bottom: .55rem;
+  border-inline-start: 3px solid var(--accent);
+  background: var(--wash);
+  scroll-margin-block-start: .5rem;
+}
+#route-navigation h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+#route-navigation .wayfinding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+  margin: .55rem 0 0;
+  text-align: center;
+}
+#route-navigation button { overflow-wrap: anywhere; }
+#step-title:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 #steps { list-style: none; padding: 0; margin: 0; }
 #steps li + li { border-top: 1px solid var(--rule); }
 #steps button {

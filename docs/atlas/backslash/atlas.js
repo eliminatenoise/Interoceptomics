@@ -364,19 +364,64 @@ $('cut-retry').onclick=()=>readFragment(true);
 $('section').onclick=()=>{cut=true;cutIndex=1;show('brain',landmark);};
 $('surface').onclick=()=>{cut=false;show('brain',landmark);};
 $('cut-back').onclick=()=>{cutIndex--;show('brain',landmark);};$('cut-forward').onclick=()=>{cutIndex++;show('brain',landmark);};
+const compactCircuit=matchMedia('(max-width: 52em)');
+const routeNavigation=$('route-navigation');
+const stepTitle=$('step-title');
+const wayfinding=$('wayfinding');
+const previousStep=$('back');
+const nextStep=$('forward');
+const stage=document.querySelector('.stage');
+const circuitChoice=document.querySelector('.circuit-choice');
+
+function placeRouteNavigation(){
+  const bySpecimen=compactCircuit.matches&&Boolean(routeId);
+  const atSpecimen=wayfinding.parentElement===routeNavigation;
+  const focus=document.activeElement;
+  routeNavigation.hidden=!bySpecimen;
+  if(bySpecimen===atSpecimen)return;
+  if(bySpecimen)routeNavigation.append(stepTitle,wayfinding);
+  else{
+    $('family').after(stepTitle);
+    $('step-source').after(wayfinding);
+  }
+  if(focus && focus!==document.activeElement && !focus.closest('[hidden]')){
+    focus.focus({preventScroll:true});
+  }
+}
+
+function keepRouteInView(anchor){
+  if(!compactCircuit.matches)return;
+  // Keep the circuit controls and the specimen in view when the reader takes a step.
+  if(anchor.getBoundingClientRect().top<0 || stage.getBoundingClientRect().bottom>innerHeight){
+    anchor.scrollIntoView({block:'start',behavior:'auto'});
+  }
+}
+
+function openRouteStep(index,fromList=false){
+  const focus=document.activeElement;
+  stepIndex=index;
+  routeRender();
+  if(focus===nextStep&&nextStep.disabled)previousStep.focus({preventScroll:true});
+  if(focus===previousStep&&previousStep.disabled)nextStep.focus({preventScroll:true});
+  if(!compactCircuit.matches)return;
+  if(fromList)stepTitle.focus({preventScroll:true});
+  keepRouteInView(routeNavigation);
+}
+
 function routeRender(openPlace=true,historyMode='push'){
   const route=routes[routeId];$('route').value=routeId;$('route-content').hidden=!route;$('route-intro').hidden=Boolean(route);
+  placeRouteNavigation();
   if(!route){refreshHash(historyMode);return;}
   const step=route.stops[stepIndex];
-  $('family').textContent=route.family+' · '+step.kind;$('step-title').textContent=step.name;$('step-copy').textContent=step.text;
+  $('family').textContent=route.family+' · '+step.kind;stepTitle.textContent=step.name;$('step-copy').textContent=step.text;
   sourceLink($('step-source'),sources[step.source]);$('progress').textContent=(stepIndex+1)+' of '+route.stops.length;
-  $('back').disabled=stepIndex===0;$('forward').disabled=stepIndex===route.stops.length-1;
+  previousStep.disabled=stepIndex===0;nextStep.disabled=stepIndex===route.stops.length-1;
   const steps=$('steps');
   if(steps.dataset.route!==routeId){
     steps.replaceChildren(...route.stops.map((s,i)=>{
       const item=document.createElement('li'),b=document.createElement('button'),kind=document.createElement('span');
       b.textContent=s.name;kind.textContent=s.kind;b.append(kind);
-      b.onclick=()=>{stepIndex=i;routeRender();};item.append(b);return item;
+      b.onclick=()=>openRouteStep(i,true);item.append(b);return item;
     }));
     steps.dataset.route=routeId;
   }
@@ -390,8 +435,10 @@ $('route').onchange=()=>{
   routeId=$('route').value;stepIndex=0;
   if(!routeId){++viewRequest;plateStatus.hidden=true;}
   routeRender();
+  if(routeId)keepRouteInView(circuitChoice);
 };
-$('back').onclick=()=>{--stepIndex;routeRender();};$('forward').onclick=()=>{++stepIndex;routeRender();};
+compactCircuit.addEventListener('change',placeRouteNavigation);
+previousStep.onclick=()=>openRouteStep(stepIndex-1);nextStep.onclick=()=>openRouteStep(stepIndex+1);
 function leaveRoute(){if(routeId){routeId='';stepIndex=0;routeRender(false,'none');}}
 for(const b of document.querySelectorAll('[data-scene]'))b.onclick=()=>{leaveRoute();show(b.dataset.scene,prefs[b.dataset.scene]);};
 $('landmark').onchange=()=>{const chosen=$('landmark').value;leaveRoute();show(current,chosen);};
