@@ -8,6 +8,7 @@ import json
 from pathlib import Path, PurePosixPath
 import stat
 import subprocess
+import sys
 from urllib.request import urlopen
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -25,6 +26,7 @@ def source_bytes(path, digest, commit, source_blob=None):
             return data
     # The website may have advanced, for example by adding a link to this ZIP.
     source = source_blob or commit + ':' + path
+    print('Pinned older version used, working file differs: ' + path, file=sys.stderr)
     data = subprocess.check_output(['git', '-C', str(REPO), 'cat-file', 'blob', source])
     if sha256(data).hexdigest() != digest:
         raise ValueError('Unexpected public source bytes: ' + path)
