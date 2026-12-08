@@ -7,17 +7,31 @@ const background = 0xf5f4ed;
 const forward = [0, 0, 1];
 
 async function organAsset(url, read) {
-  // A request that has had no answer for 20 seconds is stopped, so the view cannot wait without end.
+  // Keep a download alive as long as it keeps delivering bytes.
   async function attempt(options) {
     const request = new AbortController();
-    const timer = setTimeout(() => request.abort(), 20000);
-    let response;
+    let timer;
+    function expectProgress() {
+      clearTimeout(timer);
+      timer = setTimeout(() => request.abort(), 20000);
+    }
+    expectProgress();
     try {
-      response = await fetch(url, {...options, signal: request.signal});
+      const response = await fetch(url, {...options, signal: request.signal});
+      if (!response.ok) return {status: response.status};
+      expectProgress();
+      const body = response.body?.pipeThrough(new TransformStream({
+        transform(chunk, controller) {
+          if (chunk.byteLength) expectProgress();
+          controller.enqueue(chunk);
+        },
+        flush() { clearTimeout(timer); },
+      }));
+      const input = body ? new Response(body, {headers: response.headers}) : response;
+      return {data: await read(input)};
     } finally {
       clearTimeout(timer);
     }
-    return response.ok ? {data: await read(response)} : {status: response.status};
   }
   const failed = cause => Object.assign(new Error('Organ asset ' + cause + ': ' + url), {organDownload: true});
   const lost = error => error instanceof TypeError || error?.name === 'NetworkError' || error?.name === 'AbortError';
@@ -81,6 +95,8 @@ function stills(ui, initial, recover) {
   ui.toolbar.querySelector('.hra-camera')?.remove();
   ui.scale.hidden = ui.parts.hidden = ui.label.hidden = ui.readout.hidden = true;
   ui.callouts.replaceChildren();
+  ui.orientation.style.position = 'static';
+  ui.field.before(ui.orientation);
   ui.toolbar.hidden = false;
   ui.note.setAttribute('role', 'status');
   ui.note.textContent = 'Saved views show the whole organ. Use the turn buttons to see its front or back.';
