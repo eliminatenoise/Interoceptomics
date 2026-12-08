@@ -6,6 +6,24 @@ const keys = ['all', ...Object.keys(organs)];
 const background = 0xf5f4ed;
 const forward = [0, 0, 1];
 
+async function organAsset(url, read) {
+  async function attempt(options) {
+    const response = await fetch(url, options);
+    return response.ok ? {data: await read(response)} : {status: response.status};
+  }
+  let result;
+  try {
+    result = await attempt();
+  } catch (error) {
+    if (!(error instanceof TypeError) && error?.name !== 'NetworkError') throw error;
+  }
+  if (!result || [500, 502, 503, 504].includes(result.status)) {
+    result = await attempt({cache: 'reload'});
+  }
+  if ('status' in result) throw new Error('Organ asset ' + result.status + ': ' + url);
+  return result.data;
+}
+
 function element(tag, cls, parent, text = '') {
   const node = document.createElement(tag);
   node.className = cls;
@@ -115,11 +133,13 @@ export async function createBody(host, onSelect) {
     controls.maxPolarAngle = Math.PI - .07;
     let model;
     try {
-      const [asset, response] = await Promise.all([
-        new GLTFLoader().loadAsync(local('organs.glb')), fetch(local('organ-source.json'))
+      const modelUrl = local('organs.glb');
+      const [file, meta] = await Promise.all([
+        organAsset(modelUrl, response => response.arrayBuffer()),
+        organAsset(local('organ-source.json'), response => response.json())
       ]);
-      if (!response.ok) throw new Error('Organ metadata ' + response.status);
-      model = {scene: asset.scene, meta: await response.json()};
+      const asset = await new GLTFLoader().parseAsync(file, new URL('./', modelUrl).href);
+      model = {scene: asset.scene, meta};
     } catch (error) {
       controls.dispose(); renderer.dispose(); throw error;
     }
