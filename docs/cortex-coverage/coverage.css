@@ -26,7 +26,7 @@ table button{min-width:35px;width:100%;padding:5px 1px;border:1px solid transpar
 table button:hover,table button:focus-visible{background:#e2e9df}
 table [data-column]{background:#e4ebe4}
 table [aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:white}
-table [data-zero]{color:#647270}table [data-zero][aria-pressed="true"]{color:white}
+table [data-zero]{color:#5d6a69}table [data-zero][aria-pressed="true"]{color:white}
 .swatch{display:inline-block;width:.76em;height:.76em;margin-right:.43em;border-radius:50%;border:1px solid #33454170}
 .reader-head,.selectors,.load-controls,.controls{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
 .reader-head{align-items:center;justify-content:space-between}
