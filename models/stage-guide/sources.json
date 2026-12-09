@@ -205,7 +205,7 @@
     "docs/stages/chest-vibration-v2/results.json": "63ce797fea6673abe71f30d84762e0c048302407",
     "docs/stages/chest-vibration-v2/style.css": "78e20010a5550257d2a1d1df15d961b012c6428c",
     "docs/stages/chest-vibration-v2/technical.html": "9bc76b5b8c0831f3a15e4b4f660b86d887f91ecf",
-    "docs/stages/companions.js": "06bbd5ed109644d51396bae73edd946d806bb38c",
+    "docs/stages/companions.js": "c01439cd2f424bd06a13de9c9f594d5c6781874f",
     "docs/stages/finger-angle-test/NOTICE.md": "02076ce687dfe97d66662629b42725ee1a71917f",
     "docs/stages/finger-angle-test/index.html": "a9a70af6b088989d48be48416d675831e3ca669c",
     "docs/stages/finger-angle-test/results.json": "dec210be846067bbffe73b9c7499eb90afce89b5",
@@ -238,7 +238,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "db3d4d6d51cf1d455c08f8cba01de59ac88edb3b",
+    "docs/stages/index.html": "edc282639779f6f8cc34a97afeded70bf9bc65e7",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -270,9 +270,9 @@
     "docs/stages/recording/ramp-summary.js": "f07dda0639fd1f099f6ddbb2c7993123b4c88f46",
     "docs/stages/recording/wrist.js": "98c6f1a27331814adc6a873ff6fb21de30443cd8",
     "docs/stages/roadmap.js": "29103a81c867bd3396e97709b52fe4f52ebfb4dd",
-    "docs/stages/simple.html": "228056c973868f0973904560fe39cffc89116375",
+    "docs/stages/simple.html": "0bc80bb76ed5bc3637a25c4bb69c8935012f2f9d",
     "docs/stages/style.css": "c6c974ef451c58983c168b1d69ff3701e7b49ebb",
-    "docs/stages/technical.html": "7e3ddd0ec1dcbd55c9fc16cb8d55718f15e0da66",
+    "docs/stages/technical.html": "c1617c503b637d86fb57766b2c6c2af4a6e3d2c2",
     "docs/stages/walking-force-forecast.html": "34306a02261402878d473d3232aaad5d15af7f52",
     "docs/stages/walking-pass-count/compare.js": "490791b84bd6f9e91f148f02cfcabaea8af63d25",
     "docs/stages/walking-pass-count/index.html": "4d9373e263011b60a83508674f54fe8365651cf2",
@@ -594,7 +594,7 @@
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "8e180fb5006df87234ab551f834e42c8471c193f",
+    "docs/START.html": "f6e8bfd4c89814f9d481c84b07fd437a73abed4c",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
@@ -646,7 +646,13 @@
     "docs/stages/muscle-pressure/forearm.css": "33b2c880ee197d70b00dffccda0a79d97fcf0c3f",
     "docs/stages/muscle-pressure/forearm.json": "c509ebff4b50ac2e7a8c9a85feb8cb0cc5b78d4a",
     "docs/stages/muscle-pressure/forearm.mjs": "9b2614234f5484cea1e783fffa6d0357d39119b2",
-    "docs/atlas/backslash/body.js": "882c11c22cf3e6f8ddbafd430bbf1e50a57cb324"
+    "docs/atlas/backslash/body.js": "882c11c22cf3e6f8ddbafd430bbf1e50a57cb324",
+    "docs/stages/shin-muscle-forecast/walking.css": "f804d31da9d9dfb1777606ee2bf6d4f05ea4c7e7",
+    "docs/stages/shin-muscle-forecast/walking.js": "0aadbc5011a161b9cd54452fa29c1e1766144e33",
+    "docs/stages/shin-muscle-forecast/results.json": "5ef15380498607b4c6da46f44d8b54568d62f32e",
+    "docs/stages/shin-muscle-forecast/index.html": "24a7abb7876b47fc250d017440b92e1d8a387411",
+    "docs/stages/shin-muscle-forecast/technical.html": "f7937724cb364fe352c950190ae4854dfdf21c28",
+    "docs/stages/shin-muscle-forecast/replay.html": "1778c5ab33b9b23b16206a74a6e9607627c52c79"
   },
   "files": {
     "LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
@@ -679,7 +685,7 @@
     "docs/stages/chest-vibration-v2/results.json": "4d418dc5f0f667f2d5b7efe5e84f9ce58a349f687883133b8973db52352f377e",
     "docs/stages/chest-vibration-v2/style.css": "c452f741b08fad08dd5018d0aa68f63705564f1ee385c307f71216417733daed",
     "docs/stages/chest-vibration-v2/technical.html": "bdd621aaf0173e25ff1bbd0259358cab621b7fd3397a6261fdc495bca3ca12c8",
-    "docs/stages/companions.js": "b0b2405a5a3a59e4a5062c34de2f20d4b706b79374eab2d752fc16420614605f",
+    "docs/stages/companions.js": "3dbc795dede4e37e4a3854c690e65c3eff4fa22142a62f9f798e1fe81c1ea4fb",
     "docs/stages/finger-angle-test/NOTICE.md": "f299b19f56aea960140f0220fa0eb59e8398e168165d22874a5dc09831fa8ce5",
     "docs/stages/finger-angle-test/index.html": "86e72ecda184366fd0e9dbb89bc00a3b5135df12e0f8046fb9b0630d318cfa9e",
     "docs/stages/finger-angle-test/results.json": "f838dadebbc6a1f1536204ac63e7a7fa82ba604ff8d57a2f75802944023e014b",
@@ -712,7 +718,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "4b9ed4988fb8d644d06ba5b517f116001a47071e3666e8104dd412be35f53f8a",
+    "docs/stages/index.html": "79f18f10895d2e010b5f69d14328c95bf5bd80c9ebc2c80ba3d44090d12e1299",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -763,9 +769,9 @@
     "docs/stages/recording/wtrack/view.js": "44d8c9eb8fba02911c83432ec4ffa21f29afa91b37bcebd3f4b0aba48da18314",
     "docs/stages/roadmap.js": "65be12ed7f759c55e735f2886707c9aa25f4171772499d48527e1c37849b162e",
     "docs/stages/scene.js": "e688992d7faea7690a83f54442db84b4570fe32e842bfae80ab0fcb7f60d240f",
-    "docs/stages/simple.html": "b70bd4154d0f343beb65d7b2c5f8bb39dcf280c8b1fe46c19082389b64acc278",
+    "docs/stages/simple.html": "1b8784c96b867db0402dc539ea44b1d588a6950624373dbd4d8cfc1cb30cc984",
     "docs/stages/style.css": "a838a6cb2530f89b5c96a9e56a2fedfd03ab52467711d4b853346d57c8a2fe82",
-    "docs/stages/technical.html": "4cfaf6f827748cfec56c872bddf84fdb73eee1fa2e10a30f3f1176eaef1a0065",
+    "docs/stages/technical.html": "bcb1c38ff672dfb731cff02491463f3d78678ea7586ef3081857784cac3b5816",
     "docs/stages/walking-force-forecast.html": "41bc5a3993a5d366b8cc76ba2f09fc9374651d9061b70b6e32c648b1e4aa512c",
     "docs/stages/walking-pass-count/compare.js": "6c63bb0644d5c50611914c0fb7d6b723ff3a3771ce74d861305f6ba0bca9a740",
     "docs/stages/walking-pass-count/index.html": "500b3e5f30c60013bcbd623974b6f86f00f0c33b3c0a38b7a8bc3c2dd2f020ee",
@@ -1067,7 +1073,7 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "e955532deff5774713559c7b9f64a1eb08f4fb3ce52aa95538a4eb1c4386883a",
+    "docs/START.html": "b8e20d2baf683caf99bb5b5dd2a90c358a4946295bb5b95292206188fe22d6f5",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
@@ -1119,7 +1125,13 @@
     "docs/stages/muscle-pressure/forearm.css": "44d34f44ce13b1adf92093137f7ce8a4dc008f5775020870737bd18dafcf59ef",
     "docs/stages/muscle-pressure/forearm.json": "f9b8340494b41e2d6de78c4b6dea9cd38c36e9887aab16c6445c1a090cebbeb5",
     "docs/stages/muscle-pressure/forearm.mjs": "c6058ab743fa6e798a0a6ee8fdf460a5e3e87ff61a4c2b200b30fdb1768be5e8",
-    "docs/atlas/backslash/body.js": "b7403d8812196a263dcc5f6d1b4fb1d9100c30bbd009f5ae16e3ba6b0965b2d5"
+    "docs/atlas/backslash/body.js": "b7403d8812196a263dcc5f6d1b4fb1d9100c30bbd009f5ae16e3ba6b0965b2d5",
+    "docs/stages/shin-muscle-forecast/walking.css": "abcb357d7e6c302d0b16f9334623b95260d43bbbd2c6dde79fd97ff9cdac4f20",
+    "docs/stages/shin-muscle-forecast/walking.js": "0f06d7690d85f64a02fa42fce667e051780cd8146e97f9dd20a677034a1ddb7d",
+    "docs/stages/shin-muscle-forecast/results.json": "8373094a67217dd92b4ec7368ef2f870205a5469ef9781f3eed7b4457fb31d10",
+    "docs/stages/shin-muscle-forecast/index.html": "e85a39984a607e8d76f56541bd5aa6456189308cbb44e64d814cd386a28510c0",
+    "docs/stages/shin-muscle-forecast/technical.html": "0509d88d2ae894d3b0da007e5abee3b7c2620ebe588eed7d8ee523e21686346a",
+    "docs/stages/shin-muscle-forecast/replay.html": "a0fe8a2280f1287af7c1bca1eef33ac66353efd99f442e64051a40da9fcb973e"
   },
   "finger_angle_two_person_test": {
     "horizon_milliseconds": 320,
@@ -1268,11 +1280,18 @@
     "game_url": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/",
     "optional_archive": {
       "filename": "NeuroSurge-Lite.zip",
-      "release": "neurosurge-movement-forecast-camera-focus-20261209",
-      "download_url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-forecast-camera-focus-20261209/NeuroSurge-Lite.zip",
-      "bytes": 83553867,
-      "sha256": "445efa5a064407bd5aa37824c395886481663ae507b10cef60def8b25c52b402",
+      "release": "neurosurge-command-box-voice-20261210",
+      "download_url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-box-voice-20261210/NeuroSurge-Lite.zip",
+      "bytes": 83554479,
+      "sha256": "39c2e23dc1081106732a0d4a0920cd33afc7cd02788f4f7250a455f3058ab38d",
       "compatible_archives": [
+        {
+          "filename": "NeuroSurge-Lite.zip",
+          "release": "neurosurge-movement-forecast-camera-focus-20261209",
+          "download_url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-forecast-camera-focus-20261209/NeuroSurge-Lite.zip",
+          "bytes": 83553867,
+          "sha256": "445efa5a064407bd5aa37824c395886481663ae507b10cef60def8b25c52b402"
+        },
         {
           "filename": "NeuroSurge-Lite.zip",
           "release": "neurosurge-camera-permission-focus-20261208",
@@ -1313,15 +1332,15 @@
     "presentation": "separate browser tab",
     "stage": "virtual-challenge",
     "game_source_repository": "https://github.com/eliminatenoise/NeuroTranslation",
-    "game_source_commit": "7ad16cfbf1ff26b643ace0e369a961ae29733870",
+    "game_source_commit": "979a6d2dd0771fb123709cfdf71ed47a908d2e76",
     "upstream_game_source": {
       "repository": "https://github.com/eliminatenoise/NeuroSurge",
       "commit": "e1d10292760d4aa9b9cec63071072353843f1984"
     },
     "online_camera_controls": {
       "preview": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/",
-      "commit": "7ad16cfbf1ff26b643ace0e369a961ae29733870",
-      "guide": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-movement-forecast-camera-focus-20261209"
+      "commit": "979a6d2dd0771fb123709cfdf71ed47a908d2e76",
+      "guide": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-command-box-voice-20261210"
     }
   },
   "public_repository": "https://github.com/eliminatenoise/Interoceptomics",
@@ -1573,8 +1592,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "backslash-reset-and-spindle-links-20261210",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-reset-and-spindle-links-20261210/Interoceptomics-Stage-Guide.zip"
+    "tag": "shin-muscle-walking-forecast-20261210",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/shin-muscle-walking-forecast-20261210/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",
@@ -1642,6 +1661,24 @@
       "guide": "/stages/#motorsensation",
       "home": "/START.html",
       "opens_in_separate_tab": true
+    }
+  },
+  "shin_fascicle_forecast": {
+    "stage": "0.1",
+    "route": "stages/shin-muscle-forecast/index.html",
+    "technical": "stages/shin-muscle-forecast/technical.html",
+    "results": "stages/shin-muscle-forecast/results.json",
+    "source": "https://doi.org/10.6084/m9.figshare.28937612.v1",
+    "study": "https://doi.org/10.1038/s41597-026-08156-5",
+    "data_license": "https://creativecommons.org/licenses/by/4.0/",
+    "forecast_horizon_ms": 50,
+    "development_people": 8,
+    "scored_windows": 42490,
+    "walking_conditions": 11,
+    "separate_replay": {
+      "route": "stages/shin-muscle-forecast/replay.html",
+      "people": 1,
+      "trials": 35
     }
   }
 }

@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
-  "members": 1173,
-  "bytes": 109803244,
-  "sha256": "3b5403d223c436a413f7d3e90a2bed37196dc0281cd510b524fbbdadc61bda65",
-  "prior_unmodified_members": 1163,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-reset-and-spindle-links-20261210/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-reset-and-spindle-links-20261210/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "backslash-reset-and-spindle-links-20261210",
+  "members": 1179,
+  "bytes": 110014528,
+  "sha256": "05f6f90d9a0d074f3ac5a2eaad8118bca0ae07f7ccbe7a3f15a6861a6b81b930",
+  "prior_unmodified_members": 1166,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/shin-muscle-walking-forecast-20261210/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/shin-muscle-walking-forecast-20261210/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "shin-muscle-walking-forecast-20261210",
   "previous_archive": {
-    "version": "backslash-organ-graphics-recovery-20261209",
-    "sha256": "cdd13b030303e4833bc8462f0fae7868466b0f35961d71f3258368c04787e74d",
-    "bytes": 109801968,
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-graphics-recovery-20261209/Interoceptomics-Stage-Guide.zip",
-    "commit": "d7b52bdc48e916643404aa8d9e79b8450c9c796e"
+    "version": "backslash-reset-and-spindle-links-20261210",
+    "sha256": "3b5403d223c436a413f7d3e90a2bed37196dc0281cd510b524fbbdadc61bda65",
+    "bytes": 109803244,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-reset-and-spindle-links-20261210/Interoceptomics-Stage-Guide.zip",
+    "commit": "96f2b769b32473660b8d6f42d93fec799019f2a0"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

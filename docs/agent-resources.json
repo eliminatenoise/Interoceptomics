@@ -136,6 +136,42 @@
         "httpMethod": "GET",
         "contentType": "text/html"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#shin-muscle-simple",
+      "identifier": "shin-muscle-simple",
+      "name": "Compare forecasts of shin muscle length",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/shin-muscle-forecast/index.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#shin-muscle-technical",
+      "identifier": "shin-muscle-technical",
+      "name": "Read the technical walking comparison",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/shin-muscle-forecast/technical.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#shin-muscle-results",
+      "identifier": "shin-muscle-results",
+      "name": "Read the walking forecast error values",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/shin-muscle-forecast/results.json",
+        "contentType": "application/json"
+      }
     }
   ]
 }

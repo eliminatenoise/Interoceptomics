@@ -50,6 +50,7 @@ Save the atlas or experiment guide with its desktop launcher.
 - [Scalp signals and movement cues](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/motorCues)
 - [Compare recorded movements](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/jointRecordedMovement). Choose a recording from a person, macaque or zebra finch and compare the forecast with the later measured outcome.
 - [Open birdsong forecasts](https://eliminatenoise.github.io/Interoceptomics/stages/#movement-model/birdsongForecasts). Compare recorded song and brain activity with a model you can run in the browser.
+- [Shin muscle forecasts during walking](https://eliminatenoise.github.io/Interoceptomics/stages/#0.1/shinLength). Compare five forecasts across eleven walking paces.
 
 ### Read the guides and atlas
 
@@ -66,7 +67,7 @@ Save the atlas or experiment guide with its desktop launcher.
 
 [Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
 
-[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-reset-and-spindle-links-20261210/Interoceptomics-Stage-Guide.zip)
+[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/shin-muscle-walking-forecast-20261210/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 

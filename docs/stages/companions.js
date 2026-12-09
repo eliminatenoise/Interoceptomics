@@ -111,6 +111,11 @@ const models = {
     url: 'https://eliminatenoise.github.io/NeuroTranslation/finger-angle-forecast/gesture-replay/',
     reading: 'Choose a finger and use four seconds of movement to forecast its angle 320 milliseconds later. The example is invented. The results table compares ten methods on recorded pinches and hooks from four people.'
   },
+  shinLength: {
+    title: 'Shin muscle forecasts during walking',
+    url: 'shin-muscle-forecast/index.html',
+    reading: 'Compare five forecasts of ultrasound-tracked muscle length at eleven walking paces. Choose a pace, then select a forecast to see which inputs it uses.'
+  },
   muscleChange: {
     title: 'Predict change inside two arm muscles',
     url: 'muscle-change-forecast/index.html',
@@ -418,7 +423,7 @@ const models = {
     offlineReading: 'Keep the game ZIP beside the extracted guide or its launcher. Restart the launcher after adding the ZIP. Press F in the game to type a movement. Choose Move or press Enter. Press C to open the camera controls, then select Start camera to request video. ' + cameraRestart,
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-movement-forecast-camera-focus-20261209/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-box-voice-20261210/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },
@@ -441,7 +446,7 @@ const choicesByStep = {
   'motorsensation': ['contactForecast', 'fingertipTouch', 'macaqueTouch', 'reachFeedback', 'reachWeek', 'corticalReach', 'visualBalance', 'spindle', 'exercise', 'vibrationV2', 'vibration', 'visualTail', 'visualTailCohort'],
   'handler': ['pressurePad', 'cameraContact', 'graspLoad', 'graspBalanceRecording', 'graspSensors', 'targetReach', 'cylinderRotation', 'graspBalanceForecast'],
   'read-function': ['humanWrist', 'crossPersonWrist', 'vibrationV2', 'vibration', 'trip', 'cortex', 'coverage', 'scalp', 'visualTail', 'visualTailCohort'],
-  '0.1': ['trip', 'wrist', 'gripForceComparison'],
+  '0.1': ['trip', 'wrist', 'gripForceComparison', 'shinLength'],
   '0.2': ['trip'],
   '5.3': ['exercise', 'trip'],
   'composite': ['exercise', 'overground', 'trip'],
@@ -461,6 +466,7 @@ export function measurementField(companion) {
   if (companion === 'graspLoad') return 'grasp-measurement';
   if (companion === 'forearmPressure') return 'forearm-pressure-view';
   if (companion === 'spindle') return 'spindle-bin';
+  if (companion === 'shinLength') return 'shin-forecast';
   return null;
 }
 
