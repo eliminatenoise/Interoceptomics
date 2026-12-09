@@ -22,3 +22,4 @@ section+section{border-top:1px solid var(--rule);margin-top:1.7rem;padding-top:1
 .walk-camera button {min-height:32px;font-size:.79rem;padding:4px 7px}
 .walk-camera [aria-pressed="true"] {background:#c1e9d5;color:#16312b}
 .body:focus-visible {outline:3px solid #80c6cf;outline-offset:-3px}
+header nav.editions{display:flex;flex-wrap:wrap;gap:14px;margin-top:.5rem;font-size:.83rem}header nav.editions a{text-decoration:underline}
