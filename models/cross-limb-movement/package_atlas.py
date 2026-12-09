@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 
-READER = ("index.html", "style.css", "viewer.js", "recordings.js", "forecasts.js", "scalp.js", "scalp-view.js", "METHODS.md",
+READER = ("index.html", "technical.html", "style.css", "viewer.js", "recordings.js", "forecasts.js", "scalp.js", "scalp-view.js", "METHODS.md",
           "sacrum.glb", "wrist.glb", "Open on Linux.sh", "Open on Windows.cmd", "Open on macOS.command")
 SOURCES = ("build.py", "extract_forecasts.py", "extract_scalp.py", "package_atlas.py")
 
@@ -27,7 +27,7 @@ def main():
             mode = 0o100755 if name.endswith((".sh", ".command")) else 0o100644
             entry.external_attr = mode << 16
             data = path.read_bytes()
-            if name=="index.html": data=data.replace(b"../viewer/recording-camera.js",b"recording-camera.js")
+            if name in ("index.html", "technical.html"): data=data.replace(b"../viewer/recording-camera.js",b"recording-camera.js")
             archive.writestr(entry, data, compress_type=ZIP_DEFLATED, compresslevel=9)
 
 

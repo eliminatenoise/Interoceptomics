@@ -63,7 +63,7 @@ function introduction(key) {
   <div class="recording-camera-controls" id="${key}-camera" role="group" aria-label="${cap.title} camera"><button type="button" data-camera="pan" aria-pressed="false">Pan</button><button type="button" data-camera="farther">Zoom out</button><button type="button" data-camera="closer">Zoom in</button><button type="button" data-camera="reset">Reset view</button></div><div class="orient"><span id="${key}-camera-help">Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view.</span><select aria-label="${cap.title} view" id="${key}-view">${viewOptions}</select></div>
   <p class="sig-note" id="${key}-no-donor" hidden>No eligible earlier scalp trial for this recording. Only the measured path is shown.</p>
   <section class="error-panel" id="${key}-error-panel" aria-labelledby="${key}-gap-heading">
-    <h3 id="${key}-gap-heading">How far apart are the paths?</h3>
+    <h3 id="${key}-gap-heading">Distance between forecast and measurement</h3>
     <p>At the selected time <strong id="${key}-gap"></strong><br>Mean across 32 forecast times <strong id="${key}-mean"></strong></p>
     <canvas class="error-curve" id="${key}-error-curve" role="img" aria-label="${cap.title} 3D distance between forecast and measurement across 125 milliseconds"></canvas>
     <details><summary>Compare coordinates at this time</summary>

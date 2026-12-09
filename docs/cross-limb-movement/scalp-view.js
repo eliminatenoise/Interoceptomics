@@ -15,7 +15,7 @@ function scalpPanel(key) {
     : "The cap recorded at 512 Hz. The released signal uses a 256 Hz clock and a common-median reference. Here µV means microvolts.";
   const source = key === "wrist" ? "WAY grasp and lift" : "BioSemi 128 · beam walking";
   panel.innerHTML = `
-    <h3 id="${key}-scalp-title">What did the scalp electrodes pick up?</h3>
+    <h3 id="${key}-scalp-title">Scalp electrode readings</h3>
     <p>Choose a contact to follow its voltage through the 625 ms before cutoff. Eye movements, muscles and motion can also reach these electrodes.</p>
     <div class="scalp-layout">
       <div class="scalp-map" role="group" aria-label="${title} scalp contacts, viewed from above">

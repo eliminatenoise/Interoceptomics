@@ -53,6 +53,20 @@ p {
   font-weight: 550;
   font-size: 0.88rem;
 }
+.mast-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 16px;
+}
+.mast nav {
+  font-weight: 550;
+  font-size: 0.88rem;
+}
+.guide {
+  margin-top: 18px;
+}
 h1 {
   line-height: 1.02;
   letter-spacing: -0.057em;
@@ -413,7 +427,8 @@ canvas:focus-visible {
   .plot {
     height: 220px;
   }
-  .mast a {
+  .mast a,
+  .mast nav {
     font-size: 0.76rem;
   }
 }

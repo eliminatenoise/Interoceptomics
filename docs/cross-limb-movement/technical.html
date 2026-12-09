@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grasping and balancing · Technical · Interoceptomics</title>
+    <meta
+      name="description"
+      content="Compare movement forecasts with two measured 3D paths and explore the scalp and muscle recordings from a grasp-and-lift study and a beam-walking study."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="recordings.js"></script>
+    <script defer src="forecasts.js"></script>
+    <script defer src="scalp.js"></script>
+    <script defer src="scalp-view.js"></script>
+    <script defer src="../viewer/recording-camera.js"></script><script defer src="viewer.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="mast">
+          <span>Interoceptomics</span
+          ><div class="mast-links">
+            <nav aria-label="Page editions"><span aria-current="page">Technical</span> · <a href="index.html">Simple</a></nav
+            ><a
+              id="bundle"
+              href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cross-limb-movement.zip"
+              >Download offline atlas ↓</a
+            >
+          </div>
+        </div>
+        <h1>Grasping and balancing</h1>
+        <p class="deck">
+          One person reaches for an object after a light comes on. Another walks a narrow beam as the
+          view through a headset turns. The reader follows the wrist and the base of the spine (the
+          sacrum) through the next eighth of a second (125 ms) after each recording’s cutoff, the moment
+          a forecast is made. Across participants, adding the voltage from three scalp electrodes
+          increased the average path error in both studies.
+        </p>
+      </header>
+      <section class="transport" aria-label="Explore the recordings">
+        <div class="timehead">
+          <div>
+            <h2>Time from cutoff</h2>
+            <output id="time" for="clock">+125 ms</output>
+          </div>
+          <div class="choices">
+            <label
+              >Time steps<select id="grid">
+                <option value="comparison">Comparison · 1/256 s</option>
+                <option value="wrist">Wrist frames · 2 ms</option>
+                <option value="sacrum">Sacrum frames · 1/256 s</option>
+              </select></label
+            >
+            <label
+              >Show<select id="extent">
+                <option value="future">Next 125 ms</option>
+                <option value="all">Whole excerpt</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <label class="sr" for="clock">Time step from cutoff</label
+        ><input type="range" id="clock" min="0" max="32" step="1" value="32" />
+        <div class="ticks"><span id="low">0 ms</span><span id="high">+125 ms</span></div>
+        <div class="buttons">
+          <button id="play" class="primary">Replay</button
+          ><button id="prev" aria-label="Previous time step">← Step</button
+          ><button id="next" aria-label="Next time step">Step →</button><button id="zero">Cutoff</button
+          ><button id="end">Last frame</button><span class="speed">Playback at ¼ speed</span>
+        </div>
+        <p>
+          Zero marks each recording’s own cutoff. Matching elapsed time lets you compare durations across
+          two separate experiments. The comparison clock steps in 1/256 s (3.90625 ms).
+          <span id="bracket" hidden
+            >Wrist frames include the +126 ms sample that brackets the endpoint.</span
+          >
+        </p>
+      </section>
+      <section class="forecast-control" aria-labelledby="forecast-heading">
+        <div>
+          <label for="forecast" id="forecast-heading">Compare with a forecast</label>
+          <select id="forecast" aria-describedby="forecast-detail">
+            <optgroup label="Scalp, muscles and movement">
+              <option value="central">Recorded scalp voltage</option>
+              <option value="reference">Scalp replaced by training averages</option>
+              <option value="wrong" id="wrong-option">Scalp from an earlier trial</option>
+            </optgroup>
+            <optgroup label="Muscles and movement">
+            <option value="separate">Two maps, one per study</option>
+            <option value="matched">Two maps, blended over time</option>
+            <option value="original">One shared map</option>
+            </optgroup>
+            <option value="velocity">Continue the last velocity</option>
+            <option value="none">Measured path only</option>
+          </select>
+        </div>
+        <div class="forecast-notes">
+          <p id="forecast-detail"></p>
+          <p id="donor-note"></p>
+          <p>Each learned forecast comes from a model trained on other people. Across participants, adding measured scalp voltage increased the mean path error relative to the model with scalp replaced by training averages: by 0.214 mm across six grasp-and-lift participants and by 0.032 mm across 18 balance participants. Of four outcomes, only the leg-muscle amplitude during balance met the study’s threshold for improvement. These results come from the full development group; the two paths shown are two single recordings.
+            <a href="https://eliminatenoise.github.io/NeuroTranslation/papers/cross-limb-movement/scalp-study/">Scalp study across participants</a> ·
+            <a href="https://eliminatenoise.github.io/NeuroTranslation/papers/cross-limb-movement/decoder-study/">Motion and muscle study</a>.</p>
+        </div>
+      </section>
+      <details class="sources guide">
+        <summary>Terms used in the panels</summary>
+        <p><strong>Cutoff.</strong> The time at which a forecast is made, 0 ms on the slider: 400 ms after the go light for the wrist, and 126.682 ms after the logged start of the counterclockwise view rotation for the sacrum.</p>
+        <p><strong>Forecasts.</strong> Each model reads the 625 ms before cutoff: marker positions and muscle activity, plus the study and task. The scalp models also read three central scalp contacts and flags marking which were available. At cutoff a model predicts 32 positions spaced 3.90625 ms apart, ending at +125 ms. Each model was fitted without any recordings from the person shown. Three training runs used different starting seeds; the displayed run, seed 1641, was fixed in advance. In the muscles-and-movement group, each two-map model has 3,975 adjustable weights and the one-map model has 3,924.</p>
+        <p><strong>Distance.</strong> The straight-line distance in three dimensions between the forecast and the measured position, so it does not change when the view turns. The panel mean gives the 32 forecast times equal weight. “Measured distance from cutoff” is the straight-line length of the measured displacement, which can be much shorter than the distance travelled along a curved path.</p>
+        <p><strong>Axes.</strong> P4 is the Polhemus tracker sensor at the wrist, and X, Y and Z keep the tracker’s order. For the sacrum, ML is mediolateral (side to side), SI superior–inferior (vertical) and AP anterior–posterior (front to back); the positive side of each is unverified. The stored position frames table rounds source coordinates to four decimals, and the reader interpolates linearly between frames.</p>
+        <p><strong>Muscle and scalp summaries.</strong> RMS (root mean square) is the square root of the mean squared signed voltage: the size of the electrical signal recorded at the skin, which electrode gain, placement, reference, filtering and tissue all affect. The signed mean keeps polarity relative to the recording reference. Muscle amplitude is shown in 24 windows of 31.25 ms from −625 to +125 ms; the scalp chart shows the 20 windows before cutoff.</p>
+      </details>
+      <div id="panels" class="panels"></div>
+      <noscript
+        >This interactive reader uses JavaScript. The two 3D files and the measurement notes are
+        available below.</noscript
+      >
+      <details open class="sources">
+        <summary>Where the measurements came from</summary>
+        <div class="references">
+          <div>
+            <h3>Right wrist, five right muscles and three scalp contacts</h3>
+            <p>
+              Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin measured the wrist with a Polhemus sensor
+              (P4) during right-hand grasp-and-lift trials. The stored P4 coordinates are in centimetres:
+              the authors’ wrist-speed calculation and Figure 2 give speed in cm/s. The viewer converts
+              displacement to millimetres. The five arm and hand muscle channels were acquired at 4,000
+              Hz, and the conversion from the released amplitudes to volts is unknown. The 32-channel cap
+              recorded scalp voltage at 500 Hz, with C3, Cz and C4 as its three central contacts.
+            </p>
+            <p>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4365902/#f1">Apparatus and sensors</a> ·
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4365902/#f2">Wrist velocity</a> ·
+              <a
+                href="https://github.com/luciw/way-eeg-gal-utilities/blob/c81320ab5da20de83b09ec62167200abdcf8c88c/Utilities/WEEG_FindEvents.m#L440-L450"
+                >Author analysis</a
+              >
+              · <a href="https://doi.org/10.6084/m9.figshare.c.988376.v2">WAY-EEG-GAL recordings</a>
+            </p>
+          </div>
+          <div>
+            <h3>Sacrum, eight leg muscles and three scalp contacts</h3>
+            <p>
+              Steven M. Peterson and Daniel P. Ferris measured a reflective marker over the sacrum while a
+              person walked heel to toe along a beam on a treadmill at 0.22 m/s. In this excerpt a headset
+              rotated the view 20° counterclockwise for 0.5 s; the log does not establish when the
+              rotation first reached the eye. The cameras recorded at 100 Hz and the leg electrodes at
+              1,000 Hz, and the released streams share a 256 Hz clock after the authors’ processing. Each
+              lower leg carried electrodes over tibialis anterior, soleus, medial gastrocnemius and
+              peroneus longus, with amplitudes in microvolts (µV). On the 128-channel BioSemi cap,
+              contacts D19, A1 and B22 sit at the nominal sites C3, Cz and C4.
+            </p>
+            <p>
+              <a href="https://doi.org/10.1523/ENEURO.0207-18.2018">Apparatus and visual rotation</a> ·
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8711048/">Acquisition and alignment</a> ·
+              <a href="https://doi.org/10.18112/openneuro.ds003739.v1.0.3"
+                >OpenNeuro recordings, version 1.0.3</a
+              > · <a href="https://www.biosemi.com/download/Cap_coords_all.xls">BioSemi cap layout (128-channel sheet)</a>
+            </p>
+          </div>
+        </div>
+        <p>
+          The muscle amplitudes are surface muscle recordings and the scalp voltages are
+          electroencephalography (EEG). Neither is a nerve recording.
+        </p>
+        <p>
+          The studies supplied instructions before recording. The cues shown here are a light and a
+          visual rotation, and neither excerpt contains trial speech. Both recordings were in the atlas
+          before fitting, and the displayed run uses a starting seed fixed in advance (1641). The
+          decoder study compares three starting seeds across all the development participants.
+        </p>
+        <p>
+          <a href="METHODS.md">Measurements, sources and offline instructions</a> ·
+          <a href="wrist.glb" download>Wrist trajectory (GLB)</a> ·
+          <a href="sacrum.glb" download>Sacrum trajectory (GLB)</a>
+        </p>
+        <p>
+          Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin recorded WAY-EEG-GAL; their Figshare deposits
+          list CC0 1.0, and their data descriptor specifies CC BY 4.0. Steven M. Peterson and Daniel P.
+          Ferris’s OpenNeuro release carries a CC0 dedication. Interoceptomics dedicates its reader,
+          code, schematic cap, forecast overlays and 3D files to the public domain under CC0, to the
+          extent of its rights.
+          <a href="https://doi.org/10.1038/sdata.2014.47">Authors’ data descriptor</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Grasping and balancing · Interoceptomics</title>
+    <title>Grasping and balancing · Simple · Interoceptomics</title>
     <meta
       name="description"
       content="Compare movement forecasts with two measured 3D paths and explore the scalp and muscle recordings from a grasp-and-lift study and a beam-walking study."
@@ -20,17 +20,26 @@
       <header>
         <div class="mast">
           <span>Interoceptomics</span
-          ><a
-            id="bundle"
-            href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cross-limb-movement.zip"
-            >Download offline atlas ↓</a
-          >
+          ><div class="mast-links">
+            <nav aria-label="Page editions"><span aria-current="page">Simple</span> · <a href="technical.html">Technical</a></nav
+            ><a
+              id="bundle"
+              href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cross-limb-movement.zip"
+              >Download offline atlas ↓</a
+            >
+          </div>
         </div>
         <h1>Grasping and balancing</h1>
         <p class="deck">
-          One person reaches for an object after a light comes on. Another walks a narrow beam as the
-          view through a headset turns. Follow the wrist and the base of the spine through the next
-          eighth of a second. Does adding the voltage from three scalp electrodes bring a forecast closer to the measured path?
+          This page shows two separate experiments. In one, a person reaches for an object and lifts
+          it after a light comes on. In the other, a different person walks along a narrow beam while a
+          headset turns the view they see. For each recording the page picks one moment, called the
+          cutoff. Models that saw only what happened before the cutoff forecast where the body would go
+          over the next eighth of a second (125 milliseconds): the wrist in the first experiment, and
+          the sacrum, the bone at the base of the spine, in the second. Each forecast can be compared
+          with the measured path. Across the participants of both studies, giving the models the
+          voltage from three electrodes on the scalp made their path forecasts slightly less accurate
+          on average.
         </p>
       </header>
       <section class="transport" aria-label="Explore the recordings">
@@ -65,8 +74,11 @@
           ><button id="end">Last frame</button><span class="speed">Playback at ¼ speed</span>
         </div>
         <p>
-          Zero marks each recording’s own cutoff. Matching elapsed time lets you compare durations across
-          two separate experiments.
+          Zero marks each recording’s own cutoff, and the slider runs to 125 milliseconds after it. The
+          two recordings come from separate experiments with different people and cues, so lining them
+          up by elapsed time only lets you compare how long things take. The comparison steps are 1/256
+          of a second (3.90625 milliseconds); the wrist recording also has its own steps of 2
+          milliseconds.
           <span id="bracket" hidden
             >Wrist frames include the +126 ms sample that brackets the endpoint.</span
           >
@@ -93,11 +105,19 @@
         <div class="forecast-notes">
           <p id="forecast-detail"></p>
           <p id="donor-note"></p>
-          <p>Each learned forecast comes from a model trained on other people. Across participants, adding scalp voltage increased the average path error for both studies. Only the leg-muscle amplitude met the study’s threshold for improvement.
+          <p>Each learned forecast comes from a model trained on other people, never on the person shown. The two studies linked here compared models with and without the scalp voltage across all their participants. Adding the measured scalp voltage made the average path forecast worse than a model that saw training averages in place of the scalp: by 0.214 mm across the six people in the grasp-and-lift study, and by 0.032 mm across the 18 people in the balance study. The studies scored four outcomes, and only one, the leg-muscle amplitude during balance, met the study’s threshold for an improvement. The two paths on this page are single recordings: they illustrate the forecasts but do not decide the result.
             <a href="https://eliminatenoise.github.io/NeuroTranslation/papers/cross-limb-movement/scalp-study/">Scalp study across participants</a> ·
             <a href="https://eliminatenoise.github.io/NeuroTranslation/papers/cross-limb-movement/decoder-study/">Motion and muscle study</a>.</p>
         </div>
       </section>
+      <details class="sources guide">
+        <summary>How to read the two panels</summary>
+        <p><strong>The cutoff.</strong> The cutoff is the moment each forecast is made, shown as 0 ms on the slider. The models see only what was recorded before it. For the wrist, the cutoff is 400 milliseconds after the light that told the person to go. For the sacrum, it is 126.682 milliseconds after the recorded start of the headset turning the view counterclockwise.</p>
+        <p><strong>The forecasts.</strong> Each model looks at the 625 milliseconds before the cutoff: the positions of the marker or sensor, the muscle activity, and which study and task the recording comes from. The scalp models also get the voltage from three electrodes across the middle of the scalp, together with a note of which electrodes were available. From this, a model predicts 32 positions, one every 3.90625 milliseconds, up to 125 milliseconds after the cutoff. The dashed line joins those predicted positions. No model learned from any recording of the person shown in its panel. Each kind of model was trained three times from different random starting values (seeds); the one shown here, seed 1641, was fixed in advance. The two-map models in the muscles-and-movement group have 3,975 adjustable weights each, and the one-map model has 3,924.</p>
+        <p><strong>The distance between the paths.</strong> This is the straight-line distance in three dimensions between the forecast and the measured position at the same moment. Because it uses all three directions, turning the view does not change it. The mean shown in the panel counts each of the 32 forecast moments equally. “Measured distance from cutoff” is the straight-line distance from where the body part was at the cutoff, which can be much shorter than the curved path it actually travelled.</p>
+        <p><strong>The directions.</strong> P4 is the name of the tracker sensor at the wrist, and its X, Y and Z directions are kept in the tracker’s own order. For the sacrum, ML means mediolateral (side to side), SI means superior–inferior (up and down) and AP means anterior–posterior (front to back). Which end of each direction is positive has not been confirmed. The table of stored positions gives the original coordinates rounded to four decimal places; between two stored positions the page draws a straight line.</p>
+        <p><strong>Muscle and scalp readings.</strong> RMS stands for root mean square: square each voltage reading, average the squares, then take the square root. It gives the size of the electrical signal picked up at the skin whether the voltage is positive or negative, and it also depends on the electrode’s amplification, its position, the reference it is measured against, the filtering and the tissue in between. The signed mean is the plain average, which keeps the sign of the voltage. Muscle activity is shown in 24 windows of 31.25 milliseconds each, from 625 milliseconds before the cutoff to 125 milliseconds after it. The scalp chart shows the 20 windows before the cutoff.</p>
+      </details>
       <div id="panels" class="panels"></div>
       <noscript
         >This interactive reader uses JavaScript. The two 3D files and the measurement notes are
@@ -109,10 +129,15 @@
           <div>
             <h3>Right wrist, five right muscles and three scalp contacts</h3>
             <p>
-              Luciw, Jarocka &amp; Edin measured the wrist with a Polhemus sensor during right-hand
-              grasp-and-lift trials. The stored P4 coordinates are in centimetres. The authors’
-              wrist-speed calculation and Figure 2 establish the unit. The viewer converts displacement
-              to millimetres. The conversion from the released muscle amplitudes to volts is unknown.
+              Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin recorded people who reached with the
+              right hand, grasped an object and lifted it. A Polhemus tracker had a sensor, called P4,
+              on the wrist. The recorded P4 positions
+              are in centimetres. The files do not say so directly, but the authors’ own calculation
+              of wrist speed and their Figure 2 both use centimetres per second, which settles it. This
+              page converts every movement to millimetres. Five electrodes on the arm and hand recorded
+              muscle activity 4,000 times a second; how to turn the released numbers into volts is not
+              known. A cap with 32 electrodes recorded the scalp voltage 500 times a second, and C3, Cz
+              and C4 are its three contacts across the middle of the head.
             </p>
             <p>
               <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4365902/#f1">Apparatus and sensors</a> ·
@@ -127,10 +152,17 @@
           <div>
             <h3>Sacrum, eight leg muscles and three scalp contacts</h3>
             <p>
-              Peterson &amp; Ferris measured a reflective marker over the sacrum while a person walked
-              heel to toe. The cameras recorded at 100 Hz and the leg electrodes at 1,000 Hz. The
-              released streams share a 256 Hz clock after the authors’ processing. The leg amplitudes are
-              in microvolts (µV). Cap contacts D19, A1 and B22 sit at nominal sites C3, Cz and C4.
+              Steven M. Peterson and Daniel P. Ferris recorded a person walking heel to toe along a
+              beam on a treadmill moving at 0.22 metres per second. A reflective marker sat over
+              the sacrum, the bone at the base of the spine. In this excerpt a headset turned the view
+              20 degrees counterclockwise for half a second. The computer logged when the turn began, but
+              that does not show the exact moment the person first saw it. Cameras recorded the marker
+              100 times a second and the leg electrodes recorded 1,000 times a second; after the
+              authors’ processing, all the released recordings share one clock of 256 readings a
+              second. Each lower leg had electrodes over four muscles: tibialis anterior, soleus,
+              medial gastrocnemius and peroneus longus. Their readings are in microvolts (µV),
+              millionths of a volt. The cap had 128 electrodes; its contacts D19, A1 and B22 sit at
+              the standard positions called C3, Cz and C4.
             </p>
             <p>
               <a href="https://doi.org/10.1523/ENEURO.0207-18.2018">Apparatus and visual rotation</a> ·
@@ -142,15 +174,32 @@
           </div>
         </div>
         <p>
-          The studies supplied instructions before recording. The cues shown here are a light and a
-          visual rotation. Neither excerpt contains trial speech. The same two recordings appeared
-          in the atlas before fitting. The displayed run uses a fixed starting seed (1641).
-          The decoder study compares three starting seeds across all the development participants.
+          The muscle readings come from electrodes on the skin over the muscles, and the scalp
+          readings are electroencephalography (EEG), voltage recorded on the scalp. Neither is a
+          recording from a nerve.
+        </p>
+        <p>
+          Both studies gave their instructions before recording began. The cues in these excerpts are
+          a light and a turn of the view; neither excerpt contains anything spoken during the trial.
+          Both recordings were already in this atlas before any model was fitted, and the run shown
+          here uses a starting value (seed 1641) that was fixed in advance. The decoder study compares
+          three starting values across all the development participants.
         </p>
         <p>
           <a href="METHODS.md">Measurements, sources and offline instructions</a> ·
           <a href="wrist.glb" download>Wrist trajectory (GLB)</a> ·
           <a href="sacrum.glb" download>Sacrum trajectory (GLB)</a>
+        </p>
+        <p>
+          Matthew D. Luciw, Ewa Jarocka and Benoni B. Edin recorded WAY-EEG-GAL. Their Figshare deposits
+          list the CC0 1.0 public-domain dedication, and their data descriptor specifies the CC BY 4.0
+          licence, which requires credit. Steven M. Peterson and Daniel P. Ferris released their
+          recordings on OpenNeuro with a CC0 dedication. Interoceptomics dedicates its reader, code,
+          schematic cap, forecast overlays and 3D files to the public domain under CC0, to the
+          extent of its rights.
+          <a href="https://doi.org/10.1038/sdata.2014.47">Authors’ data descriptor</a> ·
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> ·
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>
         </p>
       </details>
     </main>
