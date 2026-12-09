@@ -287,7 +287,7 @@ button:focus-visible,
 select:focus-visible,
 summary:focus-visible,
 input:focus-visible {
-  outline: 3px solid #d27c19;
+  outline: 3px solid #ca7718;
   outline-offset: 2px;
 }
 summary {

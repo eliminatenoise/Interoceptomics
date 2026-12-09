@@ -155,7 +155,7 @@ select:hover {
   filter: brightness(0.94);
 }
 :focus-visible {
-  outline: 3px solid #ad4b0e;
+  outline: 3px solid #bd520f;
   outline-offset: 2px;
 }
 button:disabled {
@@ -428,7 +428,7 @@ tbody th {
   display: none !important;
 }
 .clockBtns button:focus-visible {
-  outline-color: #ad4b0e;
+  outline-color: #bd520f;
 }
 
 .recording-camera-controls {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}

@@ -132,7 +132,7 @@ canvas:focus-visible,
 input:focus-visible,
 a:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #ca712d;
+  outline: 3px solid #d1752e;
   outline-offset: 2px;
 }
 .toggle {
