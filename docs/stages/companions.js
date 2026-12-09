@@ -460,6 +460,7 @@ export function measurementField(companion) {
   if (companion === 'limbPaths') return 'limb-measurement';
   if (companion === 'graspLoad') return 'grasp-measurement';
   if (companion === 'forearmPressure') return 'forearm-pressure-view';
+  if (companion === 'spindle') return 'spindle-bin';
   return null;
 }
 
@@ -491,6 +492,7 @@ export function bindCompanions(section, shortcut, onSelection) {
     if (!measurementField(select.value) || !savedMeasurement) return url;
     const target = new URL(url, location.href);
     if (select.value === 'graspLoad') target.search = savedMeasurement;
+    else if (select.value === 'spindle') target.searchParams.set('bin',savedMeasurement);
     else target.hash = savedMeasurement;
     return target.href;
   }

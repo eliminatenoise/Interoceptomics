@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1173,
-  "bytes": 109801968,
-  "sha256": "cdd13b030303e4833bc8462f0fae7868466b0f35961d71f3258368c04787e74d",
-  "prior_unmodified_members": 1167,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-graphics-recovery-20261209/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-graphics-recovery-20261209/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "backslash-organ-graphics-recovery-20261209",
+  "bytes": 109803244,
+  "sha256": "3b5403d223c436a413f7d3e90a2bed37196dc0281cd510b524fbbdadc61bda65",
+  "prior_unmodified_members": 1163,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-reset-and-spindle-links-20261210/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-reset-and-spindle-links-20261210/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "backslash-reset-and-spindle-links-20261210",
   "previous_archive": {
-    "version": "backslash-organ-download-progress-20261209",
-    "sha256": "ba0f56a82682f1fa16b97949aa1c911a1d653a7f898e7541d889d90b1b6bb060",
-    "bytes": 109801817,
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-download-progress-20261209/Interoceptomics-Stage-Guide.zip",
-    "commit": "48e471084efd9049c39fade996a54724d41b7ca9"
+    "version": "backslash-organ-graphics-recovery-20261209",
+    "sha256": "cdd13b030303e4833bc8462f0fae7868466b0f35961d71f3258368c04787e74d",
+    "bytes": 109801968,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-organ-graphics-recovery-20261209/Interoceptomics-Stage-Guide.zip",
+    "commit": "d7b52bdc48e916643404aa8d9e79b8450c9c796e"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -25,10 +25,10 @@
   "backslash_atlas": {
     "file": "Backslash-Atlas.zip",
     "members": 177,
-    "bytes": 82888350,
-    "sha256": "c1fdc90d243d8ffc89e4dbdd2e25d78b0bb871f8070cdfdd7286f2e3e0b982e2",
+    "bytes": 82888592,
+    "sha256": "de3cc06ded8be253302598ee2cdf694f6b2d2d839148c1c49e8e33865d18549a",
     "edition": "2026-12-04",
-    "git_blob": "0e1e91a266d08a4084e8f1ecbab5914c2f049706",
+    "git_blob": "a25540d6b2d0cdde110f4c7d468297672b8984dc",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
   },
   "target_reach": {

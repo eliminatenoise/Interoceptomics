@@ -74,6 +74,23 @@ const eMin=Math.min(...electrical),eMax=Math.max(...electrical);
 const spikeTicks=spikes.map(t=>Math.round((t-time[0])*TRIAL.electrical_hz));
 const bins=Math.floor((time.length-1)/40);
 const slider=byId('bin');slider.max=String(bins-1);
+const defaultBin=slider.value;
+function linkedBin() {
+  const address=new URL(location.href);
+  const fileReading=address.protocol==='file:' && new URLSearchParams(address.hash.slice(1)).get('bin');
+  const value=fileReading || address.searchParams.get('bin') || '';
+  return /^\d+$/.test(value) && Number(value)>=Number(slider.min) && Number(value)<bins ? value : defaultBin;
+}
+function rememberReading() {
+  const address=new URL(location.href);
+  if(address.protocol==='file:') address.hash='bin='+slider.value;
+  else address.searchParams.set('bin',slider.value);
+  if(address.href===location.href)return;
+  try {history.replaceState(history.state,'',address);}
+  catch {
+    if(address.protocol==='file:')location.hash=address.hash;
+  }
+}
 const counts=Array(bins).fill(0);
 for(const tick of spikeTicks){const j=Math.floor(tick/400);if(j<bins)counts[j]++;}
 const colors={force:'#a34734',position:'#096c77',spike:'#745114',cut:'#273a30'};
@@ -175,22 +192,28 @@ function update() {
   const now=Array.from(spikes).filter((_,i)=>spikeTicks[i]>=j*400 && spikeTicks[i]<(j+1)*400);
   byId('events').textContent=now.length?'Detected in the next interval at '+now.map(v=>v.toFixed(5)+' s').join(', ')+'.':'No event was detected in the next interval.';
   overview(j);raster(j);if(byId('raw').open)electricalTrace(j);forecasts(j);
+  document.body.dataset.spindleBin=String(j);
+  document.body.dataset.ready='1';
 }
 let timer=null;
 function stop() {if(timer)clearInterval(timer);timer=null;byId('play').textContent='Play slowly';byId('play').setAttribute('aria-pressed','false');byId('readouts').setAttribute('aria-live','polite');}
+function pause() {stop();rememberReading();}
+function seek() {stop();update();rememberReading();}
+function openReading() {slider.value=linkedBin();stop();update();}
 byId('play').onclick=()=>{
-  if(timer){stop();return;}
+  if(timer){pause();return;}
   byId('readouts').setAttribute('aria-live','off');
   if(+slider.value===+slider.max)slider.value=slider.min;
   update();byId('play').textContent='Pause';byId('play').setAttribute('aria-pressed','true');
-  timer=setInterval(()=>{if(+slider.value>=+slider.max){stop();return;}slider.stepUp();update();},100);
+  timer=setInterval(()=>{if(+slider.value>=+slider.max){pause();return;}slider.stepUp();update();},100);
 };
-slider.addEventListener('input',()=>{stop();update();});
+slider.addEventListener('input',seek);
 byId('trace').addEventListener('click',event=>{
   const rect=byId('trace').getBoundingClientRect(),f=(event.clientX-rect.left-42)/(rect.width-49);
-  slider.value=Math.min(bins-1,Math.max(5,Math.round(f*(time.length-1)/40)));stop();update();
+  slider.value=Math.min(bins-1,Math.max(Number(slider.min),Math.round(f*(time.length-1)/40)));seek();
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+window.addEventListener('popstate',openReading);
+document.addEventListener('visibilitychange',()=>{if(document.hidden && timer)pause();});
 new ResizeObserver(update).observe(byId('trace'));
 byId('raw').addEventListener('toggle',()=>{if(byId('raw').open)electricalTrace(+slider.value);});
 function download(name,lines){
@@ -201,4 +224,4 @@ byId('csv-mechanics').onclick=()=>download('aff015-trial1-mechanics.csv',['sourc
 byId('csv-spikes').onclick=()=>download('aff015-trial1-events.csv',['detected_spike_source_time_s',...spikes]);
 byId('csv-electrical').onclick=()=>download('aff015-trial1-electrical.csv',['source_time_s,axon_signal_archived_units',...Array.from(eTime,(t,i)=>t+','+electrical[i])]);
 if(location.protocol==='file:')byId('zip').hidden=true;
-update();
+openReading();

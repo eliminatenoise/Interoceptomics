@@ -96,6 +96,7 @@ function stills(ui, initial, recover) {
   ui.scale.hidden = ui.parts.hidden = ui.label.hidden = ui.readout.hidden = true;
   ui.callouts.replaceChildren();
   ui.orientation.style.position = 'static';
+  ui.orientation.setAttribute('aria-live', 'polite');
   ui.field.before(ui.orientation);
   ui.toolbar.hidden = false;
   ui.note.setAttribute('role', 'status');
@@ -104,34 +105,54 @@ function stills(ui, initial, recover) {
   const retry = element('button', '', cameraTools, 'Try 3D again');
   retry.type = 'button';
   retry.style.minHeight = '44px';
-  const img = element('img', '', ui.field);
-  ui.field.prepend(img);
   let state = initial;
-  function show() {
+  let requested;
+  const failedViews = new Set();
+  let retryCount = 0;
+  function show(retryFailed = false) {
     const {key, back} = state;
     const view = back ? 'back' : 'front';
     const name = organs[key]?.name || 'Cord, heart, colon and bladder';
     const {width, height} = ui.field.getBoundingClientRect();
     const layout = width >= height ? 'wide/' : 'narrow/';
     const url = local('organ/' + layout + key + '-' + view + '.webp');
-    if (img.src !== url) img.src = url;
-    img.alt = name + ', seen from the ' + view + ' of the female Human Reference Atlas body.';
-    ui.orientation.textContent = 'Saved view · ' + (back ? 'Posterior (back)' : 'Anterior (front)');
     ui.root.dataset.organMode = 'stills';
     ui.root.dataset.organKey = key;
+    if (requested?.url === url && !(retryFailed && requested.failed)) return;
+    requested?.image.remove();
+    const image = new Image();
+    const viewRequest = {url, image, failed: false};
+    requested = viewRequest;
+    image.alt = name + ', seen from the ' + view + ' of the female Human Reference Atlas body.';
+    ui.orientation.textContent = 'Loading saved view…';
+    image.onload = () => {
+      if (requested !== viewRequest) return;
+      failedViews.delete(url);
+      ui.field.prepend(image);
+      ui.orientation.textContent = 'Saved view · ' + (back ? 'Posterior (back)' : 'Anterior (front)');
+    };
+    image.onerror = () => {
+      if (requested !== viewRequest) return;
+      viewRequest.failed = true;
+      failedViews.add(url);
+      ui.orientation.textContent = 'Saved view unavailable.';
+    };
+    const address = new URL(url);
+    if (failedViews.has(url)) address.searchParams.set('view-retry', String(++retryCount));
+    image.src = address.href;
   }
-  const observer = new ResizeObserver(show);
+  const observer = new ResizeObserver(() => show());
   observer.observe(ui.field);
   show();
   const fallback = {
-    select(key) { if (keys.includes(key)) { state = {key, part: 0}; show(); } },
+    select(key) { if (keys.includes(key)) { state = {key, part: 0}; show(true); } },
     orbit(delta) {
       if (delta) { state = {...state, back: !state.back, camera: null}; show(); }
     },
-    reset() { state = {...state, back: false, camera: null}; show(); },
-    resize: show,
+    reset() { state = {...state, back: false, camera: null}; show(true); },
+    resize() { show(); },
     snapshot() { return state; },
-    dispose() { observer.disconnect(); }
+    dispose() { observer.disconnect(); requested = undefined; }
   };
   retry.onclick = async () => {
     const restoreFocus = document.activeElement === retry;
