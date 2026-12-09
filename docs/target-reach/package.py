@@ -5,7 +5,7 @@ import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-MEMBERS = ['index.html','style.css','reader.js','scene.js','recording-camera.js','records.js','METHODS.md',
+MEMBERS = ['index.html','technical.html','style.css','reader.js','scene.js','recording-camera.js','records.js','METHODS.md',
            'CC0-1.0.txt','CC-BY-4.0.txt','Open on Windows.cmd','Open on macOS.command',
            'Open on Linux.sh','export-glb.py','check-source.py','package.py',
            *(f'references/figure-{n}.png' for n in [2,4,6]),
@@ -18,7 +18,7 @@ def member_bytes(name):
         shared = HERE.parent / 'viewer' / name
         return (local if local.is_file() else shared).read_bytes()
     data = (HERE / name).read_bytes()
-    if name == 'index.html':
+    if name in ('index.html', 'technical.html'):
         data = data.replace(b'../viewer/recording-camera.js', b'recording-camera.js')
     return data
 

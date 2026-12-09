@@ -35,6 +35,13 @@ header {
   padding: 20px 0 14px;
   border-bottom: 1px solid var(--line);
 }
+.mast-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 18px;
+}
 .wordmark {
   font-weight: 750;
   letter-spacing: -0.03em;
@@ -355,7 +362,8 @@ p {
   .playback button {
     padding: 7px;
   }
-  .mast a {
+  .mast a,
+  .mast nav {
     font-size: 0.84rem;
   }
   .settings {

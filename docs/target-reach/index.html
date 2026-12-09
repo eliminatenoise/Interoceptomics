@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#f4f2ec" />
-    <title>Carry the cylinder · Interoceptomics</title>
+    <title>Carry the cylinder · Simple · Interoceptomics</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -12,13 +12,18 @@
       <header>
         <div class="mast">
           <span class="wordmark">Interoceptomics</span
-          ><a href="#experiment">The experiment ↓</a>
+          ><div class="mast-links">
+            <nav aria-label="Page editions"><span aria-current="page">Simple</span> · <a href="technical.html">Technical</a></nav
+            ><a href="#experiment">The experiment ↓</a>
+          </div>
         </div>
         <h1>Carry the cylinder</h1>
         <p class="intro">
-          A screen shows a target. A person lifts a cylinder and sets it down on
-          that spot. Follow the object through the air, then try the same target
-          with the other hand.
+          A person sitting at a table saw one target position on a screen. When a
+          sound played, they picked up a small cylinder and set it down on that
+          spot. This page replays the path the cylinder took through the air.
+          Choose a hand and a target to see that reach, and lay the same target
+          reached with the other hand over it to compare the two.
         </p>
       </header>
       <section class="lab" aria-label="Explore recorded object transport">
@@ -110,10 +115,12 @@
             </div>
           </div>
           <p class="note">
-            Each path starts at its own origin. The open circle marks its last
-            measured position. An overlay shows the second complete path. Both
-            hand sessions use the camera axes. Thin lines connect consecutive
-            observations.
+            Each path is measured from its own starting point, so every path
+            begins at the same spot in the view. The open circle marks the last
+            position the cameras measured. An overlay draws a second recording in
+            full next to the first. The recordings of both hands use the same
+            camera directions. Thin lines join positions recorded one after
+            another.
           </p>
         </aside>
       </section>
@@ -133,37 +140,106 @@
         <div>
           <h2>What the cameras saw</h2>
           <p>
-            These 18 trials come from one person, once per target with each
-            hand, in separate recording sessions. Two reflective markers rode on
-            a 50&nbsp;mm-wide cylinder. Infrared cameras followed them in three
-            dimensions. The line tracks the object. Your hand could change its
-            grip without leaving a record of which fingers moved.
+            All 18 recordings come from one person: one reach to each of the nine
+            targets with the left hand and one with the right hand. The two hands
+            were recorded in separate sessions. The full collection, the Ruhr Hand
+            Motion Catalog, holds recordings of 31 people. This page uses the first
+            person in the order the authors published, whose name is not given, and
+            that person’s first reach to each target with each hand. None of the 18
+            reaches is on the authors’ list of camera recordings to leave out. Because
+            they come from a single person, a difference between the left-hand and
+            right-hand paths describes only those two reaches. It cannot show how
+            left and right hands differ in general.
           </p>
           <p>
-            The cylinder drawing stays upright to show the object’s size. Its
-            rotation and the fingers around it are outside this replay.
-            Coordinates give displacement from the initial marker position, in
-            millimetres. The grid passes through that origin at 50 mm intervals.
-            Zero seconds marks the first usable optical sample. “First 15 mm”
-            skips to the third consecutive sample at least 15 mm from that point
-            in three dimensions. The cue and the go signal have no measured
-            timestamp on this clock.
+            Vicon cameras, which see infrared light, followed two small reflective markers
+            fixed to a cylinder 50&nbsp;mm wide. They measured each marker’s
+            position in three dimensions 250 times a second. At the first moment
+            when a marker’s position was complete, the set of available markers
+            was fixed. The line on the screen follows the average position of that
+            set, measured from where it started, so it shows where the object
+            went. The camera software may already have filled in short moments
+            when a marker was hidden. Nothing recorded the hand itself: the person
+            could change their grip without leaving any record of which fingers
+            moved. The study also used a second kind of motion sensor, an inertial
+            sensor, which this page does not show.
           </p>
           <p>
-            The numbered circles stood 250&nbsp;mm from the starting station. A
-            screen showed the assigned location, then a sound signalled when to
-            go. The target diagram below uses the participant’s left and right.
-            The motion viewer keeps the camera system’s own X and Y axes.
-            Choosing a number retrieves a recording. The experiment supplied
-            spatial cues. Open-ended spoken instructions and gestures elicited
-            by a concept and a picture belong to different tasks.
+            The drawn cylinder always stays upright. It shows the size of the
+            object, not how the real object turned, and the fingers holding it are
+            not shown. Every position is given in millimetres from where the
+            markers started, along the camera system’s three directions, called
+            X, Y and Z. The grid passes through that starting point, with a line
+            every 50 mm. The recordings do not show which of those directions is
+            up, or which is forward for the person. Positions are stored to 0.001
+            mm, but that is only how many decimal places are kept. The real
+            accuracy depends on how the cameras were calibrated and how the
+            markers were tracked.
+          </p>
+          <p>
+            Zero seconds is the first usable camera reading, and each later time
+            is the camera’s frame number divided by 250. Each recording opens at
+            its highest point along Z. The “First 15 mm” button finds the first
+            three readings in a row that are all at least 15 mm from the starting
+            point, measured in three dimensions, and moves to the third of them.
+            This helps find the start of the movement after several seconds of
+            preparation. The moment the target appeared on the screen and the
+            moment of the sound were not recorded on the cameras’ clock, so the
+            page cannot mark them.
+          </p>
+          <h2>The task</h2>
+          <p>
+            Nine numbered circles were set out on the table, each 250&nbsp;mm from
+            the starting station in the middle. Target 1 was on the person’s left,
+            target 5 straight ahead and target 9 on the right. A screen showed
+            which circle to use, and then a sound signalled when to start.
+          </p>
+          <p>
+            The target buttons, and the target diagram in Figure 4 below, use the
+            person’s own left and right.
+            The motion view keeps the cameras’ own X and Y directions, which are
+            turned at an angle to that layout, so a path may not point the same
+            way as its button. Choosing a number opens the recording for that
+            target.
+          </p>
+          <p>
+            The cues in this experiment were spatial: a location shown on the
+            screen. Open-ended spoken instructions, such as a movement described
+            freely in words, and gestures made in response to a concept or a
+            picture belong to different experiments and are not part of these
+            recordings.
+          </p>
+          <h2>How to use the reader</h2>
+          <p>
+            The buttons above the view switch between a turnable 3D view and two
+            flat views. XY plane and XZ plane show the same recorded positions
+            seen from two fixed directions of the camera frame. Drag the view, or
+            use the arrow keys, to turn it. Pan switches dragging to sliding the
+            view sideways, and Zoom out, Zoom in and Reset view do what their
+            names say. Tapping the green path jumps to the recorded position
+            nearest to where you tapped.
+          </p>
+          <p>
+            The slider below the view moves through the recording one camera
+            frame at a time, and “−1 sample” and “+1 sample” step one frame back
+            or forward. Play replays the movement, and Speed sets it to a quarter,
+            half, normal or double speed. Start returns to zero seconds. Under the view, Time from start and Lab X,
+            Lab Y and Lab Z give the time and the position of the selected
+            reading in millimetres. If a position was not measured at that
+            moment, the line under them says so.
           </p>
         </div>
         <div class="downloads">
           <h2>Take the recording with you</h2>
           <p>
-            Open a measured path in a 3D editor. Each file includes the full
-            sample clock and an animated cylinder.
+            Each recording can be saved as a GLB file, a common 3D format that
+            most 3D viewers and editors open. The file holds the whole recording,
+            every camera reading with its time, and a cylinder that moves along
+            the path. The recordings file holds the numbers behind all 18 paths:
+            for every reading, the time in seconds and the X, Y and Z positions
+            in millimetres. The complete offline reader is a ZIP file that runs
+            this reader on your own computer without an internet connection; only
+            the links to outside studies need one.
           </p>
           <a id="model" download>Download this animated GLB</a
           ><a href="records.js" download>Download the recordings</a
