@@ -10,6 +10,7 @@ inventory = {
     name: reader / name
     for name in (
         "index.html",
+        "technical.html",
         "style.css",
         "viewer.js",
         "recordings.js",
@@ -38,5 +39,5 @@ with ZipFile(out, "w") as archive:
         mode = 0o100755 if name.endswith((".command", ".sh")) else 0o100644
         entry.external_attr = mode << 16
         data = source.read_bytes()
-        if name=="index.html": data=data.replace(b"../viewer/recording-camera.js",b"recording-camera.js")
+        if name in ("index.html", "technical.html"): data=data.replace(b"../viewer/recording-camera.js",b"recording-camera.js")
         archive.writestr(entry, data, ZIP_DEFLATED, compresslevel=9)

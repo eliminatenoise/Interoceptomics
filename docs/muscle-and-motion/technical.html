@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>When the view turns · Technical · Interoceptomics</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="recordings.js"></script>
+    <script defer src="../viewer/recording-camera.js"></script><script defer src="viewer.js"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a href="https://eliminatenoise.github.io/Interoceptomics/"
+        >Interoceptomics</a
+      ><span>Measurement atlas</span>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <nav class="editions" aria-label="Page editions"><span aria-current="page">Technical</span><a href="index.html">Simple</a></nav>
+          <h1>When the view turns</h1>
+          <p>
+            One person balanced on a beam, first standing with the right foot ahead
+            of the left, then walking heel to toe at 0.22 m/s. In each recording the
+            view through their headset turned 20° counterclockwise for half a
+            second. The reader shows the path of a marker on their lower back and the
+            voltages from skin electrodes on each lower leg around the first such
+            event with eight valid leg channels and a valid lower-back track (in both
+            files, event one).
+          </p>
+        </div>
+        <div class="downloads">
+          <a
+            class="download"
+            id="bundle"
+            href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/muscle-and-motion.zip"
+            download
+            >Download offline atlas ↓</a
+          ><a href="#sources">Recordings and methods</a>
+        </div>
+      </div>
+      <section aria-labelledby="path-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="path-heading">One marker, two paths</h2>
+            <p>
+              The sacrum is the bone at the base of the spine; a reflective marker over
+              it gives one tracked point. Each line follows that marker through 192
+              stored samples (0.75 s): 160 through the observation cutoff and 32 after
+              it. Both
+              views share a scale and place the marker at zero at the cutoff.
+            </p>
+          </div>
+          <div class="tools">
+            <label
+              >Projection<select id="view">
+                <option value="orbit">Angled 3D</option>
+                <option value="mlsi">ML × SI</option>
+                <option value="mlap">ML × AP</option>
+                <option value="apsi">AP × SI</option>
+              </select></label
+            >
+            <label
+              >Show path<select id="extent">
+                <option value="all">Whole excerpt</option>
+                <option value="after">Next 125 ms</option>
+              </select></label
+            >
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="history"></i>Through cutoff</span
+          ><span><i class="target"></i>Next 125 ms</span
+          ><span><i class="cursor"></i>Selected sample</span>
+        </div>
+        <div class="paths" id="paths"></div>
+        <p id="path-camera-help" class="hint">
+          Both cameras move together. Drag or use the arrow keys to turn. Hold Shift to pan, or select Pan under a view. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. Axes: ML runs side to side (mediolateral), SI up and down (superior–inferior) and AP front to back (anterior–posterior). The
+          recording leaves the positive anatomical directions unspecified.
+        </p>
+        <div class="clock">
+          <div class="clockHead">
+            <h3>Paired sample clock</h3>
+            <strong id="phase"></strong>
+          </div>
+          <label for="clock"
+            >Time from observation cutoff <output id="rel"></output
+          ></label>
+          <input
+            id="clock"
+            type="range"
+            min="0"
+            max="191"
+            step="1"
+            value="159"
+          />
+          <div class="clockBtns">
+            <button id="play">Play at ¼ speed</button
+            ><button id="prev" aria-label="Previous sample">−1 sample</button
+            ><button id="next" aria-label="Next sample">+1 sample</button
+            ><button id="cue">First sample after cue</button
+            ><button id="cutoff">Cutoff</button
+            ><button id="end">125 ms later</button>
+          </div>
+          <p>
+            Each tick advances both recordings by one stored sample, 1/256 second.
+            The logged cue falls between samples, so the two clocks meet at the
+            first stored sample after each cue (zero-based sample 13000 standing,
+            10486 walking), and their exact times since the logged rotation differ
+            slightly. The observation cutoff follows 32 samples later (13032 and
+            10518).
+          </p>
+          <details>
+            <summary>Go to an original sample</summary>
+            <form id="goForm">
+              <label
+                >Recording<select id="source">
+                  <option value="standing">Standing</option>
+                  <option value="walking">Walking</option>
+                </select></label
+              ><label
+                >Zero-based sample<input
+                  type="number"
+                  step="1"
+                  id="absolute"
+                  required /></label
+              ><button>Go</button>
+            </form>
+          </details>
+        </div>
+      </section>
+      <section aria-labelledby="signals-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="signals-heading">Eight leads on the lower legs</h2>
+            <p>
+              Skin electrodes picked up voltage over four named muscles on each leg:
+              tibialis anterior (front of the shin), soleus (deep calf, beneath the
+              gastrocnemius), medial gastrocnemius (inner upper calf) and peroneus
+              longus (outer lower leg). The menu selects one lead and draws its signed
+              waveform in both recordings up to the cutoff, on one shared scale in
+              microvolts (µV, millionths of a volt). The authors low-pass filtered the
+              voltages before alignment; the atlas adds no filtering or rectification.
+              A sign gives voltage polarity, not a movement direction. These are
+              electrical recordings at the skin near the muscles, not nerve recordings.
+            </p>
+          </div>
+          <label>Muscle lead<select id="channel"></select></label>
+        </div>
+        <p class="location" id="localization"></p>
+        <div class="traces" id="traces"></div>
+        <h3>Voltage amplitude across the cutoff</h3>
+        <p>
+          RMS (root mean square): square the voltages in an interval, average them
+          and take the square root, giving one amplitude in µV in which opposite
+          signs cannot cancel. The table compares the last 32 samples through the
+          cutoff with the next 32; each interval spans 125 ms. The 32 later samples
+          appear only as these amplitudes. Voltage alone cannot give muscle force.
+        </p>
+        <div class="tablewrap">
+          <table>
+            <caption>
+              Recorded muscle amplitude in microvolts
+            </caption>
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Lead</th>
+                <th colspan="2" scope="colgroup">Standing</th>
+                <th colspan="2" scope="colgroup">Walking</th>
+              </tr>
+              <tr>
+                <th scope="col">Before</th>
+                <th scope="col">After</th>
+                <th scope="col">Before</th>
+                <th scope="col">After</th>
+              </tr>
+            </thead>
+            <tbody id="rms"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="sources" aria-labelledby="source-heading">
+        <h2 id="source-heading">What the instruments saw</h2>
+        <p>
+          Steven M. Peterson and Daniel P. Ferris recorded the leg voltages at
+          1,000 Hz and the optical marker at 100 Hz, then synchronized and
+          resampled both onto the stored 256 Hz clock. A logged software command
+          gives the rotation time. The timing of light at the eye, muscle force and
+          the cause of a movement remain unknown.
+          <a href="https://doi.org/10.1016/j.dib.2021.107635">Data paper</a> ·
+          <a href="https://doi.org/10.1523/ENEURO.0207-18.2018"
+            >Original experiment</a
+          >
+        </p>
+        <p>
+          Limits: two events from one person. Standing came before walking, so
+          the comparison cannot separate posture from session order or describe a
+          typical response. The published channel names give the side and muscle;
+          exact electrode positions on these legs are unavailable. The standing
+          recording lacks usable head motion, and both paths follow only the
+          sacrum.
+        </p>
+        <p>
+          The excerpts come from the authors’ CC0 (public-domain)
+          <cite>Perturbed beam-walking task</cite>, version 1.0.3. Each
+          downloadable model stores both portions of a single measured path in
+          their original order.
+          <a href="https://doi.org/10.18112/openneuro.ds003739.v1.0.3"
+            >Source dataset</a
+          >
+          ·
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/"
+            >CC0 dedication</a
+          >
+        </p>
+        <div class="filelinks">
+          <a download href="standing.glb">Standing path (.glb)</a
+          ><a download href="walking.glb">Walking path (.glb)</a
+          ><a href="METHODS.md">Sample definitions and reproduction</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

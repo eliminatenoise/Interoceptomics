@@ -434,3 +434,5 @@ tbody th {
 .recording-camera-controls {display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:6px 0}
 .recording-camera-controls button {min-height:32px}
 .recording-camera-controls [aria-pressed="true"] {outline:2px solid currentColor}
+.intro nav.editions {display:flex;flex-wrap:wrap;gap:16px;margin:0 0 .9rem;font-size:.86rem}
+.intro nav.editions a {text-decoration:underline}

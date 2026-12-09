@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Muscle and motion · Interoceptomics</title>
+    <title>When the view turns · Simple · Interoceptomics</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="recordings.js"></script>
     <script defer src="../viewer/recording-camera.js"></script><script defer src="viewer.js"></script>
@@ -17,12 +17,22 @@
     <main>
       <div class="intro">
         <div>
+          <nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
           <h1>When the view turns</h1>
           <p>
-            The same person balances on a beam, first standing, then walking.
-            The view through their headset turns 20° counterclockwise. Where
-            does a marker on their lower back go, and what voltages do the
-            electrodes on each leg pick up?
+            One person balanced on a narrow beam while wearing a headset that showed
+            them the view from its camera. They did this twice: first standing still,
+            with the right foot ahead of the left, and then walking slowly along the
+            beam, heel to toe, at 0.22 metres per second. Each time, the view in the
+            headset turned 20° counterclockwise for half a second. The
+            reader shows how a marker on the person’s lower back moved around that
+            moment, and the electrical signals that skin sensors on each lower leg
+            picked up at the same time.
+          </p>
+          <p>
+            The reader uses the first turn in each recording for which all eight leg
+            sensors and the lower-back marker gave usable signals. In both
+            recordings that was the first turn of all.
           </p>
         </div>
         <div class="downloads">
@@ -40,9 +50,20 @@
           <div>
             <h2 id="path-heading">One marker, two paths</h2>
             <p>
-              The sacrum sits at the base of the spine. Each line follows its
-              marker through 192 stored samples. Both views share a scale and
-              place the marker at zero at the observation cutoff.
+              The sacrum is the bone at the base of the spine, just above the tailbone.
+              A small reflective marker on the skin over it lets the cameras follow one
+              point on the lower back. Each line shows where that marker went over 192
+              stored samples, which is three quarters of a second. The first 160
+              samples run up to a moment called the observation cutoff, and the last
+              32 come after it.
+            </p>
+            <p>
+              The cutoff is the reference point for the whole page. It is 125
+              milliseconds (32 samples) after the first sample that follows the turn.
+              The reader treats the time up to the cutoff as what had already been seen
+              and the time after it as what came next. Both views use the same scale
+              and put the marker at zero at the cutoff, so each line shows how far
+              the marker moved away from that position.
             </p>
           </div>
           <div class="tools">
@@ -69,8 +90,10 @@
         </div>
         <div class="paths" id="paths"></div>
         <p id="path-camera-help" class="hint">
-          Both cameras move together. Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. ML runs side to side, SI up and down, AP front to back. The
-          recording leaves the positive anatomical directions unspecified.
+          Both cameras move together. Drag or use the arrow keys to turn. Hold Shift to pan, or select Pan under a view. With two fingers, slide to pan or pinch to zoom. Scroll or use + and − to zoom. Home restores the oblique view. The three directions have short names: ML means side to side (mediolateral), SI means up and down (superior–inferior) and AP means front to back (anterior–posterior). The
+          recording does not say which end of each direction counts as positive
+          (for example, whether positive ML is left or right), so read the signs
+          as directions within this recording only.
         </p>
         <div class="clock">
           <div class="clockHead">
@@ -97,10 +120,23 @@
             ><button id="end">125 ms later</button>
           </div>
           <p>
-            Each tick advances both recordings by 1/256 second. The cue falls
-            between samples. The two clocks meet at the first sample after each
-            cue, so their exact times since the logged rotation differ slightly.
-            The cutoff follows 32 samples later.
+            The recordings are stored as samples taken 256 times a second. Each tick
+            of this clock moves both recordings forward by one sample, 1/256 of a
+            second. The logged time of the turn, when the computer sent the command, falls
+            between two samples, and at a slightly different point in each
+            recording. So the two recordings are lined up at the first stored
+            sample after each logged turn: sample 13000 in the
+            standing recording and sample 10486 in the walking one, counting from
+            zero. Because of this, the time since the turn differs slightly
+            between the two at any tick. The cutoff comes 32 samples later, at
+            samples 13032 and 10518.
+          </p>
+          <p>
+            The buttons jump to the first sample after the turn, to the cutoff, or to
+            125 milliseconds after it. “Play at ¼ speed” runs both recordings at a
+            quarter of their real speed. To look up a particular stored sample, open
+            “Go to an original sample”, choose the recording and type its sample
+            number.
           </p>
           <details>
             <summary>Go to an original sample</summary>
@@ -126,9 +162,26 @@
           <div>
             <h2 id="signals-heading">Eight leads on the lower legs</h2>
             <p>
-              Skin electrodes picked up voltage over four named muscles on each
-              leg. Choose a lead to compare its signed waveform in the two
-              recordings. A microvolt (µV) is one millionth of a volt.
+              Skin electrodes are small sensors stuck on the skin. Here they picked up
+              voltage over four named muscles on each leg: the tibialis anterior at the
+              front of the shin, the soleus deep in the calf beneath the
+              gastrocnemius, the medial gastrocnemius in the inner upper calf, and the
+              peroneus longus on the outer lower leg. That makes eight leads, four on
+              each side. Choose a lead from the menu to see its signal from both
+              recordings, drawn as a wave that rises above and falls below zero.
+            </p>
+            <p>
+              The signals are tiny, so they are measured in microvolts (µV). A
+              microvolt is one millionth of a volt. Both waves share one scale, so
+              their heights can be compared directly. Each wave runs up to the
+              cutoff; the 32 samples after it are summarised in the table below. Whether
+              a wave is above or below zero shows the polarity of the voltage in the
+              recording, not which way the leg moved. The researchers
+              smoothed out fast changes in these voltages before lining up the clocks
+              (a low-pass filter). The atlas changes nothing further: no extra
+              smoothing and no flipping of negative values. These sensors record
+              electrical activity at the skin near the muscles. They do not record
+              nerves directly.
             </p>
           </div>
           <label>Muscle lead<select id="channel"></select></label>
@@ -137,10 +190,19 @@
         <div class="traces" id="traces"></div>
         <h3>Voltage amplitude across the cutoff</h3>
         <p>
-          Squaring the voltages, averaging them and taking the square root gives
-          one amplitude per interval (RMS). Compare the last 32 samples through
-          the cutoff with the next 32. Both intervals span 125 ms. Voltage alone
-          cannot give muscle force.
+          A wave that swings above and below zero can average out to almost
+          nothing, so the table uses a different summary called RMS, short for
+          root mean square. Square every voltage in a stretch of samples (which
+          makes them all positive), take the average of the squares, then take the
+          square root. The result is one amplitude in microvolts, a measure of how
+          large the signal was in that stretch.
+        </p>
+        <p>
+          The table compares two stretches for each lead: the last 32 samples up to
+          the cutoff (“Before”) and the next 32 samples (“After”). Each stretch
+          lasts 125 milliseconds. A bigger number means a larger electrical signal
+          at that sensor. Voltage alone cannot tell how hard a muscle pulled, so
+          these numbers do not measure muscle force.
         </p>
         <div class="tablewrap">
           <table>
@@ -167,29 +229,42 @@
       <section id="sources" aria-labelledby="source-heading">
         <h2 id="source-heading">What the instruments saw</h2>
         <p>
-          Steven M. Peterson and Daniel P. Ferris recorded the leg voltages at
-          1,000 Hz and the optical marker at 100 Hz. They synchronized and
-          resampled both onto the stored 256 Hz clock. A logged command gives
-          the rotation time. The timing of light at the eye, muscle force and
-          the cause of a movement remain unknown.
+          Steven M. Peterson and Daniel P. Ferris made these recordings. Their
+          equipment measured the leg voltages 1,000 times a second (1,000 Hz) and
+          the optical marker 100 times a second (100 Hz). They then brought both
+          onto one shared clock of 256 samples per second, which is the clock
+          stored in the files. The time of the turn comes from a logged command:
+          the moment the computer told the headset to turn the view. The files do
+          not show when the light from the turned view actually reached the eye,
+          how much force the muscles made, or what caused any movement.
           <a href="https://doi.org/10.1016/j.dib.2021.107635">Data paper</a> ·
           <a href="https://doi.org/10.1523/ENEURO.0207-18.2018"
             >Original experiment</a
           >
         </p>
         <p>
-          These are two events from one person. Standing came before walking.
-          This comparison cannot separate posture from session order or describe
-          a typical response. The published channel names tell us which side and
-          muscle were recorded. Exact electrode positions on these legs are
-          unavailable. The standing recording lacks usable head motion. Both
-          paths here follow only the sacrum.
+          These are two moments from one person. One person can respond
+          differently from another, and one turn can differ from the next, so two
+          moments cannot show how people usually respond. There is a second
+          limit. Standing came before walking, so any difference between
+          the two could come from standing versus walking, or simply from doing
+          the standing session first. This recording cannot tell those apart.
+        </p>
+        <p>
+          The published channel names say which side and which muscle each sensor
+          was over, but the exact sensor positions on these legs are not
+          available. The standing recording has no usable head movement, so both
+          paths here follow only the sacrum marker.
         </p>
         <p>
           The excerpts come from the authors’ CC0
-          <cite>Perturbed beam-walking task</cite>, version 1.0.3. Each
-          downloadable model stores both portions of a single measured path in
-          their original order.
+          <cite>Perturbed beam-walking task</cite>, version 1.0.3. CC0 means the
+          authors dedicated the data to the public domain, so anyone may reuse
+          it. Each
+          downloadable model holds one measured marker path, with the part up to
+          the cutoff and the part after it kept in their original order. The
+          methods file explains how each sample was chosen and how to rebuild the
+          files.
           <a href="https://doi.org/10.18112/openneuro.ds003739.v1.0.3"
             >Source dataset</a
           >
