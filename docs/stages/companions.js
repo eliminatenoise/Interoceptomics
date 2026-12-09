@@ -420,7 +420,7 @@ const models = {
     title: 'Play NeuroSurge',
     url: neuro + 'previews/neurosurge/',
     reading: 'Choose Full or Lite. Press F to type a movement or open Browse movements. Press Move or Enter to submit. The simulated glow spreads from the active point and fades back towards it. Press C to open the motion recorder. Choose a limb under Follow, then select Start camera to request video. ' + cameraRestart,
-    offlineReading: 'Keep the game ZIP beside the extracted guide or its launcher. Restart the launcher after adding the ZIP. Press F in the game to type a movement. Choose Move or press Enter. Press C to open the camera controls, then select Start camera to request video. ' + cameraRestart,
+    offlineReading: 'Keep the game ZIP beside the extracted guide or its launcher. After adding the ZIP, open the game link from the guide tab. Press F in the game to type a movement. Choose Move or press Enter. Press C to open the camera controls, then select Start camera to request video. ' + cameraRestart,
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
       url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-command-box-voice-20261210/NeuroSurge-Lite.zip'

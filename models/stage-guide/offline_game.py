@@ -1,6 +1,6 @@
 """Serve the optional, release-verified NeuroSurge Lite ZIP on its own loopback origin."""
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from functools import partial
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -8,7 +8,7 @@ from io import BytesIO
 from pathlib import PurePosixPath
 from re import fullmatch
 from shutil import copyfileobj
-from threading import Thread
+from threading import Lock, Thread
 from urllib.parse import quote, unquote, urlsplit
 from zipfile import ZipFile
 
@@ -175,3 +175,35 @@ def optional_game(root, config):
             finally:
                 server.shutdown()
                 thread.join()
+
+
+@contextmanager
+def lazy_optional_game(root, config):
+    """Keep a running game while letting setup failures be retried."""
+    lock = Lock()
+    target = None
+    closed = False
+    lifetime = ExitStack()
+
+    def resolve(launch):
+        nonlocal target
+        with lock:
+            if closed:
+                return SETUP
+            if target is not None:
+                return target
+            if not launch:
+                return SETUP
+            with ExitStack() as attempt:
+                address = attempt.enter_context(optional_game(root, config))
+                if address.startswith('http://127.0.0.1:'):
+                    lifetime.enter_context(attempt.pop_all())
+                    target = address
+                return address
+
+    try:
+        yield resolve
+    finally:
+        with lock:
+            closed = True
+            lifetime.close()

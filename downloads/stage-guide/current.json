@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1179,
-  "bytes": 110014528,
-  "sha256": "05f6f90d9a0d074f3ac5a2eaad8118bca0ae07f7ccbe7a3f15a6861a6b81b930",
-  "prior_unmodified_members": 1166,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/shin-muscle-walking-forecast-20261210/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/shin-muscle-walking-forecast-20261210/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "shin-muscle-walking-forecast-20261210",
+  "bytes": 110013789,
+  "sha256": "55dd8e8b37b5c779c3da6011b5ac8497623b83f582217a3c39ce80903ebca08d",
+  "prior_unmodified_members": 1168,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-on-demand-20261210/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-on-demand-20261210/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-neurosurge-on-demand-20261210",
   "previous_archive": {
-    "version": "backslash-reset-and-spindle-links-20261210",
-    "sha256": "3b5403d223c436a413f7d3e90a2bed37196dc0281cd510b524fbbdadc61bda65",
-    "bytes": 109803244,
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-reset-and-spindle-links-20261210/Interoceptomics-Stage-Guide.zip",
-    "commit": "96f2b769b32473660b8d6f42d93fec799019f2a0"
+    "version": "shin-muscle-walking-forecast-20261210",
+    "sha256": "05f6f90d9a0d074f3ac5a2eaad8118bca0ae07f7ccbe7a3f15a6861a6b81b930",
+    "bytes": 110014528,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/shin-muscle-walking-forecast-20261210/Interoceptomics-Stage-Guide.zip",
+    "commit": "5458b9d4801b9b322cbf3863dad55ea0cf8db09f"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

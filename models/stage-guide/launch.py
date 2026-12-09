@@ -9,7 +9,7 @@ from threading import Thread
 from urllib.parse import quote, urlsplit
 import webbrowser
 
-from offline_game import optional_game
+from offline_game import lazy_optional_game
 
 
 class GuideHandler(SimpleHTTPRequestHandler):
@@ -23,7 +23,7 @@ class GuideHandler(SimpleHTTPRequestHandler):
         request = urlsplit(self.path)
         if request.path.rstrip('/') == '/open-neurosurge':
             self.send_response(302)
-            self.send_header('Location', self.server.game_target)
+            self.send_header('Location', self.server.game_target(self.command == 'GET'))
             self.send_header('Cache-Control', 'no-store')
             self.send_header('Content-Length', '0')
             self.end_headers()
@@ -69,7 +69,7 @@ def main():
     except OSError as exc:
         print(f'The local guide could not start: {exc}', file=sys.stderr)
         return 1
-    with server, optional_game(root, sources['neurosurge_virtual_challenge']['optional_archive']) as game_target:
+    with server, lazy_optional_game(root, sources['neurosurge_virtual_challenge']['optional_archive']) as game_target:
         server.game_target = game_target
         url = f'http://127.0.0.1:{server.server_port}/stages/'
         print('Open', url, flush=True)
