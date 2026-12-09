@@ -177,9 +177,10 @@ function update() {
   overview(j);raster(j);if(byId('raw').open)electricalTrace(j);forecasts(j);
 }
 let timer=null;
-function stop() {if(timer)clearInterval(timer);timer=null;byId('play').textContent='Play slowly';byId('play').setAttribute('aria-pressed','false');}
+function stop() {if(timer)clearInterval(timer);timer=null;byId('play').textContent='Play slowly';byId('play').setAttribute('aria-pressed','false');byId('readouts').setAttribute('aria-live','polite');}
 byId('play').onclick=()=>{
   if(timer){stop();return;}
+  byId('readouts').setAttribute('aria-live','off');
   if(+slider.value===+slider.max)slider.value=slider.min;
   update();byId('play').textContent='Pause';byId('play').setAttribute('aria-pressed','true');
   timer=setInterval(()=>{if(+slider.value>=+slider.max){stop();return;}slider.stepUp();update();},100);
