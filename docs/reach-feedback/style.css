@@ -611,8 +611,16 @@ canvas {
   }
 }
 @media (max-width: 365px) {
+  header nav {
+    height: auto;
+    min-height: 54px;
+    flex-wrap: wrap;
+  }
   nav div {
     gap: 7px;
+  }
+  header nav div {
+    flex-wrap: wrap;
   }
   nav div a {
     font-size: 0.83rem;
