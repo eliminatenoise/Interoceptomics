@@ -55,7 +55,7 @@ treadmillDetails.addEventListener('toggle',showTreadmill);
 
 const last={small:'map-brain2body',big:'0.1'};
 const historyViews=new Map();
-let historyEntry,latestHistoryEntry=0;
+let historyEntry,latestHistoryEntry=0,orientationEntry;
 
 function openHistoryView(){
   const entry=history.state?.stageGuideEntry;
@@ -66,7 +66,20 @@ function openHistoryView(){
     historyEntry=++latestHistoryEntry;
     history.replaceState({...history.state,stageGuideEntry:historyEntry},'');
   }
-  return historyViews.get(historyEntry);
+  orientationEntry=null;
+  const cached=historyViews.get(historyEntry);
+  if(current?.id!=='0.4')return cached;
+  orientationEntry=history.state?.stageOrientationEntry;
+  if(typeof orientationEntry!=='string'){
+    orientationEntry=crypto.randomUUID?.()??(performance.timeOrigin+'-'+historyEntry+'-'+Date.now());
+    history.replaceState({...history.state,stageOrientationEntry:orientationEntry},'');
+  }
+  if(cached)return cached;
+  try{
+    const saved=JSON.parse(sessionStorage.getItem('stage-guide-orientation/'+orientationEntry));
+    if(saved?.route===location.href&&typeof saved.view==='string')return new URLSearchParams(saved.view);
+  }catch{}
+
 }
 
 function clearShare(){
@@ -93,6 +106,18 @@ function captureView(keepPendingWrist=false){
   if(measurement)view.set(...measurement);
   return view;
 }
+// Associate snapshots with the tab's actual browser history entries. Visiting
+// the same shared address again as a new entry uses the link's original frame.
+function saveOrientationEntry(route,view){
+  if(!orientationEntry||!view.has('orientation-session'))return;
+  try{
+    sessionStorage.setItem('stage-guide-orientation/'+orientationEntry,
+      JSON.stringify({route,view:view.toString()}));
+  }catch{}
+}
+window.addEventListener('pagehide',()=>{
+  if(orientationEntry)saveOrientationEntry(location.href,captureView(true));
+});
 function locationFor(step,companion,view){
   const query=view?.toString();
   return '#'+step+(companion?'/'+companion:'')+(query?'?'+query:'');
@@ -355,7 +380,9 @@ document.addEventListener('keydown',event=>{
 window.addEventListener('hashchange',event=>{
   if(event.newURL!==location.href)return;
   // The previous view is still on screen after navigation has changed the URL.
-  historyViews.set(historyEntry,captureView(true));
+  const previous=captureView(true);
+  historyViews.set(historyEntry,previous);
+  saveOrientationEntry(event.oldURL,previous);
   render(true);
 });
 render();

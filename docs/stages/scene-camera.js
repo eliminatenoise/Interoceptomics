@@ -44,7 +44,16 @@ export function bindSceneCamera(canvas, angle, render) {
   });
   canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-clamp(e.deltaY,-180,180)*.003));render();},{passive:false});
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  let viewport;
+  function syncViewport() {
+    const current=[window.innerWidth,window.innerHeight,screen.orientation?.angle,canvas.clientWidth,canvas.clientHeight].join('/');
+    if(viewport!==current){
+      for(const point of points.values())point.reanchor=true;
+      viewport=current;
+    }
+  }
   canvas.addEventListener('pointerdown',e=>{
+    syncViewport();
     if(e.button!==0&&e.button!==2)return;
     canvas.focus({preventScroll:true});canvas.setPointerCapture(e.pointerId);
     points.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -55,6 +64,13 @@ export function bindSceneCamera(canvas, angle, render) {
   }
   canvas.addEventListener('pointermove',e=>{
     const old=points.get(e.pointerId);if(!old)return;
+    syncViewport();
+    if([...points.values()].some(point=>point.reanchor)){
+      // Screen rotation gives the same held contacts new coordinates. Wait for each
+      // new anchor before applying rotation, pan or pinch in the new viewport.
+      points.set(e.pointerId,{x:e.clientX,y:e.clientY,dragging:old.dragging});
+      return;
+    }
     // A slightly unsteady tap can inspect a part without orbiting its camera.
     if(points.size===1&&!old.dragging&&Math.hypot(e.clientX-old.x,e.clientY-old.y)<=4)return;
     const two=points.size===2?pair():null;
