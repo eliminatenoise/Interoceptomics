@@ -1,6 +1,6 @@
 {
   "name": "Interoceptomics Atlas Viewer",
-  "version": "2026-12-04",
+  "version": "2026-12-11",
   "about": "The left half of the Allen Human Reference Atlas — 3D, 2020, as a 3D model in the browser. A picture of published anatomy: no brain activity was recorded for it, and nothing in it has been validated.",
   "guide": "README.html",
   "editions": {
@@ -40,14 +40,14 @@
     },
     {
       "path": "README.html",
-      "bytes": 38577,
-      "sha256": "4b60ab4b10bf1958749805e89dc05742f1e80581048b6fe28669cd4f6e9745e1",
+      "bytes": 38527,
+      "sha256": "bb787a38272566da1ede37e6a8d9b5a98b818ecf92556320553e691a5c985ef7",
       "mode_octal": "0644"
     },
     {
       "path": "RELEASE-NOTES.txt",
-      "bytes": 15874,
-      "sha256": "9975cd6f741acdc46a556e75253f0e99ed5ece5191fbc450fbe970a4ffef2afa",
+      "bytes": 16081,
+      "sha256": "9939574ad7b743787347b9bdf8811d1c061eaa36b36acdfd6ba5f2b58204e05b",
       "mode_octal": "0644"
     },
     {
@@ -100,8 +100,8 @@
     },
     {
       "path": "simple.html",
-      "bytes": 38577,
-      "sha256": "4b60ab4b10bf1958749805e89dc05742f1e80581048b6fe28669cd4f6e9745e1",
+      "bytes": 38527,
+      "sha256": "bb787a38272566da1ede37e6a8d9b5a98b818ecf92556320553e691a5c985ef7",
       "mode_octal": "0644"
     },
     {
@@ -160,8 +160,8 @@
     },
     {
       "path": "technical.html",
-      "bytes": 30801,
-      "sha256": "a5afbaf9a3a8634d27cb7ddc5302888b7d3b73ae3108ec16202cb45b5426332c",
+      "bytes": 30743,
+      "sha256": "672005f20e9e2f792bb10d0af919d53ebc6101102e60d894f035c6fba1b295dd",
       "mode_octal": "0644"
     },
     {
@@ -532,8 +532,8 @@
     },
     {
       "path": "viewer/render.html",
-      "bytes": 2952,
-      "sha256": "3892469c7207e00a68317ce8f9ede95aa0d5960e973895ca6bd4ccd9f8c43a6f",
+      "bytes": 2978,
+      "sha256": "0df6054be381ccff5b260ef4c2cb160f0d9d1522ac627138f65ab6f9168c83b0",
       "mode_octal": "0644"
     },
     {
@@ -568,14 +568,14 @@
     },
     {
       "path": "viewer/source-technical.html",
-      "bytes": 18474,
-      "sha256": "71e425ae2bc13b3417416a185e0088e57651a8f9d337028c764ba5065261b1c2",
+      "bytes": 18511,
+      "sha256": "1798bbbce00aff21d7f57709fa912cb164f17fbeafac73ab6fdd34ac05099295",
       "mode_octal": "0644"
     },
     {
       "path": "viewer/source.html",
-      "bytes": 21846,
-      "sha256": "cd82b8e84141ab69ba07cc2ec81fd2f4912140175739f72ea8a2b71980c601df",
+      "bytes": 21843,
+      "sha256": "1354e8d2dfc5d78d71e4d8051e55ef44dfb666e7e6d27f253fd41152ddd6f18e",
       "mode_octal": "0644"
     },
     {
@@ -634,8 +634,8 @@
     },
     {
       "path": "viewer/viewer.js",
-      "bytes": 41691,
-      "sha256": "b30eed2eeec8718f08b75af06d72e0b0dec603e741446e25b28af7d3dbed9f2f",
+      "bytes": 42808,
+      "sha256": "ad5c66baabd09994fff6073e4ea4e183e39a6f6b3557ab54baed80ed48a669d4",
       "mode_octal": "0644"
     }
   ],

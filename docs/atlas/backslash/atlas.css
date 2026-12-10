@@ -168,6 +168,7 @@ button:active:not(:disabled) { background: #dce4e7; }
 .controls { display: flex; flex-wrap: wrap; gap: .5rem .8rem; margin: .7rem 0 1rem; }
 .controls > div, .wayfinding, .key { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem; }
 .controls button, .controls a, #cut-position { font-size: .91rem; }
+#brain-controls summary { min-height: 2.75rem; padding: .75rem .25rem; cursor: pointer; }
 .controls a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .controls button[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: #fff; font-weight: 600; }
 h2 { margin: .75rem 0 .4rem; font-size: clamp(1.4rem, 2vw, 1.85rem); line-height: 1.13; letter-spacing: -.035em; }

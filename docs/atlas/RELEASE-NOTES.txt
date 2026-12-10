@@ -1,3 +1,7 @@
+11 December 2026 — Reading the brain’s orientation
+
+Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away.
+
 Interoceptomics Atlas Viewer
 Version of 27 November 2026
 

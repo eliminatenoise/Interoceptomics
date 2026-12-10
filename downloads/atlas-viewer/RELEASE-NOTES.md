@@ -2,6 +2,10 @@
 
 [Current download and checksum](../../RIGHTS.md#the-atlas-viewer-download)
 
+## 11 December 2026
+
+Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away.
+
 ## 27 November 2026
 
 ### Four passages of the atlas viewer's guide made clearer

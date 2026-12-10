@@ -444,8 +444,46 @@ try{
   if(!controls.update()){draw();publish();}
  }
  let axes;
- if(interactive){axes=document.createElementNS('http://www.w3.org/2000/svg','svg');axes.id='axes';axes.setAttribute('aria-hidden','true');axes.setAttribute('viewBox','0 0 110 90');document.body.append(axes);}
- function drawAxes(){if(!axes)return;axes.replaceChildren();for(const [name,v] of [['A',new THREE.Vector3(0,0,1)],['S',new THREE.Vector3(0,1,0)],['R',new THREE.Vector3(-1,0,0)]]){v.applyQuaternion(camera.quaternion.clone().invert());const x=55+v.x*30,y=45-v.y*30,line=document.createElementNS(axes.namespaceURI,'line'),text=document.createElementNS(axes.namespaceURI,'text');for(const [k,val] of Object.entries({x1:55,y1:45,x2:x,y2:y,stroke:'#424c52','stroke-width':1.5}))line.setAttribute(k,val);text.setAttribute('x',x+3);text.setAttribute('y',y-3);text.setAttribute('font-size',12);text.setAttribute('font-family','Arial,Helvetica,sans-serif');text.textContent=name==='R'&&Math.abs(v.z)>.95?(v.z>0?'R ⊙':'R ⊗'):name;axes.append(line,text);}}
+ const directions = [];
+ const screenDirections = ['right', 'upper right', 'up', 'upper left', 'left', 'lower left', 'down', 'lower right'];
+ if (interactive) {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  axes = document.createElementNS(svgNS, 'svg');
+  axes.id = 'axes';
+  axes.setAttribute('role', 'img');
+  axes.setAttribute('viewBox', '0 0 110 90');
+  for (const [letter, name] of [['A', 'Anterior'], ['S', 'Superior'], ['R', 'Anatomical right']]) {
+   const line = document.createElementNS(svgNS, 'line');
+   for (const [key, value] of Object.entries({x1:55, y1:45, stroke:'#424c52', 'stroke-width':1.5})) line.setAttribute(key, value);
+   const text = document.createElementNS(svgNS, 'text');
+   text.setAttribute('font-family', 'Arial,Helvetica,sans-serif');
+   text.setAttribute('font-size', 12);
+   axes.append(line, text);
+   directions.push({letter, name, line, text, world:new THREE.Vector3(...variantSpec.anatomical_axes_world[letter])});
+  }
+  document.body.append(axes);
+ }
+ const localDirection = new THREE.Vector3(), inverseView = new THREE.Quaternion();
+ function drawAxes() {
+  if (!axes) return;
+  inverseView.copy(camera.quaternion).invert();
+  const description = [];
+  for (const {letter, name, world, line, text} of directions) {
+   localDirection.copy(world).applyQuaternion(inverseView);
+   const {x, y, z} = localDirection;
+   const x2 = 55 + x*30, y2 = 45 - y*30;
+   line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+   text.setAttribute('x', x2+3); text.setAttribute('y', y2-3);
+   const endOn = Math.abs(z) > .95;
+   const label = endOn ? letter + (z>0 ? ' ⊙' : ' ⊗') : letter;
+   if (text.textContent !== label) text.textContent = label;
+   const octant = (Math.round(Math.atan2(y,x)*4/Math.PI)+8)%8;
+   const direction = endOn ? (z>0 ? 'toward you' : 'away from you') : screenDirections[octant]+' in the diagram';
+   description.push(name+' points '+direction+'.');
+  }
+  const label = 'Anatomical directions. '+description.join(' ');
+  if (axes.getAttribute('aria-label') !== label) axes.setAttribute('aria-label', label);
+ }
  function renderInteractive(){
   const hidden=annotationMode?[sourcePlane,parietalPlane,distanceOverlay?.marks].filter(object=>object?.visible):[];
   for(const object of hidden)object.visible=false;

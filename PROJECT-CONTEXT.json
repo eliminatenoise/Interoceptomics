@@ -32,20 +32,20 @@
     "complete_scientific_or_production_acceptance": false
   },
   "atlas_viewer": {
-    "edition": "Interoceptomics Atlas Viewer, version of 4 December 2026",
+    "edition": "Interoceptomics Atlas Viewer, version of 11 December 2026",
     "archive": "downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip",
-    "bytes": 64354156,
-    "sha256": "b9d237e3962e21f86db8d298619c6c88a91cf1170f654223dc88d1701f3d0ca3",
+    "bytes": 64354657,
+    "sha256": "76ba6953ee25f5e889ab891444922ae41140f7d337fa2a4798ffb8d72c8d117a",
     "source_and_rights": "RIGHTS.md#the-atlas-viewer-download",
     "regular_files": 102,
-    "uncompressed_bytes": 121491624,
+    "uncompressed_bytes": 121492850,
     "package_manifest": {
       "file": "MANIFEST.json",
       "bytes": 23878,
-      "sha256": "56c16a6467feae996402277fc9cddf979b4203f8c2cf5dd4b52b8d3c18657f77",
+      "sha256": "785b4900bede04a2dd3c8a2b323d3e7a7c7f555fb61c97f4794c7c98695c87b2",
       "scope": "Sizes and checksums of the 101 other files in the archive, the counts recomputed from its data, and the identities of the upstream files."
     },
-    "change": "In Insula exposed or Deep regions, click a region with its own visible surface. Its name appears beside the brain. The model keeps the angle, position and zoom you chose. A named selection also keeps the camera when an individual surface is available in the current preset and isolation is off.",
+    "change": "Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away.",
     "source_comparison": {
       "status": "The region names were compared with the atlas table on an early edition and again on this version (21 November 2026): all 141 match on number, name, abbreviation and ancestry. The comparison with the API response was made once and cannot be repeated from the download.",
       "current_registry_bytes": 308817,
@@ -54,9 +54,9 @@
     "limitations": "The 3D model holds all 141 of the atlas's regions in 64 surfaces: 54 regions have a surface of their own, 82 more are parts of combined surfaces, and 5 are listed by name only. 20 of them are drawn only when asked. The source is one population atlas, left half only. Not checked or not claimed: agreement with other specimens, fit to any person, neural function, one planned visual check, and running on Windows, macOS or a phone.",
     "viewer": {
       "file": "viewer/viewer.js",
-      "bytes": 41691,
-      "sha256": "b30eed2eeec8718f08b75af06d72e0b0dec603e741446e25b28af7d3dbed9f2f",
-      "code_change": "When the drawing area changes size, the viewer cancels any unfinished tap and redraws the brain."
+      "bytes": 42808,
+      "sha256": "ad5c66baabd09994fff6073e4ea4e183e39a6f6b3557ab54baed80ed48a669d4",
+      "code_change": "Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away."
     },
     "complete_scientific_or_production_acceptance": false,
     "launchers": "The Windows, macOS and Linux start files need Python 3.10 or newer and a browser with WebGL. The Linux start file served the tested viewer on the local machine. Opening the default browser, and running on Windows or macOS, have not been tried.",
@@ -73,7 +73,7 @@
       "page_sha256": "4db1ded3336a553642063e04d60230cfb194717dc4cbdb19099fc3f21d58793e",
       "controller_sha256": "ce78b69f3b7b3cf0cfef7554f181a7dec380c0f9c026fc973a2deddaf69c356b",
       "renderer_page": "viewer/render.html",
-      "renderer_page_sha256": "3892469c7207e00a68317ce8f9ede95aa0d5960e973895ca6bd4ccd9f8c43a6f",
+      "renderer_page_sha256": "0df6054be381ccff5b260ef4c2cb160f0d9d1522ac627138f65ab6f9168c83b0",
       "location_comparison": "viewer/location-comparison.js",
       "location_comparison_sha256": "73e0666088a2883b988936265e09281516297bc0522b50adae9a9c913942c125",
       "section_coordinates": "viewer/section-coordinates.js",
@@ -397,7 +397,7 @@
       "address": "https://eliminatenoise.github.io/Interoceptomics/atlas/",
       "folder": "docs/atlas",
       "files": 98,
-      "bytes": 121487818,
+      "bytes": 121489107,
       "largest_file": {
         "path": "assets/brain-left.glb",
         "bytes": 66100772,
@@ -625,7 +625,7 @@
       "alignment_check": "At every grid face where a new region touches a region that already had a surface (14 such pairs measured, 555,616 shared faces), the two finished vertices that started at the face centre are at most 0.25 mm apart (largest 0.228 mm)."
     },
     "runtime_revision": {
-      "date": "2026-12-04",
+      "date": "2026-12-11",
       "inspection_light": {
         "context_loss": "suspend",
         "context_restore": "resume",
@@ -650,6 +650,16 @@
         "pen_drag": true,
         "touch_tap": true,
         "coordinate_and_label_from_source_voxel": true
+      },
+      "compass": {
+        "axes": [
+          "A",
+          "S",
+          "R"
+        ],
+        "toward": "⊙",
+        "away": "⊗",
+        "near_axis_min_abs_camera_z": 0.95
       }
     },
     "history_through_2026_11_27": {
@@ -658,6 +668,11 @@
     },
     "history_through_2026_12_03": {
       "change": "Resize the atlas window while examining a brain region. The region stays in view at the angle and zoom you chose."
+    },
+    "history_through_2026_12_04": {
+      "change": "In Insula exposed or Deep regions, click a region with its own visible surface. Its name appears beside the brain. The model keeps the angle, position and zoom you chose. A named selection also keeps the camera when an individual surface is available in the current preset and isolation is off.",
+      "edition": "Interoceptomics Atlas Viewer, version of 4 December 2026",
+      "package_sha256": "b9d237e3962e21f86db8d298619c6c88a91cf1170f654223dc88d1701f3d0ca3"
     }
   },
   "recorded_cortex": {
