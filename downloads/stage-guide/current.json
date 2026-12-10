@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1180,
-  "bytes": 110143253,
-  "sha256": "a5eab8add8d75936ed6198412ed155ba1e9a459c6a17ec58a543562964c636fc",
-  "prior_unmodified_members": 1165,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-anatomical-directions-20261211/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-anatomical-directions-20261211/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-anatomical-directions-20261211",
+  "bytes": 110144130,
+  "sha256": "911c9ecf938e6f95482c4ed0ddc619d02bbac93a0a584aa6c2dd624002e6cc05",
+  "prior_unmodified_members": 1168,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-backslash-first-tap-20261211/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-backslash-first-tap-20261211/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-backslash-first-tap-20261211",
   "previous_archive": {
-    "version": "stage-guide-recording-history-and-touch-rotation-20261211",
-    "bytes": 110142653,
-    "sha256": "c17dea4fa55f6d27abfe703f2203de234b7edcac3d97f2b4b3d518bac9a22a9f",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-recording-history-and-touch-rotation-20261211/Interoceptomics-Stage-Guide.zip",
-    "commit": "6d44463bef04d257aa6c9a1bfe7f5d2150a6398f"
+    "version": "stage-guide-anatomical-directions-20261211",
+    "bytes": 110143253,
+    "sha256": "a5eab8add8d75936ed6198412ed155ba1e9a459c6a17ec58a543562964c636fc",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-anatomical-directions-20261211/Interoceptomics-Stage-Guide.zip",
+    "commit": "c0dfaec5fc6b2d48fb82d82b628793f50894b731"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -25,10 +25,10 @@
   "backslash_atlas": {
     "file": "Backslash-Atlas.zip",
     "members": 177,
-    "bytes": 82889191,
-    "sha256": "66777753ce39a9c9dcc1f66935bf0cd91a518f27d1d32bba211e91dc11caac6f",
+    "bytes": 82889827,
+    "sha256": "497347a163bba486f75eb70271dcbbc84669f3c307b75acc853c797d8021415d",
     "edition": "2026-12-11",
-    "git_blob": "0d70a14328d103d9c2bf2a3cc170d09069712d45",
+    "git_blob": "dd3b55cbbfde3cc1f5b61fef623d070b97b575fd",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
   },
   "target_reach": {
