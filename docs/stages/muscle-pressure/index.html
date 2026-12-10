@@ -32,9 +32,11 @@
           <canvas id="forearm-probe" aria-hidden="true"></canvas>
         </div>
         <p id="forearm-status" role="status">Loading the reference forearm.</p>
-        <div class="forearm-readout"><output id="picked-structure" aria-live="polite">Muscle that straightens the fingers</output>
+        <div class="forearm-readout">
+          <span><label for="picked-structure">Inspected structure</label> <output id="picked-structure" aria-live="polite">None selected</output></span>
+          <span><label for="probe-region">Example probe region</label> <output id="probe-region">Muscle that straightens the fingers</output></span>
           <span>Probe force <output id="forearm-force" for="frame">0.011 N</output></span></div>
-        <p class="forearm-caption">This model shows the anatomy of a right forearm. The light marks an example probe contact. The force trace is an average from the still-hand part of the study. It stays the same when you choose a different region. <a href="NOTICE.md">Model and recording sources</a></p>
+        <p class="forearm-caption">This right forearm comes from an anatomy atlas. The recordings come from a separate study of eight volunteers. At the wrist, the radius is on the thumb side and the ulna is on the little-finger side. The light marks an example probe site. Every site shows the same average force from the volunteers’ still-hand recordings. <a href="NOTICE.md">Model and recording sources</a></p>
       </section>
       <section class="panel" aria-labelledby="trace-heading">
         <h2 id="trace-heading">Still-hand recording</h2>

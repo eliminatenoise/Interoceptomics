@@ -26,6 +26,7 @@ export function mountForearm(panel,onSelection) {
   const controls=panel.querySelectorAll('button[data-study-site]');
   const forceView=panel.querySelector('#forearm-force');
   const structureView=panel.querySelector('#picked-structure');
+  const regionView=panel.querySelector('#probe-region');
   const message=panel.querySelector('#forearm-status');
   const layer=panel.querySelector('#forearm-bones');
   let site=defaultSite,force=0;
@@ -95,8 +96,7 @@ export function mountForearm(panel,onSelection) {
   function inspect(mesh) {
     inspected=mesh;
     panel.dataset.inspected=mesh?.id||'';
-    structureView.value=mesh?.name||
-      panel.querySelector('[data-study-site="'+site+'"]').dataset.structure;
+    structureView.value=mesh?.name||structureView.defaultValue;
     draw();
   }
 
@@ -105,8 +105,8 @@ export function mountForearm(panel,onSelection) {
     panel.dataset.site=site;
     for (const button of controls)
       button.setAttribute('aria-pressed',String(button.dataset.studySite===site));
-    if (!inspected) inspect(null);
-    else draw();
+    regionView.value=panel.querySelector('[data-study-site="'+site+'"]').dataset.structure;
+    draw();
     if (emit) onSelection(site);
   }
 
@@ -130,6 +130,7 @@ export function mountForearm(panel,onSelection) {
     if (bonesOnly&&inspected?.kind==='muscle') inspect(null);
     else draw();
   });
+  inspect(null);
   select(site);
   loadReference().then(value=>{
     model=value;

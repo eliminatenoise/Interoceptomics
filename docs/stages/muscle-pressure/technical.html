@@ -32,9 +32,11 @@
           <canvas id="forearm-probe" aria-hidden="true"></canvas>
         </div>
         <p id="forearm-status" role="status">Loading the reference forearm.</p>
-        <div class="forearm-readout"><output id="picked-structure" aria-live="polite">Extensor digitorum communis</output>
+        <div class="forearm-readout">
+          <span><label for="picked-structure">Inspected structure</label> <output id="picked-structure" aria-live="polite">None selected</output></span>
+          <span><label for="probe-region">Example probe region</label> <output id="probe-region">Extensor digitorum communis</output></span>
           <span>Probe force <output id="forearm-force" for="frame">0.011 N</output></span></div>
-        <p class="forearm-caption">The atlas marks three illustrative contact points. The recording and the mesh stay the same when you change regions. <a href="NOTICE.md">Model and recording sources</a></p>
+        <p class="forearm-caption">BodyParts3D supplies the reference right forearm. The force and firing data come from Torell and Dimitriou’s eight volunteers. At the wrist, the radius lies on the thumb side and the ulna on the little-finger side. The three illustrative probe sites use the same pooled still-hand force trace. <a href="NOTICE.md">Model and recording sources</a></p>
       </section>
       <section class="panel" aria-labelledby="trace-heading">
         <h2 id="trace-heading">Still-hand recording</h2>
