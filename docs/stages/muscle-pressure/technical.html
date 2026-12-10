@@ -20,23 +20,29 @@
     <div class="grid inspection-grid">
       <section class="panel" id="forearm-model" aria-labelledby="forearm-heading">
         <div class="forearm-heading"><h2 id="forearm-heading">Right forearm</h2><p>Reference anatomy</p></div>
-        <p id="forearm-controls">Select a visible muscle or bone to highlight it in blue. Press Enter in the focused atlas to inspect the center. The region buttons move the amber light between illustrative probe contacts. Its brightness follows the pooled still-hand force trace.</p>
+        <p id="forearm-controls">Select a visible atlas surface or the illustrated probe. Show radius and Show ulna open Bone view. Choose a probe region, then Show probe to restore the muscle layer and face the contact. The time slider follows the pooled still-hand force. Press Enter on the focused atlas to inspect its centre.</p>
         <div class="forearm-sites" role="group" aria-label="Muscle regions">
           <button type="button" data-study-site="radial" data-structure="Extensor carpi radialis longus and brevis" aria-pressed="false">Radial wrist extensors</button>
           <button type="button" data-study-site="fingers" data-structure="Extensor digitorum communis" aria-pressed="true">Finger extensor</button>
           <button type="button" data-study-site="ulnar" data-structure="Extensor carpi ulnaris" aria-pressed="false">Ulnar wrist extensor</button>
           <button id="forearm-bones" type="button" aria-pressed="false" disabled>Bone view</button>
         </div>
+        <div class="forearm-landmarks" role="group" aria-label="Find a landmark">
+          <button type="button" data-landmark="radius" aria-pressed="false" disabled>Show radius</button>
+          <button type="button" data-landmark="ulna" aria-pressed="false" disabled>Show ulna</button>
+          <button type="button" data-landmark="probe" aria-pressed="false" disabled>Show probe</button>
+        </div>
         <div class="forearm-viewport">
           <canvas id="forearm-canvas" aria-label="Rotatable right forearm with muscles and bones" aria-describedby="forearm-controls"></canvas>
           <canvas id="forearm-probe" aria-hidden="true"></canvas>
         </div>
+        <p id="landmark-visibility" role="status" hidden></p>
         <p id="forearm-status" role="status">Loading the reference forearm.</p>
         <div class="forearm-readout">
-          <span><label for="picked-structure">Inspected structure</label> <output id="picked-structure" aria-live="polite">None selected</output></span>
+          <span><label for="picked-structure">Selected item</label> <output id="picked-structure" aria-live="polite">None selected</output></span>
           <span><label for="probe-region">Example probe region</label> <output id="probe-region">Extensor digitorum communis</output></span>
           <span>Probe force <output id="forearm-force" for="frame">0.011 N</output></span></div>
-        <p class="forearm-caption">BodyParts3D supplies the reference right forearm. The force and firing data come from Torell and Dimitriou’s eight volunteers. At the wrist, the radius lies on the thumb side and the ulna on the little-finger side. The three illustrative probe sites use the same pooled still-hand force trace. <a href="NOTICE.md">Model and recording sources</a></p>
+        <p class="forearm-caption">BodyParts3D supplies the reference right forearm. The force and firing data come from Torell and Dimitriou’s eight volunteers. At the wrist, the radius lies on the thumb side and the ulna on the little-finger side. The blue highlight follows the selected mesh. With muscles visible, a bone label points only to its exposed surface. Selecting the probe labels the illustrated contact independently of the underlying mesh. All three example sites use the same pooled still-hand force trace. <a href="NOTICE.md">Model and recording sources</a></p>
       </section>
       <section class="panel" aria-labelledby="trace-heading">
         <h2 id="trace-heading">Still-hand recording</h2>

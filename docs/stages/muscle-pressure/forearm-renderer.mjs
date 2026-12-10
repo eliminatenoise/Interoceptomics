@@ -156,5 +156,24 @@ export function forearmPainter(canvas,model) {
     const i=Math.floor(y)*view.w+Math.floor(x);
     return {mesh:model.meshes[identities[i]-1],depth:depths[i]};
   }
-  return {draw,project,at,scale:()=>view.scale};
+  // Place the label on a pixel that survived the depth test in this view.
+  function visiblePoint(mesh) {
+    const screen=mesh.screen, {w,h}=view;
+    let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+    for(let i=0;i<screen.length;i+=3) {
+      left=Math.min(left,screen[i]);right=Math.max(right,screen[i]);
+      top=Math.min(top,screen[i+1]);bottom=Math.max(bottom,screen[i+1]);
+    }
+    const cx=(left+right)/2,cy=(top+bottom)/2;
+    let nearest=null,best=Infinity;
+    for(let y=Math.max(0,Math.floor(top));y<Math.min(h,Math.ceil(bottom));y++) {
+      for(let x=Math.max(0,Math.floor(left));x<Math.min(w,Math.ceil(right));x++) {
+        if(identities[y*w+x]!==mesh.n) continue;
+        const distance=(x-cx)**2+(y-cy)**2;
+        if(distance<best){best=distance;nearest=[x+.5,y+.5];}
+      }
+    }
+    return nearest;
+  }
+  return {draw,project,at,visiblePoint,scale:()=>view.scale};
 }

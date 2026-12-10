@@ -44,3 +44,6 @@
 #forearm-status { margin:.4rem 0; }
 @media(max-width:55rem) { .inspection-grid { grid-template-columns:1fr; } }
 @media(max-width:32rem) { .forearm-viewport { --forearm-height:clamp(16.25rem,72vw,22rem); } }
+
+.forearm-landmarks { display:flex; flex-wrap:wrap; gap:.4rem; margin:0 0 .7rem; }
+.forearm-landmarks button[aria-pressed=true] { background:#204a50; color:white; border-color:#204a50; }
