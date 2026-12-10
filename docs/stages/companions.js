@@ -16,6 +16,11 @@ const models = {
     reading: 'Change a simulated jaw or controller. Compare its error against the requested force and against later grip measured in one person previously used to set up the model.',
     download: {label: 'Download the standalone grip comparison (ZIP)', url: 'grip-force-comparison/Interoceptomics-Grip-Comparison.zip'}
   },
+  area2NextSpike: {
+    title: 'Forecast the next spike from hand movement and force',
+    url: 'area2-next-spike/index.html',
+    reading: 'Choose a recorded unit and change the invented hand movement or handle force. Compare its chance of firing first with and without the body readings. The results below the controls come from one macaque recording.'
+  },
   area2Force: {
     title: 'Compare hand forecasts with measured force',
     url: 'area2-hand-force/index.html',
@@ -446,7 +451,7 @@ const choicesByStep = {
   'motorsensation': ['contactForecast', 'fingertipTouch', 'macaqueTouch', 'reachFeedback', 'reachWeek', 'corticalReach', 'visualBalance', 'spindle', 'exercise', 'vibrationV2', 'vibration', 'visualTail', 'visualTailCohort'],
   'handler': ['pressurePad', 'cameraContact', 'graspLoad', 'graspBalanceRecording', 'graspSensors', 'targetReach', 'cylinderRotation', 'graspBalanceForecast'],
   'read-function': ['humanWrist', 'crossPersonWrist', 'vibrationV2', 'vibration', 'trip', 'cortex', 'coverage', 'scalp', 'visualTail', 'visualTailCohort'],
-  '0.1': ['trip', 'wrist', 'gripForceComparison', 'shinLength'],
+  '0.1': ['trip', 'wrist', 'gripForceComparison', 'shinLength', 'area2Force', 'area2NextSpike'],
   '0.2': ['trip'],
   '5.3': ['exercise', 'trip'],
   'composite': ['exercise', 'overground', 'trip'],
