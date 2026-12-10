@@ -1,13 +1,16 @@
 """Serve the optional, release-verified NeuroSurge Lite ZIP on its own loopback origin."""
 
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack, contextmanager, suppress
 from functools import partial
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from io import BytesIO
-from pathlib import PurePosixPath
+import os
+from pathlib import Path, PurePosixPath
 from re import fullmatch
 from shutil import copyfileobj
+import sys
+from tempfile import TemporaryFile, gettempdir
 from threading import Lock, Thread
 from urllib.parse import quote, unquote, urlsplit
 from zipfile import ZipFile
@@ -118,11 +121,97 @@ class GameHandler(BaseHTTPRequestHandler):
                     pass
 
 
-def archive_bytes(root, config):
+def snapshot_directories():
+    """Prefer disk over a memory-backed temporary mount on Linux."""
+    try:
+        directories = [Path(gettempdir())]
+    except OSError:
+        directories = []
+    directories.extend(Path(os.environ[key]) for key in ('TMPDIR', 'TEMP', 'TMP')
+                       if os.environ.get(key))
+    if os.name == 'posix':
+        directories.extend([Path('/var/tmp'), Path('/tmp')])
+    elif os.environ.get('LOCALAPPDATA'):
+        directories.append(Path(os.environ['LOCALAPPDATA']) / 'Temp')
+    if sys.platform != 'linux':
+        return [(d, False) for d in dict.fromkeys(directories)]
+    cache = os.environ.get('XDG_CACHE_HOME')
+    if not cache and os.environ.get('HOME'):
+        cache = Path(os.environ['HOME']) / '.cache'
+    if cache:
+        directories.append(Path(cache))
+    directories = list(dict.fromkeys(directories))
+    try:
+        with open('/proc/self/mountinfo', encoding='utf-8', errors='surrogateescape') as mounts:
+            ram = {line.split()[2] for line in mounts
+                   if line.partition(' - ')[2].split()[0] in ('tmpfs', 'ramfs')}
+    except OSError:
+        # /var/tmp conventionally persists on disk even when /tmp is in RAM.
+        preferred = [Path('/var/tmp')] + [d for d in directories if d != Path('/var/tmp')]
+        return [(d, False) for d in preferred]
+    disk, memory = [], []
+    for directory in directories:
+        try:
+            device = directory.stat().st_dev
+        except OSError:
+            continue
+        (memory if f'{os.major(device)}:{os.minor(device)}' in ram else disk).append(directory)
+    return [(d, True) for d in disk] + [(d, False) for d in memory]
+
+
+def copy_snapshot(source, target, size):
+    digest = sha256()
+    remaining = size + 1
+    while remaining:
+        chunk = source.read(min(256 * 1024, remaining))
+        if not chunk:
+            break
+        target.write(chunk)
+        digest.update(chunk)
+        remaining -= len(chunk)
+    target.seek(0)
+    return size + 1 - remaining, digest.hexdigest()
+
+
+def game_snapshot(path, size, accepted):
+    """Copy and verify the same bytes. The caller owns the returned private stream."""
+    with path.open('rb') as source:
+        for directory, disk_backed in snapshot_directories():
+            try:
+                snapshot = TemporaryFile(dir=directory)
+            except OSError:
+                continue
+            try:
+                identity = copy_snapshot(source, snapshot, size)
+                if disk_backed and identity in accepted and hasattr(os, 'POSIX_FADV_DONTNEED'):
+                    # Drop the verified copy's clean pages before drawing the game.
+                    os.fdatasync(snapshot.fileno())
+                    with suppress(OSError):
+                        os.posix_fadvise(snapshot.fileno(), 0, 0, os.POSIX_FADV_DONTNEED)
+                return snapshot, identity
+            except OSError:
+                # A full temporary volume can fail on flush, including during close.
+                with suppress(OSError):
+                    snapshot.close()
+                source.seek(0)
+            except BaseException:
+                snapshot.close()
+                raise
+        # Retain playback on read-only systems after exhausting temporary storage.
+        snapshot = BytesIO()
+        try:
+            return snapshot, copy_snapshot(source, snapshot, size)
+        except BaseException:
+            snapshot.close()
+            raise
+
+
+def verified_archive(root, config, lifetime):
     """Prefer the current verified archive anywhere in the two recognised locations."""
     current = config['bytes'], config['sha256']
     earlier = {(v['bytes'], v['sha256']) for v in config.get('compatible_archives', ())}
-    known_sizes = {n for n, _ in earlier | {current}}
+    accepted = earlier | {current}
+    known_sizes = {n for n, _ in accepted}
     fallback = SETUP
     compatible = None
     for directory in (root, root.parent):
@@ -132,32 +221,34 @@ def archive_bytes(root, config):
             if size not in known_sizes:
                 fallback = '/stages/simple.html#game-edition'
                 continue
-            with path.open('rb') as stream:
-                data = stream.read(size + 1)
+            snapshot, identity = game_snapshot(path, size, accepted)
         except FileNotFoundError:
             continue
         except OSError:
             fallback = '/stages/simple.html#game-edition'
             continue
-        identity = len(data), sha256(data).hexdigest()
         if identity == current:
-            return data, fallback
-        if identity in earlier:
-            if compatible is None:
-                compatible = data
+            if compatible is not None:
+                compatible.close()
+            return lifetime.enter_context(snapshot), fallback
+        if identity in earlier and compatible is None:
+            compatible = lifetime.enter_context(snapshot)
         else:
-            fallback = '/stages/simple.html#game-edition'
+            snapshot.close()
+            if identity not in earlier:
+                fallback = '/stages/simple.html#game-edition'
     return compatible, fallback
 
 
 @contextmanager
 def optional_game(root, config):
     """Use a verified game beside the launcher or beside its folder, if supplied."""
-    data, fallback = archive_bytes(root, config)
-    if data is None:
-        yield fallback
-        return
-    with ZipFile(BytesIO(data)) as archive:
+    with ExitStack() as lifetime:
+        snapshot, fallback = verified_archive(root, config, lifetime)
+        if snapshot is None:
+            yield fallback
+            return
+        archive = lifetime.enter_context(ZipFile(snapshot))
         prefixes = [p for p in (PREFIX, 'NeuroSurge-Lite/') if p + ENTRY in archive.NameToInfo]
         if len(prefixes) != 1:
             yield '/stages/simple.html#game-edition'

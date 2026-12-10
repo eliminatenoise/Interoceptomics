@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1180,
-  "bytes": 110137703,
-  "sha256": "a5ac6a4774d5ba08cecfc734a4c0975eb356fbb30ab9d16abf8570292895734a",
-  "prior_unmodified_members": 1171,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-area2-sensory-feedback-20261210/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-area2-sensory-feedback-20261210/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-area2-sensory-feedback-20261210",
+  "bytes": 110139009,
+  "sha256": "21e095a05c18fbf9c07f6a0bc1ad51a12f3ef9da63809abfb92a7204dc2859e1",
+  "prior_unmodified_members": 1173,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-temporary-copy-20261210/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-temporary-copy-20261210/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-neurosurge-temporary-copy-20261210",
   "previous_archive": {
-    "version": "stage-guide-neurosurge-visible-steps-20261210",
-    "sha256": "8585c9018d9a54a9cd4805170fc564be8bd8d4275306685552c9a5af4eda6440",
-    "bytes": 110013854,
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-neurosurge-visible-steps-20261210/Interoceptomics-Stage-Guide.zip",
-    "commit": "5f03b0ddb2d3d5d62581d0013879f17aeb524563"
+    "version": "stage-guide-area2-sensory-feedback-20261210",
+    "sha256": "a5ac6a4774d5ba08cecfc734a4c0975eb356fbb30ab9d16abf8570292895734a",
+    "bytes": 110137703,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-area2-sensory-feedback-20261210/Interoceptomics-Stage-Guide.zip",
+    "commit": "26b165f2f0846a8361575a708f18807cc0a9a73c"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
