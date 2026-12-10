@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1180,
-  "bytes": 110139076,
-  "sha256": "12ce7bbcd02854a0c0267364e1b23f5356378f759a89ecc7b4602c48b901d6cc",
+  "bytes": 110139868,
+  "sha256": "fa9b35d7e907120c689a547e5f50164aec827e399604c12a139a72e08e32af5c",
   "prior_unmodified_members": 1171,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-mirror-touch-20261211/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-mirror-touch-20261211/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-mirror-touch-20261211",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-guided-touch-and-aim-20261211/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-guided-touch-and-aim-20261211/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-guided-touch-and-aim-20261211",
   "previous_archive": {
-    "version": "stage-guide-hand-tracking-and-forearm-bones-20261211",
-    "sha256": "208cb1f11fa05c314bb6fbd01afbe22c50f7f0d7d60ec1bdf65ac92b1b0fd745",
-    "bytes": 110138721,
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-hand-tracking-and-forearm-bones-20261211/Interoceptomics-Stage-Guide.zip",
-    "commit": "10a54128e5f94169d3b9c1078f45aeae2190985e"
+    "version": "stage-guide-mirror-touch-20261211",
+    "sha256": "12ce7bbcd02854a0c0267364e1b23f5356378f759a89ecc7b4602c48b901d6cc",
+    "bytes": 110139076,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-mirror-touch-20261211/Interoceptomics-Stage-Guide.zip",
+    "commit": "f760327cba535c9b5d37a2ba1417a21edeae9134"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
