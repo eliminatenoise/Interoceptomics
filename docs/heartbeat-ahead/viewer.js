@@ -78,7 +78,12 @@
     showMethod();
   }
 
+  let shareRevision = 0;
   function updateLink(writeHistory = true) {
+    shareRevision++;
+    field('copy-fallback').hidden = true;
+    field('share-url').value = '';
+    field('copy-status').textContent = '';
     const query = new URLSearchParams({time: slider.value, method: method()});
     if (writeHistory) history.replaceState(null, '', '#' + query);
     for (const edition of document.querySelectorAll('[data-edition-link]')) {
@@ -91,23 +96,24 @@
   slider.addEventListener('input', () => { showClock(); updateLink(); });
   radio.forEach(item => item.addEventListener('change', () => { showMethod(); updateLink(); }));
   addEventListener('hashchange', () => {
-    if (location.hash.includes('=')) {
-      readLink();
-      updateLink(false);
-    }
+    if (location.hash.includes('=')) readLink();
+    updateLink(false);
   });
   field('copy').addEventListener('click', async () => {
     updateLink();
+    const revision = shareRevision, requestedUrl = location.href;
+    const current = () => revision === shareRevision && requestedUrl === location.href;
     if (!navigator.clipboard?.writeText) {
       manualCopy();
       return;
     }
     try {
-      await navigator.clipboard.writeText(location.href);
+      await navigator.clipboard.writeText(requestedUrl);
+      if (!current()) return;
       field('copy-fallback').hidden = true;
       field('copy-status').textContent = 'Link copied.';
     } catch {
-      manualCopy();
+      if (current()) manualCopy();
     }
   });
 
