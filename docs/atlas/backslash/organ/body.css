@@ -12,11 +12,14 @@
 .hra-line { position: absolute; height: 1px; background: currentColor; opacity: .75; transform-origin: 0 50%; }
 .hra-dot { position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: currentColor; }
 .hra-label { position: absolute; font: 600 13px/1.2 Arial, Helvetica, sans-serif; white-space: nowrap; padding: 2px 4px; border-radius: 3px; background: #f5f4edeb; color: #333930; }
-.hra-orientation, .hra-scale, .hra-readout { position: absolute; z-index: 1; padding: 3px 6px; border-radius: 4px; background: #f5f4edef; pointer-events: none; color: #384137; }
+.hra-orientation, .hra-scale { position: absolute; z-index: 1; padding: 3px 6px; border-radius: 4px; background: #f5f4edef; pointer-events: none; color: #384137; }
 .hra-orientation { top: 7px; left: 7px; font-size: 11px; letter-spacing: .025em; }
 .hra-scale { bottom: 7px; left: 7px; font-size: 10px; text-align: center; }
 .hra-scale i { display: block; height: 4px; border: 1px solid currentColor; border-top: 0; }
-.hra-readout { bottom: 7px; right: 7px; max-width: 67%; font-size: 12px; font-weight: 600; }
+.hra-message { display: grid; min-width: 0; }
+.hra-message > span { grid-area: 1 / 1; align-self: center; }
+.hra-readout { border-left: 4px solid #087ca8; padding-left: 6px; font: 600 12px/1.14 Arial, Helvetica, sans-serif; }
+.hra-readout:not([hidden]) + .hra-note { visibility: hidden; }
 .hra-tools { display: flex; align-items: center; gap: .55em; flex: 0 0 auto; flex-wrap: wrap; padding: 6px 10px; border-top: 1px solid #d9d8ca; background: #f7f6f1; }
 .hra-tools label, .hra-tools select { margin: 0; display: inline-block; }
 .hra-tools label { color: #444a40; font: 600 12px/1.25 Arial, Helvetica, sans-serif; }
@@ -28,3 +31,10 @@
 .hra-callouts .hra-label { pointer-events: auto; cursor: pointer; border: 1px solid transparent; }
 .hra-callouts .hra-label:hover, .hra-callouts .hra-label:focus-visible { border-color: #255e60; background: #fff; text-decoration: underline; }
 .hra-callouts .hra-label:active { background: #d8e8df; }
+
+.hra-field:has(> canvas.hra-aim:focus)::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 12px; height: 12px; transform: translate(-50%, -50%);
+  border: 2px solid #fff; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 0 1px #132e38, inset 0 0 0 1px #132e38;
+}

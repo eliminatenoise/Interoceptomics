@@ -78,15 +78,16 @@ function shell(host) {
   const scale = element('div', 'hra-scale', field);
   const scaleText = element('span', '', scale);
   const scaleBar = element('i', '', scale);
-  const readout = element('span', 'hra-readout', field);
-  readout.setAttribute('role', 'status');
-  readout.hidden = true;
   const toolbar = element('div', 'hra-tools', root);
   const label = element('label', '', toolbar, 'Show');
   const parts = element('select', '', toolbar);
   parts.id = 'hra-parts-' + crypto.getRandomValues(new Uint32Array(1))[0];
   label.htmlFor = parts.id;
-  const note = element('span', 'hra-note', toolbar);
+  const message = element('div', 'hra-message', toolbar);
+  const readout = element('span', 'hra-readout', message);
+  readout.setAttribute('role', 'status');
+  readout.hidden = true;
+  const note = element('span', 'hra-note', message);
   return {root, field, orientation, callouts, scale, scaleText, scaleBar, readout, toolbar, label, parts, note};
 }
 
@@ -262,7 +263,6 @@ export async function createBody(host, onSelect) {
     controls.maxZoom = 8;
     controls.minPolarAngle = .07;
     controls.maxPolarAngle = Math.PI - .07;
-    canvas.setAttribute('aria-label', 'Female Human Reference Atlas organ surfaces. Drag to rotate, scroll to magnify, or tap a surface for its source name.');
     canvas.setAttribute('role', 'img');
     ui.field.prepend(canvas);
     world.add(model.scene, new THREE.HemisphereLight(0xfff7e9, 0xc0aaa0, 1.6));
@@ -394,6 +394,34 @@ export async function createBody(host, onSelect) {
       camera.updateProjectionMatrix();
       draw();
     }
+    // Several neighbouring surfaces share one material. Swap just the picked mesh.
+    const highlight = new THREE.MeshStandardMaterial({
+      color: 0x087ca8, roughness: .68, metalness: 0, side: THREE.DoubleSide
+    });
+    cleanup.push(() => highlight.dispose());
+    let picked, original;
+    function clearPick() {
+      if (picked) picked.material = original;
+      picked = original = null;
+      ui.readout.hidden = true;
+      ui.readout.textContent = '';
+    }
+    function identify(x, y) {
+      ray.setFromCamera(new THREE.Vector2(x, y), camera);
+      const hit = ray.intersectObjects(showMeshes, false)[0];
+      clearPick();
+      if (hit) {
+        picked = hit.object;
+        original = picked.material;
+        picked.material = highlight;
+        const name = picked.userData.label || picked.name.replace(/^VH_F_/, '').replaceAll('_', ' ');
+        // HRA v1.10 assigns the same label to the two named bladder surfaces.
+        const part = /^VH_F_fundus_of_urinary_bladder_(dome|base)$/.exec(picked.name);
+        ui.readout.textContent = part ? name + ' (' + part[1] + ')' : name;
+        ui.readout.hidden = false;
+      }
+      draw();
+    }
     function frame(part = 0) {
       box.makeEmpty(); showMeshes = [];
       const partMatch = organs[selected]?.parts[part-1]?.[1];
@@ -415,7 +443,7 @@ export async function createBody(host, onSelect) {
       camera.position.copy(target).addScaledVector(new THREE.Vector3(...initial).normalize(), extent*2.25);
       camera.near = extent*.01; camera.far = extent*6;
       camera.zoom = 1; controls.target.copy(target);
-      ui.readout.hidden = true;
+      clearPick();
       ui.callouts.hidden = selected !== 'all'; controls.update(); resize();
     }
     function select(next) {
@@ -427,7 +455,7 @@ export async function createBody(host, onSelect) {
       ui.label.hidden = ui.parts.hidden = next === 'all';
       ui.parts.replaceChildren(new Option('Whole structure', '0'));
       (organs[next]?.parts || []).forEach(([name], i) => ui.parts.add(new Option(name, String(i+1))));
-      ui.note.textContent = 'Drag to rotate. Use two fingers or select Pan to move the view. Tap an organ to identify it.';
+      ui.note.textContent = 'Drag to rotate. Use Pan or two fingers. Tap a part. Enter names the part in the centre.';
       frame(0);
     }
     function snapshot() {
@@ -473,9 +501,13 @@ export async function createBody(host, onSelect) {
     button('Zoom out',()=>zoom(1/1.24));
     button('Zoom in',()=>zoom(1.24));
     button('Reset view',()=>frame(Number(ui.parts.value)));
-    canvas.setAttribute('aria-label','Organ surfaces. Arrows pan, Shift and arrows rotate, plus and minus zoom, and Home resets the view.');
+    canvas.setAttribute('aria-label', 'Organ surfaces. Enter selects the surface in the centre. Escape clears it. Arrows pan, Shift and arrows rotate, plus and minus zoom, and Home resets the view.');
+    canvas.addEventListener('focus', () => canvas.classList.add('hra-aim'), {signal});
     canvas.addEventListener('keydown',e=>{
-      if(e.key==='+'||e.key==='=')zoom(1.20);
+      if (e.key.startsWith('Arrow') || e.key === 'Enter') canvas.classList.add('hra-aim');
+      if (e.key === 'Enter') identify(0, 0);
+      else if (e.key === 'Escape' && picked) { clearPick(); draw(); }
+      else if(e.key==='+'||e.key==='=')zoom(1.20);
       else if(e.key==='-')zoom(1/1.20);
       else if(e.key==='Home')frame(Number(ui.parts.value));
       else return;
@@ -490,6 +522,7 @@ export async function createBody(host, onSelect) {
     const moved = event => Math.hypot(event.clientX - press.x, event.clientY - press.y) > 4;
     canvas.addEventListener('pointerdown', event => {
       canvas.focus({preventScroll:true});
+      canvas.classList.remove('hra-aim');
       pressedPointers.add(event.pointerId);
       press = pressedPointers.size === 1 && event.isPrimary && event.button === 0
         ? {id: event.pointerId, type: event.pointerType, x: event.clientX, y: event.clientY}
@@ -514,11 +547,7 @@ export async function createBody(host, onSelect) {
       releasePointer(e);
       if (!pick) return;
       const r = canvas.getBoundingClientRect();
-      const mouse = new THREE.Vector2(2*(e.clientX-r.left)/r.width-1, 1-2*(e.clientY-r.top)/r.height);
-      ray.setFromCamera(mouse,camera);
-      const mesh = ray.intersectObjects(showMeshes, false)[0]?.object;
-      ui.readout.hidden = !mesh;
-      if (mesh) ui.readout.textContent = mesh.userData.label || mesh.name.replace(/^VH_F_/, '').replaceAll('_',' ');
+      identify(2*(e.clientX-r.left)/r.width-1, 1-2*(e.clientY-r.top)/r.height);
     }, {signal});
     ui.parts.addEventListener('change', () => frame(Number(ui.parts.value)), {signal});
     controls.addEventListener('change', draw);

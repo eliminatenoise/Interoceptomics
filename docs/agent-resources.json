@@ -69,6 +69,8 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#heartbeat-ahead-simple",
+      "identifier": "heartbeat-ahead-simple",
       "name": "Explore the heartbeat forecast clock and results",
       "target": {
         "@type": "EntryPoint",
@@ -79,6 +81,8 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#heartbeat-ahead-technical",
+      "identifier": "heartbeat-ahead-technical",
       "name": "Read the technical heartbeat forecast results",
       "target": {
         "@type": "EntryPoint",
@@ -89,6 +93,8 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#heartbeat-ahead-data",
+      "identifier": "heartbeat-ahead-data",
       "name": "Read the heartbeat forecast study values",
       "target": {
         "@type": "EntryPoint",
@@ -99,6 +105,8 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#muscle-pressure-simple",
+      "identifier": "muscle-pressure-simple",
       "name": "Compare nerve firing during pressure and release",
       "target": {
         "@type": "EntryPoint",
@@ -109,6 +117,8 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#muscle-pressure-technical",
+      "identifier": "muscle-pressure-technical",
       "name": "Technical muscle pressure and nerve firing",
       "target": {
         "@type": "EntryPoint",
@@ -119,6 +129,8 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#muscle-pressure-data",
+      "identifier": "muscle-pressure-data",
       "name": "Values for muscle pressure and nerve firing",
       "target": {
         "@type": "EntryPoint",
@@ -129,6 +141,8 @@
     },
     {
       "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#muscle-pressure-forearm",
+      "identifier": "muscle-pressure-forearm",
       "name": "Inspect the right forearm and the measured probe force",
       "target": {
         "@type": "EntryPoint",

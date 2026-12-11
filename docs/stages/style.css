@@ -19,7 +19,13 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 @media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr);gap:18px}aside{border-top:0;padding:0}#step-list{display:flex;gap:4px;flex-wrap:wrap}#step-list a{border:1px solid var(--line);border-radius:5px;padding:4px 7px;font-size:.8rem}.progress{margin-top:.6rem}.meter{display:none}.location{display:none}.visions a{min-width:0;flex:1}.visions{margin-bottom:15px}.arrows button{padding:4px 9px}.controls{gap:8px}.control{min-width:110px}.step-head{align-items:flex-start}}
 
 #open-recording{margin-top:10px;color:var(--green);border-color:#84a49a}
-#sample-panel{padding:12px 0 0}#sample-panel .controls{border-radius:6px}
+#sample-panel{padding:12px 0 0;overflow-x:auto}#sample-panel .controls{border-radius:6px}
+#sample-panel .control{flex:1 1 10rem;min-width:0}
+#sample-panel .control:has(#forecast){flex:2 1 20rem}
+#sample-panel :is(select,input){min-height:44px;margin-inline:0}
+#sample-panel td,#sample-ms{white-space:nowrap}
+#sample-panel th:first-child{overflow-wrap:normal}
+@media(max-width:700px){#sample-panel .control{flex-basis:100%}}
 #sample-panel table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:10px 0;font-size:.9rem}
 #sample-panel td,#sample-panel th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
 #sample-panel th:first-child{text-align:left}#sample-panel caption{text-align:left;font-weight:650;padding:8px 0;color:var(--ink)}

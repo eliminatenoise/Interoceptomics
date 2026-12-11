@@ -3,7 +3,7 @@ import {allSteps,groups,visions,technicalPage} from './roadmap.js';
 import {sceneInfo,showScene} from './scene.js';
 import {bindSceneCamera} from './scene-camera.js';
 import {bindInspection} from './scene-inspect.js';
-import {selectWalkingLimb} from './recording/view.js';
+import {readWalkingView,restoreWalkingView,selectWalkingLimb,writeWalkingView} from './recording/view.js';
 import {mountWTrack} from './recording/wtrack/view.js';
 import {mazeViewRow,showMazeRecording} from './recording/maze.js';
 import {mountOrientation} from './recording/orientation/view.js';
@@ -98,6 +98,7 @@ function captureView(keepPendingWrist=false){
   sceneCamera.write(view);
   if(!$('mode-wrap').hidden)view.set('reference',$('mode').value);
   if(!$('limb-wrap').hidden)view.set('limb',$('limb').value);
+  if(!$('recording').hidden)writeWalkingView(view);
   for(const [name,value] of Object.entries(wristView(keepPendingWrist)))view.set(name,value);
   const mazeRow=mazeViewRow();
   if(mazeRow!==null)view.set('maze-row',mazeRow);
@@ -236,6 +237,7 @@ function render(directionFocus=false){
   const rawView=new URLSearchParams(validStep?query:undefined);
   const view=new URLSearchParams();
   for(const field of shareFields)if(rawView.has(field))view.set(field,rawView.get(field));
+  if(small)readWalkingView(rawView,view);
   const field=measurementField(model);
   const measurement=field&&rawView.get(field);
   if(measurement&&measurement.length<=300)view.set(field,measurement);
@@ -249,7 +251,8 @@ function render(directionFocus=false){
       if(rawView.has(field))view.set(field,rawView.get(field));
     }
   }
-  const visibleView=openHistoryView()??view;
+  const cachedView=openHistoryView();
+  const visibleView=cachedView??view;
   last[vision]=current.id;
   for(const k of Object.keys(visions)){
     $(k+'-link').href='#'+last[k];
@@ -299,6 +302,7 @@ function render(directionFocus=false){
   const reference=visibleView.get('reference');
   $('mode').value=!$('mode-wrap').hidden && referenceOptions.includes(reference)?reference:'matched';
   if(!$('limb-wrap').hidden && Object.hasOwn(limbs,visibleView.get('limb')))$('limb').value=visibleView.get('limb');
+  if(small && (cachedView || query))restoreWalkingView(visibleView,$('limb').value);
   const meta=sceneInfo(current.scene);
   $('scene-title').textContent=meta.title;
   $('legend').replaceChildren();
@@ -336,7 +340,6 @@ function render(directionFocus=false){
   }
   document.title=$('title').textContent+' · '+visions[vision].name+' · Interoceptomics';
   updateCoverage();renderLocal();renderScene();
-  if(visibleView.has('limb'))selectWalkingLimb($('limb').value);
   if(selected && !view.size){
     $('companion-choice').focus({preventScroll:true});
     $('companions').scrollIntoView({block:'start'});
@@ -359,7 +362,10 @@ for(const reader of readerLinks){
 }
 $('group-select').onchange=e=>location.hash=e.target.value;
 for(const id of ['angle','moment','mode'])$(id).addEventListener('input',renderScene);
-$('limb').onchange=()=>{renderScene();updateCoverage();selectWalkingLimb($('limb').value);};
+$('limb').onchange=()=>{
+  if(!$('recording').hidden)selectWalkingLimb($('limb').value);
+  renderScene();updateCoverage();
+};
 $('local-form').onsubmit=e=>{
   e.preventDefault();
   try{

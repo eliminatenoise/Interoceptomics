@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1216,
-  "bytes": 111207004,
-  "sha256": "142a3564a90873b90efc3d390483d06f5b6f00851bf05da0ba81d6b43bef25dd",
-  "prior_unmodified_members": 1207,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-controls-20261212/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-controls-20261212/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-touch-controls-20261212",
+  "bytes": 111208921,
+  "sha256": "2fa34e8171eeb99ecd9e4acf449078b9a421e044e6b1bc173ad07f8894948b70",
+  "prior_unmodified_members": 1201,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-walking-20261212/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-walking-20261212/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-atlas-walking-20261212",
   "previous_archive": {
-    "version": "stage-guide-camera-handoff-20261212",
-    "bytes": 111206913,
-    "sha256": "9a5781caead17759c883fe9d04155f083b67ee43bcd0110b6ebef61dadb2eee7",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-camera-handoff-20261212/Interoceptomics-Stage-Guide.zip",
-    "commit": "f73ae4933fd47c06a3ddd3590db7abd9ecefc221"
+    "version": "stage-guide-touch-controls-20261212",
+    "bytes": 111207004,
+    "sha256": "142a3564a90873b90efc3d390483d06f5b6f00851bf05da0ba81d6b43bef25dd",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-controls-20261212/Interoceptomics-Stage-Guide.zip",
+    "commit": "3a3c966125896aa4acd317f5101cf7bf8bfb2a4f"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
@@ -25,10 +25,10 @@
   "backslash_atlas": {
     "file": "Backslash-Atlas.zip",
     "members": 177,
-    "bytes": 82889827,
-    "sha256": "497347a163bba486f75eb70271dcbbc84669f3c307b75acc853c797d8021415d",
-    "edition": "2026-12-11",
-    "git_blob": "dd3b55cbbfde3cc1f5b61fef623d070b97b575fd",
+    "bytes": 82890773,
+    "sha256": "9495717af54e309b7445e99e01193f87f2483a9f8b7ea343fb06fb729697d0fe",
+    "edition": "2026-12-12",
+    "git_blob": "f73b6876c163d4ac670c1e0b5708a5b8a2b375dc",
     "download_url": "https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip"
   },
   "target_reach": {
