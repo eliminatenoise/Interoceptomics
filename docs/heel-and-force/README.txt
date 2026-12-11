@@ -1,7 +1,7 @@
 Heel and force · Interoceptomics experimental atlas
 
 Open the walk
-Extract the entire ZIP to one folder and open index.html. You can also choose “Open on Windows.cmd”, “Open on macOS.command” or “Open on Linux.sh”. On macOS and Linux, sh followed by the quoted launcher filename also works. The replay, figure, data and target poses work offline. External research links need a connection.
+Extract the entire ZIP to one folder and open index.html. It holds the Simple edition of the page, and technical.html holds the Technical edition; both run the same replay. You can also choose “Open on Windows.cmd”, “Open on macOS.command” or “Open on Linux.sh”. On macOS and Linux, sh followed by the quoted launcher filename also works. The replay, figure, data and target poses work offline. External research links need a connection.
 
 Choose an interval. It opens at the observed target. “Go to cutoff” moves back 100 ms. Play slowly starts a replay with 100 ms of actual walking stretched across one second of screen time. The time slider takes one camera-frame step from the keyboard. Drag or use the arrow keys to turn. Hold Shift while dragging or pressing an arrow key to pan. With two fingers, slide to pan or pinch to zoom. Scroll or press + and − to zoom. Home resets the view. The Pan button switches dragging and arrow keys to panning. Reset view restores the selected preset. Tap a marker or choose its recorded name under “Inspect a marker” to read its laboratory X, Y and Z at the current frame. Lower legs and Right foot show the heel and forefoot markers in more detail. The overhead view shows the plate footprints. Whole body shows all 52 markers, including the trunk and both arms. Links join measured skin markers. Their centres and the recorded plate corners establish physical scale. Symbol sizes aid visibility. There is no fitted body surface.
 
@@ -16,7 +16,7 @@ Each example starts with the past 24 camera frames up to its cutoff, then shows 
 Open a target pose in a 3D editor
 pose-39.glb, pose-49.glb and pose-59.glb contain the three measured target poses at 0.39, 0.49 and 0.59 s. A GLB stores a 3D scene in one file. Here it contains all 52 marker centres, connecting guides and both plate surfaces. Scene metadata includes index, time via the scene name, and mean plate 1 upward load. Marker centres transform from laboratory millimetres [X, Y, Z] to glTF metres [X, Z, −Y]/1000. All three axes share the same physical scale; the 5 mm display radius is illustrative. No force arrow is assigned to a single contact point.
 
-Reproduce this edition
+Reproduce this copy
 Obtain 2014001_C2_01.c3d from the walking-trial archive in dataset v8. sources.json records its SHA-256 and the dataset, methods, force assignment, scale and licences. Use Python 3.10 or later, ezc3d and NumPy (versions in sources.json). In a copy of this folder run
   python build_data.py /path/to/2014001_C2_01.c3d measurements.js
   python build_exports.py
