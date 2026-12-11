@@ -501,6 +501,10 @@ export function bindCompanions(section, shortcut, onSelection) {
     const field = measurementField(select.value);
     if (!field) return null;
     const doc = mount.querySelector('iframe')?.contentDocument;
+    // An open grasp with no reading must not fall back to an earlier saved trial.
+    if (select.value === 'graspLoad' && doc?.getElementById('recording')) {
+      return doc.body.dataset.graspMeasurement || null;
+    }
     return doc?.body?.dataset.ready === '1' ? doc.body.getAttribute('data-'+field) : savedMeasurement;
   }
 
@@ -556,6 +560,27 @@ export function bindCompanions(section, shortcut, onSelection) {
     frame.title=model.title;
     frame.setAttribute('allow',"camera 'none'; microphone 'none'; geolocation 'none'");
     frame.referrerPolicy='no-referrer';
+    if (select.value === 'graspLoad') {
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        if (!doc?.getElementById('recording')) return;
+        const entry = history.state?.stageGuideEntry;
+        function syncGrasp() {
+          if (!mount.contains(frame) || frame.contentDocument !== doc ||
+              entry !== history.state?.stageGuideEntry) return;
+          const value = measurementValue();
+          if (value === savedMeasurement) return;
+          savedMeasurement = value;
+          external.href = companionUrl(model.url);
+          rememberSelection();
+        }
+        // The reader removes this attribute before fetching a new recording.
+        new MutationObserver(syncGrasp).observe(doc.body, {
+          attributes: true, attributeFilter: ['data-grasp-measurement']
+        });
+        syncGrasp();
+      });
+    }
     frame.src=companionUrl(model.url+(model.start || ''));
     mount.replaceChildren(frame);
     mount.hidden=false;

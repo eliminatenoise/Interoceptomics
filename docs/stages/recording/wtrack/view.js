@@ -61,7 +61,7 @@ export function bindWTrack(root) {
   const find = key => root.querySelector('[data-wt="' + key + '"]');
   root.classList.add('wt-inspector');
   root.innerHTML = `
-    <h3>Where will the rat be a quarter-second from now?</h3>
+    <h3>The rat’s predicted position after a quarter-second</h3>
     <p>The camera followed one rat between three wells on a W-shaped track. Use its last five positions to predict its next position. Try again with the spikes added. These are brief electrical signals recorded from brain cells during that same second.</p>
     <p data-wt="status" role="status"></p>
     <div data-wt="body" hidden>
@@ -71,7 +71,7 @@ export function bindWTrack(root) {
       </div>
       <p data-wt="clock" class="wt-clock"></p>
       <div class="wt-maps">
-        <figure><figcaption>Where on the track?</figcaption>
+        <figure><figcaption>Whole track</figcaption>
           <svg data-wt="track" viewBox="0 0 276 262" aria-hidden="true"></svg></figure>
         <figure><figcaption>Near the last reading</figcaption>
           <svg data-wt="close" viewBox="0 0 276 262" aria-hidden="true"></svg></figure>
@@ -80,6 +80,7 @@ export function bindWTrack(root) {
         <li><span class="wt-other">●</span> Other training trips</li><li><span class="wt-past">●</span> Past camera positions</li>
         <li><span class="wt-predicted">◇</span> Selected prediction</li><li data-wt="measured-key" hidden><span class="wt-actual">+</span> Later camera reading</li>
       </ul>
+      <p class="wt-small">When you reveal the later camera reading, a plus sign marks it. The close map may shift or zoom out to show it. The diamond still marks the same prediction.</p>
       <p class="wt-small">The axes show centimetres in the study’s track coordinates. The study names the centre well as its reference. The pale dots trace places the rat visited. Each dark dot is a camera reading. The largest is the last one the models saw.</p>
       <table class="wt-endpoints"><caption>Predicted position in centimetres</caption><thead><tr><th scope="col">Model inputs</th><th scope="col">X</th><th scope="col">Y</th><th scope="col" data-wt="error-head" hidden>Miss (cm)</th></tr></thead><tbody data-wt="results"></tbody></table>
       <button type="button" data-wt="reveal" aria-expanded="false">Reveal the later camera reading</button>
@@ -98,6 +99,24 @@ export function bindWTrack(root) {
       <p class="wt-study">These three examples come from the 24 trips used to fit the models. Each is the first usable window of its trip, chosen by time. Across nine later test trips, the positions-only model missed by an average of 2.01 cm. Adding spikes increased the miss to 2.24 cm. Each trip counted equally.</p>
     </div>
     <p class="wt-credit">Justin Shin and Shantanu Jadhav, <i>Single Day W-Track Learning</i> (2024). Rat JS14, session 01, third running period (epoch 5). The earlier frame-by-frame replay follows trip 0 in a different running period. <a href="https://doi.org/10.48324/dandi.000978/0.240511.0307">Dataset</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a data-wt="notice">Sources and method</a> · <a href="https://github.com/eliminatenoise/NeuroTranslation/tree/0f3b3ab02e812a3f242c139c682fde57caa0df5e/benchmarks/wtrack-neural-motion">Run the original study ↗</a></p>`;
+  // Preserve the native table relationships when a narrow view stacks cells.
+  for (const key of ['results', 'times']) {
+    const table = find(key).closest('table');
+    table.setAttribute('role', 'table');
+    for (const group of [table.tHead, find(key)]) group.setAttribute('role', 'rowgroup');
+    table.tHead.rows[0].setAttribute('role', 'row');
+    for (const th of table.tHead.rows[0].cells) th.setAttribute('role', 'columnheader');
+  }
+  function labelValues(row) {
+    const headings = row.closest('table').tHead.rows[0].cells;
+    row.setAttribute('role', 'row');
+    for (const el of row.cells) {
+      el.setAttribute('role', el.cellIndex === 0 ? 'rowheader' : 'cell');
+      if (el.cellIndex || row.parentElement === find('times')) {
+        el.setAttribute('data-column', headings[el.cellIndex].textContent);
+      }
+    }
+  }
   find('notice').href = noticeURL;
   find('track').id = uid('track');
   find('close').id = uid('close');
@@ -120,6 +139,7 @@ export function bindWTrack(root) {
       cell(tr, 'th', names[key], 'row');
       for (const v of xy) cell(tr, 'td', v.toFixed(2));
       if (shown) cell(tr, 'td', Math.hypot(xy[0]-measured[0], xy[1]-measured[1]).toFixed(2));
+      labelValues(tr);
     }
     find('measured-key').hidden = !shown;
     find('reveal').setAttribute('aria-expanded', String(shown));
@@ -140,6 +160,7 @@ export function bindWTrack(root) {
       const tr = times.insertRow();
       cell(tr, 'th', item.frames[i], 'row');
       for (const v of [t.toFixed(6), ...item.xy[i].map(v => v.toFixed(2))]) cell(tr, 'td', v);
+      labelValues(tr);
     });
     find('bins').replaceChildren(...ids.map((id,i) =>
       element('li',id + ' · ' + (item.cutoff-1+i/4).toFixed(3) + '–' + seconds(item.cutoff-.75+i/4))));

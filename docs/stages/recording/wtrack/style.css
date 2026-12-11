@@ -21,6 +21,23 @@
 .wt-inspector td,.wt-inspector th {padding:4px 6px;border-bottom:1px solid var(--line);text-align:right}
 .wt-inspector th:first-child {text-align:left}
 .wt-inspector .wt-endpoints,.wt-inspector .wt-times {max-width:640px;margin:10px 0}
+.wt-inspector {container:wt-inspector / inline-size}
+.wt-inspector :is(.wt-endpoints,.wt-times) {overflow-wrap:normal}
+.wt-inspector :is(.wt-endpoints,.wt-times) td,.wt-inspector .wt-times tbody th {white-space:nowrap}
+@container wt-inspector (max-width:17rem) {
+  .wt-inspector :is(.wt-endpoints,.wt-times),
+  .wt-inspector :is(.wt-endpoints,.wt-times) :is(caption,tbody,tr,th) {display:block}
+  .wt-inspector :is(.wt-endpoints,.wt-times) thead {
+    position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)
+  }
+  .wt-inspector :is(.wt-endpoints,.wt-times) tbody tr {border-top:2px solid var(--ink)}
+  .wt-inspector :is(.wt-endpoints,.wt-times) [data-column] {
+    display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 .3em
+  }
+  .wt-inspector :is(.wt-endpoints,.wt-times) [data-column]::before {
+    content:attr(data-column);content:attr(data-column) / "";font-weight:600;font-size:.9em
+  }
+}
 .wt-selected {background:#e2eee5}
 .wt-inspector [data-wt=reveal] {background:#153d35;color:white;border-color:#153d35}
 .wt-inspector [data-wt=outcome],.wt-study,.wt-credit,.wt-evidence p {margin-top:8px}
