@@ -10,3 +10,11 @@ details{padding:.38rem 0;border-bottom:1px solid #cbd4ce}summary{font-weight:600
 .flow-readings{display:grid;grid-template-columns:minmax(0,2fr) minmax(6.5rem,1fr);gap:.15rem 1rem}
 .flow-readings dt,.flow-readings dd{margin:0}.flow-readings dd{font-variant-numeric:tabular-nums}
 .flow-example [hidden]{display:none}
+
+body { overflow-wrap: anywhere; }
+.flow-picks label,
+.flow-example :is(button, select) { min-width: 0; max-width: 100%; }
+@media (max-width: 480px) {
+  .flow-readings { grid-template-columns: minmax(0,1fr); }
+  .flow-readings dd { margin-bottom: .5em; }
+}

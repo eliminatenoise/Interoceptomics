@@ -103,7 +103,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 .companion-actions{display:flex;gap:.6rem 1rem;align-items:center;flex-wrap:wrap}.companion-frame{margin-top:.9rem}.companion-frame iframe{display:block;width:100%;height:clamp(400px,70vh,720px);border:1px solid #9aaea5;border-radius:.3rem;background:#fff}
 .companions[hidden],.companion-frame[hidden]{display:none}
 #walk-reader{margin-bottom:1rem;color:var(--green);border-color:#84a49a}
-@media(max-width:480px){.companion-frame{margin-inline:calc(-1rem - 16px)}}
+
 
 @media(max-width:760px){.workspace>*{min-width:0}.workspace select{min-width:0;max-width:100%}.workspace h2{overflow-wrap:anywhere}}
 
@@ -141,3 +141,51 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 #scene-regions button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #region-detail{min-height:1.5em;margin:0;padding:.12rem 1rem .65rem;color:#d2e6d9;font-size:.83rem}
 @media(prefers-reduced-motion:reduce){#scene-light{animation:none;mask-position:50% 0;opacity:.08}}
+
+.companion-actions {
+  gap: 6px 16px;
+  margin-block: 12px;
+}
+.companion-actions > * {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.companion-actions a {
+  display: inline-flex;
+  align-items: center;
+}
+.companion-actions button,
+.companion-actions button[hidden] + a {
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: white;
+  font-weight: 650;
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  line-height: 1.35;
+}
+.companion-actions button:is(:hover,:focus-visible),
+.companion-actions button[hidden] + a:is(:hover,:focus-visible) {
+  background: var(--ink);
+}
+.companion-actions > :active { transform: translateY(1px); }
+@media (max-width: 900px) {
+  .companions { padding: 12px; }
+  .companions h3 { margin-block-end: 6px; line-height: 1.2; }
+  .companions label, .companion-actions a { line-height: 1.25; }
+  .companions select { margin-block: 4px 8px; min-block-size: 44px; }
+  .companion-actions { margin-block: 8px 12px; }
+}
+@media (max-width: 480px) {
+  body { overflow-wrap: anywhere; }
+  header, .step-head { flex-wrap: wrap; }
+  .visions { flex-wrap: wrap; }
+  .visions a { flex: 1 1 7.5em; }
+  .companion-frame { margin-inline: -28px; }
+  .workspace dl > div { grid-template-columns: minmax(0,1fr); gap: 2px; }
+  .companion-actions { align-items: stretch; flex-direction: column; }
+  .companion-actions > * { justify-content: center; text-align: center; }
+  .control, .controls > *, .resources a, footer > * { min-width: 0; max-width: 100%; }
+}
