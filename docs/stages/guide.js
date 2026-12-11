@@ -4,7 +4,7 @@ import {sceneInfo,showScene} from './scene.js';
 import {bindSceneCamera} from './scene-camera.js';
 import {bindInspection} from './scene-inspect.js';
 import {readWalkingView,restoreWalkingView,selectWalkingLimb,writeWalkingView} from './recording/view.js';
-import {mountWTrack} from './recording/wtrack/view.js';
+import {bindWTrack,readWTrackView} from './recording/wtrack/view.js';
 import {mazeViewRow,showMazeRecording} from './recording/maze.js';
 import {mountOrientation} from './recording/orientation/view.js';
 import {bindFloorForce} from './recording/treadmill/floor-force/panel.mjs';
@@ -33,7 +33,7 @@ const inspectScene=bindInspection(canvas);
 const sceneCamera=bindSceneCamera(canvas,$('angle'),renderScene);
 canvas.addEventListener('performerready',renderScene);
 const orientation=mountOrientation($('orientation-player'),'277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557');
-let current,localOrigin,wtrackMounted = false,copyAttempt=0;
+let current,localOrigin,wtrack,copyAttempt=0;
 
 const treadmillSection=$('treadmill');
 const treadmillDetails=$('treadmill-controls');
@@ -100,6 +100,10 @@ function captureView(keepPendingWrist=false){
   if(!$('limb-wrap').hidden)view.set('limb',$('limb').value);
   if(!$('recording').hidden)writeWalkingView(view);
   for(const [name,value] of Object.entries(wristView(keepPendingWrist)))view.set(name,value);
+  if(!$('wtrack-forecast').hidden){
+    const selection=wtrack?.selection();
+    if(selection)view.set('wtrack',selection);
+  }
   const mazeRow=mazeViewRow();
   if(mazeRow!==null)view.set('maze-row',mazeRow);
   orientation.writeSelection(view);
@@ -243,6 +247,8 @@ function render(directionFocus=false){
   if(measurement&&measurement.length<=300)view.set(field,measurement);
   const showWTrack=current.id==='0.2';
   if(showWTrack){
+    const selection=readWTrackView(rawView);
+    if(selection)view.set('wtrack',selection);
     const mazeRow=readInteger(rawView,'maze-row',0,Number.MAX_SAFE_INTEGER);
     if(mazeRow!==null)view.set('maze-row',mazeRow);
   }
@@ -283,9 +289,9 @@ function render(directionFocus=false){
   $('script-link').href='../current/Interoceptomics-Script-Technical.pdf#page='+technicalPage(current.slide);
   $('script-link').textContent='Technical script · slide '+current.slide+' ↗';
   $('wtrack-forecast').hidden = !showWTrack;
-  if (showWTrack && !wtrackMounted) {
-    wtrackMounted = true;
-    mountWTrack($('wtrack-forecast'));
+  if (showWTrack) {
+    wtrack ??= bindWTrack($('wtrack-forecast'));
+    wtrack.restore(visibleView.get('wtrack'));
   }
   showMazeRecording(showWTrack,visibleView.get('maze-row'));
   const showOrientation = current.id === '0.4';

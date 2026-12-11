@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1216,
-  "bytes": 111208921,
-  "sha256": "2fa34e8171eeb99ecd9e4acf449078b9a421e044e6b1bc173ad07f8894948b70",
-  "prior_unmodified_members": 1201,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-walking-20261212/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-walking-20261212/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-atlas-walking-20261212",
+  "bytes": 111209782,
+  "sha256": "3dc8c9a313d1b24d5eecf3e59f600121171b1c25f341950ce9c941a648eee0ef",
+  "prior_unmodified_members": 1208,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-w-track-20261212/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-w-track-20261212/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-w-track-20261212",
   "previous_archive": {
-    "version": "stage-guide-touch-controls-20261212",
-    "bytes": 111207004,
-    "sha256": "142a3564a90873b90efc3d390483d06f5b6f00851bf05da0ba81d6b43bef25dd",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-controls-20261212/Interoceptomics-Stage-Guide.zip",
-    "commit": "3a3c966125896aa4acd317f5101cf7bf8bfb2a4f"
+    "version": "stage-guide-atlas-walking-20261212",
+    "sha256": "2fa34e8171eeb99ecd9e4acf449078b9a421e044e6b1bc173ad07f8894948b70",
+    "bytes": 111208921,
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-atlas-walking-20261212/Interoceptomics-Stage-Guide.zip",
+    "commit": "2c34c56ddecd5131ea84ba1e52135aa33d688343"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

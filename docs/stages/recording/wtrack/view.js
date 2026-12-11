@@ -44,7 +44,18 @@ function drawCounts(container, units, item, region) {
   container.scrollTop = 0;
 }
 
+// One forecast window per trip in this verified packet. The separate earlier
+// maze replay has its own row and clock. Reject partial or ambiguous selections.
+export function readWTrackView(params) {
+  const values = params.getAll('wtrack');
+  return values.length === 1 && /^(55|56|57)\.(motion|combined)\.[01]$/.test(values[0]) ? values[0] : null;
+}
+
 export function mountWTrack(root) {
+  return bindWTrack(root).ready;
+}
+
+export function bindWTrack(root) {
   if (!root.id) throw new Error('The inspector needs an element with a unique ID');
   const uid = key => root.id + '-' + key;
   const find = key => root.querySelector('[data-wt="' + key + '"]');
@@ -93,7 +104,7 @@ export function mountWTrack(root) {
   find('outcome').id = uid('outcome');
   find('reveal').setAttribute('aria-controls', uid('outcome'));
 
-  let packet, forecasts, item, shown = false;
+  let packet, forecasts, item, shown = false, pending = null;
   function renderPrediction() {
     const mode = find('mode').value;
     const measured = shown ? item.target.xy : undefined;
@@ -117,10 +128,10 @@ export function mountWTrack(root) {
       cm(measured) + ' at ' + seconds(item.target.time) + ', ' + ((item.target.time-item.cutoff)*1000).toFixed(1) +
       ' ms after the cutoff. The miss is the straight-line distance to that reading.' : '';
   }
-  function chooseTrip() {
+  function chooseTrip(reveal = false) {
     item = packet.cases[find('trip').selectedIndex];
     forecasts = comparePositions(packet, item);
-    shown = false;
+    shown = reveal;
     find('clock').textContent = 'Last input cutoff ' + seconds(item.cutoff) + ' on the recording clock. Requested forecast time ' +
       seconds(item.cutoff+0.25) + '.';
     const times = find('times');
@@ -136,7 +147,20 @@ export function mountWTrack(root) {
     drawCounts(find('ca1'), packet.units, item, 'CA1');
     renderPrediction();
   }
-  find('trip').onchange = chooseTrip;
+  function restore(value) {
+    pending = value;
+    if (!packet) return;
+    const [trip, mode, reveal] = (value || '').split('.');
+    const selected = packet.cases.find(c => String(c.trip) === trip);
+    find('trip').value = (selected || packet.cases[0]).trip;
+    find('mode').value = selected ? mode : 'motion';
+    chooseTrip(Boolean(selected) && reveal === '1');
+  }
+  function selection() {
+    if (!item || find('body').hidden) return pending;
+    return [item.trip, find('mode').value, shown ? 1 : 0].join('.');
+  }
+  find('trip').onchange = () => chooseTrip();
   find('mode').onchange = renderPrediction;
   find('reveal').onclick = () => { shown = !shown; renderPrediction(); };
   async function load() {
@@ -145,7 +169,7 @@ export function mountWTrack(root) {
     try {
       packet = await readPacket(packetURL, digest);
       find('trip').replaceChildren(...packet.cases.map(c => new Option('Trip ' + c.trip, c.trip)));
-      chooseTrip();
+      restore(pending);
       find('body').hidden = false;
       status.textContent = '';
     } catch {
@@ -157,5 +181,5 @@ export function mountWTrack(root) {
       status.append(retry);
     }
   }
-  return load();
+  return {ready:load(), restore, selection};
 }
