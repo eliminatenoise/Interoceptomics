@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Turn a reference shin in 3D and follow the length and angle of a bundle of muscle fibres through ultrasound tracking records.">
-<title>Inside a lifting foot · Interoceptomics</title><link rel="stylesheet" href="style.css">
+<title>Inside a lifting foot · Simple · Interoceptomics</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <noscript><p>Enable JavaScript to rotate the anatomy and read the measurements. <a href="README.txt">Read the methods as plain text.</a></p></noscript>
 <nav aria-label="Project"><a id="project" href="../index.html">← Interoceptomics</a><a href="#sources">Sources &amp; download</a></nav>
 <main>
-<header><h1>Inside a lifting foot</h1><p>Lift the front of your foot. A muscle beside your shinbone pulls on a tendon that crosses the ankle. An ultrasound probe can follow a bundle of fibres inside that muscle as the foot moves.</p></header>
+<header><nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav><h1>Inside a lifting foot</h1><p>Lifting the front of the foot uses a muscle at the front of the shin, beside the shinbone. As it works, it pulls on a long tendon that crosses the front of the ankle. Ultrasound can show the inside of that muscle, and tracking software can follow one bundle of its fibres from image to image as the foot moves.</p><p>This page shows where the muscle lies on a reference leg, and then the length and angle of one bundle of fibres as estimated in eight ultrasound recordings from four volunteers.</p></header>
 <div class="columns">
 <section aria-labelledby="where">
 <h2 id="where">Find the muscle</h2>
@@ -26,8 +26,8 @@
 <div class="legend"><span><i class="muscle"></i>Muscle</span><span><i class="tendon"></i>Tendon</span><span><i class="bone"></i>Bone</span></div>
 </div>
 <fieldset class="views"><legend>Camera view</legend><button data-view="oblique">Oblique</button><button data-view="front">Front</button><button data-view="side">Outer side</button><label><input type="checkbox" id="bones" checked> Show bones</label></fieldset>
-<p class="description">The tibialis anterior lies just outside the ridge of the shinbone. Follow the pale tendon across the front of the ankle to the inner foot. Drag to turn the atlas, or focus it and use the arrow keys.</p>
-<p class="fine">Z-Anatomy reference adult. Each volunteer’s ankle moved during the task. Their own three-dimensional anatomy and probe position are unavailable here.</p>
+<p class="description">The muscle is the tibialis anterior. It lies just to the outer side of the ridge of the shinbone, the sharp edge at the front of the lower leg. Its pale tendon runs across the front of the ankle to the inner side of the foot. Drag to turn the leg, or select it and use the arrow keys; Home returns to the starting view. The camera view buttons show the leg from an angle, from the front or from the outer side, and “Show bones” hides or shows the bones.</p>
+<p class="fine">The leg comes from the Z-Anatomy atlas and shows a reference adult, not any of the volunteers. Each volunteer’s ankle moved during the task, and their own 3D anatomy and the position of the ultrasound probe on their leg are not available. The scale bar marks 50 mm at the current zoom.</p>
 </section>
 <section aria-labelledby="track">
 <h2 id="track">Follow a bundle of fibres</h2>
@@ -35,22 +35,32 @@
 <div class="trace"><div class="trace-head"><h3>Fascicle length</h3><output id="length"></output></div><svg class="chart" id="length-chart" role="img" aria-label="Image-tracked fascicle length in millimetres across tracking steps"></svg></div>
 <div class="trace"><div class="trace-head"><h3>Pennation angle</h3><output id="angle"></output></div><svg class="chart" id="angle-chart" role="img" aria-label="Image-tracked pennation angle in degrees across tracking steps"></svg></div>
 <div class="timeline"><div class="step-line"><label for="step">Tracking step</label><output id="step-readout" for="step"></output></div><input type="range" min="1" value="1" id="step"><div class="transport"><button id="prev" aria-label="Previous tracking step">−1</button><button id="play" aria-pressed="false">Play steps</button><button id="next" aria-label="Next tracking step">+1</button></div></div>
-<p class="fine" id="trial-note"></p><p class="fine">One step is one row of the original image tracker. Playback advances 24 steps per second of screen time. The elapsed time between acquisitions remains unverified.</p>
+<p class="fine" id="trial-note"></p><p class="fine">Each tracking step is one row of the original tracker’s output. Play steps moves through 24 steps per second of screen time. The real time between ultrasound images has not been checked. Recordings also differ in how many rows they have and in the time labels the tracker gave them, so the same number of steps can cover different lengths of time in different recordings. The numbers on screen are rounded to two decimal places; the CSV file keeps the full values.</p>
 </section></div>
+<section class="guide" aria-labelledby="guide-title"><h2 id="guide-title">How the ultrasound tracking works</h2>
+<p>An ultrasound probe is placed on the skin. It sends sound waves into the leg and builds a picture from the echoes that come back. The usual grey ultrasound picture is called a B-mode image, and it shows the layers inside the muscle.</p>
+<p>A muscle is made of fibres grouped into bundles, and one bundle is called a fascicle. In this muscle the fascicles run at a slant between flat sheets of tough connective tissue, one of which runs through the middle of the muscle as a central sheet. The angle between a fascicle and the central sheet is called the pennation angle.</p>
+<p>Tracking software followed one fascicle through the ultrasound images and saved its estimates as rows. Each row holds two numbers: the fascicle length, the distance along the fascicle between the two sheets, in millimetres, and the pennation angle, in degrees. Each row appears on this page as one tracking step.</p>
+<p>Choose a volunteer and a recording. The two graphs show the length and the angle at every tracking step. Move the slider, use −1 and +1, or press Play steps to move through the recording; clicking a graph also moves to that step. “Use the same vertical scales across trials” puts every recording on the same scales, so their heights can be compared.</p>
+<p>Both numbers are estimates made from the same images, so an error in the tracking can affect both together. Neither number measures how much force the muscle produced.</p>
+</section>
 <section class="geometry" aria-labelledby="shape">
-<div><h2 id="shape">What did the tracker measure?</h2>
-<p>A fascicle is a bundle of muscle fibres. The study tracked how far that bundle ran between two sheets of connective tissue and the angle it made with the central sheet. That tilt is its pennation angle.</p>
-<p>The drawing lays the central sheet flat and draws one straight segment from the two readings. Its origin and orientation on the page are chosen for comparison. The recording contains no three-dimensional coordinates for these endpoints.</p></div>
+<div><h2 id="shape">Fascicle length and pennation angle</h2>
+<p>The drawing turns the two numbers at the selected step into a picture. It lays the central sheet flat and draws the fascicle as one straight line of the estimated length, tilted at the estimated angle. For a length L and an angle a, the line ends L cos a along the sheet and L sin a away from it. Both directions use the same millimetre scale, shown by the 10 mm ruler.</p>
+<p>The drawing is simulated. Its starting point and its direction on the page are chosen only to make steps easy to compare. The recording has no 3D positions for the ends of the fascicle, and real muscle also has curvature, thickness and depth.</p>
+<p>The line under the drawing compares the selected step with the step ten rows later: it gives the length there and how much it changed. If the recording has a gap in that stretch, or fewer than ten steps remain, the line says so instead.</p></div>
 <figure><figcaption>Simulated geometry at the selected step</figcaption><svg id="geometry" role="img" viewBox="0 0 430 165" aria-label="A segment with the selected measured length and pennation angle on equal millimetre scales">
 <path id="sheet" d="M 25 93 H 409" stroke="#475755" stroke-width="2"/><path id="angle-arc" fill="none" stroke="#226a6f" stroke-width="2"/><path id="segment" stroke="#a93e28" stroke-width="4" stroke-linecap="round"/><circle cx="36" cy="93" r="4" fill="#212e2b"/><circle id="end-dot" r="4" fill="#a93e28"/><text id="length-text" text-anchor="middle"></text><text x="404" y="118" text-anchor="end">Central sheet</text><path id="ruler" stroke="#536762" fill="none"/><text x="32" y="156">10 mm</text></svg>
 <p id="difference"></p></figure>
 </section>
 <section id="sources" class="sources"><h2>Read the evidence</h2>
-<p>Participants lifted the forefoot while seated, with the foot suspended. <span id="coverage"></span> The curves connect successive tracked estimates. The length and angle come from the same images and can share tracking error. Neither supplies muscle force. The mapping from these tracking steps to the study’s electrical and ankle-motion samples remains unresolved.</p>
-<p>The authors show an example Task 3 trajectory from A02 in Figure 3 and B-mode ultrasound images from other tasks in Figure 6. Those images illustrate what the instrument sees. The selected tracking step has no matched scan in this reader. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11680872/#Fig3">Original trajectories</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11680872/#Fig6">Original ultrasound images</a></p>
+<p>The recordings come from Task 3 of the AnkleImage dataset. Participants sat with the foot hanging free and lifted the front of the foot by their own effort. <span id="coverage"></span> The graphs join each tracked estimate to the next.</p>
+<p>The length and the angle come from the same images and can share tracking errors. Neither gives the force of the muscle. The study also recorded the muscle’s electrical activity and the movement of the ankle, but how each tracking step lines up in time with those recordings is unresolved.</p>
+<p>The authors’ article shows an example Task 3 trajectory from volunteer A02 in Figure 3, and B-mode ultrasound images from other tasks in Figure 6. Those images show what the instrument sees. This page has no matching scan for the selected step. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11680872/#Fig3">Original trajectories</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11680872/#Fig6">Original ultrasound images</a></p>
 <p><a href="https://doi.org/10.6019/S-BIAD1482">AnkleImage data</a> · <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy">Z-Anatomy atlas</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4974924/">Ultrasound of the muscle and central sheet</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9277928/">Dissections of the muscle and shinbone</a></p>
 <div class="download"><a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/muscle-tracking.zip">Download the offline reader</a><button id="csv">Save selected trial as CSV</button></div>
-<p class="fine">Windows, macOS and Linux launchers are included in the ZIP. Extract it first. <a href="NOTICE.txt">Credits and licences</a> · <a href="README.txt">Methods and controls</a> · <a href="sources.json">Source files and checksums</a></p>
+<p class="fine">The recordings and tracking measurements are by Qiang Zhang, Noor Hakam, Oluwasegun Akinniyi, Ashwin Iyer, Xuefeng Bao and Nitin Sharma. They form the AnkleImage dataset, BioImage Archive S-BIAD1482, released under the CC BY 4.0 licence. The study article has a separate CC BY-NC-ND 4.0 licence; no text, figure or participant image from it is included here.</p>
+<p class="fine">The offline reader is a ZIP file with launchers for Windows, macOS and Linux. Extract it first, then open index.html or one of the launchers. <a href="NOTICE.txt">Credits and licences</a> · <a href="README.txt">Methods and controls</a> · <a href="sources.json">Source files and checksums</a></p>
 </section></main>
 <script src="measurements.js"></script><script src="reference/leg.js"></script><script src="../viewer/recording-camera.js"></script><script src="reference/renderer.js"></script><script src="leg-view.js"></script><script src="reader.js"></script>
 </body></html>
