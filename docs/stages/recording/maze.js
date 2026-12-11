@@ -51,12 +51,12 @@ function drawSpikeRasters() {
       const x = timeX(clip.start_s + seconds);
       chart.append(svg('text', {x, y:43, 'text-anchor':'middle'}, seconds + ' s'));
     }
+    const cursor = svg('line', {y1:3, y2:28, class:'maze-time-line'});
+    chart.append(cursor);
     for (const event of unit.spikes_s) {
       const x = timeX(event);
       chart.append(svg('line', {x1:x, x2:x, y1:7, y2:24, class:'maze-spike'}));
     }
-    const cursor = svg('line', {y1:3, y2:28, class:'maze-time-line'});
-    chart.append(cursor);
     const readout = document.createElement('output');
     readout.htmlFor = 'maze-frame';
     group.append(title, chart, readout);

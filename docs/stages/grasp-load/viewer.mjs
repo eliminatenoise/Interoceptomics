@@ -77,6 +77,27 @@ function clearMeasurement(){
   el('reveal').textContent=revealLabel;el('reveal').setAttribute('aria-pressed','false');
   for(const key of ['issue','reveal','play-forecast','play-measured','practice'])el(key).disabled=true;
 }
+// Replay lead changes once the recording length is known, just as the range
+// control would clamp an already visible start time after each change.
+const pendingLeads=[];
+function rememberLead(){
+  const lead=LEADS[Number(el('lead').value)];
+  if(pendingLeads.at(-1)!==lead)pendingLeads.push(lead);
+}
+function lastBin(bins,lead){return 9+5*Math.floor((bins-1-lead-9)/5);}
+function startingBin(bins,id){
+  const requested=Number(requestedBin);
+  const sameCase=!evidence.has('id')||evidence.get('id')===id;
+  let bin=null;
+  for(const [i,lead] of pendingLeads.entries()){
+    const max=lastBin(bins,lead);
+    if(max<9){bin=null;continue;}
+    if(bin!==null){bin=Math.min(bin,max);continue;}
+    const valid=i===0&&!configured&&sameCase&&requestedBin!==null&&requested>=9&&requested<=max&&(requested-9)%5===0;
+    bin=valid?requested:9+5*Math.floor((max-9)/15);
+  }
+  return bin;
+}
 const requests=new Map();
 function requestCase(id){
   if(!requests.has(id))requests.set(id,openCase(id).finally(()=>requests.delete(id)));
@@ -84,6 +105,7 @@ function requestCase(id){
 }
 async function update(newCase=false){
   const token=++version, initial=token===1, id=el('recording').value;
+  if(newCase||!recording)rememberLead();
   if(!engine)return;
   try{
     newCase ||= recording?.meta.id!==id;
@@ -94,15 +116,10 @@ async function update(newCase=false){
     }
     const rec=newCase?await requestCase(id):recording;
     if(token!==version)return;
-    const max=9+5*Math.floor((rec.meta.bins-1-LEADS[Number(el('lead').value)]-9)/5);
+    const max=lastBin(rec.meta.bins,LEADS[Number(el('lead').value)]);
     if(max<9)throw Error('This recording is too short for the selected forecast.');
     el('issue').max=String(max);
-    if(newCase) {
-      const requested=Number(requestedBin);
-      const sameCase=!evidence.has('id')||evidence.get('id')===id;
-      const valid=!configured&&sameCase&&requestedBin!==null&&requested>=9&&requested<=max&&(requested-9)%5===0;
-      el('issue').value=String(valid?requested:9+5*Math.floor((max-9)/15));
-    }
+    if(newCase)el('issue').value=String(startingBin(rec.meta.bins,id));
     const s=selected();
     if(!validate(s,rec.meta))throw Error('Choose a time within the recorded movement.');
     const laterSetting=evidence.get('later');
@@ -119,6 +136,7 @@ async function update(newCase=false){
     if(!attemptedRestore||exact)saveMeasurement(s);
     document.body.dataset.ready='1';
     send({type:'ns-grasp-load-selection',selection:s});
+    pendingLeads.length=0;
     if(!configured){configured=true;send('ns-grasp-load-ready');}
   }catch(error){
     if(token!==version)return;
@@ -145,7 +163,7 @@ for(const [id,options] of [['mode',INPUTS],['method',METHODS]]){
 }
 el('mode').value='paired';
 for(const id of ['mode','method','lead','context','world-mode'])el(id).addEventListener('change',()=>update());
-el('recording').addEventListener('change',()=>{requestedBin=null;return update(true);});
+el('recording').addEventListener('change',()=>{requestedBin=null;pendingLeads.length=0;return update(true);});
 el('issue').addEventListener('input',()=>update());
 el('reveal').addEventListener('click',()=>{if(forecast){later=!later;render();saveMeasurement(selected());}});
 for(const [key,play] of [['play-forecast','forecast'],['play-measured','measured'],['practice','practice']]){
@@ -164,6 +182,7 @@ try{
     if([...el(id).options].some(o=>o.value===value))el(id).value=value;
   }
   el('context').checked=evidence.get('context')==='true';
+  rememberLead();
   const list=await catalogue();
   for(const r of list.examples)el('recording').add(new Option(r.object+' · '+r.side+' hand',r.id));
   if(list.examples.some(r=>r.id===evidence.get('id')))el('recording').value=evidence.get('id');
