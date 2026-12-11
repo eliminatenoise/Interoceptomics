@@ -273,7 +273,7 @@ function render(directionFocus=false){
   $('title').textContent=(/^\d/.test(current.id)?current.id+' · ':'')+current.title;
   $('group-name').textContent=g.title;$('question').textContent=current.question;$('evidence').textContent=current.evidence;
   if(current.id==='0.1')
-    $('evidence').append(' ',link('Forecast the next sensory spike from hand movement and force','#0.1/area2NextSpike'), ' · ',link('Compare recorded and simulated handle paths','#0.1/area2HandleDynamics'));
+    $('evidence').append(' ',link('Forecast the next sensory spike from hand movement and force','#0.1/area2NextSpike'), ' · ',link('Compare recorded and simulated handle paths','#0.1/area2HandleDynamics'), ' · ',link('Turn the sensor axes on a recorded reach','#0.1/planarReachFrame'));
   if(current.id==='map-brain2body')
     $('evidence').append(' ',link('See how a shared pulse checks brain and wheel clocks in a mouse recording',
       'https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/probe-wheel-clock/'));
