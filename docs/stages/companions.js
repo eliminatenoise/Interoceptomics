@@ -16,6 +16,11 @@ const models = {
     reading: 'Change a simulated jaw or controller. Compare its error against the requested force and against later grip measured in one person previously used to set up the model.',
     download: {label: 'Download the standalone grip comparison (ZIP)', url: 'grip-force-comparison/Interoceptomics-Grip-Comparison.zip'}
   },
+  area2HandleDynamics: {
+    title: 'Compare a recorded reach with a simulated handle',
+    url: 'https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/',
+    reading: 'Follow four excerpts from Han’s fitting trials. Edit a force input or change the simulated mass and compare the next 100 ms with the recorded handle path.'
+  },
   area2NextSpike: {
     title: 'Forecast the next spike from hand movement and force',
     url: 'area2-next-spike/index.html',
@@ -428,7 +433,7 @@ const models = {
     offlineReading: 'Keep the game ZIP beside the extracted guide or its launcher. If you added your first game ZIP, open the game link below. If this launcher already opened an older Lite, press Ctrl+C in the window that printed the guide’s local address. Start the same launcher again and use the new guide tab. On a narrow phone held upright, tap inside the labelled ring, lift your finger, then repeat when the next lesson appears. If the label says Left toes, watch the left big toe curl. To aim a hand in first person, move the pointer up or down. On a phone, open Touch controls and drag on Aim. The view follows your movement. If you turn the phone while holding Aim, keep your finger down and continue dragging in the new orientation. Press F in the game to type a movement. Choose Move or press Enter. Press C to open the camera controls, then select Start camera to request video. ' + cameraRestart,
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hand-reach-and-grip-20261211/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-compact-touch-controls-20261211/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },
@@ -451,7 +456,7 @@ const choicesByStep = {
   'motorsensation': ['contactForecast', 'fingertipTouch', 'macaqueTouch', 'reachFeedback', 'reachWeek', 'corticalReach', 'visualBalance', 'spindle', 'exercise', 'vibrationV2', 'vibration', 'visualTail', 'visualTailCohort'],
   'handler': ['pressurePad', 'cameraContact', 'graspLoad', 'graspBalanceRecording', 'graspSensors', 'targetReach', 'cylinderRotation', 'graspBalanceForecast'],
   'read-function': ['humanWrist', 'crossPersonWrist', 'vibrationV2', 'vibration', 'trip', 'cortex', 'coverage', 'scalp', 'visualTail', 'visualTailCohort'],
-  '0.1': ['trip', 'wrist', 'gripForceComparison', 'shinLength', 'area2Force', 'area2NextSpike'],
+  '0.1': ['trip', 'wrist', 'gripForceComparison', 'shinLength', 'area2Force', 'area2HandleDynamics', 'area2NextSpike'],
   '0.2': ['trip'],
   '5.3': ['exercise', 'trip'],
   'composite': ['exercise', 'overground', 'trip'],
