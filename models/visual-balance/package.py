@@ -9,6 +9,7 @@ files = {
     name: reader / name
     for name in [
         "index.html",
+        "technical.html",
         "style.css",
         "viewer.js",
         "excerpt.js",
@@ -33,6 +34,6 @@ with ZipFile(destination, "w") as out:
             0o100755 if name.endswith((".sh", ".command")) else 0o100644
         ) << 16
         data = src.read_bytes()
-        if name == "index.html":
+        if name in ("index.html", "technical.html"):
             data = data.replace(b"../viewer/recording-camera.js", b"recording-camera.js")
         out.writestr(entry, data, ZIP_DEFLATED, compresslevel=9)

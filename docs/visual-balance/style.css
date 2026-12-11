@@ -93,6 +93,27 @@ footer p {
 .intro p {
   font-size: 1.1rem;
 }
+.intro nav.editions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+}
+.intro nav.editions a {
+  text-decoration: underline;
+}
+.guide {
+  border-top: 1px solid var(--border);
+  margin: 0 0 22px;
+}
+.guide h2 {
+  margin: 14px 0 0;
+}
+.guide p {
+  max-width: 72ch;
+  margin: 8px 0 0;
+}
 .download {
   flex: none;
   font-size: 0.93rem;

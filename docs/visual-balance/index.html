@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>When the room tilts · Interoceptomics</title>
+    <title>When the room tilts · Simple · Interoceptomics</title>
     <link rel="stylesheet" href="style.css" />
     <script defer src="excerpt.js"></script>
     <script defer src="../viewer/recording-camera.js"></script>
@@ -20,11 +20,16 @@
     <main class="shell">
       <div class="intro">
         <div>
+          <nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
           <h1>When the room tilts</h1>
           <p>
-            A person walks a narrow beam. The scene in their headset turns
-            counterclockwise. Follow the voltage at the scalp and the movement
-            of two body markers through that single turn.
+            A person walked slowly along a narrow beam fixed on a treadmill
+            while wearing a headset that showed a virtual room. Partway through,
+            the scene in the headset rotated counterclockwise for half a
+            second. This page replays that one turn. It shows the
+            voltages that sensors on the scalp picked up and the movement of two
+            markers on the body, one on the head and one at the base of the
+            spine.
           </p>
         </div>
         <a
@@ -34,6 +39,44 @@
           >Download offline reader ↓</a
         >
       </div>
+      <section class="guide" aria-labelledby="guide-title">
+        <h2 id="guide-title">What this page shows</h2>
+        <p>
+          Everything here comes from one person and one turn of the scene. The
+          page shows what was measured during that turn. It does not forecast
+          anything, and a single event cannot show how people typically respond.
+        </p>
+        <p>
+          An electrode is a small metal contact that touches the skin and picks
+          up voltage. On the scalp, 128 electrodes recorded EEG, the voltage at
+          the surface of the head. These voltages are tiny, so they are given in
+          microvolts (µV), millionths of a volt. Other electrodes sat beside the
+          eyes and over muscles of the neck and lower legs. They record the
+          electrical activity of eye movements, called EOG, and of contracting
+          muscles, called EMG. Both are recorded through the skin near the eyes
+          and muscles; they are not recordings from nerves.
+        </p>
+        <p>
+          Cameras followed two reflective markers: one on the head and one on
+          the sacrum, the flat bone at the base of the spine.
+        </p>
+        <p>
+          The recording stores 256 readings per second for every signal. Each
+          reading is called a stored sample, and samples are about 3.9
+          milliseconds apart. The page marks three moments. The visual onset is when the
+          log says the scene began to turn. The observation cutoff is where the
+          electrical recording on this page stops. The measured endpoint comes
+          125 milliseconds after the cutoff, where the marker paths stop.
+        </p>
+        <p>
+          The page opens at the cutoff. The slider moves one stored sample at a
+          time, and so do the −1 sample and +1 sample buttons. The buttons below
+          the slider jump to the visual onset, the observation cutoff and the
+          measured endpoint. Play at ¼ speed runs the recording at a quarter of
+          its real speed. The large time at the top counts milliseconds from the
+          visual onset: negative before it, positive after it.
+        </p>
+      </section>
       <section class="clock" aria-label="Recording clock">
         <div class="clocktop">
           <div>
@@ -95,9 +138,13 @@
               <span>−40 µV</span><i></i><span>+40 µV</span>
             </div>
             <p>
-              Blue is negative, warm red positive, white zero. Rings mark the 15
-              sites the authors excluded. Color stops at ±40 µV. The number
-              below keeps the full reading.
+              Each dot is an electrode, drawn where it was measured on this
+              person’s head. Its colour shows the voltage at the current sample:
+              blue for negative, warm red for positive and white for zero. The
+              colour stops changing at ±40 µV, but the number below keeps the
+              full reading. Rings mark the 15 electrodes that the original
+              researchers excluded. Choose a scalp site in the menu, or tap its
+              dot, to read its voltage and its measured position in millimetres.
             </p>
             <label for="scalp">Scalp site</label
             ><select id="scalp"></select
@@ -108,9 +155,10 @@
               electrode locations</label
             >
             <p id="auxKey" hidden>
-              Eye sites are violet diamonds, neck sites green diamonds. Labels
-              follow the channels selected in the traces below. Leg electrode
-              positions were not digitized here.
+              Eye electrodes appear as violet diamonds and neck electrodes as
+              green diamonds. Their labels follow the channels chosen in the
+              traces below. The positions of the leg electrodes were not
+              measured, so they cannot be shown.
             </p>
           </div>
         </section>
@@ -149,10 +197,13 @@
               ><span class="sacrumkey">◆ Sacrum</span>
             </div>
             <p>
-              Each marker starts a new measurement at the cutoff. The curves
-              meet there because each uses its own position as zero. ML spans
-              side to side, SI vertical, and AP front to back. Both paths grow
-              with the clock.
+              The two paths show how the head marker and the sacrum marker
+              moved. Each path is measured from that marker’s own position at
+              the cutoff, so both curves start from the same point there.
+              Movement is split into three directions: ML is side to side, SI is
+              up and down, and AP is front to back. The paths grow as the clock
+              moves forward. The table gives each marker’s distance in
+              millimetres from its cutoff position at the current sample.
             </p>
             <div class="tablewrap">
               <table>
@@ -175,83 +226,138 @@
       </div>
       <section class="signals">
         <div class="signalshead">
-          <h2>What else did the electrodes pick up?</h2>
+          <h2>Eye, neck and leg signals on the same clock</h2>
           <p>
-            Eyes move and muscles contract during a step. Compare their
-            electrical traces with the scalp trace on the same clock. Similar
-            peaks alone cannot identify their source.
+            Moving the eyes and tightening muscles both produce electrical
+            signals, and both happen during a step. Scalp electrodes can pick up
+            some of these signals as well. The rows below put the scalp trace
+            beside the eye and muscle traces on the same clock, so they can be
+            compared. A peak at the same moment in two rows does not by itself
+            show where the signal came from.
+          </p>
+          <p>
+            The first row follows the scalp site chosen above. The other rows
+            have menus: three eye channels, two neck channels and eight
+            lower-leg channels, covering four muscles on each leg (tibialis
+            anterior, soleus, medial gastrocnemius and peroneus longus).
           </p>
         </div>
         <div class="traces" id="traces"></div>
         <p class="traceNote">
-          Each row has its own fixed vertical scale in microvolts. The dashed
-          line marks the logged visual onset. The solid line marks the cutoff.
-          The electrical excerpt ends there. Marker measurements continue for
-          another 125 ms.
+          Each row has its own fixed vertical scale in microvolts, shown beside
+          its reading. The dashed line marks the logged visual onset. The solid
+          line marks the cutoff, where the electrical recording on this page
+          ends. The marker paths above continue for another 125 milliseconds.
+          If a scalp site that the researchers excluded is selected, its row
+          reads “Excluded”, with “Author mask” in place of a scale.
         </p>
       </section>
       <details>
         <summary>Read the measurements and sources</summary>
         <h3>One turn of a virtual room</h3>
         <p>
-          Peterson and Ferris recorded a walker on a treadmill-mounted beam. The
-          visual scene rotated 20° for half a second. The log places this turn
-          between stored samples 10485 and 10486. The button for visual onset
-          selects sample 10486, 1.68 ms after the log. The clock measures
-          elapsed time from the fractional onset. It does not measure display
-          latency or prove when the walker perceived the turn.
+          Steven Peterson and Daniel Ferris recorded this walk. The person
+          walked at 0.22 metres per second along a beam mounted on a treadmill,
+          while a headset showed a virtual scene. The scene rotated by 20
+          degrees for half a second. The recording’s log places the start of
+          this turn between stored samples 10485 and 10486, at sample 10485.5694
+          to be exact. The Visual onset button selects sample 10486, the first
+          stored sample after that moment, 1.68 milliseconds after the logged
+          time.
+        </p>
+        <p>
+          The clock on this page measures time from the logged onset. It does
+          not include any delay before the headset displayed the turn, and it
+          cannot establish when the walker noticed the turn.
         </p>
         <h3>Scalp, eyes and muscles</h3>
         <p>
-          The scalp contacts record electrical potential relative to the
-          authors’ common median reference. Their stored EEG, eye and neck
-          recordings were high-pass filtered at 1 Hz and treated for line noise.
-          Raw optical tracking ran at 100 Hz and leg muscle recording at 1,000
-          Hz. The authors synchronized and resampled these streams to the stored
-          256 Hz clock. We added no filtering, source localization or signal
-          interpolation. These scalp potentials can include movement and muscle
-          signals. They cannot tell us which brain network produced a voltage.
-        </p>
-        <h3>How the geometry travels</h3>
-        <p>
-          The researchers digitized each person’s electrode locations. The SET
-          file retains more digits than the table, and its coordinates agree
-          with the table within 0.005 m per axis. The coordinate sidecar names
-          CTF/EEGLAB and gives millimetres, while the authors’ data paper
-          explicitly gives metres for this table. This reader uses the paper’s
-          units and the SET coordinates. There is no anatomical mesh. The
-          electrode and motion frames are displayed separately.
+          A voltage is always measured against a reference. Here the zero for
+          the scalp electrodes is the authors’ common median reference, which at
+          each moment takes the middle value across the scalp electrodes as
+          zero. Each scalp voltage is the difference from that reference.
         </p>
         <p>
-          For movement, ML means mediolateral, SI superior–inferior and AP
-          anterior–posterior. The numbers keep the original signs. The source
-          leaves anatomical positive directions and the alignment between head
-          and laboratory frames unresolved. Motion at the two points gives no
-          joint angle or measure of total-body sway.
+          The signals were first recorded at different rates: the eye, scalp
+          and neck electrodes 512 times per second, the cameras 100 times per
+          second and the leg muscle electrodes 1,000 times per second. The
+          authors lined the streams up in time and converted them all to one
+          stored clock of 256 samples per second. They also applied a high-pass
+          filter at 1 Hz to the stored scalp, eye and neck recordings, which
+          removes changes slower than about one cycle per second, and they
+          reduced line noise, the hum picked up from mains electricity. Nothing
+          further was done for this page: no extra filtering, no averaging, no
+          estimate of where in the brain a signal started, and no filling in of
+          values between electrodes.
         </p>
-        <h3>Independent things you can inspect</h3>
+        <p>
+          Scalp voltages can include signals from movement and from muscles,
+          not only from the brain. They cannot show which brain network
+          produced a voltage. The eye and muscle electrodes record electrical
+          activity through the skin near the eyes and muscles. They are not
+          recordings from nerves.
+        </p>
+        <h3>Where the positions come from</h3>
+        <p>
+          The researchers measured where each electrode sat on this person’s
+          head with a digitizer, a device that records points in three
+          dimensions. Two copies of these positions exist: a table published
+          with the data, and the SET recording file. The SET file keeps more
+          decimal places, and the two agree to within 0.005 metres, or 5
+          millimetres, on every axis. A small description file beside the table
+          says the numbers are in millimetres and names the CTF/EEGLAB
+          coordinate system, but the authors’ data paper states that the table
+          is in metres. This page follows the paper and uses metres, with the
+          more precise SET coordinates.
+        </p>
+        <p>
+          There is no 3D model of the head’s anatomy. The electrode positions
+          and the marker paths are measured in different coordinate frames, so
+          they are shown in separate views.
+        </p>
+        <p>
+          For the markers, ML means mediolateral (side to side), SI
+          superior–inferior (up and down) and AP anterior–posterior (front to
+          back). The numbers keep the signs of the original files. The source
+          does not say which way is positive on the body, or how the head’s
+          frame lines up with the laboratory’s frame. Two markers also cannot
+          give a joint angle or the sway of the whole body.
+        </p>
+        <h3>Checks anyone can make</h3>
         <ul>
           <li>
-            Compare the 3D digitizer locations with the published electrode
-            table and the recorded scalp readings with the researchers’ original
-            binary samples. The authors mark 113 of 128 scalp channels usable in
-            this recording.
+            Compare the 3D electrode positions with the published electrode
+            table, and the scalp readings with the researchers’ original binary
+            samples. The authors mark 113 of the 128 scalp channels as usable in
+            this recording. The 15 excluded channels are A9, A16, A22, A23, A24, A25, A26, A27, A29, B26, B27, C8, C11, D1 and D24.
           </li>
           <li>
-            Read the log, the first sample after onset, the observation cutoff
-            at 10518 and the later movement at 10550. Cutoff to endpoint is
-            exactly 32 stored intervals, or 125 ms.
+            Read the log, the first sample after the onset, the observation
+            cutoff at sample 10518 and the later movement at sample 10550. The
+            cutoff comes 126.682 milliseconds after the logged onset. From the
+            cutoff to the endpoint is exactly 32 stored intervals, or 125
+            milliseconds. At the endpoint the head marker has moved −3.899 mm
+            side to side (ML), +23.686 mm up and down (SI) and +12.899 mm front
+            to back (AP) from its cutoff position. The sacrum marker has moved
+            −3.111, +4.919 and +0.575 mm in the same three directions.
           </li>
           <li>
-            Check the study’s equipment and electrode placement in Figure 1 of
-            the data paper. A second study paper describes how the digitizer and
-            reflective markers were used.
+            Both marker paths were checked from sample 10351 to 10558. Neither
+            marker disappears, and the largest jump between two neighbouring
+            samples is 1.411 mm, within the 20 mm quality threshold used for
+            this check.
+          </li>
+          <li>
+            Figure 1 of the data paper shows the equipment and where the sensors
+            were placed. A second paper from the study describes how the
+            digitizer and the reflective markers were used.
           </li>
         </ul>
         <p>
-          Steven M. Peterson and Daniel P. Ferris, University of Michigan.
-          OpenNeuro ds003739, version 1.0.3, released under CC0. One excerpt
-          from one person appears here. No forecast is displayed.
+          Steven M. Peterson and Daniel P. Ferris, University of Michigan,
+          recorded the data. They are published on OpenNeuro as dataset
+          ds003739, version 1.0.3, under CC0, a public domain dedication. This
+          page shows one excerpt from one person. No forecast is displayed.
           <a href="https://openneuro.org/datasets/ds003739/versions/1.0.3"
             >Versioned recordings</a
           >
@@ -269,9 +375,13 @@
       <footer>
         <h2>Take the models with you</h2>
         <p>
-          The cap file stores the 128 electrode positions and their status at
-          the cutoff. The marker file stores both measured paths in metres, each
-          relative to its own cutoff.
+          The two files below use GLB, a standard format for 3D scenes that many
+          3D viewers and editors can open. The cap file stores the 128 electrode
+          positions, the status of each electrode and, for usable electrodes,
+          the voltage at the cutoff. Each electrode is drawn with a 2.3 mm
+          radius, a size chosen only to make it visible. The marker file stores
+          both measured paths in metres, each measured from that marker’s own
+          position at the cutoff.
         </p>
         <a href="scalp-at-cutoff.glb" download>Scalp at the cutoff (.glb)</a
         ><a href="marker-paths.glb" download>Marker paths (.glb)</a>
