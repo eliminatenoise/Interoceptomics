@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1216,
-  "bytes": 111206913,
-  "sha256": "9a5781caead17759c883fe9d04155f083b67ee43bcd0110b6ebef61dadb2eee7",
-  "prior_unmodified_members": 1205,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-camera-handoff-20261212/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-camera-handoff-20261212/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-camera-handoff-20261212",
+  "bytes": 111207004,
+  "sha256": "142a3564a90873b90efc3d390483d06f5b6f00851bf05da0ba81d6b43bef25dd",
+  "prior_unmodified_members": 1207,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-controls-20261212/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-controls-20261212/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-touch-controls-20261212",
   "previous_archive": {
-    "version": "stage-guide-reach-frames-20261211",
-    "bytes": 111206387,
-    "sha256": "54602bdc891e9cae4f55d9eea127245bed4ed90aff8ace2fe8d6cde4be0a3df9",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-reach-frames-20261211/Interoceptomics-Stage-Guide.zip",
-    "commit": "9eabe6bdc2b143279e17f2fffc3136c72a776ee8"
+    "version": "stage-guide-camera-handoff-20261212",
+    "bytes": 111206913,
+    "sha256": "9a5781caead17759c883fe9d04155f083b67ee43bcd0110b6ebef61dadb2eee7",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-camera-handoff-20261212/Interoceptomics-Stage-Guide.zip",
+    "commit": "f73ae4933fd47c06a3ddd3590db7abd9ecefc221"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
