@@ -6,6 +6,8 @@ button,select{font:inherit;background:#fffef8;color:var(--ink);border:1px solid 
 @media(max-width:760px){.columns,.mechanics{grid-template-columns:1fr}.columns{gap:22px}.mechanics{gap:14px}header{padding:21px 0}.selects{gap:8px}.selects label{display:grid}.views label{margin-left:0}.views button,.transport button,.selects select,.options label,.views label,.actions button{min-height:44px}canvas{height:275px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 p.clock-note{margin:-3px 0 9px;font-size:.78rem}
+header nav.editions{height:auto;max-width:none;margin:10px 0 0;padding:0;border:0;justify-content:flex-start;flex-wrap:wrap;gap:4px 16px;font-size:.84rem;font-weight:500}header nav.editions a{text-decoration:underline}
+.guide{max-width:840px;margin:26px 0 0;border-top:1px solid var(--line);padding-top:16px}.guide p{color:var(--muted)}.guide p+p{margin-top:12px}
 button,a,select,input,label{touch-action:manipulation}
 
 .reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}canvas[tabindex]{touch-action:none}
