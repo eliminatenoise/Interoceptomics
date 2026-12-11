@@ -19,7 +19,7 @@ const models = {
   area2HandleDynamics: {
     title: 'Compare a recorded reach with a simulated handle',
     url: 'https://eliminatenoise.github.io/NeuroTranslation/area2-handle-dynamics/',
-    reading: 'Follow four excerpts from Han’s fitting trials. Edit a force input or change the simulated mass and compare the next 100 ms with the recorded handle path.'
+    reading: 'Choose Motion only to forecast a reach from recorded handle positions without force or neural readings. Compare five 20 ms steps with Han’s measured path, then edit the last position and run the model again.'
   },
   area2NextSpike: {
     title: 'Forecast the next spike from hand movement and force',
@@ -433,7 +433,7 @@ const models = {
     offlineReading: 'Keep the game ZIP beside the extracted guide or its launcher. If you added your first game ZIP, open the game link below. If this launcher already opened an older Lite, press Ctrl+C in the window that printed the guide’s local address. Start the same launcher again and use the new guide tab. On a narrow phone held upright, tap inside the labelled ring, lift your finger, then repeat when the next lesson appears. If the label says Left toes, watch the left big toe curl. To aim a hand in first person, move the pointer up or down. On a phone, open Touch controls and drag on Aim. The view follows your movement. If you turn the phone while holding Aim, keep your finger down and continue dragging in the new orientation. Press F in the game to type a movement. Choose Move or press Enter. Press C to open the camera controls, then select Start camera to request video. ' + cameraRestart,
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-compact-touch-controls-20261211/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-large-text-controls-20261211/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },

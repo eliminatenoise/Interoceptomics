@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1198,
-  "bytes": 110613504,
-  "sha256": "3ccee1702e009769f6ba1e868d2988d2e4db50119ee90eb4cf3eab7c2cef5040",
-  "prior_unmodified_members": 1169,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-handle-dynamics-20261211/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-handle-dynamics-20261211/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-handle-dynamics-20261211",
+  "bytes": 110826507,
+  "sha256": "4c08307f59e3bf94bf3991bfd905825b37bc14181028c01728b5621b44782210",
+  "prior_unmodified_members": 1179,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-motion-only-handle-20261211/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-motion-only-handle-20261211/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-motion-only-handle-20261211",
   "previous_archive": {
-    "version": "stage-guide-backslash-first-tap-20261211",
-    "bytes": 110144130,
-    "sha256": "911c9ecf938e6f95482c4ed0ddc619d02bbac93a0a584aa6c2dd624002e6cc05",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-backslash-first-tap-20261211/Interoceptomics-Stage-Guide.zip",
-    "commit": "358e8360a9822655a7a663d5242d2c64bd56e972"
+    "version": "stage-guide-handle-dynamics-20261211",
+    "bytes": 110613504,
+    "sha256": "3ccee1702e009769f6ba1e868d2988d2e4db50119ee90eb4cf3eab7c2cef5040",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-handle-dynamics-20261211/Interoceptomics-Stage-Guide.zip",
+    "commit": "b7c1e687e0e66d3908a499aa14c70f78267a2e83"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
