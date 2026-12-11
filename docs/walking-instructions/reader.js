@@ -155,7 +155,7 @@
   }
   $('play').addEventListener('click',()=>{
     if(playing){stop();return}
-    if(range.value===range.max)range.value=0;
+    if(range.value===range.max){range.value=0;render();}
     playing=true;$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');
     tick=requestAnimationFrame(step);
   });
