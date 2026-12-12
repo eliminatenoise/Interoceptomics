@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1216,
-  "bytes": 111219083,
-  "sha256": "8b0cf3bab41675247142ab93434aeaef28d15dd10aaf1ba402dc6b7e56283d69",
+  "bytes": 111219114,
+  "sha256": "a5cb796d61e8f7a8ab10e1864ff03b5356a7e46793eaadb4a23558b1113ea3ba",
   "prior_unmodified_members": 1207,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-surface-20261212/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-surface-20261212/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-touch-surface-20261212",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-finger-reach-20261212/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-finger-reach-20261212/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-finger-reach-20261212",
   "previous_archive": {
-    "version": "stage-guide-hand-in-view-20261212",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-hand-in-view-20261212/Interoceptomics-Stage-Guide.zip",
-    "bytes": 111219015,
-    "sha256": "4a4f37ac3e53fe664019b79fd54bd8e936051a781027dd373104fd56e8a6ff25",
-    "commit": "1d782c3c31cae555dfa19947a6c625dd813e425e"
+    "version": "stage-guide-touch-surface-20261212",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-surface-20261212/Interoceptomics-Stage-Guide.zip",
+    "bytes": 111219083,
+    "sha256": "8b0cf3bab41675247142ab93434aeaef28d15dd10aaf1ba402dc6b7e56283d69",
+    "commit": "b6e6671efb2e7c83d9d7dd9eb9aba02f5b214f37"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
