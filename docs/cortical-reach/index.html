@@ -3,12 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>The bump and the reach · Interoceptomics</title>
+    <title>The bump and the reach · Simple · Interoceptomics</title>
     <meta
       name="description"
       content="Replay ten tracked arm landmarks, the movement of a robot handle and sensory-cortex spikes from a macaque reaching experiment."
     />
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .intro nav.editions {margin: 0 0 .9rem; gap: 16px; font-size: .86rem}
+      .intro nav.editions a {text-decoration: underline}
+      .intro p + p {margin-top: .8rem}
+    </style>
     <script defer src="trial.js"></script>
     <script defer src="forecasts.js"></script>
     <script defer src="weights.js"></script>
@@ -28,12 +33,21 @@
     <main>
       <div class="intro">
         <div>
+          <nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
           <p class="overline">Sensory cortex &nbsp;/&nbsp; Macaque C</p>
           <h1>The bump and the reach</h1>
           <p>
-            A robot briefly pushed the handle in a macaque’s hand. A visual cue then asked the animal to
-            reach. Turn the arm to see where its markers moved, and follow the spikes recorded from sensory
-            cortex on the same clock.
+            This page replays a few seconds of an experiment with a macaque, a kind of monkey. The macaque held the
+            handle of a robot arm. The robot gave the handle a brief push, called the bump here. Soon after, a
+            target appeared on a screen as a visual cue for the animal to reach.
+          </p>
+          <p>
+            Three things were recorded on the same clock: where markers on the animal’s arm moved, where the robot
+            handle moved, and electrical spikes from brain cells in area 2. Area 2 is part of the primary
+            somatosensory cortex, the region of the brain’s outer layer that receives signals about touch and the
+            position of the body. Turn the arm to see where its markers moved, and step through the trial to watch
+            the spike counts change. Further down, a computer model forecasts where the handle went next, and the
+            page compares the forecast with what the robot measured.
           </p>
         </div>
         <div class="session">
@@ -62,7 +76,7 @@
               <button type="button" data-camera="closer">Zoom in</button>
               <button type="button" data-camera="reset">Reset view</button>
             </div>
-            <p class="caption">Drag or use arrow keys to rotate. Select Pan to move the view. Pinch or scroll to zoom. Home restores the oblique view.</p>
+            <p class="caption">To turn the arm, drag it, or select it and press the arrow keys. To slide the view instead, select Pan and drag, or hold Shift and press an arrow key. To make it larger or smaller, pinch, scroll, or press + and −. Reset view, or the Home key, returns to the starting view, which looks at the arm from an angle (the oblique view). Pin light and Pause light change only a moving highlight drawn over the arm, not the recorded data.</p>
 
             <div class="camera">
               <label
@@ -80,8 +94,12 @@
               ><label><input type="checkbox" id="outline" checked /> Illustrative outline</label>
             </div>
             <p class="dark-caption">
-              The dots are tracked sites. The optional outline suggests the shape of the limb between them.
-              Its width is illustrative. The green trail follows the selected site over the preceding 100 ms.
+              The dots are the places on the arm that the camera tracked. The optional outline, which the
+              Illustrative outline box turns on and off, only suggests the shape of the arm between the dots. Its
+              width is chosen for display, and the arm’s surface was never measured. The Landmark menu picks one
+              tracked site, and the green trail shows where that site was over the previous 100 milliseconds. The
+              View menu shows the arm from above, from the side or from the front, along the X, Y and Z directions
+              of the archive. It reads Rotated once the arm has been turned by hand.
             </p>
           </div>
           <div class="handle-panel">
@@ -102,8 +120,12 @@
             </p>
             <p id="handleRead" class="read"></p>
             <p class="small">
-              The grey line traces the whole trial. The two encoders have their own origin. The arm view uses
-              the shoulder as its origin.
+              This panel shows the robot handle as seen from above, in centimetres. Sensors in the robot called
+              encoders measure its movement, and the handle position is worked out from them. The grey line traces
+              the handle’s path over the whole trial, and the filled dot is the handle now. The open circle and the
+              diamond belong to the forecast, explained below. The handle positions are measured from the robot’s
+              own zero point, while the arm view measures from the shoulder, so the two panels do not share
+              coordinates.
             </p>
           </div>
         </div>
@@ -132,12 +154,26 @@
             ><button id="go">Jump to go cue</button>
           </div>
           <p id="eventTimes" class="small"></p>
+          <p class="small">
+            The clock counts from the start of the trial in steps of 10 milliseconds, one hundredth of a second,
+            because the archive stores one row of measurements every 10 milliseconds. This trial has 250 rows, numbered 147193 to 147442 in the original data file; the label above the
+            clock gives the trial and the current source row. Play runs through the trial, and Speed slows it to a half or a quarter. The −10 ms and +10 ms buttons step
+            one row back or forward, and the slider moves anywhere in the trial. Jump to bump goes to the moment the
+            robot starts its push, at 1.63 seconds. Jump to go cue goes to 1.94 seconds, when the target appears
+            and the animal is cued to reach. Directions are angles in the robot’s flat frame; in this trial the
+            push and the target both point at 180°.
+          </p>
         </div>
         <details id="coordinates">
           <summary>Coordinates for all ten markers</summary>
           <p>
-            XYZ follows the processed archive. Each row gives the marker name, its location on the authors’
-            arm model and its current shoulder-relative position in metres.
+            The table lists all ten tracked landmarks. Each row gives the landmark’s name in the archive, the part
+            of the arm it belongs to in the authors’ model of the arm, and its current position in metres along
+            the archive’s X, Y and Z directions. Positions are measured from the centre of the shoulder joint,
+            which is the zero point. Markers 1 to 3 are on the hand, 4 and 5 on the radius (the forearm bone on the
+            thumb side), 6 on the ulna (the other forearm bone), and 7 and 8 on the humerus (the upper arm bone).
+            Pronation_Pt1 is a point on the ulna near the elbow, and Shoulder_JC is the centre of the shoulder
+            joint.
           </p>
           <table>
             <thead>
@@ -158,20 +194,26 @@
         <div class="section-title">
           <div>
             <p class="overline">Electrical recording</p>
-            <h2>What fired in those 10 milliseconds?</h2>
+            <h2>Spike counts in the current 10 milliseconds</h2>
           </div>
           <output id="spikeSum"></output>
         </div>
         <p>
-          The researchers sorted electrical events from area 2 of the sensory cortex into 30 putative neurons.
-          Each tile gives one unit’s count in the current 10-ms bin. Its label pairs an electrode channel with
-          that session’s sorting number. Tile order follows the data columns. The file gives no coordinates
-          for individual units.
+          Brain cells, or neurons, signal with brief electrical pulses called spikes. Electrodes implanted in area
+          2 picked up these pulses. The researchers sorted the recorded events into 30 groups, each presumed to
+          come from one neuron. Such a group is called a sorted unit, or putative neuron.
+        </p>
+        <p>
+          Each tile shows one unit. Its label gives the electrode channel that recorded it and the unit’s sorting
+          number in that session. The large number is how many spikes the unit
+          produced in the current 10-millisecond step, and the total above the tiles adds up all 30 counts. The
+          tiles follow the order of the columns in the data file. The file gives no position for any single unit,
+          so the tiles are not a map of the brain, and no spike count is linked to any arm marker.
         </p>
         <div id="raster" aria-label="30 session-local sorted unit counts"></div>
         <p class="small">
           Each tile shows <strong>electrode / sort</strong> above the spike count. Brighter green means more
-          spikes. The 52 unsorted columns are excluded.
+          spikes. The recording also has 52 columns of events that were not sorted into units; they are left out.
         </p>
       </section>
 
@@ -179,15 +221,35 @@
         <div class="section-title">
           <div>
             <p class="overline">100 ms ahead</p>
-            <h2>Where did the handle go next?</h2>
+            <h2>Where the handle went in the next 100 ms</h2>
           </div>
         </div>
         <p>
-          The forecast starts at an event or shortly afterward. It uses the preceding 200 ms of handle
-          movement, cortical spike counts and cues already available. The open circle on the handle plot marks
-          the encoder position 100 ms later. The diamond marks the position your browser computes from the
-          selected set of frozen Transformer weights. Each seed starts the same training method from a
-          different random initialization.
+          A computer model forecasts how far, and in which direction, the handle will move in the next 100
+          milliseconds. The model is a Transformer, a kind of neural network that weighs each part of its input
+          history when it makes a prediction. It is given only what had already happened in the 200 milliseconds
+          before the forecast time. That history is split into five steps of 40 milliseconds. For each step, the
+          model receives the handle position at the end of the step and how far the handle moved since the end
+          of the previous step. It also receives the number of spikes from each of the 30 units in the step’s
+          four completed 10-millisecond rows, and which cues had already happened: the push and the target, each
+          with its direction, and the go cue. The arm markers are never given to the model, and neither are the
+          spike counts of the current 10-millisecond row.
+        </p>
+        <p>
+          Choose a forecast time in the menu. There are eight: the start of the push and the go cue, each at 0,
+          50, 100 and 150 milliseconds after it. The page jumps to that moment. On the handle panel, the open
+          circle marks where the robot measured the handle 100 milliseconds later, and the diamond marks where
+          the forecast put it. The three boxes give the measured movement and the forecast movement along X and Y
+          in centimetres, and the endpoint error: the straight-line distance between the measured and the
+          forecast end points. All eight times can be used in this trial. If a time could not be used, its
+          reason would appear in place of the boxes.
+        </p>
+        <p>
+          The Model fit menu chooses between three versions of the model, named seeds 17, 41 and 73. Training
+          adjusts a model’s internal numbers, called weights, to fit recorded data. All three versions were
+          trained by the same method, each from a different random set of starting values (the seed), so their
+          forecasts differ slightly. The weights are now frozen: your browser computes the forecast from them on
+          the spot and does not change them.
         </p>
         <div class="forecast-controls">
           <label
@@ -200,6 +262,33 @@
         </div>
         <div id="compare"></div>
         <p id="held"></p>
+        <p>
+          The paragraph above gives the study’s recorded result. In plain terms, the forecast was less accurate
+          on average when the spike counts were added.
+        </p>
+        <p>
+          The study split the rewarded trials of this recording day, the trials that ended with a reward, by
+          time into three blocks: the first 324 for fitting the model, the next 108 for development (checking
+          choices while the model was being built) and the last 108 for the final test. Trial 499, the one
+          replayed here, was fixed as the example before any scoring, as the first trial of the final test block.
+        </p>
+        <p>
+          Across 105 other eligible trials of the final test (778 matched forecasts), a version of the model
+          without the spike counts missed the measured end point by 0.4974 cm on average, and the version with
+          them by 0.6044 cm. The increase, 0.1070 cm, has a 95% interval of 0.0755 to 0.1445 cm. The interval
+          comes from resampling: the calculation was repeated many times on random draws of blocks of trials
+          recorded one after another, so that neighbouring trials stay together. It lies entirely above zero, so
+          in this test the spike counts made the forecast worse.
+        </p>
+        <p>
+          The study also gave the model spike counts copied from another trial instead of the right one. That
+          changed its error by −0.0102 cm (95% interval −0.0576 to +0.0300 cm). The interval includes zero, so
+          this test cannot tell whether giving the model the spikes from the right trial matters. Trial 499 itself
+          is not among the 105 trials, because the matched comparison needs swapped counts from an earlier test
+          trial, and none came before it. All of these numbers come from one recording day in one animal. The test and the example trial were fixed
+          before scoring, so the page reports the result as it came out, including that the spikes made the
+          forecast worse.
+        </p>
         <p>
           <a href="https://eliminatenoise.github.io/NeuroTranslation/cortical-reach/"
             >Inspect the forecasts</a
@@ -225,8 +314,10 @@
                 alt="Original task diagram. A macaque grips a two-link planar handle with coloured markers spaced along its arm."
             /></a>
             <figcaption>
-              <b>Where the markers went.</b> A Kinect camera tracked markers while the animal moved a two-link
-              handle. This setup diagram gives the arm and apparatus context.
+              <b>Where the markers went.</b> In the original experiment, a Kinect camera tracked markers
+              on the animal’s arm while it moved a handle made of two jointed links. This diagram from the
+              original paper shows where the animal, the markers, the handle, the screen and the camera were
+              placed. It is a drawing of the setup and gives no measured shape of the arm.
               <a href="https://elifesciences.org/articles/48198/figures#fig2">Figure 2</a>
             </figcaption>
           </figure>
@@ -240,9 +331,10 @@
                 alt="The source study's active and passive diagrams, measured speed curves, neuronal rasters and firing rates."
             /></a>
             <figcaption>
-              <b>Two kinds of movement.</b> The authors compared voluntary reaches and robot-imposed
-              displacements. Their pooled speed curves and example rasters describe their experiment. The
-              clock above belongs to one selected original trial.
+              <b>Two kinds of movement.</b> The authors compared reaches that the animal made itself with
+              movements that the robot imposed by pushing the handle. The speed curves and example spike plots
+              (rasters) in this figure combine many movements from their experiment. They are not measurements of
+              trial 499, whose clock is shown above.
               <a href="https://elifesciences.org/articles/48198/figures#fig8">Figure 8</a>
             </figcaption>
           </figure>
@@ -256,9 +348,10 @@
                 alt="Electrode arrays and receptive-field maps shown by the original authors for three animals."
             /></a>
             <figcaption>
-              <b>Where signals came from.</b> The authors mapped the array and receptive fields for each
-              animal. A mapping day’s layout cannot identify the precise position or receptive field of every
-              sorted unit on this recording day.
+              <b>Where signals came from.</b> For each of their three animals, the authors showed where the
+              electrode arrays sat in the brain, and which part of the body each recording site responded to (its
+              receptive field). These maps come from a separate mapping session, so they cannot show where each of
+              the 30 units sorted on this recording day sat, or which part of the body it responded to.
               <a href="https://elifesciences.org/articles/48198/figures#fig1">Figure 1</a>
             </figcaption>
           </figure>
@@ -266,10 +359,14 @@
         <p>
           Chowdhury, Glaser and Miller (2020),
           <i>Area 2 of primary somatosensory cortex encodes kinematics of the whole arm</i>. Figures resized
-          from the originals under CC BY 4.0. The Dryad data are CC0. The experiment includes no spoken
-          instruction, peripheral nerve measurement or direct muscle recording. The archive has processed
-          positions on a 10-ms grid. The original camera frames, tracking confidence and per-frame errors are
-          unavailable.
+          from the originals under CC BY 4.0. The Dryad data are CC0.
+        </p>
+        <p>
+          Some measurements are not part of this experiment. No instruction was spoken; the animal was cued by
+          what it saw on the screen. No peripheral nerve (a nerve outside the brain and spinal cord) was
+          recorded, and muscle activity was not recorded directly. The archive stores processed positions on a
+          grid of 10-millisecond steps. The original camera frames, the tracking system’s confidence in each
+          position and the error of each frame are not available.
         </p>
         <p>
           <a href="https://doi.org/10.5061/dryad.nk98sf7q7">Dryad recording</a> &nbsp;·&nbsp;
@@ -281,8 +378,10 @@
         <div>
           <strong>Take the recording offline</strong>
           <p>
-            Extract the archive, then use your operating system’s launcher. The GLB contains the animated
-            marker sites in metres.
+            The complete offline atlas is a ZIP archive: one download that holds many files. Extract the whole
+            archive, then open the launcher for your operating system (Windows, macOS or Linux). The 3D model file
+            (.glb) holds the tracked marker sites, in metres, moving through the trial. Viewers for the glTF 2
+            format can open it.
           </p>
         </div>
         <div>
