@@ -10,13 +10,13 @@ def product_bytes(name):
         local = HERE / name
         return (local if local.is_file() else HERE.parent / 'viewer' / name).read_bytes()
     data = (HERE / name).read_bytes()
-    if name == 'index.html':
+    if name in ('index.html', 'technical.html'):
         return data.replace(b'../viewer/recording-camera.js', b'recording-camera.js')
     return data
 
 PRODUCT = (
     'recording-camera.js',
-    'index.html', 'reader.css', 'reader.js', 'recording.js', 'build_data.py', 'sources.json',
+    'index.html', 'technical.html', 'reader.css', 'reader.js', 'recording.js', 'build_data.py', 'sources.json',
     'package.py', 'NOTICE.txt', 'README.txt', 'Open on Linux.sh', 'Open on Windows.cmd',
     'Open on macOS.command', 'reference/renderer.js', 'reference/spine.js', 'reference/build_spine.py',
     'reference/CC0-1.0.txt', 'reference/CC-BY-4.0.txt', 'reference/Z-Anatomy-LICENSE.txt',

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>How far does the back sensor turn? · Interoceptomics</title>
+    <title>How far does the back sensor turn? · Simple · Interoceptomics</title>
     <link rel="stylesheet" href="reader.css" />
   </head>
   <body>
@@ -13,6 +13,7 @@
       <a class="brand" href="https://eliminatenoise.github.io/Interoceptomics/"
         >Interoceptomics</a
       >
+      <nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
       <nav aria-label="Reader navigation">
         <a href="#record">Recording</a><a href="#sites">Electrode sites</a
         ><a href="#compare">Four people</a><a href="#sources">Sources</a>
@@ -21,9 +22,12 @@
     <main id="main">
       <h1>How far does the back sensor turn?</h1>
       <p class="intro">
-        One person walks for five seconds, then stands still. A sensor strapped
-        to their back records each small turn. Two patches on their skin pick up
-        electrical activity at the same time.
+        This page replays a recording from a study of the back. One person walks
+        for five seconds and then stands still. A small motion sensor strapped to
+        their back records how it turns, a little at a time. At the same moment,
+        two patches of metal contacts on the skin of the back pick up electrical
+        activity. The page shows both, and then compares how much the sensor
+        turned in four people.
       </p>
       <section class="record" id="record" aria-labelledby="replay-title">
         <div class="record-head">
@@ -51,8 +55,7 @@
               <button type="button" data-camera="pan" aria-pressed="false">Pan</button> <button type="button" data-camera="farther">Zoom out</button> <button type="button" data-camera="closer">Zoom in</button> <button type="button" data-camera="reset">Reset view</button>
             </div>
             <p id="pose-caption">
-              The solid plate shows the sensor now. The outline marks its
-              orientation at the start of this block. Drag or use the arrow keys to turn the view. Shift and arrows pan, and Home restores the starting view.
+              The solid plate shows the sensor now. The outline shows how it was turned at the start of this five-second block. Drag the picture or use the arrow keys to look from another side; hold Shift with the arrow keys to move it, and press Home to return to the starting view.
             </p>
           </div>
           <div class="timeline">
@@ -84,17 +87,24 @@
           /><output id="cursor-label" for="cursor"></output>
         </div>
         <p class="hint">
-          Use the arrow keys on the time slider to move by 0.01 s. The last
-          tenth of a second supplies the endpoint for the last displayed turn.
+          Press Play to run the recording, or drag the Recording time slider;
+          with the arrow keys it moves 0.01 s at a time. The number measures how
+          far the sensor turns from the chosen moment to a tenth of a second
+          later, using two measured orientations. The slider stops at 4.89
+          seconds, because the last tenth of a second of the block is needed for
+          that final measurement. The plate compares with the start of the block
+          instead, so the number and the plate use different starting points.
         </p>
       </section>
       <div class="columns">
         <section class="site" id="sites" aria-labelledby="sites-title">
           <h2 id="sites-title">Where the patches sat</h2>
           <p>
-            The researchers felt for a bone in the neck and another in the lower
-            back to line up the two patches. Choose a patch to see its landmark
-            and read from its contacts.
+            The spine is a stack of bones called vertebrae, numbered from the
+            top: C for the neck and L for the lower back. The researchers felt
+            for the C4 vertebra in the neck and the L2 vertebra in the lower back
+            and used these landmarks to place the two patches. Choose a patch to
+            see its landmark and to read from its contacts.
           </p>
           <div class="toggle" role="group" aria-label="Recording region">
             <button id="upper" aria-pressed="true">Upper back · C4</button
@@ -134,16 +144,22 @@
             </div>
           </div>
           <p class="hint">
-            The bones come from a reference adult. The coloured disc marks the
-            level used to align contact 2. The study gives no individual 3D skin
-            coordinates for the contacts. <a href="https://www.nature.com/articles/s41597-026-07592-7/figures/1">See the study photograph, panel c</a>.
+            The bones in the picture come from a reference adult in an anatomy
+            atlas, not from the person recorded. The coloured disc between two
+            bones marks the level used to place contact 2. The study does not
+            give the exact 3D position of each contact on each person’s skin, so
+            the picture shows the arrangement, not the exact spot. <a href="https://www.nature.com/articles/s41597-026-07592-7/figures/1">See the study photograph, panel c</a>.
           </p>
         </section>
         <section class="voltage" aria-labelledby="volt-title">
           <h2 id="volt-title">What the skin picked up</h2>
           <p>
-            Each dot on the patch is a metal contact. Its voltage is measured
-            relative to a separate contact on the right shoulder blade.
+            Each dot on the patch is a metal contact that touches the skin, 1 cm
+            from its neighbours. A voltage is always measured between two
+            points, so each contact is compared with a separate reference contact
+            placed over the right shoulder blade. The values are in microvolts
+            (µV), millionths of a volt. Choose a dot to see its voltage over the
+            five seconds.
           </p>
           <div class="volt-meta">
             <h3 id="volt-label"></h3>
@@ -158,9 +174,15 @@
           <p id="volt-note"></p>
           <p id="quality"></p>
           <p class="hint">
-            Nearby muscles, the heartbeat and movement at the skin can all
-            contribute. The voltage at one contact cannot tell us which nerve
-            fired or which joint moved.
+            Several sources mix in a skin voltage. Nearby muscles, the heartbeat
+            and movement of the skin can all add to it, and the page applies no
+            filter and does not remove the heartbeat. So the voltage at one
+            contact cannot show which nerve fired or which joint moved, and it is
+            not a direct recording of the spinal cord. The line under the graph
+            says whether the study authors marked this contact as null or noisy
+            for the whole trial; these are their labels for channels with
+            problems. A contact without such a label can still contain artefacts,
+            unwanted signals from causes such as movement.
           </p>
         </section>
       </div>
@@ -168,10 +190,15 @@
         <div>
           <h2>Walking and standing across four people</h2>
           <p>
-            For each person, we took two recordings and split each walking or
-            standing block into intervals of 0.10 s. The table gives the middle
-            turn for each task. Each interval stays within its original task
-            block.
+            The table compares four people from the study’s second experiment:
+            S01, S02, S03 and S05. Each gave two recordings, trials 02 and 03.
+            Every walking or standing block was cut into intervals of a tenth of
+            a second (0.10 s), each lying wholly inside one block; neighbouring
+            intervals can share their end point. Preparation periods and the initial
+            calibration were left out. For each person and task the table gives the
+            median turn: the middle value when all the turns are put in order,
+            so half were smaller and half larger. Nothing was fitted or
+            predicted; these are summaries of the recordings.
           </p>
           <p id="cohort-note" class="hint"></p>
         </div>
@@ -193,39 +220,56 @@
       <details id="sources">
         <summary>How the measurements and anatomy were made</summary>
         <p>
-          The sensor stored four numbers for each orientation, called a
-          quaternion. The authors list the components as W, X, Y and Z. We
-          divide by their length, then compare the readings exactly 200 stored
-          samples apart. Twice the inverse cosine of the absolute dot product
-          gives the amount of turn, in radians. We convert it to degrees.
-          Flipping the signs of all four numbers leaves that amount unchanged.
+          The motion sensor describes which way it faces with four numbers,
+          called a quaternion, a common way to store a 3D orientation. The
+          authors list the four numbers as W, X, Y and Z. The page first scales
+          them so that together they have a length of one. It then compares two
+          readings exactly 200 stored samples apart, which is 0.10 s. A standard
+          formula, twice the inverse cosine of the absolute dot product of the
+          two quaternions, gives the angle between the two orientations in
+          radians, and the page converts it to degrees; a full circle is 360
+          degrees. Flipping the sign of all four numbers describes the same
+          orientation, and the formula gives the same answer.
         </p>
         <p>
-          In the 3D sensor view, the block’s first orientation sets the
-          reference. The camera shows the sensor in its own coordinate system.
-          The recording gives no path through the room and no angles for
-          individual vertebrae. The readings share a 2,000 Hz clock with the
-          skin recordings, but the orientation sensor updates internally at 100
-          Hz. The viewer reads its orientation every 0.01 s.
+          In the 3D sensor view, the first orientation of the block is the
+          starting reference. The view shows the sensor in its own directions,
+          which have not been matched to the directions of the body. The
+          recording does not show where the person moved in the room, and it
+          gives no angles for single vertebrae. The readings are stored on a
+          clock that ticks 2,000 times a second, shared with the skin
+          recordings, but inside the device the motion sensor updates its
+          estimate only 100 times a second. The page reads its orientation every
+          0.01 s.
         </p>
         <p>
-          The anatomical model shows the bones on either side of each landmark.
-          Contact spacing, numbering and reference levels come from Experiment
-          2. The paper’s Figure 1 shows the actual recording arrangement. The
-          study authors call the upper patch the brachial matrix and the lower
-          patch the lumbar matrix. Those names describe the recording regions.
+          The anatomy model shows the bones on either side of each landmark. The
+          spacing of the contacts, their numbering and the reference levels come
+          from the study’s Experiment 2. The study’s Figure 1 shows the real
+          arrangement on a person. The authors call the upper patch the brachial
+          matrix and the lower patch the lumbar matrix; these names describe the
+          regions recorded.
         </p>
         <p>
-          The skin plots average 20 consecutive raw voltage samples into each
-          0.01 s bin. The mean keeps its sign. Original null and noise flags are
-          shown when they apply to the chosen contact. The display retains
-          flagged readings, including any uncorrected artefacts. The four-person
-          comparison describes these recordings only. Both graphs replay
-          measurements.
+          For the voltage graphs, each run of 20 raw samples (0.01 s) is averaged
+          into one point, keeping the sign, so a five-second block has 500
+          points. The authors’ null and noisy labels are shown when they apply to
+          the chosen contact. Labelled readings stay in the display, and any
+          artefacts are left uncorrected. The four-person table describes these
+          recordings only. Both graphs replay measurements; neither is simulated
+          or predicted.
+        </p>
+        <p>
+          The recordings come from “An Electrospinography Database of Spinal Cord Activity During Gait-Related Tasks and Motor Imagery Exercises” by
+          Desirée Irene Gracia Laso, Eduardo Iáñez, Mario Ortiz and José M. Azorín, version 2 on Zenodo (2026), shared under the
+          CC BY 4.0 licence. The study is described in Scientific Data 13, 1330
+          (2026). The title names the spinal cord, but this page shows voltages
+          at the skin, as explained above. The reference spine comes from
+          BodyParts3D (CC BY-SA 2.1 Japan) and Z-Anatomy (CC BY-SA 4.0).
         </p>
         <p>
           <a href="https://doi.org/10.5281/zenodo.19065545"
-            >Gracia Laso and colleagues’ dataset, v2</a
+            >Electrospinography dataset, v2</a
           >
           ·
           <a href="https://www.nature.com/articles/s41597-026-07592-7/figures/1"
