@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>One push, two recording days · Interoceptomics</title>
+    <title>One push, two recording days · Simple · Interoceptomics</title>
     <meta
       name="description"
       content="Compare a macaque’s tracked arm and counts at 26 sensory-cortex recording contacts on consecutive days."
@@ -22,14 +22,12 @@
       </nav>
     </header>
     <main>
+      <nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
       <div class="intro">
         <p class="eyebrow">Area 2 of the sensory cortex · Macaque C</p>
         <h1>One push, two recording days</h1>
-        <p>
-          A robot pushed the handle in a macaque’s hand. On two days, electrodes in the sensory cortex recorded the
-          response. Could the preceding handle motion help predict how many events a contact would register in the
-          next 100 ms?
-        </p>
+        <p>A macaque monkey held the handle of a robot arm. Sometimes the robot pushed the handle. Electrodes in area 2 of the sensory cortex, part of the brain that processes signals from the body, recorded electrical events while this happened. The same animal was recorded on two days in a row, and this page shows one push from each day.</p>
+        <p>A model was trained to forecast how many events an electrode contact would record in the next 100 milliseconds (a tenth of a second), using what happened in the 200 milliseconds before. The study asked whether knowing how the handle had just moved makes that forecast better. On the second day, the real handle movement gave better forecasts than movement borrowed from another trial. Compared with a model that only knew the earlier event counts and the task cues, the gain was too uncertain to count. The study needed both comparisons to favour the movement, so its requirement was not met.</p>
       </div>
       <section id="recording" aria-label="Motion and cortical activity">
         <div class="session">
@@ -47,6 +45,7 @@
           ></label>
         </div>
         <p id="case" class="case"></p>
+        <p class="caption">Recording chooses the day: 12 September is the training day, whose trials helped fit the model, and 13 September is the held-out test day. Shared electrode chooses one of the 26 contacts recorded on both days. Forecast starts chooses where the 100-millisecond forecast window begins: at the push, or 50, 100 or 150 milliseconds after it. The line above names the trial, the number of shared electrodes and the direction of the push.</p>
         <div class="timeline">
           <div class="time-head">
             <label for="frame">Trial time</label><output id="clock" for="frame"></output>
@@ -60,6 +59,7 @@
             ><button id="target" type="button">Jump to target</button
             ><button id="go" type="button">Jump to go cue</button>
           </div>
+          <p class="caption">The slider moves a cursor through the recorded trial. The buttons step back or forward by 10 milliseconds, play the trial, or jump to the push, to the moment the reach target appeared and to the go cue that told the monkey to reach. The forecast window stays where you chose it while the cursor moves. The line below gives the row number in the original data file, the handle’s position in centimetres and the task events reached so far.</p>
           <p id="eventRead" class="caption"></p>
         </div>
         <div class="pair">
@@ -82,7 +82,7 @@
               <button type="button" data-camera="closer">Zoom in</button>
               <button type="button" data-camera="reset">Reset view</button>
             </div>
-            <p class="caption">Drag or use arrow keys to rotate. Select Pan to move the view. Pinch or scroll to zoom. Home restores the oblique view.</p>
+            <p class="caption">Drag or use the arrow keys to rotate the arm. Select Pan to move the view instead. Pinch or scroll to zoom. The Home key restores the oblique view.</p>
 
             <div class="motion-controls">
               <label
@@ -106,11 +106,7 @@
             </div>
             <p id="alignedRead" class="caption" hidden></p>
             <p id="markerRead" class="readout"></p>
-            <p class="caption">
-              Dots follow ten shoulder-relative landmarks. The green trail covers the last 100 ms. The optional
-              skin surface has illustrative widths. A dashed amber trail aligns the other day’s selected landmark
-              to the same time from the push.
-            </p>
+            <p class="caption">A camera system tracked ten points on the arm, called landmarks. Their positions are measured in metres from the shoulder joint: Marker_3 is on the hand, Pronation_Pt1 sits near the elbow on the forearm bone and stands in for the elbow, and Shoulder_JC is the shoulder itself. The dots follow these landmarks. The green trail shows where they were over the last 100 milliseconds. The skin surface is optional and its widths are drawn for illustration, not measured. View switches between an oblique view and three flat views, and Landmark chooses the point whose numbers appear above. “Show other day’s marker trail” adds a dashed amber trail of the same landmark from the other day, lined up by time from the push and by each day’s shoulder position. Part of the distance between the two trails can come from differences in how the cameras were calibrated on each day.</p>
           </article>
           <article class="counts">
             <div class="panel-head">
@@ -133,18 +129,12 @@
               <span class="cursor"></span> Current time
             </p>
             <p id="binRead" class="readout"></p>
-            <p class="caption">
-              The forecast uses the preceding 200 ms of handle motion, cortical counts and available cues. It gives
-              the expected total for the shaded window. The bars show the individual recorded bins.
-            </p>
+            <p class="caption">“Recorded events” is the number of electrical events this contact actually recorded in the shaded window. “Expected events” is the model’s forecast for the same window. The forecast is an expected count, a kind of average, so it can be a fraction. To make it, the model used the 200 milliseconds before the window: the handle’s movement, the event counts on the contacts and the task cues seen so far. The bars show the recorded events in steps of 10 milliseconds, and one step can hold more than one event. The shading marks the ten steps being forecast and the vertical line marks the cursor.</p>
           </article>
         </div>
         <details>
           <summary>Read all 26 electrodes for this forecast</summary>
-          <p>
-            Each row is one source electrode, in numeric order. The deposited arrays give the sort-zero category on
-            each contact. The table’s order conveys no anatomical position.
-          </p>
+          <p>Each row is one electrode contact from the original recording, in the order of its number. The counts use the category the original data files call sort zero, which holds the events that were not sorted into individual cells. The order of the rows is not a map: it says nothing about where each contact sits in the brain. The columns give the events in the 10-millisecond step at the cursor, the recorded total for the forecast window and the expected total.</p>
           <table>
             <thead>
               <tr>
@@ -159,9 +149,7 @@
         </details>
         <details>
           <summary>Read the ten landmark positions</summary>
-          <p>
-            Shoulder-relative XYZ in metres on the released 10-ms grid. Missing components are marked unavailable.
-          </p>
+          <p>The X, Y and Z position of each landmark in metres, measured from the shoulder, on the released grid of one sample every 10 milliseconds. A missing value is marked unavailable.</p>
           <table>
             <thead>
               <tr>
@@ -176,26 +164,11 @@
         </details>
       </section>
       <section class="study">
-        <h2>What carries over to the second day?</h2>
-        <p>
-          The first original shown here contributed to fitting. The second is the earliest eligible pre-target push
-          from the following day’s test. The previously inspected first original of that day was excluded. Both
-          examples show estimates from the full Transformer with seed 17. The study evaluates three fitted seeds
-          separately across original trials.
-        </p>
-        <p>
-          A shared electrode number identifies a recording contact. Each count is the number of exported unsorted
-          events. The recordings leave individual neuron continuity, electrode coordinates for these contacts and
-          the cause of each event unresolved. One animal and two dates set the scope.
-        </p>
-        <p id="result">
-          Across 2,436 matched push windows from 609 September 13 originals, the model using the actual handle
-          motion had lower Poisson deviance than the same model given an earlier trial’s motion. The paired
-          difference was −0.00318 (95% block-bootstrap interval −0.00610 to −0.00071). Against a model using only
-          earlier counts and cues, the difference was −0.00261 (−0.00697 to +0.00132). This interval includes zero.
-          The study required an improvement in both comparisons. The displayed test original had no eligible
-          earlier donor and contributes only to the all-eligible results.
-        </p>
+        <h2>From the training day to the test day</h2>
+        <p>The first trial shown, from 12 September, was one of the trials used to fit the model, so the model had seen it during training. The second, from 13 September, comes from the test day, which the model never saw. It is the earliest suitable trial on that day in which the robot pushed the handle before the reach target appeared. The first trial of that day had already been looked at during earlier checks, so it was left out. Both examples show the forecast of the full model, a Transformer, from one training run (seed 17). The study itself scores three separately trained runs across many trials.</p>
+        <p>An electrode number names a recording contact, and the same number on both days means the same contact. It does not mean the same nerve cells: the recordings cannot show whether a contact picked up the same neurons on both days, where exactly each contact sits, or what caused each event. Each count is the number of unsorted events exported from the original data. The results come from one animal on two dates.</p>
+        <p>The study scored forecasts with the Poisson deviance, a measure of how far expected counts are from the counts that were recorded; a lower deviance is better. For each test-day push it compared the full model with two alternatives and averaged the difference. A negative difference favours the full model. The 95% interval shows how much that average could change with a different selection of trials; it was found by resampling blocks of trials (a block bootstrap).</p>
+        <p id="result">The test day supplied 2,436 matched push windows from 609 original trials. Given each trial’s own handle movement, the model had a lower deviance than when it was given the movement from an earlier trial: the difference was −0.00318, with a 95% interval of −0.00610 to −0.00071. Against a model that used only the earlier counts and cues, the difference was −0.00261, with an interval of −0.00697 to +0.00132. That interval includes zero, so this gain is uncertain. The study required an improvement in both comparisons, so the requirement was not met. The test trial shown above had no suitable earlier trial to borrow movement from, so it counts only in the results that use every eligible trial, not in this matched comparison.</p>
         <div class="links">
           <a href="https://eliminatenoise.github.io/NeuroTranslation/contact-forecast/"
             >Compare the forecast models</a
@@ -206,10 +179,7 @@
       </section>
       <section id="references">
         <h2>The experiment behind the traces</h2>
-        <p>
-          Chowdhury, Glaser and Miller recorded the arm and cortex together. These three figures from their 2020
-          paper locate the measurements and show how the push differed from the cued reach.
-        </p>
+        <p>Raeed Chowdhury, Joshua Glaser and Lee Miller recorded the arm and the cortex at the same time. These three figures from their 2020 paper show where the measurements came from and how the robot’s push differed from the reach the monkey made after the cue.</p>
         <div class="figures">
           <figure>
             <a href="reference/figure-2.webp"
@@ -219,8 +189,7 @@
                 loading="lazy"
             /></a>
             <figcaption>
-              <b>The tracked arm.</b> Camera sites and handle geometry establish the task. The camera coordinates
-              were filtered and resampled before release. Original pixels and per-frame confidence are unavailable.
+              <b>The tracked arm.</b> The figure shows the monkey, the robot handle, the camera and the coloured markers on the arm. The camera positions were filtered and resampled before they were released, and the original camera images and the tracker’s confidence for each frame are not available.
               <a href="https://elifesciences.org/articles/48198/figures#fig2">Figure 2</a>
             </figcaption>
           </figure>
@@ -232,8 +201,7 @@
                 loading="lazy"
             /></a>
             <figcaption>
-              <b>Push and reach.</b> The lab compared imposed and voluntary movements. Our displayed windows end
-              before the target and go cue.
+              <b>Push and reach.</b> The lab compared movements imposed by the robot with movements the monkey chose to make. The windows displayed on this page end before the target and the go cue appear.
               <a href="https://elifesciences.org/articles/48198/figures#fig8">Figure 8</a>
             </figcaption>
           </figure>
@@ -245,17 +213,12 @@
                 loading="lazy"
             /></a>
             <figcaption>
-              <b>The recording site.</b> The published maps place the arrays in area 2. Here each contact keeps its
-              identifier from the deposited unit guide.
+              <b>The recording site.</b> The published maps place the electrode arrays in area 2. On this page each contact keeps the identifier it has in the authors’ guide to the recorded units.
               <a href="https://elifesciences.org/articles/48198/figures#fig1">Figure 1</a>
             </figcaption>
           </figure>
         </div>
-        <p class="caption">
-          Chowdhury RH, Glaser JI and Miller LE (2020). Figures resized and converted to WebP under CC BY 4.0. The
-          two recordings are available under CC0. Robot handle XY uses centimetres in the encoder frame. Camera XYZ
-          uses metres in the shoulder frame. Offline signal processing may use later samples.
-        </p>
+        <p class="caption">Chowdhury RH, Glaser JI and Miller LE (2020). The figures were resized and converted to WebP under the CC BY 4.0 licence, which allows reuse with credit. The two recordings are available under CC0, which places them in the public domain. The robot handle’s X and Y positions are in centimetres, measured by the robot’s own position sensors. The camera positions are X, Y and Z in metres, measured from the shoulder. Some of the original signal processing was done after recording, so it may use samples recorded later than the moment shown.</p>
         <div class="links">
           <a href="https://doi.org/10.5061/dryad.nk98sf7q7">Dryad source data</a
           ><a href="https://doi.org/10.7554/eLife.48198">Original eLife paper</a
@@ -264,11 +227,7 @@
       </section>
       <section id="download">
         <h2>Take both recordings offline</h2>
-        <p>
-          The ZIP includes the reader, recorded counts and forecasts, three reference figures and both animated arm
-          models. Extract it, then open <b>index.html</b> or use the launcher for your operating system. Each GLB
-          can also be animated in a standard glTF viewer.
-        </p>
+        <p>The ZIP file holds the reader, the recorded counts and forecasts, the three reference figures and the moving arm models for both days. Extract the whole ZIP, then open <b>index.html</b> or the launcher for your operating system. Each arm model is a GLB file, a common 3D format; any standard glTF viewer can play its movement.</p>
         <div class="links">
           <a
             class="button"
