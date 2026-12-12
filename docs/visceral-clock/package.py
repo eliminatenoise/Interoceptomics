@@ -7,6 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 HERE = Path(__file__).resolve().parent
 FILES = (
     "index.html",
+    "technical.html",
     "reader.css",
     "pressure-brackets.json",
     "SOURCE.txt",

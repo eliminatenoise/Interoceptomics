@@ -22,6 +22,9 @@ header {
   font-size: .9rem;
 }
 header span { font-weight: 700; }
+header:has(nav.editions) { flex-wrap: wrap; row-gap: .3rem; padding-block: .45rem; }
+header nav.editions { display: flex; gap: .8rem; }
+header nav.editions span { font-weight: 400; }
 a { color: var(--pressure); text-underline-offset: .2em; }
 a:focus-visible { outline: 3px solid var(--nerve); outline-offset: 3px; }
 main { padding-block: clamp(1.6rem, 5vw, 3.5rem) 3rem; }

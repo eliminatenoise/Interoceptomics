@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Between two pressure readings · Interoceptomics</title>
+  <title>Between two pressure readings · Simple · Interoceptomics</title>
   <meta name="description" content="Read the pressure inside a mouse colon just before and just after two marked events in its pelvic nerve recording.">
   <link rel="stylesheet" href="reader.css">
 </head>
 <body>
   <header>
     <span>Interoceptomics</span>
+    <nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
     <a href="#source">About the recording</a>
   </header>
   <main>
     <h1>Between two pressure readings</h1>
-    <p class="lead">Researchers recorded pressure inside an isolated mouse colon and electrical activity in its attached pelvic nerve. Both recordings share a clock. What did the gauge read just before and just after a mark in the nerve recording?</p>
+    <p class="lead">This page comes from an experiment on a piece of mouse colon, the large bowel, studied after it had been removed from the body. Researchers measured two things at once: the pressure inside the colon, and the electrical activity of the pelvic nerve still attached to it. Both recordings ran on the same clock. The nerve recording contains marks at certain moments, and this page shows what the pressure gauge read just before and just after two of those marks.</p>
+    <p class="lead">The electrical recording comes from the nerve itself. Each mark is an event mark stored in the file, and the file does not say what kind of nerve response it marks.</p>
+    <p class="lead">Pressure is given in millimetres of mercury (mmHg), the unit the file uses for the gauge. Times are in seconds from the start of the recording. Choose <em>Earlier mark</em> or <em>Later mark</em> below; the page shows one at a time. On each timeline, the line labelled <em>Marked nerve event</em> is the nerve mark, and the values at the two ends are the gauge readings on either side of it.</p>
 
     <fieldset class="reader">
       <legend>Choose a marked nerve event</legend>
@@ -51,21 +54,21 @@
           <p class="offset">The nerve mark falls <strong>4.928 ms</strong> after the first reading and <strong>95.072 ms</strong> before the next.</p>
         </figure>
       </div>
-      <p class="scale-note">The scale saved in the file converts the gauge’s counts to mmHg. The display rounds the results to three decimal places. This recording gives no check against a known pressure, so the gauge’s accuracy is unknown.</p>
+      <p class="scale-note">The gauge numbers become mmHg in two steps. The file stores each pressure reading, on channel 3, as a whole number called a count, stored in 16 bits and able to be positive or negative. It also saves a scale of 100 and an offset of 0. The standard conversion for this file format (Spike2) is pressure in mmHg = count × scale / 6553.6 + offset, so one count is worth 0.0152587890625 mmHg. Around the earlier mark the gauge read 3 counts and then 2; around the later mark it read 2 and then 4. The page rounds the results to three decimal places, and the exact values are kept in the page and in the JSON file linked below. The recording includes no check against a known pressure, so the accuracy of the gauge itself is unknown.</p>
     </fieldset>
 
     <section class="resolution" aria-labelledby="gap">
-      <h2 id="gap">What was the pressure at the nerve mark?</h2>
-      <p>The clock counted in steps of 8 microseconds. The gauge took a reading every 100 milliseconds (ms). Both nerve marks fell in the gap between readings, so the pressure at the instant of each mark is unknown.</p>
+      <h2 id="gap">The pressure at each mark is unknown</h2>
+      <p>The shared clock counts in tiny steps: one tick is 8 microseconds (µs), eight millionths of a second. The pressure gauge was much slower. It gave one reading every 100 milliseconds (ms), a tenth of a second. Both nerve marks fell in the gap between two readings: the earlier mark 36.224 ms after a reading, the later mark 4.928 ms after one. The gauge made no reading at the exact moment of either mark, so the pressure at those moments is unknown. The page shows the two readings on either side and does not estimate a value in between.</p>
     </section>
     <section id="source" aria-labelledby="recording">
       <h2 id="recording">About the recording</h2>
-      <p>Brierley and Brizuela deposited this recording from mouse R481. Each example uses the first mark saved on one of two nerve-event channels. For each mark, the nerve fibre, the kind of response, the treatment and the stage of the trial are unknown.</p>
+      <p>Stuart M. Brierley and Mariana Brizuela deposited this recording from mouse R481 in the SPARC data portal as dataset 659, version 1, under the CC BY 4.0 licence. The file keeps nerve events on separate channels. The earlier example is the first mark stored on nerve-event channel 6, and the later example is the first mark on channel 7, counting channels from one. The file does not say which nerve fibre produced each mark, what kind of response it was, which treatment was being given, or what stage the trial had reached.</p>
       <p class="links"><a href="pressure-brackets.json">Exact times and pressure values (JSON)</a><a href="SOURCE.txt">File coordinates and credits</a><a href="https://doi.org/10.26275/UZOC-EOK4">SPARC dataset 659, version 1</a><a href="CC-BY-4.0.txt">Data licence (CC BY 4.0)</a></p>
     </section>
     <section aria-labelledby="anatomy">
       <h2 id="anatomy">Online anatomy (optional)</h2>
-      <p><a href="https://doi.org/10.1371/journal.pone.0112466.g001">Spencer and colleagues’ Figure 1A</a> shows a sensory fibre branching inside a cluster of nerve cells in the bowel wall of a different mouse. Turn the <a href="https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/index.html#scene=body&amp;organ=colon">human colon in the 3D atlas</a> to see the shape of the whole organ. The R481 recording gives no location for either nerve mark.</p>
+      <p>Two optional links open other sources online. <a href="https://doi.org/10.1371/journal.pone.0112466.g001">Spencer and colleagues’ Figure 1A</a> shows a sensory nerve fibre branching inside a cluster of nerve cells in the bowel wall. It comes from a different mouse in a separate study. The <a href="https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/index.html#scene=body&amp;organ=colon">human colon in the 3D atlas</a> lets you turn the whole organ to see its shape; it is a human colon, not a mouse colon. The R481 recording gives no location for either nerve mark, so neither link shows where the marks came from.</p>
     </section>
   </main>
 </body>
