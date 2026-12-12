@@ -61,16 +61,29 @@ body.has-annotation {
   }
   .has-annotation main { position: sticky; top: 0; z-index: 2; }
   #annotation-panel { overflow: visible; }
-  #annotation-reading { position: sticky; top: var(--annotation-model-height); z-index: 1; background: #fff; }
+  #annotation-reading { position: sticky; top: var(--annotation-evidence-top, var(--annotation-model-height)); z-index: 1; background: #fff; }
   #annotation-panel :is(button, a, summary, canvas, input, select, #annotation-grid section) {
-    scroll-margin-top: calc(var(--annotation-model-height) + var(--annotation-readout-height, 0px) + 8px);
+    scroll-margin-top: calc(var(--annotation-evidence-top, var(--annotation-model-height)) + var(--annotation-readout-height, 0px) + 8px);
+  }
+  /* Let the model prompt or error scroll away while the reader uses the cuts. */
+  body.has-annotation:has(#region-evidence):has(#model-start:not([hidden]), #model.model-error, #model.model-missing) {
+    --annotation-evidence-top: 0px;
+  }
+  body.has-annotation:has(#region-evidence):has(#model-start:not([hidden]), #model.model-error, #model.model-missing) main {
+    position: relative;
+    top: auto;
   }
 }
 
 #annotation-panel .region-highlight { display: flex; align-items: center; gap: 9px; min-height: 44px; margin: 0; cursor: pointer; }
 #annotation-panel .region-highlight input { width: 18px; height: 18px; flex: none; accent-color: #28626b; margin: 0; }
-#region-volume { margin-block: 4px 10px; }
-#region-volume summary { display: list-item; padding-block: 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; }
+#region-evidence { overflow-wrap: anywhere; font-size: 14px; }
+#region-evidence h3 { margin: 4px 0; font-size: 15px; }
+#region-explanation { white-space: pre-line; }
+#region-links a { max-width: 100%; min-height: 44px; padding-block: 12px; }
+#region-evidence :is(summary, a):focus-visible { outline: 2px solid #28747c; outline-offset: 2px; }
+#region-evidence, #region-volume { margin-block: 4px 10px; }
+#region-evidence summary, #region-volume summary { display: list-item; padding-block: 10px; min-height: 44px; box-sizing: border-box; cursor: pointer; }
 #region-counts { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 #region-counts :is(th, td) { padding: 4px 6px; text-align: right; border-bottom: 1px solid #d5dcdf; }
 #region-counts th:first-child { text-align: left; }

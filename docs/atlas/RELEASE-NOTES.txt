@@ -1,3 +1,11 @@
+13 December 2026 — Brain sections in one file
+
+Open brain-sections.html in a browser to see the same point in three cuts through the Allen Human Reference Atlas. The file works offline without Python or WebGL. Search for a region by name or number, move the cross and copy a code to return to that point.
+
+In the full viewer, choose “Open three flat cuts” and select a labelled square. Open “Evidence and limits for this region” to read the notes. Of 141 regions, 99 have source links. A dark square with no label tells you how the atlas marks that location. It cannot establish whether a structure is present in a particular person.
+
+If the table is wider than your screen, swipe sideways. With a keyboard, press Tab to focus the table and use the left and right arrow keys.
+
 11 December 2026 — Reading the brain’s orientation
 
 Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away.

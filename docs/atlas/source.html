@@ -53,16 +53,18 @@
 
 <h2 id="axes">A position is three numbers, in millimetres</h2>
 
-<p>The atlas is a block of small cubes: 394 × 466 × 378 of them along its three directions. Each cube is 0.5 mm (half a millimetre) on a side. A cube is called a voxel. Each voxel carries the number of one region, or the number 0 if it belongs to no region.</p>
+<p>The atlas is a block of small cubes: 394 × 466 × 378 of them along its three directions. Each cube is 0.5 mm (half a millimetre) on a side. A cube is called a voxel. The number in each voxel identifies the region the atlas assigns to it. If the number is 0, the atlas leaves that voxel unlabelled. You cannot tell from the 0 whether tissue is present.</p>
 
 <p>A position names the centre of one voxel. It does so with three numbers, one for each direction. The directions are called axes, and their letters are R, A and S:</p>
 
+<div data-columns="Atlas axes and first voxel">
 <table>
 <tr><th>Axis</th><th>The number grows towards</th><th>Centre of the first voxel</th></tr>
 <tr><td>R</td><td>the right of the head. A negative R is on the left side. R = 0 is the midline, the flat boundary down the middle of the head, between its left and right halves.</td><td>−98 mm</td></tr>
 <tr><td>A</td><td>the front of the head. A stands for anterior, which means towards the front.</td><td>−134 mm</td></tr>
 <tr><td>S</td><td>the top of the head. S stands for superior, which means towards the top.</td><td>−72 mm</td></tr>
 </table>
+</div>
 
 <p>Every position you type must sit on the grid. Each of the three numbers must be a multiple of 0.5 mm, for example 12, 12.5 or 13.</p>
 
@@ -70,12 +72,14 @@
 
 <p>The viewer has three kinds of cut. Each is laid out on the screen in a fixed way:</p>
 
+<div data-columns="How to read each cut">
 <table>
 <tr><th>Cut</th><th>The slice is</th><th>Left of the picture</th><th>Top of the picture</th></tr>
 <tr><td>Coronal</td><td>parallel to the face, seen from behind</td><td>the left of the head</td><td>up</td></tr>
 <tr><td>Sagittal</td><td>parallel to the side of the head, seen with the face to the right</td><td>the back of the head</td><td>up</td></tr>
 <tr><td>Axial</td><td>horizontal, seen from above</td><td>the left of the head</td><td>the front of the head</td></tr>
 </table>
+</div>
 
 <p>The 3D model is different, because you can turn it freely. There, look at the three letters at the corner of the picture. They show which way each axis points. A dot (⊙) beside a letter means that direction points toward you. A cross (⊗) means it points away.</p>
 
@@ -85,14 +89,14 @@
 
 <ul>
 <li>The colours in these cuts only tell neighbouring regions apart. A colour can repeat, so two regions far apart may share one. They are not the colour groups of the 3D model.</li>
-<li>The name and the number shown under the crosshair are the atlas’s own. The crosshair is the mark where the three cuts cross.</li>
-<li>Each small square in a cut is one voxel, and is called a tile. A dark tile is a voxel that has no region.</li>
+<li>The crosshair marks the voxel where the three cuts meet. If the atlas labels that voxel, the viewer shows the region’s name and number beside the position.</li>
+<li>Each small square in a cut is one voxel, and is called a tile. A dark tile marks a voxel that the atlas leaves unlabelled. You see 0 in place of the region number.</li>
 <li>The cuts show region numbers. They do not show tissue. The atlas was drawn on an MRI picture, which is a scanner’s picture of the inside of the head, and that picture is not part of this viewer.</li>
 </ul>
 
-<p>The grid labels almost only the left side of the brain. It has 6,999,201 labelled voxels, which are the voxels that belong to a region. Of these, 6,974,625 lie left of the midline, 14,152 lie on it, and 10,424 lie right of it. The cuts show all of them as the atlas file holds them. Nothing is mirrored from one side to the other.</p>
+<p>The grid labels almost only the left side of the brain. It has 6,999,201 voxels with a region number. Of these, 6,974,625 lie left of the midline, 14,152 lie on it, and 10,424 lie right of it. The cuts show all of them as the atlas file holds them. Nothing is mirrored from one side to the other.</p>
 
-<p>The 3D model draws the left side up to the midline. When your voxel has a region and lies on that side, a teal cross marks it in the 3D model.</p>
+<p>The 3D model draws the left side up to the midline. A teal cross can mark a labelled voxel on the left or on the midline. You see the cross when the 3D view includes that voxel.</p>
 
 <h3>How the finder chooses where to land</h3>
 
@@ -108,7 +112,7 @@
 
 <h3>How a volume is counted</h3>
 
-<p><strong>Volume of the selected region</strong> counts the voxels that carry exactly that region’s number. It multiplies the count by 0.125 mm³, the volume of one voxel. The unit mm³ is the cubic millimetre.</p>
+<p><strong>Volume of the selected region</strong> counts the voxels that carry exactly that region’s number. For example, a count of 0 in the Right row means no voxel to the right of the midline carries that number. It multiplies the count by 0.125 mm³, the volume of one voxel. The unit mm³ is the cubic millimetre.</p>
 
 <ul>
 <li>Each voxel counts as left, midline or right. The centre of the voxel decides: R below 0 is left, R at 0 is midline, and R above 0 is right.</li>
@@ -120,12 +124,12 @@
 
 <p><strong>Set A</strong> and <strong>Set B</strong> mark two points. Each is the centre of a voxel. The distance is the length of the straight line between them. It is shown to three decimals, although the grid itself steps in half millimetres. <strong>B minus A</strong> is the same step, split along the three axes.</p>
 
-<p><strong>Follow the ruler through the cuts</strong> says which regions the line passes through. It works in three steps:</p>
+<p><strong>Follow the ruler through the cuts</strong> lists each stretch of the line from A to B and gives its length. The viewer works it out in three steps.</p>
 
 <ol>
 <li>It splits the line wherever the line crosses from one voxel into the next.</li>
-<li>For each voxel that the line passes through, it reads the region number from the whole grid.</li>
-<li>It joins neighbouring pieces that lie in the same region into one stretch.</li>
+<li>For each voxel the line passes through, it reads the number from the whole grid. That number is either a region number or 0.</li>
+<li>It joins neighbouring pieces with the same number into one stretch. Where the number is 0, the line passes through unlabelled voxels. The length of that stretch still counts towards the distance from A to B.</li>
 </ol>
 
 <p>Three things follow from that:</p>
@@ -142,22 +146,26 @@
 
 <p>VPL is short for the ventral posterior lateral nucleus. It is region 10424. VPM is short for the ventral posterior medial nucleus. It is region 10425. A nucleus is a cluster of nerve cells. These two lie side by side in the thalamus, deep in the middle of the brain. Every voxel of both is on the left of the grid.</p>
 
+<div data-columns="VPL and VPM volumes">
 <table>
 <tr><th></th><th>VPL</th><th>VPM</th></tr>
 <tr><td>Voxels</td><td>5,280</td><td>1,016</td></tr>
 <tr><td>Volume on the grid</td><td>660 mm³</td><td>127 mm³</td></tr>
 </table>
+</div>
 
 <p>VPM follows the inner edge of VPL. The centre of VPM’s voxels lies 5.39 mm nearer the midline than the centre of VPL’s.</p>
 
 <p>The two regions touch. A voxel is a cube, and a face is one of its six flat sides. Where a voxel of VPL and a voxel of VPM lie face to face, they share that face. There are 481 shared faces, with an area of 120.25 mm² in all. The unit mm² is the square millimetre. Voxels that meet only at an edge or a corner are not counted.</p>
 
+<div data-columns="Faces shared by VPL and VPM">
 <table>
 <tr><th>Facing</th><th>Faces</th><th>Area</th></tr>
 <tr><td>left and right</td><td>218</td><td>54.5 mm²</td></tr>
 <tr><td>front and back</td><td>111</td><td>27.75 mm²</td></tr>
 <tr><td>up and down</td><td>152</td><td>38 mm²</td></tr>
 </table>
+</div>
 
 <p>The viewer keeps <a href="assets/vpl-vpm-shared-faces.json">the list of faces</a> as a file.</p>
 
@@ -223,5 +231,50 @@
 
 <p><a href="assets/atlas-annotation-notice.txt">How the whole grid was repacked, with its credit</a> · <a href="README.md">What each file in this folder is</a> (both are plain-text files)</p>
 <script>for(const a of document.querySelectorAll('nav a+a:not([aria-current])'))a.onclick=()=>{a.hash=location.hash}</script>
+<script>
+{
+  const boxes = document.querySelectorAll('div[data-columns]')
+  const fit = box => {
+    const wide = box.scrollWidth > box.clientWidth
+    const hint = box.previousElementSibling
+    hint.hidden = !wide
+    if (wide) {
+      box.tabIndex = 0
+      box.setAttribute('role', 'region')
+      box.setAttribute('aria-label', box.dataset.columns)
+      box.setAttribute('aria-describedby', hint.id)
+    } else {
+      if (document.activeElement === box) box.tabIndex = -1
+      else box.removeAttribute('tabindex')
+      box.removeAttribute('role')
+      box.removeAttribute('aria-label')
+      box.removeAttribute('aria-describedby')
+    }
+  }
+  const observer = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const {target} of entries) fit(target.closest('.wide'))
+  })
+  boxes.forEach((box, index) => {
+    const hint = document.createElement('p')
+    hint.className = 'wide-hint'
+    hint.id = 'wide-hint-' + index
+    hint.textContent = 'Swipe sideways or use the arrow keys.'
+    hint.hidden = true
+    box.before(hint)
+    box.className = 'wide'
+    box.addEventListener('blur', () => {
+      if (box.tabIndex === -1) box.removeAttribute('tabindex')
+    })
+    if (observer) {
+      observer.observe(box)
+      observer.observe(box.querySelector('table'))
+    }
+  })
+  if (!observer) {
+    boxes.forEach(fit)
+    window.addEventListener('resize', () => boxes.forEach(fit))
+  }
+}
+</script>
 </body>
 </html>

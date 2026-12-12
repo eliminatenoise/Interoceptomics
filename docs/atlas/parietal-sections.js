@@ -113,7 +113,7 @@ export async function makeParietalSections(spec, elements, onPlane) {
 
   function describeLabel(labelId) {
     const [acronym, name] = labels[labelId];
-    return labelId ? name + ' (' + acronym + ', ' + labelId + ')' : 'In no region (0)';
+    return labelId ? name + ' (' + acronym + ', ' + labelId + ')' : 'No region label (0)';
   }
 
   function describePoint(indices, id) {

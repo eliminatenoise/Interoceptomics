@@ -19,7 +19,7 @@
   "scope_note": "Names and definitions identify the programme and its scope. They do not establish a validated model or any biological or clinical capability.",
   "release_policy": "Each new version replaces the one before it on the main branch; Git history keeps the earlier ones. Experimental previews are published with their known limits. Publishing a version does not mean it has been validated.",
   "license_note": "The project's own work is CC0-1.0. The atlas anatomy (CC BY 4.0), guide recordings from people and a rat (CC BY 4.0), Three.js (MIT) and the fonts embedded in the script PDFs keep their own terms. See RIGHTS.md.",
-  "development_status": "Atlas viewer active; presentation and its scripts paused.",
+  "development_status": "The atlas, experiment guide, presentation and scripts are in development.",
   "programme_focus": "Three projects share the Brain2Body programme: NeuroTranslation, NeuroSurge and Interoceptomics. All three are active.",
   "experimental_preview": {
     "status": "partial: the two current scripts, without their slides",
@@ -28,30 +28,30 @@
     "presentation_included": false,
     "reason": "22 of the slide deck's 88 pictures are known not to be cleared for redistribution; the rights to the other 66 have not been confirmed",
     "site": "https://eliminatenoise.github.io/Interoceptomics/#scripts",
-    "development": "The presentation and its scripts are paused apart from this naming correction.",
+    "development": "Work on the talk and scripts continues. The two published scripts keep their existing pagination. The slides remain unpublished.",
     "complete_scientific_or_production_acceptance": false
   },
   "atlas_viewer": {
-    "edition": "Interoceptomics Atlas Viewer, version of 11 December 2026",
+    "edition": "Interoceptomics Atlas Viewer, version of 13 December 2026",
     "archive": "downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip",
-    "bytes": 64354657,
-    "sha256": "76ba6953ee25f5e889ab891444922ae41140f7d337fa2a4798ffb8d72c8d117a",
+    "bytes": 65227472,
+    "sha256": "6df3ea2e76726784058e21757a9638c88745266215c3c8be7d81b25092decaf4",
     "source_and_rights": "RIGHTS.md#the-atlas-viewer-download",
-    "regular_files": 102,
-    "uncompressed_bytes": 121492850,
+    "regular_files": 103,
+    "uncompressed_bytes": 122856473,
     "package_manifest": {
       "file": "MANIFEST.json",
-      "bytes": 23878,
-      "sha256": "785b4900bede04a2dd3c8a2b323d3e7a7c7f555fb61c97f4794c7c98695c87b2",
-      "scope": "Sizes and checksums of the 101 other files in the archive, the counts recomputed from its data, and the identities of the upstream files."
+      "bytes": 24135,
+      "sha256": "957998759c70915da263de702ad0c6a676d2fac93d6852d4916b6e2ad67036df",
+      "scope": "The 102 other files, their sizes and checksums, counts from the same atlas data and model files, and original source identities."
     },
-    "change": "Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away.",
+    "change": "A single HTML file links three cuts through the original label grid. The full viewer also shows the notes for a selected region in its flat cuts.",
     "source_comparison": {
-      "status": "The region names were compared with the atlas table on an early edition and again on this version (21 November 2026): all 141 match on number, name, abbreviation and ancestry. The comparison with the API response was made once and cannot be repeated from the download.",
+      "status": "On 21 November 2026 all 141 names, numbers, abbreviations and ancestry entries matched the source table. Repeating the API comparison requires the original response.",
       "current_registry_bytes": 308817,
       "current_registry_sha256": "fbce6f23662f314bd6bc1aac3e5f17e7aef9779b4b837a1c838f28741669fff7"
     },
-    "limitations": "The 3D model holds all 141 of the atlas's regions in 64 surfaces: 54 regions have a surface of their own, 82 more are parts of combined surfaces, and 5 are listed by name only. 20 of them are drawn only when asked. The source is one population atlas, left half only. Not checked or not claimed: agreement with other specimens, fit to any person, neural function, one planned visual check, and running on Windows, macOS or a phone.",
+    "limitations": "The model shows the left side of a population reference atlas. Of the 141 regions, 54 have individual surfaces, 82 share surfaces and 5 have names alone in 3D. The sections show all 141 labels. Anatomical labels do not measure activity or establish the anatomy of an individual.",
     "viewer": {
       "file": "viewer/viewer.js",
       "bytes": 42808,
@@ -59,7 +59,7 @@
       "code_change": "Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away."
     },
     "complete_scientific_or_production_acceptance": false,
-    "launchers": "The Windows, macOS and Linux start files need Python 3.10 or newer and a browser with WebGL. The Linux start file served the tested viewer on the local machine. Opening the default browser, and running on Windows or macOS, have not been tried.",
+    "launchers": "Open brain-sections.html directly in a browser with JavaScript. The three desktop start files for 3D need Python 3.10 or later and WebGL. The Linux launcher has been tested. Windows, macOS and physical phones remain untested.",
     "red_nucleus": {
       "asset": "viewer/assets/red-nucleus-source-left.glb",
       "sha256": "3e67055edca4fe9d1c402aa8e1ad1acb8358c62aa7d203715b501e2a1d89248c",
@@ -70,8 +70,8 @@
     "viewer_layout": {
       "page": "viewer/index.html",
       "controller": "viewer/ui.js",
-      "page_sha256": "4db1ded3336a553642063e04d60230cfb194717dc4cbdb19099fc3f21d58793e",
-      "controller_sha256": "ce78b69f3b7b3cf0cfef7554f181a7dec380c0f9c026fc973a2deddaf69c356b",
+      "page_sha256": "00737f7dda6e5ee81d09dacc9b97035b6ea54124c43779d18c41f75fb4f99ab1",
+      "controller_sha256": "801bb7f826eba657ab0fb15b9aafb357a65b4235892f14ae0196962a893caa43",
       "renderer_page": "viewer/render.html",
       "renderer_page_sha256": "0df6054be381ccff5b260ef4c2cb160f0d9d1522ac627138f65ab6f9168c83b0",
       "location_comparison": "viewer/location-comparison.js",
@@ -81,13 +81,13 @@
       "ruler_walk": "viewer/ruler-walk.js",
       "ruler_walk_sha256": "f337471c954452d7a7338413da90b2efc8996cbf1e55e819d230d4162934a46c",
       "renderer": "viewer/viewer.js",
-      "renderer_sha256": "b30eed2eeec8718f08b75af06d72e0b0dec603e741446e25b28af7d3dbed9f2f",
+      "renderer_sha256": "ad5c66baabd09994fff6073e4ea4e183e39a6f6b3557ab54baed80ed48a669d4",
       "atlas_label_runs": "viewer/atlas-label-runs.js",
-      "atlas_label_runs_sha256": "e5f7796200fd1589d110fd25f666f6350543aa4fb867d5ac9c64f2d18eecd305",
+      "atlas_label_runs_sha256": "e21bc0951829539eb83848c476187aaaf902def7e48f28b1cdc0914ec40c84bc",
       "annotation_planes_js": "viewer/annotation-planes.js",
-      "annotation_planes_js_sha256": "10728e6d26c93ecade67e6364c6317c9b22292b8798e474bd2a7cb36619e0d9e",
+      "annotation_planes_js_sha256": "19ab298b28d6de80f68f963bd0ce99f495aba02a364d5b37a07768a41ef11cfd",
       "annotation_planes_css": "viewer/annotation-planes.css",
-      "annotation_planes_css_sha256": "8d923f517d7b9f5a594971c17b5159731c3b63f60b41102ee511495bffe5165c"
+      "annotation_planes_css_sha256": "5b8df48f3b110ecede474c5ce2532618bd27c87c0ffef812724b089cec1488db"
     },
     "vpl": {
       "asset": "viewer/assets/vpl-source-left.glb",
@@ -359,7 +359,7 @@
       },
       "coordinate_units": "NIfTI qform RAS millimetres, at voxel centre",
       "saved_view_version": "atlas-labels-v1 for standard colour, atlas-labels-v2 for a highlighted selection",
-      "mesh_window": "Source-left 3D frame. The coordinate cross requires a labelled left voxel.",
+      "mesh_window": "The 3D cross requires a labelled voxel on the left or midline (R ≤ 0) in the displayed frame.",
       "selected_label": {
         "count": "Exact native ID across the full registered annotation. Side is classified by RAS voxel centre. Zero is unlabelled. Child IDs are separate.",
         "volume": "Count multiplied by the absolute determinant of the verified axis-aligned 0.5 mm native qform (0.125 mm³).",
@@ -377,7 +377,7 @@
       "version": "2026-11-27",
       "chromium": "155.0.8059.84",
       "renderer": "ANGLE (AMD, Vulkan 1.4.354 (AMD Radeon 8060S Graphics (RADV STRIX_HALO) (0x00001586)), radv)",
-      "scope": "Run for this version (27 November 2026) on Linux in headless Chromium 155 (ANGLE on Vulkan, drawing with the computer's graphics hardware; the renderer above). The viewer's first view against the version before (the copy on GitHub main), pixel by pixel, at 1440 x 900 and on a phone screen (390 x 844, at two and at three device pixels to the pixel), each also with the parietal operculum shown alone: no pixel differs in any of the six pictures (the version date at the foot of the panel is outside them). The first view from an unpacked copy of the download against the copy of docs/ served on this computer: no pixel differs. The viewer's links to the guide open simple.html, and its links into source.html and omissions.html land on the places they name. Each of the seven pages (the six pages of the two editions, and README.html) at 1440 x 900 and at 390 x 844, from the copy of docs/ and from the unpacked download: no page is wider than its window, and no element sticks out of it (on the phone the table of the twenty regions scrolls inside its own frame); one main heading and no skipped heading level; every text in the sans-serif face; every link inside the copy answers, and every place named after # exists; the link to the other edition opens it, at the same section, and the way back works; the Tab key, pressed until it has gone round, stops at every link and at the table's frame, each with a visible focus mark; commands break only between their words. The changed passages were photographed at both sizes and read. Every line of the list of what the three earlier pages stated is covered in both editions of its page. Picking from the list, in each of the four starting views: a region of the insula, VPL, VPM, the red nucleus, two of the regions drawn only when asked, the parietal operculum, three cortical regions under Part of a larger surface, the putamen, and two regions under Part of a larger surface that are not cortex; Starting view changed in every case as the guide says, and each region was in the list group the guide names. The second round's tries of the controls that the guide describes were run again. In a terminal on Linux (bash, from a stand-in home folder, with members of the ZIP of this version): sh Linux.sh and python3 -B launch.py typed outside the viewer's folder, the Linux start file in a folder without launch.py, and both in a folder without the viewer's page, each gave the message that the guide's table lists for that case; cd with a path that has a space in it, typed between double quotes, written in single quotes and with a backslash before each space (the forms in which terminals write a dragged folder) worked, and the last two failed with double quotes added around them. The dragging itself was not tried, and the start file did not serve the viewer. Backslash of the Brain on this copy, against the copy on main: its first view gives the same picture, pixel for pixel, and its files are byte for byte those of main. Not run again for this version, because the viewer's scripts did not change since the first build of 25 November 2026: a colour overlay, the white matter and the fluid spaces, regions drawn only when asked shown alone, the page opened straight from the folder, the phone walk of 55 steps, a phone sideways and a tablet, the keys on the model and Tab through the viewer's controls, loads at 9 and at 1.6 Mbit/s, a download that stalls or is cut, and the page that forwards the earlier address. Not run: real keyboard, mouse and touch input, a screen reader, the published website itself, Windows, macOS, a phone, and browsers other than Chromium.",
+      "scope": "Historical run for 27 November 2026 on Linux in headless Chromium 155 (ANGLE on Vulkan, drawing with the computer's graphics hardware; the renderer above). The viewer's first view against the version before (the copy on GitHub main), pixel by pixel, at 1440 x 900 and on a phone screen (390 x 844, at two and at three device pixels to the pixel), each also with the parietal operculum shown alone: no pixel differs in any of the six pictures (the version date at the foot of the panel is outside them). The first view from an unpacked copy of the download against the copy of docs/ served on this computer: no pixel differs. The viewer's links to the guide open simple.html, and its links into source.html and omissions.html land on the places they name. Each of the seven pages (the six pages of the two editions, and README.html) at 1440 x 900 and at 390 x 844, from the copy of docs/ and from the unpacked download: no page is wider than its window, and no element sticks out of it (on the phone the table of the twenty regions scrolls inside its own frame); one main heading and no skipped heading level; every text in the sans-serif face; every link inside the copy answers, and every place named after # exists; the link to the other edition opens it, at the same section, and the way back works; the Tab key, pressed until it has gone round, stops at every link and at the table's frame, each with a visible focus mark; commands break only between their words. The changed passages were photographed at both sizes and read. Every line of the list of what the three earlier pages stated is covered in both editions of its page. Picking from the list, in each of the four starting views: a region of the insula, VPL, VPM, the red nucleus, two of the regions drawn only when asked, the parietal operculum, three cortical regions under Part of a larger surface, the putamen, and two regions under Part of a larger surface that are not cortex; Starting view changed in every case as the guide says, and each region was in the list group the guide names. The second round's tries of the controls that the guide describes were run again. In a terminal on Linux (bash, from a stand-in home folder, with members of the ZIP of this version): sh Linux.sh and python3 -B launch.py typed outside the viewer's folder, the Linux start file in a folder without launch.py, and both in a folder without the viewer's page, each gave the message that the guide's table lists for that case; cd with a path that has a space in it, typed between double quotes, written in single quotes and with a backslash before each space (the forms in which terminals write a dragged folder) worked, and the last two failed with double quotes added around them. The dragging itself was not tried, and the start file did not serve the viewer. Backslash of the Brain on this copy, against the copy on main: its first view gives the same picture, pixel for pixel, and its files are byte for byte those of main. Not run again for this version, because the viewer's scripts did not change since the first build of 25 November 2026: a colour overlay, the white matter and the fluid spaces, regions drawn only when asked shown alone, the page opened straight from the folder, the phone walk of 55 steps, a phone sideways and a tablet, the keys on the model and Tab through the viewer's controls, loads at 9 and at 1.6 Mbit/s, a download that stalls or is cut, and the page that forwards the earlier address. Not run: real keyboard, mouse and touch input, a screen reader, the published website itself, Windows, macOS, a phone, and browsers other than Chromium.",
       "version_of_19_november_2026": {
         "what": "The edition this version carries its anatomy and code over from.",
         "compared_to_commit": "d6197935c2d78329f527d25205aa0c7ccfecf642",
@@ -397,13 +397,13 @@
       "address": "https://eliminatenoise.github.io/Interoceptomics/atlas/",
       "folder": "docs/atlas",
       "files": 98,
-      "bytes": 121489107,
+      "bytes": 121510914,
       "largest_file": {
         "path": "assets/brain-left.glb",
         "bytes": 66100772,
         "note": "Over 50 MB, where GitHub warns; under 100 MB, where it refuses."
       },
-      "made_from": "The archive's own members, by the same build. The viewer's folder is merged with the top level of the download, relative links in the pages are rewritten to match, and the four start files are left out.",
+      "made_from": "The website puts the guide and viewer together, adjusts the links, omits the four launch files and adds a repository README. The separate page at docs/brain-sections.html is outside this folder and its totals.",
       "shares_its_folder_with": {
         "folder": "docs/atlas/backslash",
         "address": "https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/",
@@ -625,7 +625,7 @@
       "alignment_check": "At every grid face where a new region touches a region that already had a surface (14 such pairs measured, 555,616 shared faces), the two finished vertices that started at the face centre are at most 0.25 mm apart (largest 0.228 mm)."
     },
     "runtime_revision": {
-      "date": "2026-12-11",
+      "date": "2026-12-13",
       "inspection_light": {
         "context_loss": "suspend",
         "context_restore": "resume",
@@ -673,6 +673,20 @@
       "change": "In Insula exposed or Deep regions, click a region with its own visible surface. Its name appears beside the brain. The model keeps the angle, position and zoom you chose. A named selection also keeps the camera when an individual surface is available in the current preset and isolation is off.",
       "edition": "Interoceptomics Atlas Viewer, version of 4 December 2026",
       "package_sha256": "b9d237e3962e21f86db8d298619c6c88a91cf1170f654223dc88d1701f3d0ca3"
+    },
+    "history_through_2026_12_11": {
+      "edition": "Interoceptomics Atlas Viewer, version of 11 December 2026",
+      "change": "Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away.",
+      "package_sha256": "76ba6953ee25f5e889ab891444922ae41140f7d337fa2a4798ffb8d72c8d117a"
+    },
+    "sections": {
+      "file": "brain-sections.html",
+      "website": "https://eliminatenoise.github.io/Interoceptomics/brain-sections.html",
+      "stage_guide": "www/brain-sections.html",
+      "bytes": 1340173,
+      "sha256": "4a3153d7375ce1ea383cb37492968ce8c5b924cab101c1e0a7b45bdf4de570b5",
+      "regions": 141,
+      "regions_with_source_links": 99
     }
   },
   "recorded_cortex": {

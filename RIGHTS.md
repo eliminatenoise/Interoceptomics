@@ -125,12 +125,14 @@ The withdrawn prerelease contained an older deck, earlier scripts and 3D models 
 | | |
 | --- | --- |
 | File | [`Interoceptomics-Atlas-Viewer.zip`](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip), which unpacks to a folder `Interoceptomics-Atlas-Viewer` |
-| Version | 11 December 2026. The file name never carries the version: each new one replaces the last at the same address |
-| Size | 64,354,657 bytes (121,492,850 bytes unpacked) |
-| Contents | 102 files. `MANIFEST.json` lists the other 101 with their sizes and checksums |
-| SHA256 | `76ba6953ee25f5e889ab891444922ae41140f7d337fa2a4798ffb8d72c8d117a` ([checksum file](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip.sha256)) |
+| Version | 13 December 2026. Each new version replaces the last at the same address |
+| Size | 65,227,472 bytes (122,856,473 bytes unpacked) |
+| Contents | 103 files. `MANIFEST.json` lists the other 102 with their sizes and checksums |
+| SHA256 | `6df3ea2e76726784058e21757a9638c88745266215c3c8be7d81b25092decaf4` ([checksum file](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip.sha256)) |
 
-The website serves the same files, without the four start files, at [eliminatenoise.github.io/Interoceptomics/atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/): the folder `docs/atlas/` of this repository, built from the download's own files. The credit and the conditions on this page apply to that copy exactly as they do to the download. The folder `docs/atlas/backslash/` beside the viewer's files is not part of the copy: it is Backslash of the Brain, a separate anatomy atlas that shows the viewer's 3D model inside its own pages. Its sources, and the terms for reusing its own files, are on [its sources page](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/sources.html).
+[Three linked sections](https://eliminatenoise.github.io/Interoceptomics/brain-sections.html) use the Allen atlas labels on their original grid. The project added the colours, region search, notes and controls. The single file includes its source notice and the CC BY 4.0 licence link. The two downloads contain the same file at `brain-sections.html` in the Atlas Viewer and `www/brain-sections.html` in the Stage Guide.
+
+The [website](https://eliminatenoise.github.io/Interoceptomics/atlas/) serves the rest of the viewer from `docs/atlas/` with links adapted to the website and the four start files omitted. The credit and the conditions on this page apply to that copy exactly as they do to the download. The folder `docs/atlas/backslash/` beside the viewer's files is not part of the copy: it is Backslash of the Brain, a separate anatomy atlas that shows the viewer's 3D model inside its own pages. Its sources, and the terms for reusing its own files, are on [its sources page](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/sources.html).
 
 Identities of the upstream files, for anyone who wants to start from the same sources:
 

@@ -1,20 +1,26 @@
-# Interoceptomics Atlas Viewer: the viewer's own files
+# Interoceptomics Atlas Viewer files
 
-This folder is the viewer itself: one web page, its code, and the anatomy it draws. Version of 27 November 2026.
+Viewer version of 13 December 2026
 
-In the download, open it with a start file in the folder above this one. On the website it opens at <https://eliminatenoise.github.io/Interoceptomics/atlas/>, with nothing to install. The guide says how, and lists every control. It comes in two editions that state the same facts: the [Simple edition](simple.html) explains each step, and the [Technical edition](technical.html) is shorter.
+[Open the three cuts together](../brain-sections.html). Choose a region or click a point. Each cross marks the same location. The file also runs on its own in a browser with JavaScript, without Python or WebGL.
 
-## Serving it yourself
+Open the atlas at <https://eliminatenoise.github.io/Interoceptomics/atlas/> without installing anything. To start the 3D viewer offline, extract the whole ZIP and use the start file for your computer in the folder that contains `launch.py`. The [Simple](simple.html) guide walks through the steps. The [Technical](technical.html) guide gives the shorter instructions.
 
-The viewer is plain files. Any web server will do, and the start files do nothing more than run one. Serve the folder above this one, so that the viewer's links to its guide and to the licence pages work. For example, in that folder:
+Here the guides and the viewer share a folder. The downloaded copy puts the viewer in `viewer/` and the guides one level above it.
+
+If the model waits for you to start it, the website shows **Load the 3D model (37 MB)** for the compressed file. The download shows **Load the 3D model (66 MB)** for the local file. Both progress counters follow the 66 MB file.
+
+## Run the downloaded copy from a terminal
+
+You can also start a local server yourself with Python 3.10 or newer. Open a terminal in the folder that contains `launch.py`. Keep the entire folder together so the links to the guide and licences work.
+
+If your Python command is `python`, replace `python3` with `python` in this command.
 
     python3 -m http.server 8765 --bind 127.0.0.1
 
-Then open `http://127.0.0.1:8765/viewer/index.html`.
+Leave the terminal open. In your browser, go to `http://127.0.0.1:8765/viewer/index.html`. When you finish, press Ctrl+C in the terminal to stop the server.
 
-Opening `index.html` straight from the disk does not work: the browser refuses to load the page's code that way, and the page says so.
-
-Serve it from your own computer (`127.0.0.1` or `localhost`) or from an `https` site. The viewer verifies its data files with the browser's built-in checksum function, and browsers offer that function only on such addresses. The project's website serves exactly these files, with the viewer's folder and the folder above it merged into one.
+Opening `index.html` from the folder gives you a choice. **Open three linked cuts** takes you to the single file. The 3D model needs the local server or the project website.
 
 ## What is here
 
@@ -31,7 +37,7 @@ Serve it from your own computer (`127.0.0.1` or `localhost`) or from an `https` 
 | `assets/` | The anatomy: surfaces (`.glb`; `surface-N.glb` is the surface of the region with atlas number N), the region number of each surface point (`identity/*.bin`), the whole atlas grid repacked (`atlas-label-runs.*`), the data for those cuts, the overview picture. |
 | `vendor/three/` | Three.js, the 3D drawing library, with its licence. |
 | `source.html`, `source-technical.html` | Where the anatomy comes from and how to read its coordinates: the Simple edition and the Technical edition. |
-| `omissions.html`, `omissions-technical.html` | The twenty regions drawn only when you ask, and why: the Simple edition and the Technical edition. Both pages, like the guide, take their style from `editions.css` in the folder above. |
+| `omissions.html`, `omissions-technical.html` | The twenty regions drawn only when you ask, and why: the Simple edition and the Technical edition. Both pages, like the guide, take their style from `editions.css` in this folder. |
 
 ## Whose work this is
 

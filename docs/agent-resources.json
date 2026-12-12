@@ -186,6 +186,19 @@
         "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/stages/shin-muscle-forecast/results.json",
         "contentType": "application/json"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#brain-sections",
+      "identifier": "brain-sections",
+      "name": "Locate a point in three brain sections",
+      "description": "Search the Allen reference atlas by region name or number. Each cross marks the same voxel. The file includes the label grid and works offline in a browser with JavaScript.",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/brain-sections.html",
+        "contentType": "text/html"
+      }
     }
   ]
 }

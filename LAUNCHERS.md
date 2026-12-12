@@ -4,7 +4,7 @@ The [project page](https://eliminatenoise.github.io/Interoceptomics/) opens in a
 
 ## Experiment guide
 
-Extract the entire ZIP and open **Windows.cmd**, **macOS.command** or **Linux.sh**. You need Python 3.10 or newer and a browser. The human recordings, animal-stage diagrams and Backslash atlas work offline. The separate NeuroTranslate model downloads are online. To play NeuroSurge Lite offline, leave the [game ZIP](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-shoulder-drag-20261212/NeuroSurge-Lite.zip) zipped beside the extracted guide folder or its launcher. If you saw the setup instructions and added your first game ZIP, return to the open guide tab. To update, press Ctrl+C in the old guide’s terminal and close the game tab. Extract the new guide into a fresh folder. Move older game ZIPs out of both locations. Keep the linked ZIP named NeuroSurge-Lite.zip. Start the new guide and use its new tab. Older editions can have different camera controls. In the guide, choose **Enter a virtual challenge** and **Open NeuroSurge in a separate tab**. [Open the guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Download the offline edition](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-shoulder-drag-20261212/Interoceptomics-Stage-Guide.zip)
+Extract the entire ZIP and open **Windows.cmd**, **macOS.command** or **Linux.sh**. You need Python 3.10 or newer and a browser. The human recordings, animal-stage diagrams and Backslash atlas work offline. The separate NeuroTranslate model downloads are online. To play NeuroSurge Lite offline, leave the [game ZIP](https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-shoulder-drag-20261212/NeuroSurge-Lite.zip) zipped beside the extracted guide folder or its launcher. If you saw the setup instructions and added your first game ZIP, return to the open guide tab. To update, press Ctrl+C in the old guide’s terminal and close the game tab. Extract the new guide into a fresh folder. Move older game ZIPs out of both locations. Keep the linked ZIP named NeuroSurge-Lite.zip. Start the new guide and use its new tab. Older editions can have different camera controls. In the guide, choose **Enter a virtual challenge** and **Open NeuroSurge in a separate tab**. [Open the guide](https://eliminatenoise.github.io/Interoceptomics/stages/) · [Download the offline edition](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-brain-sections-20261213/Interoceptomics-Stage-Guide.zip)
 
 ## Between two pressure readings
 
@@ -26,9 +26,11 @@ Extract the complete ZIP and open the launcher for Windows, macOS or Linux, or o
 
 ## The atlas viewer
 
-[Open it on the website](https://eliminatenoise.github.io/Interoceptomics/atlas/), with nothing to install. For offline use, install Python 3.10 or newer and use a current browser.
+[Open it on the website](https://eliminatenoise.github.io/Interoceptomics/atlas/), with nothing to install. For three linked brain sections, open **brain-sections.html** in the extracted atlas folder or **www/brain-sections.html** in the Stage Guide. This single file works offline with JavaScript.
 
-1. [Download the ZIP](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (64.3 MB) and extract all of it.
+For the full 3D viewer offline, install Python 3.10 or newer and use a browser with WebGL.
+
+1. [Download the ZIP](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (65.2 MB) and extract all of it.
 2. Open `Windows.cmd` on Windows or `macOS.command` on macOS, or run `sh Linux.sh` in a terminal on Linux.
 3. The start file runs in a terminal window and opens your browser on the viewer, at an address on your own computer. Keep the terminal open while you explore.
 

@@ -66,7 +66,7 @@ export function bindRegionFinder(group, source, current, jump) {
     matches.disabled = !found.length;
     selectSides(previousSide);
     status.textContent = found.length ? found.length + (found.length === 1 ? ' matching region.' : ' matching regions.') :
-      (term === '0' ? 'Number 0 marks voxels that are in no region.' : 'No region with voxels of its own matches this search.');
+      (term === '0' ? '0 means the atlas gives a voxel no region label.' : 'No region with voxels of its own matches this search.');
   }
 
   async function prepare() {

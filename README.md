@@ -67,7 +67,7 @@ Save the atlas or experiment guide with its desktop launcher.
 
 [Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
 
-[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-shoulder-drag-20261212/Interoceptomics-Stage-Guide.zip)
+[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-brain-sections-20261213/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 
@@ -84,7 +84,7 @@ Read [NeuroTranslation](https://github.com/eliminatenoise/Papers-and-Publication
 - **[Backslash of the Brain](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/)** lets you trace pathways from muscles and organs through the brain and spinal cord. Turn the anatomical models or open a slice. [About this atlas](#backslash-of-the-brain)
 - **[Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/)** lets you turn, cut and measure a 3D model of the left half of a reference brain. The regions come from the Allen Institute's published atlas. [About this viewer](#the-atlas-viewer-a-brain-map-you-can-turn-cut-and-measure)
 - **[Recorded cortex](https://eliminatenoise.github.io/Interoceptomics/recorded-cortex/)** shows where electrodes sat on one person's brain surface and how the electrical signals changed around a finger cue.
-- **[The two scripts of I Know Kung Fu](#the-talk-is-paused-its-scripts-are-published)** are available as PDF and Word documents. The paused 111-slide talk uses *The Matrix* to ask what a real test of skill transfer would have to measure. Slides 87 and 88 introduce Interoceptomics.
+- **[The two scripts of I Know Kung Fu](#the-talk-is-paused-its-scripts-are-published)** are available as PDF and Word documents. The 111-slide talk uses *The Matrix* to ask what a real test of skill transfer would have to measure. Slides 87 and 88 introduce Interoceptomics.
 
 **[Between two pressure readings](https://eliminatenoise.github.io/Interoceptomics/visceral-clock/).** Read the pressure inside a mouse colon just before and just after a marked nerve event. The gauge took a reading every tenth of a second. The pressure at the mark itself is unknown. [Offline reader](downloads/visceral-clock.zip) · [Recording and credits](docs/visceral-clock/SOURCE.txt)
 
@@ -169,13 +169,21 @@ The heartbeat forecast study compares a rule that repeats the last interval with
 
 A brain atlas is a published map that divides the brain into named regions. The viewer turns the Allen Institute's human reference atlas into a 3D model of the left half of the brain: all 141 regions the atlas draws there are in the model, twenty of them shown only when you ask, and all 141 can also be read in flat cuts through its grid of half-millimetre cubes. It colours the regions this project links to moving and feeling the body, to running its organs, or to both. The colours describe published associations.
 
-**[Open the Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/)** · [Download it for offline use](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (ZIP, 64.3 MB) · [What it is not](#an-illustration-not-a-measurement) · [Licences and credits](RIGHTS.md)
+**[Open the Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/)** · [Download it for offline use](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (ZIP, 65.2 MB) · [What it is not](#an-illustration-not-a-measurement) · [Licences and credits](RIGHTS.md)
 
-It opens in any current browser that can show 3D graphics (WebGL). The model is a 66 MB file, so the first view takes a moment. The viewer's own guide, linked from its panel, explains every control.
+It opens in any current browser that can show 3D graphics (WebGL). The website sends about 37 MB for the compressed model. The local copy reads 66 MB from disk. The viewer's own guide, linked from its panel, explains every control.
 
-### Use it offline: download it
+### Three linked cuts in one file
 
-You need Python 3.10 or newer and a current browser.
+[Open the sections](https://eliminatenoise.github.io/Interoceptomics/brain-sections.html). Select a point to find it in all three planes. A region search takes you to a labelled cube. Its number lets you check which cubes count towards the region’s volume. The notes include references for 99 of the 141 regions.
+
+The atlas ZIP includes **brain-sections.html**. The Stage Guide ZIP has the same file in **www**. Open either copy directly in a browser with JavaScript. The file contains its own labels and grid.
+
+<a id="use-it-offline-download-it"></a>
+
+### The 3D viewer offline
+
+You need Python 3.10 or newer and a browser with WebGL.
 
 1. [Download the ZIP](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) and extract all of it into a folder.
 2. In that folder, start the viewer with the file for your system:
@@ -188,7 +196,7 @@ You need Python 3.10 or newer and a current browser.
 
 3. The start file runs in a terminal window and opens your browser on the viewer, at an address on your own computer. If the browser stays closed, copy the address the terminal shows into it. Keep the terminal open while you explore. To stop, press Ctrl+C in the terminal.
 
-The download installs nothing and runs on your own computer. Only the links to cited papers need the internet. It holds the same viewer as the website, file for file, plus the start files.
+The viewer runs on your computer without installing anything. The website and the download share the atlas data and controls. The download adds start files and arranges the guides in a separate folder from the viewer. Links to papers, the project website and other online studies need an internet connection.
 
 So far the viewer has been run on Linux, in Chromium. The Windows and macOS start files have not yet been tried on those systems, and the viewer has not been tried on a phone. If something fails for you, [say so here](https://github.com/eliminatenoise/Interoceptomics/issues).
 

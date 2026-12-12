@@ -229,7 +229,16 @@ body.is-isolated {
 #model-start img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
 #model-start p { margin: 0; max-width: 30rem; }
 #model-start button { width: auto; min-height: 44px; margin: 0; padding: 10px 20px; font-size: 15px; font-weight: bold; border-color: #788691; }
-</style><link rel="stylesheet" href="./annotation-planes.css"><link rel="modulepreload" href="./ui.js"><link rel="modulepreload" href="./section-coordinates.js"><link rel="modulepreload" href="./annotation-planes.js"><link rel="modulepreload" href="./location-comparison.js"><link rel="modulepreload" href="./region-finder.js"><link rel="modulepreload" href="./atlas-label-runs.js"><link rel="modulepreload" href="./ruler-walk.js"><link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23376c8c%22%2F%3E%3Cpath%20d%3D%22M15%208c-4-3-9%201-7%205-3%203-1%208%203%208%200%204%204%205%204%202V8Zm2%200c4-3%209%201%207%205%203%203%201%208-3%208%200%204-4%205-4%202V8Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E"></head><body><main><iframe id="model" title="3D model of the left half of the brain" data-src="render.html?interactive=1"></iframe><div id="model-start" hidden><img src="assets/overview-900.webp" alt="A still picture of the left half of the brain from the inner face"><p id="model-start-note">On this device the 3D model loads only when you ask, because it is a large download. The three flat cuts work without it.</p><button id="model-load" type="button" aria-describedby="model-start-note">Load the 3D model (37 MB)</button></div><p id="model-selection" role="status" aria-atomic="true"></p><div id="comparison-legend" class="comparison-legend" aria-hidden="true" hidden></div></main><figure class="overview"><img src="assets/overview-900.webp" alt="The whole left half from the inner face, to keep your bearings"><figcaption>Inner face of the left half • A front, S up, R right. ⊙ towards you; ⊗ away.</figcaption></figure><aside id="atlas-sidebar" aria-label="Viewer controls">
+</style><link rel="stylesheet" href="./annotation-planes.css"><script>
+if(location.protocol!=='file:'){
+ for(const file of ["./ui.js", "./section-coordinates.js", "./annotation-planes.js", "./location-comparison.js", "./region-finder.js", "./atlas-label-runs.js", "./ruler-walk.js"]){
+  const link=document.createElement('link');
+  link.rel='modulepreload';
+  link.href=file;
+  document.head.appendChild(link);
+ }
+}
+</script><link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23376c8c%22%2F%3E%3Cpath%20d%3D%22M15%208c-4-3-9%201-7%205-3%203-1%208%203%208%200%204%204%205%204%202V8Zm2%200c4-3%209%201%207%205%203%203%201%208-3%208%200%204-4%205-4%202V8Z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E"></head><body><main><iframe id="model" title="3D model of the left half of the brain" data-src="render.html?interactive=1"></iframe><div id="model-start" hidden><img src="assets/overview-900.webp" alt="A still picture of the left half of the brain from the inner face"><p id="model-start-note">On this device the 3D model loads only when you ask, because it is a large download. The three flat cuts work without it.</p><button id="model-load" type="button" aria-describedby="model-start-note">Load the 3D model (37 MB)</button></div><p id="model-selection" role="status" aria-atomic="true"></p><div id="comparison-legend" class="comparison-legend" aria-hidden="true" hidden></div></main><figure class="overview"><img src="assets/overview-900.webp" alt="The whole left half from the inner face, to keep your bearings"><figcaption>Inner face of the left half • A front, S up, R right. ⊙ towards you; ⊗ away.</figcaption></figure><aside id="atlas-sidebar" aria-label="Viewer controls">
 <button id="annotation-toggle" type="button" data-open-annotation aria-controls="annotation-panel" aria-expanded="false" aria-describedby="annotation-toggle-help">Open three flat cuts</button>
 <small id="annotation-toggle-help">The flat cuts show every region; find one by name or atlas number.</small>
 <details id="saved-view-controls">
@@ -261,7 +270,7 @@ body.is-isolated {
     </div>
     <p data-distance-visibility></p>
   </div>
-  <small>A filled marker sits in a region. A ring marks a voxel that is in no region, or whose region this cut-out does not hold. The line is a straight distance through the atlas: it is not the path of a nerve fibre and not a guide for anything clinical.</small>
+  <small>A filled marker means the cut where you set A or B labels that voxel. A ring means the atlas leaves it unlabelled or the VPL and VPM cut-out omits its label. The straight line measures distance only. It cannot trace a nerve fibre or guide clinical care.</small>
   <details id="ruler-walk" hidden>
     <summary>Follow the ruler through the cuts</summary>
     <label for="ruler-position">Voxel along the line, A to B</label>
@@ -275,8 +284,8 @@ body.is-isolated {
     <small>The amber cross marks a voxel centre. The line can pass to one side of that centre.</small>
     <p id="ruler-marker-status"></p>
     <section id="ruler-segments" aria-labelledby="ruler-segment-title">
-      <h3 id="ruler-segment-title">How much of the line lies in each region</h3>
-      <small>Lengths are measured along the straight line through the whole atlas grid. A stretch ends where the line passes into another region. Choose a stretch to open its first voxel.</small>
+      <h3 id="ruler-segment-title">Length of each stretch from A to B</h3>
+      <small>The ruler follows the line through the whole atlas grid. Each change of number starts a new stretch. Stretches through unlabelled voxels (0) count towards the distance. Choose a stretch to open its first voxel.</small>
       <p id="ruler-segment-status" role="status" aria-atomic="true"></p>
       <button id="ruler-segment-retry" type="button" hidden>Load the atlas grid again</button>
       <p id="ruler-native-label" aria-live="polite"></p>
@@ -353,7 +362,7 @@ body.is-isolated {
   </section>
   <small>Drag, or use Shift and the arrow keys on the model, to turn both surfaces together. Here the two colours only tell the two regions apart.</small>
 </section>
-<div id="atlas-controls"><h1>Interoceptomics Atlas Viewer</h1><p>A 3D model of the left half of the brain, built from the Allen Institute’s human reference atlas: a published map that divides the brain into named regions. Colours mark the regions this project links to movement and touch, to the automatic running of the organs, or to both. They are a reading of published sources, not a recording. A region can belong to more than one group, and a grey region is not idle.</p><p>New here? <a href="simple.html">The guide</a> says what each control does.</p><p id="controls-status" role="status">3D controls unlock when the model is ready. The three flat cuts work already.</p><fieldset id="model-controls" disabled><legend class="visually-hidden">3D model controls</legend><label for="view">Starting view</label><select id="view"><option value="Medial">Inner face (medial)</option><option value="Lateral">Outer face (lateral)</option><option value="InsulaDissection">Insula exposed</option><option value="Deep">Deep regions</option></select><p id="construction"></p><label for="role">Colour groups</label><select id="role"><option value="all">All three groups</option><option value="S">Somatic: movement and touch</option><option value="A">Autonomic: running the organs</option><option value="I">Integration: where the two meet</option><option value="anatomy">No colours</option></select><div class="key"><span class="swatch" style="background:#376c8c"></span>Somatic</div><div class="key"><span class="swatch" style="background:#ae7053"></span>Autonomic</div><div class="key"><span class="swatch" style="background:#79658c"></span>Integration</div><small id="colour-help">If colours look alike, choose one group above.</small><label for="search">Find a region</label><input id="search" placeholder="Name, abbreviation or atlas number"><select id="label" aria-label="Choose a region" aria-describedby="tags scope"></select><p id="search-status" class="visually-hidden" role="status"></p><p id="scope">Drag to turn the brain; pinch or scroll to zoom. From the keyboard, press Tab to reach the model (a blue ring marks it): Shift and the arrow keys turn it, the arrow keys move it, + and − zoom. In the views Insula exposed and Deep regions, a click or tap on a region chooses it. The small picture and the axis letters stay on screen when a region is shown alone.</p><div class="row"><button id="isolate" disabled>Show it alone</button><button id="focus" disabled>Zoom to it</button></div><button id="reset" aria-describedby="reset-help">Reset view</button><span id="reset-help" hidden>Keeps the selected region. Shows the whole brain again at this view’s starting angle and zoom.</span><button id="layers" type="button" aria-describedby="layers-help">Show white matter and fluid spaces</button><small id="layers-help">Off at first: a 36 MB download. White matter is the bundles of nerve fibres that join the regions; the fluid spaces are the ventricles, cavities filled with the fluid that bathes the brain. Most of the white matter and all the fluid spaces are drawn see-through, so the regions behind them stay in sight.</small><p id="layers-status" role="status"></p><p id="view-action" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="atlas-controls"><h1>Interoceptomics Atlas Viewer</h1><p>A 3D model of the left half of the brain, built from the Allen Institute’s human reference atlas: a published map that divides the brain into named regions. Colours mark the regions this project links to movement and touch, to the automatic running of the organs, or to both. They are a reading of published sources, not a recording. A region can belong to more than one group, and a grey region is not idle.</p><p><a href="simple.html">Read the guide</a> · <a href="../brain-sections.html">Open the cuts in one file</a></p><p id="controls-status" role="status">3D controls unlock when the model is ready. The three flat cuts work already.</p><fieldset id="model-controls" disabled><legend class="visually-hidden">3D model controls</legend><label for="view">Starting view</label><select id="view"><option value="Medial">Inner face (medial)</option><option value="Lateral">Outer face (lateral)</option><option value="InsulaDissection">Insula exposed</option><option value="Deep">Deep regions</option></select><p id="construction"></p><label for="role">Colour groups</label><select id="role"><option value="all">All three groups</option><option value="S">Somatic: movement and touch</option><option value="A">Autonomic: running the organs</option><option value="I">Integration: where the two meet</option><option value="anatomy">No colours</option></select><div class="key"><span class="swatch" style="background:#376c8c"></span>Somatic</div><div class="key"><span class="swatch" style="background:#ae7053"></span>Autonomic</div><div class="key"><span class="swatch" style="background:#79658c"></span>Integration</div><small id="colour-help">If colours look alike, choose one group above.</small><label for="search">Find a region</label><input id="search" placeholder="Name, abbreviation or atlas number"><select id="label" aria-label="Choose a region" aria-describedby="tags scope"></select><p id="search-status" class="visually-hidden" role="status"></p><p id="scope">Drag to turn the brain; pinch or scroll to zoom. From the keyboard, press Tab to reach the model (a blue ring marks it): Shift and the arrow keys turn it, the arrow keys move it, + and − zoom. In the views Insula exposed and Deep regions, a click or tap on a region chooses it. The small picture and the axis letters stay on screen when a region is shown alone.</p><div class="row"><button id="isolate" disabled>Show it alone</button><button id="focus" disabled>Zoom to it</button></div><button id="reset" aria-describedby="reset-help">Reset view</button><span id="reset-help" hidden>Keeps the selected region. Shows the whole brain again at this view’s starting angle and zoom.</span><button id="layers" type="button" aria-describedby="layers-help">Show white matter and fluid spaces</button><small id="layers-help">Off at first: a 36 MB download. White matter is the bundles of nerve fibres that join the regions; the fluid spaces are the ventricles, cavities filled with the fluid that bathes the brain. Most of the white matter and all the fluid spaces are drawn see-through, so the regions behind them stay in sight.</small><p id="layers-status" role="status"></p><p id="view-action" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
 <section id="comparison-entry" hidden>
   <button id="comparison-toggle" type="button" aria-expanded="false" aria-controls="comparison-panel">Compare VPL and VPM</button>
   <p id="comparison-hint" hidden>One of the two surfaces couldn’t load, so they can’t be compared. You can still show a loaded surface alone; reload the page to try again.</p>
@@ -401,11 +410,11 @@ body.is-isolated {
     </figure>
     <label for="pao-highlight">Highlight a region</label><select id="pao-highlight" disabled></select>
     <button id="pao-frame" type="button" disabled>Show this cut in 3D</button>
-    <small>The violet frame shows in 3D where this cut lies; tissue can hide parts of it. Each tile is one voxel, a half-millimetre cube of the atlas grid. Grey marks other regions, and near-white marks voxels that are in no region. <a href="source.html#pao-sections">How to read the cuts, and their limits</a></small>
+    <small>The violet frame shows the cut in 3D. Tissue can hide part of the frame. Each tile shows one voxel, a cube 0.5 mm across. Grey marks other labelled regions. Near-white means the atlas gives that voxel no region label (0). <a href="source.html#pao-sections">How to read the cuts, and their limits</a></small>
   </div>
 </section>
 <p><a href="https://eliminatenoise.github.io/Interoceptomics/human-wrist/">Follow one wrist reach</a> in a separate contact-and-camera viewer. Its implant positions belong to their own recording.</p>
-<div id="selection"><h2 id="name">No region selected</h2><p id="tags"></p><details><summary>Evidence and limits</summary><p id="evidence"></p><div id="links"></div></details></div><details><summary>What the model leaves out</summary><p>The 3D model holds all 141 of the atlas’s regions. <a href="omissions.html">Twenty of them are drawn only when you ask</a>: choose one and Show it alone, or choose Show white matter and fluid spaces to see fifteen of them in place. Being in the model does not make a region visible in every view, and says nothing about what it does. The atlas gives no voxels of their own to the small nuclei that regulate the organs or to the separate deep nuclei of the cerebellum, and it does not mark the working fields of the cortex, so none of these is drawn.</p><p>Some regions are only parts of larger surfaces and cannot be lifted out alone. The habenula, the pineal body and the zona incerta are left grey.</p></details><details><summary>Two stray voxels</summary><p>The atlas labels two voxels as hypothalamus far from the rest of it. They are in the model and are not drawn unless you ask. Whether the atlas is right about them is not settled here.</p><button id="qc">Show the two voxels</button></details></fieldset><p><a href="simple.html">Guide</a> · <a href="source.html">Where the anatomy comes from</a> · <a href="THIRD-PARTY-NOTICES.html">Licences and credits</a></p><small>Every view shows the same left half of the brain, and what a view hides stays where it is in the head. Version of 27 November 2026.</small></div></aside>
+<div id="selection"><h2 id="name">No region selected</h2><p id="tags"></p><details><summary>Evidence and limits</summary><p id="evidence"></p><div id="links"></div></details></div><details><summary>What the model leaves out</summary><p>The 3D model holds all 141 of the atlas’s regions. <a href="omissions.html">Twenty of them are drawn only when you ask</a>: choose one and Show it alone, or choose Show white matter and fluid spaces to see fifteen of them in place. Being in the model does not make a region visible in every view, and says nothing about what it does. The atlas gives no voxels of their own to the small nuclei that regulate the organs or to the separate deep nuclei of the cerebellum, and it does not mark the working fields of the cortex, so none of these is drawn.</p><p>Some regions are only parts of larger surfaces and cannot be lifted out alone. The habenula, the pineal body and the zona incerta are left grey.</p></details><details><summary>Two stray voxels</summary><p>The atlas labels two voxels as hypothalamus far from the rest of it. They are in the model and are not drawn unless you ask. Whether the atlas is right about them is not settled here.</p><button id="qc">Show the two voxels</button></details></fieldset><p><a href="simple.html">Guide</a> · <a href="source.html">Where the anatomy comes from</a> · <a href="THIRD-PARTY-NOTICES.html">Licences and credits</a></p><small>Every view shows the same left half of the brain, and what a view hides stays where it is in the head. Viewer version of 13 December 2026.</small></div></aside>
 <aside id="annotation-panel" aria-labelledby="annotation-title" hidden>
   <button id="annotation-close" class="annotation-back" type="button">Back to the 3D model</button>
   <h2 id="annotation-title">Three flat cuts through the atlas</h2>
@@ -435,6 +444,14 @@ body.is-isolated {
     <label class="region-highlight"><input type="checkbox" id="region-highlight"> Highlight the selected region</label>
     <p id="region-key" hidden></p>
     <div id="annotation-grid"></div>
+    <details id="region-evidence">
+      <summary>Evidence and limits for this region</summary>
+      <h3 id="region-evidence-name"></h3>
+      <p id="region-colour-note" hidden>Colours can repeat in the cuts. When highlighting is on, gold marks the selected region. The notes describe colours in the 3D model of the left half of the brain. No brain activity was recorded for this model. The viewer has not been validated for research or patient care.</p>
+      <p id="region-explanation"></p>
+      <div id="region-links"></div>
+      <p id="region-no-links" hidden>This entry has no source links.</p>
+    </details>
     <details id="region-volume">
       <summary>Volume of the selected region</summary>
       <p id="region-name" role="status"></p>
@@ -447,10 +464,12 @@ body.is-isolated {
           <tr><th scope="row">Whole grid</th><td></td><td></td></tr>
         </tbody>
       </table>
-      <p>Each voxel adds 0.125 mm³, and counts as left, midline or right by where its centre lies. The count covers the whole atlas grid and only this region’s own atlas number: its named parts have numbers of their own and are not included.</p>
-      <p>The atlas labels mainly the left side: a zero on the right means it puts none of this region’s voxels there. Borders follow the grid, so the volume is approximate.</p>
+      <div id="region-count-guide" hidden>
+        <p>Each voxel adds 0.125 mm³, and counts as left, midline or right by where its centre lies. The count covers the whole atlas grid and only this region’s own atlas number: its named parts have numbers of their own and are not included.</p>
+        <p>Most labelled voxels are on the left. A 0 in the Right row means no voxel on the right has this region’s number. Borders follow the grid, so the volume is approximate.</p>
+      </div>
     </details>
-    <p>The atlas is a grid of half-millimetre cubes, called voxels, and each voxel carries the number of one region. These three cuts cross at one voxel. Pick a tile, move the slider under a cut, or type R, A and S below to go to an exact voxel. With a keyboard, the arrow keys move one voxel at a time; hold Shift to move ten.</p>
+    <p>The atlas is a grid of half-millimetre cubes called voxels. Each voxel has a region number or 0 if the atlas leaves it unlabelled. These three cuts cross at one voxel. Pick a tile, move the slider under a cut, or type R, A and S below to go to an exact voxel. With a keyboard, the arrow keys move one voxel at a time; hold Shift to move ten.</p>
     <p>Each colour stands for one atlas number, and colours can repeat. The atlas’s own section images and the MRI template it was drawn on are not shown here.</p>
     <p><small>Coronal cuts run parallel to the face, sagittal cuts parallel to the side of the head, axial cuts horizontal. Letters at the edges of each cut: L left, R right, P back, A front, I down, S up. The R, A and S numbers give a voxel’s centre in millimetres.</small></p>
     <form id="annotation-coordinate">
@@ -488,21 +507,46 @@ body.is-isolated {
       <label></label><input type="range" min="0" step="1">
     </section>
   </template>
-</aside><script>
-// Opened straight from a folder (file://), the browser will not load the viewer's modules, and the panel would wait
-// for ever. Say why, and what to do instead.
-if (location.protocol === 'file:') {
-  var note = document.createElement('div');
-  note.id = 'folder-note';
-  note.setAttribute('role', 'alert');
-  note.style.cssText = 'position:absolute;inset:0;z-index:2;padding:32px;background:#fff;font-size:16px;line-height:1.5;overflow:auto';
-  note.innerHTML = '<style>#folder-note code{font:inherit;background:#eef1f2;padding:0 3px}</style>'
-    + '<h2 style="font-size:22px">This page cannot start the viewer</h2>'
-    + '<p>It was opened straight from a folder on your computer, and browsers will not run the 3D model that way.</p>'
-    + '<p>If you downloaded the ZIP, close this page and start the viewer with a start file from the top of the extracted folder: open <code>Windows.cmd</code> on Windows or <code>macOS.command</code> on macOS, or run <code>sh Linux.sh</code> in a terminal on Linux. <a href="simple.html#open">The guide</a> says how.</p>'
-    + '<p>Or open the viewer on the website, with nothing to install: <a href="https://eliminatenoise.github.io/Interoceptomics/atlas/">eliminatenoise.github.io/Interoceptomics/atlas</a></p>';
-  document.querySelector('main').appendChild(note);
-  document.querySelector('.overview').hidden = true;
-  document.getElementById('controls-status').textContent = 'The controls stay locked: this page was opened from a folder. The message on this page says what to do.';
+</aside>
+<template id="from-disk">
+  <style>
+    html:has(.disk-atlas),body.disk-atlas{display:block;overflow:auto;position:static;height:auto;min-height:100%;background:#f3f5f2;color:#142b32}
+    .disk-atlas .folder{margin:clamp(18px,7vh,72px) auto;max-width:39rem;padding:0 clamp(18px,5vw,38px);font:1.0625rem/1.55 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+    .disk-atlas .folder p,.disk-atlas .folder li{font-size:inherit;line-height:inherit}
+    .disk-atlas .origin{display:block;border-top:3px solid #246765;padding-top:.8rem;font-size:.92rem;font-weight:700;letter-spacing:.04em;color:#295852}
+    .disk-atlas h1{font-size:clamp(1.95rem,6vw,3rem);line-height:1.06;letter-spacing:-.03em;margin:1.1rem 0}
+    .disk-atlas h2{font-size:1.32rem;line-height:1.2;margin:2rem 0 .5rem}
+    .disk-atlas ul{padding-inline-start:1.25rem}
+    .disk-atlas li{margin:.4rem 0}
+    .disk-atlas a{color:#135658;text-underline-offset:.16em}
+    .disk-atlas a:focus-visible{outline:3px solid #a13f15;outline-offset:4px}
+    .disk-atlas a.primary{display:inline-block;max-width:100%;background:#114d4b;color:white;padding:.72em 1em;border-radius:.25rem;font-weight:700;text-decoration:none}
+    .disk-atlas a.primary:is(:hover,:focus-visible){background:#082e32;text-decoration:underline}
+    .disk-atlas code{font:inherit;font-weight:700}
+  </style>
+  <main class="folder">
+    <span class="origin">Interoceptomics · Allen Human Reference Atlas</span>
+    <h1>Open the atlas from this folder</h1>
+    <p>Choose a point on a brain section. The other two cuts show the same spot from different directions. All three work offline in one file.</p>
+    <a class="primary" href="../brain-sections.html">Open three linked cuts</a>
+    <h2>Turn the brain in 3D</h2>
+    <p>For the 3D model you need Python 3.10 or later and a browser with WebGL. In the folder that contains <code>launch.py</code>, use the start file for your computer.</p>
+    <ul>
+      <li>On Windows, open <code>Windows.cmd</code>.</li>
+      <li>On macOS, open <code>macOS.command</code>.</li>
+      <li>On Linux, run <code>sh Linux.sh</code> in a terminal.</li>
+    </ul>
+    <p>Keep the terminal open while you explore. <a href="simple.html#offline">Read the setup guide</a> or <a href="https://eliminatenoise.github.io/Interoceptomics/atlas/">open the 3D viewer online</a>.</p>
+  </main>
+</template>
+<script>
+if(location.protocol==='file:'){
+  const entry=document.getElementById('from-disk');
+  document.body.className='disk-atlas';
+  document.body.replaceChildren(entry.content.cloneNode(true));
 }
-</script><script type="module" src="./ui.js"></script></body></html>
+</script>
+<script type="module">
+if(location.protocol!=='file:') await import('./ui.js');
+</script>
+</body></html>

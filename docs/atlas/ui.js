@@ -117,6 +117,7 @@ const annotation = bindAnnotationPlanes(annotationPanel, {
   modelPoint: point => send({annotationMode: true, annotationPoint: point}),
   modelReady: () => !controls.disabled,
   modelFailed: () => failed,
+  renderEvidence,
 });
 for (const button of document.querySelectorAll('[data-open-annotation]')) {
   button.onclick = () => {
@@ -470,6 +471,22 @@ function setComparison(active, moveFocus = true) {
   send({compare: active});
 }
 
+function renderEvidence(rows, evidence, links) {
+  const row = rows[0];
+  evidence.textContent = row ? [row.overlay_reason, ...row.limits].join('\n\n') : '';
+  links.replaceChildren();
+  for (const id of new Set(rows.flatMap(item => item.evidence_source_ids))) {
+    const source = Array.isArray(registry.sources) ? registry.sources.find(item => item.id === id) : registry.sources?.[id];
+    if (!source) continue;
+    const link = document.createElement('a');
+    link.textContent = source.short_citation || source.citation || source.title || 'Primary source';
+    link.href = source.url || source.source_url || source.link;
+    link.target = '_blank';
+    link.rel = 'noreferrer';
+    links.append(link, document.createElement('br'));
+  }
+}
+
 function selection(value, {moveFocus = true, fromCanvas = false, fromRegionList = false} = {}) {
   if (controls.disabled) return;
   const keepListCamera = fromRegionList && !comparing;
@@ -514,19 +531,7 @@ function selection(value, {moveFocus = true, fromCanvas = false, fromRegionList 
     instruction = 'The atlas names this region, but no point of any surface in the model belongs to it.';
   }
   selectionInstruction = instruction;
-  evidence.textContent = row ? [row.overlay_reason, ...row.limits].join('\n\n') : '';
-  const links = document.querySelector('#links');
-  links.replaceChildren();
-  for (const id of new Set(rows.flatMap(item => item.evidence_source_ids))) {
-    const source = Array.isArray(registry.sources) ? registry.sources.find(item => item.id === id) : registry.sources?.[id];
-    if (!source) continue;
-    const link = document.createElement('a');
-    link.textContent = source.short_citation || source.citation || source.title || 'Primary source';
-    link.href = source.url || source.source_url || source.link;
-    link.target = '_blank';
-    link.rel = 'noreferrer';
-    links.append(link, document.createElement('br'));
-  }
+  renderEvidence(rows, evidence, document.querySelector('#links'));
   setIsolation(false);
   syncComparisonOffer();
 
@@ -667,8 +672,9 @@ function syncAvailability() {
     options();
   }
   controls.disabled = !ready;
-  const message = failed
-    ? '3D controls are unavailable. Reload the page to try again.'
+  const message = frame.classList.contains('model-error')
+    ? '3D controls are unavailable. Follow the instructions in the 3D view.'
+    : failed ? '3D controls are unavailable. Reload the page to try again.'
     : ready ? '3D controls ready.'
     : modelRequested ? '3D controls unlock when the model is ready. The three flat cuts work already.'
     : '3D controls unlock once you load the 3D model. The three flat cuts work already.';
@@ -773,6 +779,7 @@ addEventListener('message', event => {
       : message.status === 'partial' ? 'Some of them couldn’t load. Hide them and show them again to try once more.' : '';
   } else if (message?.type === 'brain-error') {
     failed = true;
+    frame.classList.add('model-error');
     syncAvailability();
   } else if (message?.type === 'brain-annotation-point') {
     annotation.modelReadback(message);
@@ -807,6 +814,7 @@ frame.addEventListener('load', () => {
   if (page?.URL === 'about:blank') return;
   if (!page?.body?.hasAttribute('data-brain-viewer')) {
     failed = true;
+    frame.classList.add('model-missing');
     syncAvailability();
   }
 });
@@ -829,12 +837,27 @@ if (askBeforeLoading) {
 }
 readSavedHash();
 
+// Match the evidence to this edition without another registry request.
+async function verifiedForCuts(bytes) {
+  try {
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    const hash = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+    return hash === 'fbce6f23662f314bd6bc1aac3e5f17e7aef9779b4b837a1c838f28741669fff7';
+  } catch {
+    return false;
+  }
+}
+
+let cutRegistry = null;
 try {
   const response = await fetch('./registry.json');
   if (!response.ok) throw Error('Registry returned HTTP ' + response.status);
-  registry = await response.json();
+  const bytes = await response.arrayBuffer();
+  registry = JSON.parse(new TextDecoder().decode(bytes));
+  if (await verifiedForCuts(bytes)) cutRegistry = registry;
 } catch (error) {
   failed = true;
   console.error(error);
 }
 syncAvailability();
+annotation.setEvidenceRegistry?.(cutRegistry);

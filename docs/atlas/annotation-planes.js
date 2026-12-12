@@ -36,7 +36,7 @@ export function annotationPalette(ids) {
   return ids.map(id => id === 0 ? [32, 45, 55] : colours[id % colours.length]);
 }
 
-export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, modelFailed}) {
+export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, modelFailed, renderEvidence}) {
   const status = panel.querySelector('#annotation-status');
   const retry = panel.querySelector('#annotation-retry');
   const tools = panel.querySelector('#annotation-tools');
@@ -51,6 +51,7 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
   const volume = panel.querySelector('#region-volume');
   const regionName = panel.querySelector('#region-name');
   const countsTable = panel.querySelector('#region-counts');
+  const countsGuide = panel.querySelector('#region-count-guide');
   new ResizeObserver(() => {
     panel.style.setProperty('--annotation-readout-height', readout.offsetHeight + 'px');
   }).observe(readout);
@@ -68,11 +69,40 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
     source ? (highlight.checked ? highlightPrefix : pointPrefix) + source.space + '/' +
       point.join(',') + (highlight.checked ? '/highlight' : '') : '', 'Saved view copied.');
 
+  const evidenceName = panel.querySelector('#region-evidence-name');
+  const colourNote = panel.querySelector('#region-colour-note');
+  const explanation = panel.querySelector('#region-explanation');
+  const links = panel.querySelector('#region-links');
+  const noLinks = panel.querySelector('#region-no-links');
+  let registry;
+  let evidenceId;
+  function updateEvidence(id) {
+    if (!evidenceName || !renderEvidence) return;
+    evidenceId = id;
+    let row;
+    const grid = registry?.vpl_vpm_comparison;
+    if (id && grid && source.space === [grid.source_annotation_sha256,
+        grid.source_grid.ras_origin_mm.join(','), grid.voxel_size_mm].join('/') && source.ids.includes(id)) {
+      const {name, acronym} = source.labelName(id);
+      row = registry.labels.find(item => item.id === id && item.name === name && item.acronym === acronym);
+    }
+    evidenceName.textContent = row ? source.describe(id)
+      : id === 0 ? 'The atlas gives this voxel no region label.'
+      : !id ? 'The saved view didn’t open. The cuts still show the previous point. Pick a tile to read its notes.'
+      : registry === undefined ? 'Loading the region notes…'
+      : 'No matching notes are available for this region.';
+    colourNote.hidden = !row;
+    noLinks.hidden = !row || row.evidence_source_ids.length > 0;
+    if (links.contains(document.activeElement)) panel.querySelector('#region-evidence summary').focus();
+    renderEvidence(row ? [row] : [], explanation, links);
+  }
+
   function updateVolume(id) {
     if (!volume.open) return;
     const counts = source.labelCounts(id);
     countsTable.hidden = !counts;
-    regionName.textContent = counts ? source.describe(id) : 'This voxel is in no region, so there is nothing to measure.';
+    if (countsGuide) countsGuide.hidden = !counts;
+    regionName.textContent = counts ? source.describe(id) : 'The atlas gives this voxel no region label. Pick a labelled voxel to see its region’s volume.';
     if (!counts) return;
     const {left, midline, right} = counts;
     const values = [left, midline, right, left + midline + right];
@@ -194,7 +224,7 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
     const id = source.label(point);
     const mask = highlight.checked && id > 0 ? source.ids.indexOf(id) : -1;
     key.hidden = !highlight.checked;
-    key.textContent = mask >= 0 ? 'Gold marks this region. Grey marks other regions. Dark tiles are in no region.'
+    key.textContent = mask >= 0 ? 'Gold marks this region. Grey marks other regions. Dark tiles have no region label.'
       : 'Pick a tile inside a region to highlight that region.';
     for (const pane of panes) {
       const {axis, u, v, width, height, canvas, context, image, plane, slider, sliderLabel, cross} = pane;
@@ -237,6 +267,7 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
       inputs[axis].removeAttribute('aria-invalid');
     });
     formControl.clear();
+    if (id !== evidenceId) updateEvidence(id);
     updateVolume(id);
     const text = voxelLabel(coordinate, point) + ' · ' + source.describe(id);
     if (reading.textContent !== text) reading.textContent = text;
@@ -257,7 +288,7 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
     if (coordinate(0, point[0]) > 0) {
       text = 'This voxel is on the right side. The 3D model covers the left.';
     } else if (source.label(point) === 0) {
-      text = 'The atlas puts this voxel in no region. The 3D model has no marker here.';
+      text = 'In this view, unlabelled voxels have no 3D marker.';
     } else if (!modelReady()) {
       text = modelFailed?.() ? 'The 3D model couldn’t load. You can still read the three cuts.' : 'The 3D model has not loaded yet. You can already read the three cuts.';
     }
@@ -289,6 +320,7 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
     if (attempt !== opening || !current()) return false;
     if ((request.space && request.space !== loaded.space) ||
         (request.point && !request.point.every((index, axis) => index >= 0 && index < loaded.shape[axis]))) {
+      updateEvidence();
       throw Error('The saved view refers to another atlas grid, or to a voxel outside this one.');
     }
     const wasHidden = panel.hidden;
@@ -328,6 +360,7 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
   function close(restoreFocus = true) {
     if (panel.hidden) return;
     opening++;
+    updateEvidence();
     panel.hidden = true;
     cancelAnimationFrame(animation);
     animation = pending = undefined;
@@ -339,7 +372,12 @@ export function bindAnnotationPlanes(panel, {mode, modelPoint, modelReady, model
   retry.onclick = () => show();
   return {
     open, show, close, syncModel, modelReadback,
+    setEvidenceRegistry(value) {
+      registry = value;
+      if (evidenceId) updateEvidence(evidenceId);
+    },
     reportSavedViewError(message) {
+      updateEvidence();
       if (!panel.hidden && !tools.hidden) status.textContent = message;
     },
   };

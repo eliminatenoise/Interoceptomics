@@ -1,7 +1,7 @@
 {
   "name": "Interoceptomics Atlas Viewer",
-  "version": "2026-12-11",
-  "about": "The left half of the Allen Human Reference Atlas — 3D, 2020, as a 3D model in the browser. A picture of published anatomy: no brain activity was recorded for it, and nothing in it has been validated.",
+  "version": "2026-12-13",
+  "about": "The Allen Human Reference Atlas in three linked sections and a 3D model of the left half of the brain. The labels describe reference anatomy. They do not show brain activity.",
   "guide": "README.html",
   "editions": {
     "note": "The guide and the two pages about the anatomy come in a Technical and a Simple edition that state the same facts. The address each page had before holds its Simple edition.",
@@ -26,11 +26,12 @@
     "windows": "Windows.cmd",
     "macos": "macOS.command",
     "linux": "Linux.sh",
-    "needs": "Python 3.10 or newer and a browser with WebGL"
+    "needs": "Open brain-sections.html in a browser with JavaScript. The 3D viewer also needs Python 3.10 or newer and WebGL.",
+    "sections": "brain-sections.html"
   },
-  "files_total_including_manifest": 102,
+  "files_total_including_manifest": 103,
   "manifest_self_excluded_from_entries": true,
-  "entry_count": 101,
+  "entry_count": 102,
   "entries": [
     {
       "path": "Linux.sh",
@@ -40,14 +41,14 @@
     },
     {
       "path": "README.html",
-      "bytes": 38527,
-      "sha256": "bb787a38272566da1ede37e6a8d9b5a98b818ecf92556320553e691a5c985ef7",
+      "bytes": 42218,
+      "sha256": "34bce5ec52f337ac70061869f1d281ab7487e0e3f8c19870d2ebf29ceb2e6704",
       "mode_octal": "0644"
     },
     {
       "path": "RELEASE-NOTES.txt",
-      "bytes": 16081,
-      "sha256": "9939574ad7b743787347b9bdf8811d1c061eaa36b36acdfd6ba5f2b58204e05b",
+      "bytes": 16868,
+      "sha256": "c7b411b662a55b4ebc48040afdbc30f907c14770684bb9c90581b58529100e98",
       "mode_octal": "0644"
     },
     {
@@ -63,9 +64,15 @@
       "mode_octal": "0644"
     },
     {
+      "path": "brain-sections.html",
+      "bytes": 1340173,
+      "sha256": "4a3153d7375ce1ea383cb37492968ce8c5b924cab101c1e0a7b45bdf4de570b5",
+      "mode_octal": "0644"
+    },
+    {
       "path": "editions.css",
-      "bytes": 1284,
-      "sha256": "e64fbf70e1dbba557ceae4677e47255182b6d3445232455cbe87d8fead87ed17",
+      "bytes": 1685,
+      "sha256": "fbd0fe0e0158fdcb3367e4629e0f26b1ec08fadbab623a95436815f6289ac9de",
       "mode_octal": "0644"
     },
     {
@@ -100,8 +107,8 @@
     },
     {
       "path": "simple.html",
-      "bytes": 38527,
-      "sha256": "bb787a38272566da1ede37e6a8d9b5a98b818ecf92556320553e691a5c985ef7",
+      "bytes": 42218,
+      "sha256": "34bce5ec52f337ac70061869f1d281ab7487e0e3f8c19870d2ebf29ceb2e6704",
       "mode_octal": "0644"
     },
     {
@@ -160,26 +167,26 @@
     },
     {
       "path": "technical.html",
-      "bytes": 30743,
-      "sha256": "672005f20e9e2f792bb10d0af919d53ebc6101102e60d894f035c6fba1b295dd",
+      "bytes": 34863,
+      "sha256": "d68f21bc5c7036cb601b61c2318d8d2d78ce88ca9750c14b0f6786c5bdfdbbc1",
       "mode_octal": "0644"
     },
     {
       "path": "viewer/README.md",
-      "bytes": 3822,
-      "sha256": "c5ebc39f35e114e5b49acf3057dd7bf9fe2bc42ce95118d7226fc889bd418ebf",
+      "bytes": 4162,
+      "sha256": "7232e83e42d37be8d88658e9f3fcc4d5e67ecdb3bc58336e6f655dd264773380",
       "mode_octal": "0644"
     },
     {
       "path": "viewer/annotation-planes.css",
-      "bytes": 5078,
-      "sha256": "8d923f517d7b9f5a594971c17b5159731c3b63f60b41102ee511495bffe5165c",
+      "bytes": 5938,
+      "sha256": "5b8df48f3b110ecede474c5ce2532618bd27c87c0ffef812724b089cec1488db",
       "mode_octal": "0644"
     },
     {
       "path": "viewer/annotation-planes.js",
-      "bytes": 14955,
-      "sha256": "10728e6d26c93ecade67e6364c6317c9b22292b8798e474bd2a7cb36619e0d9e",
+      "bytes": 16819,
+      "sha256": "19ab298b28d6de80f68f963bd0ce99f495aba02a364d5b37a07768a41ef11cfd",
       "mode_octal": "0644"
     },
     {
@@ -466,8 +473,8 @@
     },
     {
       "path": "viewer/atlas-label-runs.js",
-      "bytes": 6514,
-      "sha256": "e5f7796200fd1589d110fd25f666f6350543aa4fb867d5ac9c64f2d18eecd305",
+      "bytes": 6517,
+      "sha256": "e21bc0951829539eb83848c476187aaaf902def7e48f28b1cdc0914ec40c84bc",
       "mode_octal": "0644"
     },
     {
@@ -478,8 +485,8 @@
     },
     {
       "path": "viewer/index.html",
-      "bytes": 39382,
-      "sha256": "4db1ded3336a553642063e04d60230cfb194717dc4cbdb19099fc3f21d58793e",
+      "bytes": 41219,
+      "sha256": "00737f7dda6e5ee81d09dacc9b97035b6ea54124c43779d18c41f75fb4f99ab1",
       "mode_octal": "0644"
     },
     {
@@ -514,14 +521,14 @@
     },
     {
       "path": "viewer/parietal-sections.js",
-      "bytes": 16898,
-      "sha256": "fe3b96fa5911ddcf3748b7f54193c380f7e440cbaf318bf710df57223aa36981",
+      "bytes": 16901,
+      "sha256": "08e709fafc4d07abc5d4bc75141df4652ba629e74162e0d9f5dee13d4a56974f",
       "mode_octal": "0644"
     },
     {
       "path": "viewer/region-finder.js",
-      "bytes": 5238,
-      "sha256": "056b2a91ca2de37d2e5b884b14fae71c1ad39a4bc9ad78f5ff7d201514f38e77",
+      "bytes": 5242,
+      "sha256": "b449a3567a2726c4d3c77b8059ce2e0fe9d97f24b4cb097f49974c88bcb58173",
       "mode_octal": "0644"
     },
     {
@@ -568,20 +575,20 @@
     },
     {
       "path": "viewer/source-technical.html",
-      "bytes": 18511,
-      "sha256": "1798bbbce00aff21d7f57709fa912cb164f17fbeafac73ab6fdd34ac05099295",
+      "bytes": 20777,
+      "sha256": "5ce6ca814098a50de535ca9c92c44a5da71cca555377487e14d7701246df7236",
       "mode_octal": "0644"
     },
     {
       "path": "viewer/source.html",
-      "bytes": 21843,
-      "sha256": "1354e8d2dfc5d78d71e4d8051e55ef44dfb666e7e6d27f253fd41152ddd6f18e",
+      "bytes": 24242,
+      "sha256": "b1a031b29199bc42512470de215bce1566e300b7e456847a0b74b893fa72aee3",
       "mode_octal": "0644"
     },
     {
       "path": "viewer/ui.js",
-      "bytes": 36486,
-      "sha256": "ce78b69f3b7b3cf0cfef7554f181a7dec380c0f9c026fc973a2deddaf69c356b",
+      "bytes": 37413,
+      "sha256": "801bb7f826eba657ab0fb15b9aafb357a65b4235892f14ae0196962a893caa43",
       "mode_octal": "0644"
     },
     {
@@ -640,7 +647,7 @@
     }
   ],
   "counts": {
-    "note": "Recomputed from registry.json, the identity files, the model files and the packed grid when this download was built.",
+    "note": "These counts come from the 11 December edition. Its atlas data, region register and model files are unchanged.",
     "regions_in_the_atlas_grid": 141,
     "regions_in_the_3d_model": 141,
     "surfaces": 64,

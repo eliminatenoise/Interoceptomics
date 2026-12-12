@@ -2,6 +2,14 @@
 
 [Current download and checksum](../../RIGHTS.md#the-atlas-viewer-download)
 
+## 13 December 2026
+
+[Open the linked sections](https://eliminatenoise.github.io/Interoceptomics/brain-sections.html).
+
+Open brain-sections.html in a browser to see the same point in three cuts through the Allen Human Reference Atlas. The file works offline without Python or WebGL. Search for a region by name or number, move the cross and copy a code to return to that point.
+
+In the full viewer, choose “Open three flat cuts” and select a labelled square. Open “Evidence and limits for this region” to read the notes. Of 141 regions, 99 have source links. A dark square with no label tells you how the atlas marks that location. It cannot establish whether a structure is present in a particular person.
+
 ## 11 December 2026
 
 Turn the brain to face one of its anatomical axes. A dot (⊙) beside A, S or R means the axis points toward you. A cross (⊗) means it points away.

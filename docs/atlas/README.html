@@ -14,7 +14,7 @@
 <a href="simple.html" aria-current="page">Simple edition</a>
 </nav>
 <main>
-<p><small>Version of 11 December 2026 · <a href="RELEASE-NOTES.txt">what changed</a> (a plain-text file)</small></p>
+<p><small>Viewer version of 13 December 2026 · <a href="RELEASE-NOTES.txt">what changed</a> (a plain-text file)</small></p>
 <h1>Interoceptomics Atlas Viewer · Simple guide</h1>
 
 <p>The Interoceptomics Atlas Viewer shows a 3D model of the left half of the human brain in your web browser. You can turn the model, show 54 of its regions on their own, cut through it and measure it. This guide says how to open the viewer and what each control does.</p>
@@ -25,9 +25,13 @@
 
 <p>The viewer is a picture of published anatomy. Its colours are a reading of published sources: the project assigned them from what published studies report. No brain activity was recorded for it. Nothing in it has been validated, which means confirmed by tests. The section <a href="#limits">What the viewer does not show</a> says more.</p>
 
+<p><a class="open" href="../brain-sections.html">Open three linked cuts</a> <a download="brain-sections.html" href="../brain-sections.html">Save the file</a> to use it offline.</p>
+<p>Pick a square on one cut through the brain. The other two cuts mark the same spot. Try searching for the left putamen by name or by its number, 10338. Each square shows the face of a tiny cube. The volume tells you how much space the cubes with that number take up. There are source links for 99 of the 141 regions.</p>
+<p>Open <code>brain-sections.html</code> in a browser with JavaScript enabled. It needs neither Python nor WebGL. Follow the steps below for the full 3D viewer.</p>
+
 <h2 id="open">Open the viewer</h2>
 
-<p>You can open the viewer in two ways. Both give you the same viewer, file for file.</p>
+<p>You can use the 3D viewer online or download a copy.</p>
 
 <ul>
 <li><a href="https://eliminatenoise.github.io/Interoceptomics/atlas/">On the project’s website</a>. You install nothing. You need an internet connection.</li>
@@ -38,7 +42,8 @@
 
 <p><a class="open" href="https://eliminatenoise.github.io/Interoceptomics/atlas/">Open the viewer on the website</a></p>
 
-<p>The model is a 66 MB file (MB stands for megabyte, a measure of the size of a file), and on the website the first view downloads about 38 MB, because the website sends the files compressed. On a phone, a tablet or a narrow window, the download waits for you: the space where the model will appear shows a still picture of the brain and a button, Load the 3D model (37 MB). Choose it when you want the model. This is what you see while it arrives:</p>
+<p>If you see a button by the still picture of the brain, choose <strong>Load the 3D model (37 MB)</strong> on the website or <strong>Load the 3D model (66 MB)</strong> in your downloaded copy. Without the button, the model starts loading on its own.</p>
+<p>MB stands for megabyte. The website sends about 37 MB for the compressed model and about 38 MB for the whole first view. In both versions the counter shows how much of the full 66 MB file has loaded.</p>
 
 <ul>
 <li>The space where the model will appear shows a pale still picture of the brain, which cannot be turned, and counts the megabytes as they arrive.</li>
@@ -46,13 +51,15 @@
 <li>One part of the viewer works before the model is ready: <a href="#cuts">the three flat cuts</a>, which are flat slices through the atlas.</li>
 </ul>
 
-<p>How long the wait is depends on your connection. It was timed at two speeds:</p>
+<p>On the website the wait depends on your connection. These tests used two speeds.</p>
 
+<div data-columns="Wait for the first view">
 <table>
 <tr><th>Speed of the connection</th><th>Wait for the first view</th></tr>
 <tr><td>9 Mbit/s</td><td>about 40 seconds</td></tr>
 <tr><td>1.6 Mbit/s, the speed of a slow phone network</td><td>about three and a quarter minutes</td></tr>
 </table>
+</div>
 
 <p>Mbit/s stands for megabits per second, a measure of how fast a connection carries data. A megabyte is eight megabits. The two waits were timed on 25 November 2026 on a desktop computer, in the browser Chromium, with the connection held to each speed. The wait was not timed on a phone or on the published website.</p>
 
@@ -68,7 +75,7 @@
 
 <h3 id="offline">Use the download when you have no internet connection</h3>
 
-<p>The download is <a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">a ZIP file</a>: one file that holds many files, packed to take less room. You need two things on your computer to use it:</p>
+<p>The download is <a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">a ZIP file</a>: one file that holds many files, packed to take less room. To start the full viewer, you need two things on your computer.</p>
 
 <ul>
 <li>a current browser;</li>
@@ -86,12 +93,14 @@
 <ol>
 <li><a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">Download the ZIP</a>. Then extract all of it into a folder. To extract a ZIP is to unpack the files it holds. On Windows, right-click the ZIP, choose Extract All, then Extract. On macOS, double-click it. On Linux, right-click it and choose Extract.</li>
 <li>Open that folder. It holds one start file for each kind of computer. Use the one for yours:
+<div data-columns="Start the download">
 <table>
 <tr><th>Your computer</th><th>What to do</th></tr>
 <tr><td>Windows</td><td>Open <code>Windows.cmd</code>, for example with a double click. This start file has not yet been tried on Windows.</td></tr>
 <tr><td>macOS</td><td>Open <code>macOS.command</code>, for example with a double click. This start file has not yet been tried on a Mac. If macOS will not open it and offers only “Move to Trash” and “Done”, choose “Done”. Then open System Settings, choose Privacy &amp; Security, scroll down and choose “Open Anyway”. When the warning comes back, choose “Open”. Apple’s page <a href="https://support.apple.com/en-us/102445">Safely open apps on your Mac</a> describes these steps.</td></tr>
 <tr><td>Linux</td><td>Open a terminal in the folder, as described above, type <code><span>sh</span> <span>Linux.sh</span></code> and press Enter.</td></tr>
-</table></li>
+</table>
+</div></li>
 <li>The start file runs in the terminal window and opens your browser on the viewer. The address it opens is on your own computer. If the browser stays closed, look in the terminal: it shows the address. Copy that address into your browser.</li>
 <li>Keep the terminal window open for as long as you use the viewer. When you have finished, press Ctrl+C in the terminal: hold the Ctrl key and press C. That stops the viewer.</li>
 </ol>
@@ -104,16 +113,18 @@
 
 <p>The table lists what you may see and what to do about it.</p>
 
+<div data-columns="If the viewer does not start">
 <table>
 <tr><th>What you see</th><th>What to do</th></tr>
 <tr><td>“Python 3.10 or newer was not found”</td><td>The start file did not find Python 3.10 or newer on your computer. Install Python 3.10 or newer, so that typing <code>python3</code> or <code>python</code> in a terminal starts it. Then run the start file again. Or use the viewer on the website, which needs no Python.</td></tr>
 <tr><td>“The viewer’s files are missing.”, or, after you used a start file, “can’t open file” with the name <code>launch.py</code></td><td>The start file is not beside the other files. Extract the whole ZIP into a folder and start the viewer there.</td></tr>
 <tr><td>“No such file or directory”, or another message that a file cannot be opened, with the name <code>Linux.sh</code> or <code>launch.py</code>, after you typed the command yourself</td><td>The terminal is not in the viewer’s folder. Move it there with <code>cd</code>, as described under <a href="#offline">Use the download</a>, and type the command again.</td></tr>
 <tr><td>The terminal shows an address and no browser opens</td><td>Copy the address into your browser yourself. If you want the address without the start file trying to open a browser, run <code><span>python3</span> <span>-B</span> <span>launch.py</span> <span>--no-browser</span></code> in the folder.</td></tr>
-<tr><td>“This page cannot start the viewer”</td><td>The page was opened straight from the folder. You can tell by its address, which begins with <code>file://</code>. Such an address points at a file on your own disk and not at a web server, and a browser will not run the viewer that way. Close the page and use the start file, or the website.</td></tr>
+<tr><td>“Open the atlas from this folder”</td><td>Choose <strong>Open three linked cuts</strong> to explore the atlas immediately. To turn the model in 3D, use the start file for your computer.</td></tr>
 <tr><td>“The model files couldn’t load.”</td><td>Reload the page. If you use the download and the message comes back, extract a fresh copy of the whole ZIP and start that copy. Under the message, <strong>Technical details</strong> shows the error.</td></tr>
-<tr><td>“The browser couldn’t start 3D graphics.”</td><td>Use a browser with WebGL switched on.</td></tr>
+<tr><td>“The browser couldn’t start 3D graphics.”</td><td>Choose <strong>Open three flat cuts</strong> to explore the atlas without 3D. To turn the model, use a browser with WebGL switched on.</td></tr>
 </table>
+</div>
 
 <p>So far the viewer has been run on Linux, in Chromium. The start files for Windows and macOS have not yet been tried on those systems. The viewer has not been tried on a phone. It has been tried in Chromium’s emulation of a phone, which is a desktop browser set to behave like a phone’s screen. If something fails for you, report it on <a href="https://github.com/eliminatenoise/Interoceptomics/issues">the project’s issue list</a>.</p>
 
@@ -126,7 +137,7 @@
 <ul>
 <li>A <em>region</em> is one named part of the atlas.</li>
 <li>An <em>atlas number</em> is the number that the atlas gives a region. Every region has one.</li>
-<li>A <em>voxel</em> is one of the small cubes that the atlas is built from, 0.5 mm on a side. Every voxel carries the number of one region, or the number 0 if it belongs to no region.</li>
+<li>A <em>voxel</em> is one of the small cubes that the atlas is built from, 0.5 mm on a side. The atlas gives each voxel a region number or leaves it unlabelled. An unlabelled voxel carries the number 0. You cannot tell from that number whether there is tissue there.</li>
 <li>A <em>cut</em> is a flat slice through the grid of voxels.</li>
 <li>A <em>tile</em> is one voxel as a cut shows it: a small square.</li>
 </ul>
@@ -154,6 +165,7 @@
 
 <p>The brain has a left and a right half. The atlas labels almost only the left one, and for that reason every view shows the left half. The menu <strong>Starting view</strong> offers four views of it:</p>
 
+<div data-columns="Views of the model">
 <table>
 <tr><th>View</th><th>What it shows</th></tr>
 <tr><td><strong>Inner face (medial)</strong></td><td>The flat inner face of the left half, where the two halves of the brain meet. Medial means towards the midline, the flat boundary down the middle of the head between its left and right halves.</td></tr>
@@ -161,6 +173,7 @@
 <tr><td><strong>Insula exposed</strong></td><td>The whole outer surface is hidden to show the insula. That hides far more than the folds that cover the insula in a real brain.</td></tr>
 <tr><td><strong>Deep regions</strong></td><td>The outer surface and the insula are both hidden. What is left stays where it sits in the head, so one deep region can still stand in front of another.</td></tr>
 </table>
+</div>
 
 <p>In two of the views, <strong>Insula exposed</strong> and <strong>Deep regions</strong>, a click or a tap on a region chooses it.</p>
 
@@ -173,7 +186,7 @@
 <li>The fluid spaces. These are cavities that hold the fluid bathing the brain: the ventricles and the canals that join them. The atlas divides them into nine regions.</li>
 </ul>
 
-<p>These fifteen regions (the white matter of the forebrain, which the atlas counts as one region, its five fibre bundles and the nine fluid spaces) are almost a third of the atlas: they hold 2,238,813 of the 6,999,201 voxels that belong to a region. To draw them, choose <strong>Show white matter and fluid spaces</strong>. The button is under <strong>Reset view</strong>.</p>
+<p>These fifteen regions (the white matter of the forebrain, which the atlas counts as one region, its five fibre bundles and the nine fluid spaces) are almost a third of the atlas: they hold 2,238,813 of the 6,999,201 voxels that the atlas labels with a region number. To draw them, choose <strong>Show white matter and fluid spaces</strong>. The button is under <strong>Reset view</strong>.</p>
 
 <ul>
 <li>Everything the button adds is grey.</li>
@@ -188,6 +201,7 @@
 
 <p>The menu <strong>Colour groups</strong> chooses which colours are shown:</p>
 
+<div data-columns="Region colours">
 <table>
 <tr><th>Choice</th><th>What you see</th></tr>
 <tr><td><strong>All three groups</strong></td><td>Blue, copper and purple at once.</td></tr>
@@ -196,12 +210,15 @@
 <tr><td><strong>Integration: where the two meet</strong></td><td>Purple only: the regions that this project places where the two meet. Every coloured region is one of them.</td></tr>
 <tr><td><strong>No colours</strong></td><td>Plain anatomy, with no colour groups.</td></tr>
 </table>
+</div>
 
 <p>A region is drawn in one colour at a time. With <strong>All three groups</strong>, a region that belongs to more than one group has the colour of one of its groups, so the colour alone does not tell you all its groups. Choose a single group, and every region that belongs to it takes that group’s colour.</p>
 
 <p>Which region gets which colour is this project’s reading of published sources. It is not a measurement. The viewer lists 54 sources, and 49 of them are cited for at least one region.</p>
 
-<p>You can see the reading for any one region. Select the region, then open <strong>Evidence and limits</strong>. It says why the region is coloured or left plain and what its outline leaves out, and it links to the sources. The line under the region’s name lists all its colour groups, or says that it has none.</p>
+<p>In the 3D model, select one region. The line under its name lists its colour groups or says it has none. Open <strong>Evidence and limits</strong> to read the notes. You can also read them in the three flat cuts. Pick a labelled tile and open <strong>Evidence and limits for this region</strong>.</p>
+
+<p>Try the parietal operculum (atlas number 13230). Its notes link to five sources. Now try the claustrum (10346). Its notes have no links. Of the 141 regions, 99 have links to sources and 42 have none. Seven of those 42 belong to colour groups.</p>
 
 <h3 id="find">Find a region and show it alone</h3>
 
@@ -231,7 +248,7 @@
 <ul>
 <li>The two surfaces appear together. VPL is blue and VPM is copper. These two colours only tell the two regions apart. They are not the colour groups. Three buttons move the camera, which is the viewpoint from which the model is drawn: <strong>From front</strong>, <strong>From above</strong> and <strong>Frame both</strong>.</li>
 <li><strong>Show the faces they share</strong> turns both surfaces transparent and marks in gold where the atlas has the two regions touch. A voxel is a cube, and a face is one of its six flat sides. The gold marks the 481 faces where a voxel of one region lies against a voxel of the other. Their area is 120.25 mm² (square millimetres) in all.</li>
-<li><strong>Show cuts through VPL and VPM</strong> opens the grid itself, one layer at a time. A layer is one flat sheet of the grid, 0.5 mm thick. Choose a <strong>Direction of the cut</strong> and a <strong>Position of the cut</strong>. A violet frame shows in the 3D model where the cut lies. While the cuts are open, the button reads <strong>Hide the cuts</strong>, and choosing it closes them.</li>
+<li><strong>Show cuts through VPL and VPM</strong> shows a small block of the grid, one layer at a time. This view labels only VPL and VPM. A grey tile can still have a region number in the full atlas. A layer is one flat sheet of the grid, 0.5 mm thick. Choose a <strong>Direction of the cut</strong> and a <strong>Position of the cut</strong>. A violet frame shows in the 3D model where the cut lies. While the cuts are open, the button reads <strong>Hide the cuts</strong>, and choosing it closes them.</li>
 <li><strong>Return to prior view</strong> puts everything back as it was. The Escape key does the same.</li>
 </ul>
 
@@ -248,11 +265,12 @@
 <p>The cuts read the whole atlas grid. They therefore show all 141 regions, including the little that the atlas labels on the right side.</p>
 
 <ul>
-<li>To move, pick a tile in any cut, or move the slider under the cut. With a keyboard, the arrow keys step one voxel at a time, and with Shift held they step ten. On a phone a voxel is smaller than a fingertip, so type its position instead.</li>
+<li>To move, pick a tile in any cut, or move the slider under the cut. Press Tab until a cut has focus. Use the arrow keys to move one voxel at a time within the cut. Hold Shift as you press an arrow key to move ten. On a phone a voxel is smaller than a fingertip, so type its position instead.</li>
 <li>To go to an exact place, type a position in millimetres into the three boxes <strong>R (mm)</strong>, <strong>A (mm)</strong> and <strong>S (mm)</strong>, and choose <strong>Go to voxel</strong>. R grows to the right, A grows to the front and S grows upwards. The page Where the anatomy comes from says <a href="source.html#axes">where the three numbers start</a>.</li>
 <li>To find a region, choose the line <strong>Find a region</strong> in the flat cuts. It unfolds. Type a name, an abbreviation or an atlas number, and pick the region under <strong>Matching region</strong>. Choose a <strong>Side</strong>, then choose <strong>Show voxel in all three cuts</strong>. The crosshair, which is the mark where the three cuts cross, lands on a voxel that really carries that region’s number. The viewer then ticks <strong>Highlight the selected region</strong> and unfolds <strong>Volume of the selected region</strong> for you.</li>
 <li><strong>Highlight the selected region</strong> paints the region under the crosshair gold in all three cuts.</li>
-<li><strong>Volume of the selected region</strong> is another line that unfolds when you choose it. It counts the region’s voxels on the left, on the midline and on the right. The midline is the flat boundary down the middle of the head, between its left and right halves. The viewer also gives the volume in cubic millimetres (mm³). Each voxel is 0.125 mm³.</li>
+<li>Pick a labelled tile. Open <strong>Evidence and limits for this region</strong> below the cuts to read any notes and links for that region. Some entries have no links.</li>
+<li><strong>Volume of the selected region</strong> is another line that unfolds when you choose it. It counts the region’s voxels on the left, on the midline and on the right. The midline is the flat boundary down the middle of the head, between its left and right halves. The viewer also gives the volume in cubic millimetres (mm³). Each voxel is 0.125 mm³. If the voxel under the crosshair is unlabelled (0), the viewer hides the table. Pick a tile with a region number to see the counts. If the Right row shows 0 voxels, none on the right carry that region’s number.</li>
 <li><strong>Back to the 3D model</strong> returns to the model’s panel.</li>
 </ul>
 
@@ -272,7 +290,7 @@
 <ol>
 <li>Mark the first voxel. Either pick a tile, or type its position under <strong>Go to a position</strong> and choose <strong>Go to voxel</strong>. Then choose <strong>Set A</strong>.</li>
 <li>Mark a second voxel in the same way and choose <strong>Set B</strong>. The panel now gives two results in millimetres. <strong>B minus A</strong> is the step from A to B along each of the three directions R, A and S, which are called axes. The point A and the direction A are different things: as a direction, A means towards the front. <strong>Straight-line distance</strong> is the length of the straight line from A to B. Both points stay in place while you change cuts.</li>
-<li>Choose <strong>Follow the ruler through the cuts</strong>. It lists how much of the line lies in each region, in order from A to B. Choose a row to jump to the place where that stretch of the line begins.</li>
+<li>Choose <strong>Follow the ruler through the cuts</strong>. The ruler reads the whole atlas grid from A to B. Each row shows how far the line runs through one region or through unlabelled voxels. If you see 0 in place of a region number, the stretch is unlabelled. Its length still counts towards the distance. Choose a row to jump to the first voxel of that stretch.</li>
 <li>Choose <strong>Clear A and B</strong> to start again.</li>
 </ol>
 
@@ -320,5 +338,50 @@
 <p><small><a href="source.html">Where the anatomy comes from, and how to read its coordinates</a> · <a href="licenses/index.html">Licence texts</a> · <a href="MANIFEST.json">Every file of the download with its size and checksum</a> (a plain-text file; a checksum is a short code worked out from a file’s bytes, which shows whether a copy is exact) · <a href="https://eliminatenoise.github.io/Interoceptomics/">Project page</a></small></p>
 </main>
 <script>for(const a of document.querySelectorAll('nav a+a:not([aria-current])'))a.onclick=()=>{a.hash=location.hash}</script>
+<script>
+{
+  const boxes = document.querySelectorAll('div[data-columns]')
+  const fit = box => {
+    const wide = box.scrollWidth > box.clientWidth
+    const hint = box.previousElementSibling
+    hint.hidden = !wide
+    if (wide) {
+      box.tabIndex = 0
+      box.setAttribute('role', 'region')
+      box.setAttribute('aria-label', box.dataset.columns)
+      box.setAttribute('aria-describedby', hint.id)
+    } else {
+      if (document.activeElement === box) box.tabIndex = -1
+      else box.removeAttribute('tabindex')
+      box.removeAttribute('role')
+      box.removeAttribute('aria-label')
+      box.removeAttribute('aria-describedby')
+    }
+  }
+  const observer = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const {target} of entries) fit(target.closest('.wide'))
+  })
+  boxes.forEach((box, index) => {
+    const hint = document.createElement('p')
+    hint.className = 'wide-hint'
+    hint.id = 'wide-hint-' + index
+    hint.textContent = 'Swipe sideways or use the arrow keys.'
+    hint.hidden = true
+    box.before(hint)
+    box.className = 'wide'
+    box.addEventListener('blur', () => {
+      if (box.tabIndex === -1) box.removeAttribute('tabindex')
+    })
+    if (observer) {
+      observer.observe(box)
+      observer.observe(box.querySelector('table'))
+    }
+  })
+  if (!observer) {
+    boxes.forEach(fit)
+    window.addEventListener('resize', () => boxes.forEach(fit))
+  }
+}
+</script>
 </body>
 </html>

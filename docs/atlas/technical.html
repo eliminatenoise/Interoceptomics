@@ -14,27 +14,34 @@
 <a href="simple.html">Simple edition</a>
 </nav>
 <main>
-<p><small>Version of 11 December 2026 · <a href="RELEASE-NOTES.txt">what changed</a> (a plain-text file)</small></p>
+<p><small>Viewer version of 13 December 2026 · <a href="RELEASE-NOTES.txt">what changed</a> (a plain-text file)</small></p>
 <h1>Interoceptomics Atlas Viewer · Technical guide</h1>
 
 <p>The Interoceptomics Atlas Viewer shows, in a web browser, a 3D model of the left half of the human brain. The model can be turned, cut through and measured, and 54 of its regions can be shown on their own. It is made from a brain atlas: a published map that divides the brain into named regions. The atlas is the Allen Institute’s reference atlas of the human brain. The model has 141 named regions on a grid of 0.5 mm cubes. Three colours mark the regions that this project links to movement and touch (blue), to the automatic running of the organs (copper), and to where the two meet (purple). The project is Interoceptomics, a proposed field of science that joins the body’s sense of its own interior (for example of a heartbeat or a breath) to the mapping of nerve connections.</p>
 
 <p>The viewer is a picture of published anatomy, and its colours are a reading of published sources. No brain activity was recorded for it, and nothing in it has been validated, which means confirmed by tests. The limits are listed under <a href="#limits">Limits of the viewer</a>.</p>
 
+<p><a class="open" href="../brain-sections.html">Open three linked cuts</a> <a download="brain-sections.html" href="../brain-sections.html">Save the file</a> to use it offline.</p>
+<p>The three planes meet at one voxel on the original 0.5 mm grid. Search for a region, select a side and open the same voxel in all three planes. The volume counts voxels with the selected label. The volume for one label excludes voxels with other labels, including those for smaller regions within it. The region notes link to sources for 99 of the 141 labels.</p>
+<p>Open <code>brain-sections.html</code> in a browser with JavaScript enabled. It needs neither Python nor WebGL. Follow the steps below for the full 3D viewer.</p>
+
 <h2 id="open">Open the viewer on the website or from the download</h2>
 
-<p>The same viewer, file for file, is on the project’s website and in a download. The download is <a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">a ZIP file</a>, for use without an internet connection.</p>
+<p>You can open the atlas on the project’s website or run it on your computer. The download is <a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">a ZIP file</a>, for use without an internet connection.</p>
 
 <p><a class="open" href="https://eliminatenoise.github.io/Interoceptomics/atlas/">Open the viewer on the website</a></p>
 
+<div data-columns="Website and download requirements">
 <table>
 <tr><th></th><th>Website</th><th>Download</th></tr>
-<tr><th scope="row">Needs</th><td>Built for any current browser that can show 3D graphics. The part of a browser that draws them is called WebGL. Run so far only in Chromium, on Linux.</td><td>The same browser, and Python 3.10 or newer.</td></tr>
+<tr><th scope="row">Needs</th><td>Built for any current browser that can show 3D graphics. The part of a browser that draws them is called WebGL. Run so far only in Chromium, on Linux.</td><td>The 3D viewer also needs Python 3.10 or newer. The single file with three cuts needs only a browser with JavaScript.</td></tr>
 <tr><th scope="row">Installs</th><td>Nothing.</td><td>Nothing. It runs on your own computer.</td></tr>
 <tr><th scope="row">Internet</th><td>Needed.</td><td>Needed only for links that lead out of the viewer, such as the links to cited papers and to the project’s website.</td></tr>
 </table>
+</div>
 
-<p>The model is a 66 MB file. On the website the first view downloads about 38 MB, because the website sends the files compressed. On a touch screen, or in a window 800 pixels wide or narrower, the download starts only when you choose Load the 3D model (37 MB), shown with a still picture of the brain; elsewhere it starts when the page opens. The wait for it was timed on 25 November 2026 in Chromium on a desktop computer, with the link held to a set speed: about 40 seconds at 9 Mbit/s, and about three and a quarter minutes at 1.6 Mbit/s, the speed of a slow phone network. It was not timed on a phone or on the published website.</p>
+<p>When you open the atlas in a window 800 pixels wide or narrower, or your device reports a coarse primary pointer (usually a touch screen), the model waits for you. Choose <strong>Load the 3D model (37 MB)</strong> on the website or <strong>Load the 3D model (66 MB)</strong> in the local copy. Otherwise the model starts loading automatically.</p>
+<p>The website transfers about 37 MB for the compressed model and about 38 MB for the first view as a whole. The progress counter in both versions measures the unpacked file, 66 MB. The wait for it was timed on 25 November 2026 in Chromium on a desktop computer, with the link held to a set speed: about 40 seconds at 9 Mbit/s, and about three and a quarter minutes at 1.6 Mbit/s, the speed of a slow phone network. It was not timed on a phone or on the published website.</p>
 
 <p>Until the model is ready, the space where it will appear shows a pale still picture of the brain, which cannot be turned, and counts the megabytes as they arrive, and the panel says that the 3D controls are still locked. The panel is the column of controls beside the model, or below it on a phone. <a href="#cuts">The three flat cuts</a> work before the model is ready.</p>
 
@@ -47,27 +54,31 @@
 <ol>
 <li><a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">Download the ZIP</a> and extract all of it into a folder.</li>
 <li>In that folder, start the viewer with the start file for your system:
+<div data-columns="Start files by operating system">
 <table>
 <tr><th>System</th><th>Start file</th></tr>
 <tr><td>Windows</td><td>Open <code>Windows.cmd</code>. Not yet tried on Windows.</td></tr>
 <tr><td>macOS</td><td>Open <code>macOS.command</code>. Not yet tried on a Mac. If macOS will not open it and offers only “Move to Trash” and “Done”: choose “Done”, then in System Settings, Privacy &amp; Security, choose “Open Anyway”, and choose “Open” when the warning returns, as Apple’s page <a href="https://support.apple.com/en-us/102445">Safely open apps on your Mac</a> describes.</td></tr>
 <tr><td>Linux</td><td>Run <code><span>sh</span> <span>Linux.sh</span></code> in a terminal in that folder.</td></tr>
-</table></li>
+</table>
+</div></li>
 <li>The start file runs in a terminal window and opens your browser on the viewer, at an address on your own computer. If the browser stays closed, copy the address that the terminal shows into the browser. Keep the terminal open while you use the viewer. To stop, press Ctrl+C in the terminal.</li>
 </ol>
 
 <h3 id="trouble">Messages when the viewer does not start</h3>
 
+<div data-columns="Startup messages and fixes">
 <table>
 <tr><th>Message or symptom</th><th>Cause and action</th></tr>
 <tr><td>“Python 3.10 or newer was not found”</td><td>Install Python 3.10 or newer (free from <a href="https://www.python.org/downloads/">python.org</a>) so that <code>python3</code> or <code>python</code> works in a terminal, then run the start file again. Or use the viewer on the website.</td></tr>
 <tr><td>“The viewer’s files are missing.”, or “can’t open file” with the name <code>launch.py</code> after using a start file</td><td>The start file is not beside the other files. Extract the whole ZIP into a folder and start it there.</td></tr>
 <tr><td>“No such file or directory”, or another message that a file cannot be opened, with the name <code>Linux.sh</code> or <code>launch.py</code>, after typing the command yourself</td><td>The terminal is not in the viewer’s folder (a terminal opened from the system’s menu starts in the home folder). Move it there with <code>cd</code> and the folder’s path, and run the command again.</td></tr>
 <tr><td>The terminal shows an address and no browser opens</td><td>Copy the address into your browser. To get the address without the start file trying to open a browser, run <code><span>python3</span> <span>-B</span> <span>launch.py</span> <span>--no-browser</span></code> in the folder.</td></tr>
-<tr><td>“This page cannot start the viewer”</td><td>The page was opened straight from the folder. Its address begins with <code>file://</code>, and the browser will not run the viewer that way. Close the page and use the start file, or the website.</td></tr>
+<tr><td>“Open the atlas from this folder”</td><td>Choose <strong>Open three linked cuts</strong> to explore the atlas immediately. To turn the model in 3D, use the start file for your computer.</td></tr>
 <tr><td>“The model files couldn’t load.”</td><td>Reload the page. If you use the download and the message returns, extract a fresh copy of the whole ZIP and start that copy. <strong>Technical details</strong> under the message shows the error.</td></tr>
-<tr><td>“The browser couldn’t start 3D graphics.”</td><td>Use a browser with WebGL switched on.</td></tr>
+<tr><td>“The browser couldn’t start 3D graphics.”</td><td>Choose <strong>Open three flat cuts</strong> to use the atlas without WebGL. For the 3D model, use a browser with WebGL switched on.</td></tr>
 </table>
+</div>
 
 <p>So far the viewer has been run on Linux, in Chromium. The Windows and macOS start files have not yet been tried on those systems. The viewer has not been tried on a phone, only in Chromium’s emulation of one. Report a failure on <a href="https://github.com/eliminatenoise/Interoceptomics/issues">the project’s issue list</a>.</p>
 
@@ -79,7 +90,7 @@
 
 <ul>
 <li>A <em>region</em> is one named part of the atlas. Its <em>atlas number</em> is the number that the atlas gives it.</li>
-<li>A <em>voxel</em> is one 0.5 mm cube of the atlas grid. Every voxel carries the number of one region, or 0 for none.</li>
+<li>A <em>voxel</em> is one 0.5 mm cube of the atlas grid. It carries a region number or 0 if the atlas leaves it unlabelled. Zero alone cannot tell you whether tissue is present.</li>
 <li>A <em>cut</em> is a flat slice through that grid. A <em>tile</em> is one voxel as a cut shows it.</li>
 <li>A <em>surface</em> is the skin that the viewer draws around a region, or around several regions merged together.</li>
 </ul>
@@ -94,6 +105,7 @@
 
 <h3 id="look">Turn, zoom and choose a view</h3>
 
+<div data-columns="Move and zoom the model">
 <table>
 <tr><th>To</th><th>Do this</th></tr>
 <tr><td>Turn the model</td><td>Drag. From the keyboard: Shift and the arrow keys.</td></tr>
@@ -103,9 +115,11 @@
 <tr><td>Choose a region on the model</td><td>Click or tap the region. This works in the views <strong>Insula exposed</strong> and <strong>Deep regions</strong>.</td></tr>
 <tr><td>Go back to the start of a view</td><td><strong>Reset view</strong> returns to the starting angle and zoom of the view you chose.</td></tr>
 </table>
+</div>
 
 <p>The brain has a left and a right half. The atlas labels almost only the left one, so every view shows the left half. <strong>Starting view</strong> offers four views:</p>
 
+<div data-columns="Views of the model">
 <table>
 <tr><th>View</th><th>What it shows</th></tr>
 <tr><td><strong>Inner face (medial)</strong></td><td>The flat inner face, where the two halves of the brain meet. Medial means towards the midline, the boundary between the left and right halves of the head.</td></tr>
@@ -113,21 +127,25 @@
 <tr><td><strong>Insula exposed</strong></td><td>The whole outer surface is hidden to show the insula. That hides far more than the folds that cover the insula in a real brain.</td></tr>
 <tr><td><strong>Deep regions</strong></td><td>The outer surface and the insula are both hidden. What is left stays where it sits in the head, so one deep region can still stand in front of another.</td></tr>
 </table>
+</div>
 
 <p>The letters A, S and R mark the anterior, superior and anatomical right axes as the brain turns. When an axis points nearly straight toward the observer, its label carries ⊙. The opposite direction carries ⊗.</p>
 
-<p>The four views leave out most of the white matter and all the fluid spaces. White matter is the bundles of nerve fibres that join the regions to one another. The views leave out the white matter of the forebrain and five of its fibre bundles; some other white matter is drawn, as part of larger surfaces. The forebrain is the largest part of the brain: the two cerebral hemispheres (the large folded masses that make up most of each half of the brain) and the parts deep between them. The fluid spaces are the cavities that hold the fluid bathing the brain: the ventricles and the canals that join them, which the atlas divides into nine regions. These fifteen regions (the white matter of the forebrain, which the atlas counts as one region, with its five fibre bundles and the nine fluid spaces) hold almost a third of the atlas’s labelled voxels (2,238,813 of 6,999,201), which are the voxels that belong to a region.</p>
+<p>The four views leave out most of the white matter and all the fluid spaces. White matter is the bundles of nerve fibres that join the regions to one another. The views leave out the white matter of the forebrain and five of its fibre bundles; some other white matter is drawn, as part of larger surfaces. The forebrain is the largest part of the brain: the two cerebral hemispheres (the large folded masses that make up most of each half of the brain) and the parts deep between them. The fluid spaces are the cavities that hold the fluid bathing the brain: the ventricles and the canals that join them, which the atlas divides into nine regions. These fifteen regions (the white matter of the forebrain, which the atlas counts as one region, with its five fibre bundles and the nine fluid spaces) hold almost a third of the atlas’s labelled voxels (2,238,813 of 6,999,201).</p>
 
+<div data-columns="White matter and fluid spaces">
 <table>
 <tr><th>Control</th><th>Effect</th></tr>
 <tr><td><strong>Show white matter and fluid spaces</strong>, under <strong>Reset view</strong></td><td>Draws these fifteen regions, in grey. The white matter of the forebrain and the fluid spaces are also see-through, so the regions inside and behind them stay in sight. They are a 36 MB download, so they stay off until you ask. They show best with <strong>Deep regions</strong>.</td></tr>
 <tr><td><strong>Hide white matter and fluid spaces</strong></td><td>Takes them away again.</td></tr>
 </table>
+</div>
 
 <h3 id="colours">Colour groups</h3>
 
 <p><strong>Colour groups</strong> chooses the colours:</p>
 
+<div data-columns="Region colours">
 <table>
 <tr><th>Choice</th><th>Colours</th></tr>
 <tr><td><strong>All three groups</strong></td><td>Blue, copper and purple at once.</td></tr>
@@ -136,21 +154,26 @@
 <tr><td><strong>Integration: where the two meet</strong></td><td>Purple: regions that this project places where the two meet. Every coloured region is one of them.</td></tr>
 <tr><td><strong>No colours</strong></td><td>Plain anatomy.</td></tr>
 </table>
+</div>
 
 <p>A region is drawn in one colour at a time. With <strong>All three groups</strong>, a region that belongs to more than one group has the colour of one of its groups, so the colour alone does not give all its groups. With a single group chosen, every region that belongs to it takes that group’s colour.</p>
 
-<p>Which region gets which colour is this project’s reading of published sources, not a measurement. The viewer lists 54 sources, and 49 of them are cited for at least one region. To see the reading for one region, select it and open <strong>Evidence and limits</strong>: why the region is coloured or left plain, what its outline leaves out, and links to the sources. The line under the region’s name lists all its colour groups, or says that it has none.</p>
+<p>The colour groups reflect the project’s interpretation of published work. No brain activity was measured. The viewer lists 54 sources. The notes for individual regions cite 49 of them.</p>
+
+<p>Select a region in the 3D model to see its colour groups, if any, below its name. Open <strong>Evidence and limits</strong> for its notes. In the three flat cuts, select a labelled voxel and open <strong>Evidence and limits for this region</strong>. The notes link to sources for 99 of 141 regions. Of the 42 without links, seven belong to colour groups.</p>
 
 <h3 id="find">Find a region and show it alone</h3>
 
 <p>Type a name, an abbreviation or an atlas number into <strong>Find a region</strong> (for example <code>insula</code>, <code>VPL</code> or <code>13230</code>) and pick from the list under it. The list has three groups. The group states what the model can do with the region:</p>
 
+<div data-columns="Ways to show a region">
 <table>
 <tr><th>Group in the list</th><th>Regions</th><th>What you can do</th></tr>
 <tr><td><strong>Can be shown alone</strong></td><td>54 regions with a surface of their own, and five ready-made groups of them, such as the whole insula.</td><td><strong>Show it alone</strong> hides everything else. <strong>Zoom to it</strong> centres the region and zooms in. <strong>Show the whole brain</strong> brings the rest back. For some regions <strong>Zoom to it</strong> can be chosen only while the region is shown alone: for the twenty regions drawn only when you ask, listed below, and for VPL, VPM, the parietal operculum and the red nucleus (a small region deep in the brain).</td></tr>
 <tr><td><strong>Part of a larger surface</strong></td><td>82 regions merged into larger surfaces.</td><td>Selecting one turns its part of the larger surface dark grey where that surface is in sight. It cannot be shown alone.</td></tr>
 <tr><td><strong>Named only, no surface</strong></td><td>Nuclei (clusters of nerve cells) of the thalamus that the atlas names, five in all: mediodorsal nucleus of thalamus (MD), lateral posterior nucleus of thalamus (LP), ventral lateral nucleus of thalamus (VL), centromedian nucleus of thalamus (CM) and parafascicular nucleus of thalamus (Pf). The thalamus is a mass of grey matter (tissue where the bodies of the nerve cells lie) deep in the middle of the brain.</td><td>Their notes can be read. They lie inside the thalamus, and no point of any surface in the model belongs to them.</td></tr>
 </table>
+</div>
 
 <p>Those three groups are all 141 of the atlas’s regions. Picking from the list can change <strong>Starting view</strong>: a region of the insula, or the whole insula, turns it to <strong>Insula exposed</strong>; anything else under <strong>Can be shown alone</strong> turns it to <strong>Deep regions</strong>, except the regions whose <strong>Zoom to it</strong> waits for <strong>Show it alone</strong>. Of those, VPL, VPM, the red nucleus and the twenty regions drawn only when you ask keep the view. The parietal operculum, which has a surface of its own and is also part of the brain’s outer surface, acts as a cortical region under <strong>Part of a larger surface</strong> does: picked in <strong>Inner face (medial)</strong> or <strong>Outer face (lateral)</strong>, either keeps the view; picked in <strong>Insula exposed</strong> or <strong>Deep regions</strong>, either turns it to <strong>Outer face (lateral)</strong>, which shows little or nothing of many of these cortical regions: those on the inner face or the underside (for example the cingulate gyrus and the precuneus) and those deep in the groove along the side (for example the frontal operculum). Use <strong>Inner face (medial)</strong> for those on the inner face; the flat cuts show every region. <strong>Show the whole brain</strong> then returns to the view that is chosen.</p>
 <p>While isolation is off, selecting an individual region with its own surface in the active preset preserves the camera angle, position and zoom. A region assigned to a different preset still switches the view.</p>
@@ -163,30 +186,36 @@
 
 <p>The ventral posterior lateral nucleus (VPL) and the ventral posterior medial nucleus (VPM) are two sensory nuclei that lie side by side in the thalamus, deep in the middle of the brain. In their names ventral means lower, posterior further back, lateral nearer the side and medial nearer the midline. Select either, then choose <strong>Compare VPL and VPM</strong>. The two surfaces appear together, VPL in blue and VPM in copper; these colours tell the two apart and are not the colour groups.</p>
 
+<div data-columns="Compare VPL and VPM">
 <table>
 <tr><th>Control</th><th>Effect</th></tr>
 <tr><td><strong>From front</strong>, <strong>From above</strong>, <strong>Frame both</strong></td><td>Move the camera (the viewpoint from which the model is drawn).</td></tr>
 <tr><td><strong>Show the faces they share</strong></td><td>Turns both surfaces transparent and marks in gold the 481 grid faces (120.25 mm²) where the atlas has the two regions touch.</td></tr>
-<tr><td><strong>Show cuts through VPL and VPM</strong></td><td>Opens the grid itself, one 0.5 mm layer at a time. Choose a <strong>Direction of the cut</strong> and a <strong>Position of the cut</strong>. A violet frame shows in 3D where the cut lies. While the cuts are open the button reads <strong>Hide the cuts</strong> and closes them.</td></tr>
+<tr><td><strong>Show cuts through VPL and VPM</strong></td><td>Shows a block of the grid in 0.5 mm layers. It labels only VPL and VPM. A grey tile can carry another region’s number in the full atlas. Choose a <strong>Direction of the cut</strong> and a <strong>Position of the cut</strong>. A violet frame shows in 3D where the cut lies. While the cuts are open the button reads <strong>Hide the cuts</strong> and closes them.</td></tr>
 <tr><td><strong>Return to prior view</strong>, or the Escape key</td><td>Puts everything back as it was.</td></tr>
 </table>
+</div>
 
 <h3 id="cuts">The three flat cuts</h3>
 
 <p><strong>Open three flat cuts</strong> shows three cuts that cross at one voxel: one parallel to the face (coronal), one parallel to the side of the head (sagittal) and one horizontal (axial). The cuts read the whole atlas grid, so they show all 141 regions, including the little that the atlas labels on the right side.</p>
 
+<div data-columns="Three flat cuts">
 <table>
 <tr><th>Control</th><th>Effect</th></tr>
-<tr><td>A tile, or the slider under a cut</td><td>Moves the crossing point. From the keyboard the arrow keys step one voxel at a time, and ten with Shift held. On a phone a voxel is smaller than a fingertip, so type its position instead.</td></tr>
+<tr><td>A tile, or the slider under a cut</td><td>Moves the crossing point. Press Tab to focus a cut. The arrow keys move one voxel within it, or ten with Shift held. On a phone a voxel is smaller than a fingertip, so type its position instead.</td></tr>
 <tr><td><strong>R (mm)</strong>, <strong>A (mm)</strong>, <strong>S (mm)</strong> and <strong>Go to voxel</strong></td><td>Go to a position typed in millimetres. R grows to the right, A to the front and S upwards. <a href="source-technical.html#axes">The source page</a> states where the three axes start.</td></tr>
 <tr><td><strong>Find a region</strong>, <strong>Side</strong> and <strong>Show voxel in all three cuts</strong></td><td>The first is a line that unfolds when chosen. Type a name, an abbreviation or an atlas number into it, pick the region under <strong>Matching region</strong>, choose a side, then choose the button. The crosshair (the mark where the three cuts cross) lands on a voxel that carries that region’s number. The viewer then ticks <strong>Highlight the selected region</strong> and unfolds <strong>Volume of the selected region</strong>.</td></tr>
 <tr><td><strong>Highlight the selected region</strong></td><td>Paints the region under the crosshair gold in all three cuts.</td></tr>
-<tr><td><strong>Volume of the selected region</strong></td><td>A line that unfolds when chosen. It counts the region’s voxels on the left, on the midline (the boundary between the left and right halves of the head) and on the right, and gives the volume in cubic millimetres. Each voxel is 0.125 mm³.</td></tr>
+<tr><td><strong>Evidence and limits for this region</strong></td><td>Shows available notes and source links for the labelled voxel under the crosshair. Some entries have no links.</td></tr>
+<tr><td><strong>Volume of the selected region</strong></td><td>A line that unfolds when chosen. It counts the region’s voxels on the left, on the midline (the boundary between the left and right halves of the head) and on the right, and gives the volume in cubic millimetres. Each voxel is 0.125 mm³. The viewer hides the table for an unlabelled voxel (0). Select a labelled tile to see the counts. A count of 0 in the Right row means no voxel on the right carries the selected region’s number.</td></tr>
 <tr><td><strong>Back to the 3D model</strong></td><td>Returns to the model’s panel.</td></tr>
 </table>
+</div>
 
 <p>Besides VPL and VPM, one region has cuts of its own. Search for <code>PaO</code>, the parietal operculum, and select it.</p>
 
+<div data-columns="Cuts through the parietal operculum">
 <table>
 <tr><th>Control</th><th>Effect</th></tr>
 <tr><td><strong>Show cuts through the parietal operculum</strong></td><td>Steps through every layer of the grid that contains the region. While the cuts are open the button reads <strong>Hide the cuts</strong> and closes them.</td></tr>
@@ -195,6 +224,7 @@
 <tr><td><strong>Show this cut in 3D</strong></td><td>Moves the camera to the layer you are reading.</td></tr>
 <tr><td><strong>Open the flat cuts at this voxel</strong></td><td>Carries the voxel you marked into the three flat cuts. The cuts through VPL and VPM have the same button.</td></tr>
 </table>
+</div>
 
 <h3 id="measure">Measure between two voxels</h3>
 
@@ -203,7 +233,7 @@
 <ol>
 <li>Mark a voxel: pick a tile, or type its position under <strong>Go to a position</strong> and choose <strong>Go to voxel</strong>. Choose <strong>Set A</strong>.</li>
 <li>Mark another voxel and choose <strong>Set B</strong>. The panel gives <strong>B minus A</strong> along each axis and the <strong>Straight-line distance</strong>, in millimetres. Both points stay while you change cuts.</li>
-<li><strong>Follow the ruler through the cuts</strong> lists how much of the line lies in each region, in order from A to B. Choose a row to jump to where that stretch begins.</li>
+<li><strong>Follow the ruler through the cuts</strong> reads the whole grid from A to B and lists the length of each stretch within a region. It also measures stretches through unlabelled voxels (0). Choose a row to jump to the first voxel of that stretch.</li>
 <li><strong>Clear A and B</strong> starts again.</li>
 </ol>
 
@@ -213,12 +243,14 @@
 
 <h3 id="return">Save a view and open it again</h3>
 
+<div data-columns="Save and reopen a view">
 <table>
 <tr><th>Control</th><th>Where</th><th>Effect</th></tr>
 <tr><td><strong>Copy saved view</strong></td><td>Under the cut: in the three flat cuts (at the foot of the panel, below the three boxes), in the cuts through the parietal operculum and in the cuts through VPL and VPM. In the last two it is greyed out until a tile is picked.</td><td>Gives a short piece of text for the voxel you are looking at.</td></tr>
 <tr><td><strong>Open saved view</strong>, <strong>Saved view text</strong> and <strong>Open view</strong></td><td>The first is a line near the top of the 3D model’s panel that unfolds when chosen and shows the other two. That panel is hidden while the three flat cuts are open: choose <strong>Back to the 3D model</strong> first.</td><td>Paste the text into the box and choose the button to return to that voxel. Cuts through the parietal operculum or through VPL and VPM open further down the panel (on a phone, further down the page).</td></tr>
 <tr><td><strong>Copy measurement</strong></td><td>In the ruler, under the two points. It can be chosen once A and B are both set.</td><td>Does the same for a pair of points and the distance between them.</td></tr>
 </table>
+</div>
 
 <p>If the browser will not let the page use the clipboard, the text appears under the button for you to copy by hand. The same text also works at the end of the viewer’s address.</p>
 
@@ -248,5 +280,50 @@
 <p><small><a href="source-technical.html">Where the anatomy comes from, and how to read its coordinates</a> · <a href="licenses/index.html">Licence texts</a> · <a href="MANIFEST.json">Every file of the download with its size and checksum</a> (a plain-text file; a checksum is a short code worked out from the file’s bytes) · <a href="https://eliminatenoise.github.io/Interoceptomics/">Project page</a></small></p>
 </main>
 <script>for(const a of document.querySelectorAll('nav a+a:not([aria-current])'))a.onclick=()=>{a.hash=location.hash}</script>
+<script>
+{
+  const boxes = document.querySelectorAll('div[data-columns]')
+  const fit = box => {
+    const wide = box.scrollWidth > box.clientWidth
+    const hint = box.previousElementSibling
+    hint.hidden = !wide
+    if (wide) {
+      box.tabIndex = 0
+      box.setAttribute('role', 'region')
+      box.setAttribute('aria-label', box.dataset.columns)
+      box.setAttribute('aria-describedby', hint.id)
+    } else {
+      if (document.activeElement === box) box.tabIndex = -1
+      else box.removeAttribute('tabindex')
+      box.removeAttribute('role')
+      box.removeAttribute('aria-label')
+      box.removeAttribute('aria-describedby')
+    }
+  }
+  const observer = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const {target} of entries) fit(target.closest('.wide'))
+  })
+  boxes.forEach((box, index) => {
+    const hint = document.createElement('p')
+    hint.className = 'wide-hint'
+    hint.id = 'wide-hint-' + index
+    hint.textContent = 'Swipe sideways or use the arrow keys.'
+    hint.hidden = true
+    box.before(hint)
+    box.className = 'wide'
+    box.addEventListener('blur', () => {
+      if (box.tabIndex === -1) box.removeAttribute('tabindex')
+    })
+    if (observer) {
+      observer.observe(box)
+      observer.observe(box.querySelector('table'))
+    }
+  })
+  if (!observer) {
+    boxes.forEach(fit)
+    window.addEventListener('resize', () => boxes.forEach(fit))
+  }
+}
+</script>
 </body>
 </html>
