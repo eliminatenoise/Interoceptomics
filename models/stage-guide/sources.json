@@ -221,7 +221,7 @@
     }
   },
   "file_blobs": {
-    "docs/stages/README.md": "8ed156a7e156fa3cf88d84ca0fc3f57d5b7544ff",
+    "docs/stages/README.md": "326e5bf5cc71f7c5d199023cb27cc15db6e99a1e",
     "docs/stages/area2-hand-force/compare.js": "b8528ffee44c093c00a2e21cce48d1f66cff97b0",
     "docs/stages/area2-hand-force/index.html": "09eef93ba7dfc7c707cf8ab33ec1895cbd2bc9df",
     "docs/stages/area2-hand-force/results.json": "5e231f13e6569bd89827d03aa26781efd3598987",
@@ -233,7 +233,7 @@
     "docs/stages/chest-vibration-v2/results.json": "63ce797fea6673abe71f30d84762e0c048302407",
     "docs/stages/chest-vibration-v2/style.css": "78e20010a5550257d2a1d1df15d961b012c6428c",
     "docs/stages/chest-vibration-v2/technical.html": "9bc76b5b8c0831f3a15e4b4f660b86d887f91ecf",
-    "docs/stages/companions.js": "ce6db5e9bf0a29eab3b3b128057327f3379ddef8",
+    "docs/stages/companions.js": "beb49dbf4daf8d5c1f5a6ac06c838bf52e742801",
     "docs/stages/finger-angle-test/NOTICE.md": "02076ce687dfe97d66662629b42725ee1a71917f",
     "docs/stages/finger-angle-test/index.html": "a9a70af6b088989d48be48416d675831e3ca669c",
     "docs/stages/finger-angle-test/results.json": "dec210be846067bbffe73b9c7499eb90afce89b5",
@@ -266,7 +266,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
-    "docs/stages/index.html": "985b6e4f6b6cd263e66f92b54ac0e2244a45ed7d",
+    "docs/stages/index.html": "26879abc5229ab67e7a8dd72387a8f6c422b93b0",
     "docs/stages/insole-pressure/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/insole-pressure/SOURCE.json": "a7e514913c83544d730ca6cbaed86d306aa1ba4a",
     "docs/stages/insole-pressure/exercise.css": "62cd422a64b0e3b50e6b4c06ff851201405606f3",
@@ -298,9 +298,9 @@
     "docs/stages/recording/ramp-summary.js": "f07dda0639fd1f099f6ddbb2c7993123b4c88f46",
     "docs/stages/recording/wrist.js": "98c6f1a27331814adc6a873ff6fb21de30443cd8",
     "docs/stages/roadmap.js": "29103a81c867bd3396e97709b52fe4f52ebfb4dd",
-    "docs/stages/simple.html": "52036e8cb9ff0d369d3e7c9632e92471fa439aa3",
+    "docs/stages/simple.html": "959b6f1a62e2c0b49c57058132423fb97e96d62a",
     "docs/stages/style.css": "8563f19ef6a938f74dede185928e869d2c406996",
-    "docs/stages/technical.html": "d62f36b2e31fca491ac9df1d3444ad9e1218739d",
+    "docs/stages/technical.html": "b5c02a173c5e6334e2b42cd5a4e5e86518cd422c",
     "docs/stages/walking-force-forecast.html": "34306a02261402878d473d3232aaad5d15af7f52",
     "docs/stages/walking-pass-count/compare.js": "490791b84bd6f9e91f148f02cfcabaea8af63d25",
     "docs/stages/walking-pass-count/index.html": "4d9373e263011b60a83508674f54fe8365651cf2",
@@ -622,7 +622,7 @@
     "docs/stages/recording/orientation/packet.json": "ef8e932449ab6a42f97af896b682540bffa6514c",
     "docs/stages/recording/orientation/view.js": "c2dd08926e5adeffda10969fa8856fd40a7b20d3",
     "docs/stages/recording/orientation/style.css": "108f3b1e8fce3c99b2a3fab220e15b1cfd03f427",
-    "docs/START.html": "b054beb8ffac2913f3b733e14cd8e03ed9dc365a",
+    "docs/START.html": "06ed9c9ebd91a161cf7dbb2d068d2f2f86e3fc36",
     "docs/stages/recording/treadmill/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
     "docs/stages/recording/treadmill/SOURCES.md": "9ad378d114910f777b6f568af520ba12430531c5",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "52214626cc16ffa403e8a5138a062b46b5c4def6",
@@ -702,7 +702,7 @@
     "docs/inside/recording-forecast.html": "b9ce42f1b9fdb462df3abb4a5c1e343c2dc7ed059934df82e2b6cf5974542f47",
     "docs/inside/style.css": "53583e6efddcb09f00f05997ab9fa55764d7adf32cede6d41735bcef8152a699",
     "docs/inside/viewer.js": "4ff8d4d47526ef3a50747f3a62e421f4a801475df471ec4f379d1b690728fc15",
-    "docs/stages/README.md": "ff679aa5f51aef3bacc2d891fb18c28a064163c81c200b19c229b72ce6decbf0",
+    "docs/stages/README.md": "26aa3a9daabc577a293ec6a58aef2f3857da5d6c344377a20555682648a427df",
     "docs/stages/area2-hand-force/compare.js": "127c1c1e3242a9198ca9f8ceba05b103b346c1a92c78d30f9c1906a7853860b7",
     "docs/stages/area2-hand-force/index.html": "9392254c6932d16772e13c56396cb28f1c4b050c6118f2d72fd7ae637fb7ad36",
     "docs/stages/area2-hand-force/results.json": "e1569226aeef2cf9d5e9511edc8b81f48a0df313e4dfbaa75174a27faf9554e8",
@@ -714,7 +714,7 @@
     "docs/stages/chest-vibration-v2/results.json": "4d418dc5f0f667f2d5b7efe5e84f9ce58a349f687883133b8973db52352f377e",
     "docs/stages/chest-vibration-v2/style.css": "c452f741b08fad08dd5018d0aa68f63705564f1ee385c307f71216417733daed",
     "docs/stages/chest-vibration-v2/technical.html": "bdd621aaf0173e25ff1bbd0259358cab621b7fd3397a6261fdc495bca3ca12c8",
-    "docs/stages/companions.js": "ccd029870964391c162149243f155bf278b9ad6bf5bbf37cc2398bb527707307",
+    "docs/stages/companions.js": "9c17b4ef4484751c2390f1a58bbdfec056800eb2e302c7ed62b520dbc43040df",
     "docs/stages/finger-angle-test/NOTICE.md": "f299b19f56aea960140f0220fa0eb59e8398e168165d22874a5dc09831fa8ce5",
     "docs/stages/finger-angle-test/index.html": "86e72ecda184366fd0e9dbb89bc00a3b5135df12e0f8046fb9b0630d318cfa9e",
     "docs/stages/finger-angle-test/results.json": "f838dadebbc6a1f1536204ac63e7a7fa82ba604ff8d57a2f75802944023e014b",
@@ -747,7 +747,7 @@
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
-    "docs/stages/index.html": "a5f52902f21feb90c3344959a5fd1ebbd5bcf420a91ad063bba7202e5b2458b5",
+    "docs/stages/index.html": "87818e4df0954f079d6aeafad9c29fb741d35778be4e325fff9b81bb658a1f8e",
     "docs/stages/insole-pressure/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/insole-pressure/SOURCE.json": "7885a4ff4c036742d07d95c33c560d8cd053cccaecb40b887bbfb642b55ec274",
     "docs/stages/insole-pressure/exercise.css": "4687aaea0e8bf959a056c74c6e4974e7472786d19988c51de7dc7bdc22721eb0",
@@ -798,9 +798,9 @@
     "docs/stages/recording/wtrack/view.js": "48964640aa01e8fb832fc8e07aed8fc5c8c5458e349342ce318efe34ed906b46",
     "docs/stages/roadmap.js": "65be12ed7f759c55e735f2886707c9aa25f4171772499d48527e1c37849b162e",
     "docs/stages/scene.js": "a010b3bedae2053632f43647401ce841a1bd1b1e2628568123448e8f5c9d93e5",
-    "docs/stages/simple.html": "5b94b04fc517442b3507cad3ebfc268fbca921459b3c6bc92d3beec037c3f6ea",
+    "docs/stages/simple.html": "eb27fd12653e78b3674fc7e45d16bab748110abb96b5db1a06e999e82a5ec05f",
     "docs/stages/style.css": "c488d62a54d5a8489a4f504ac59e3d6ad351f041768e4605df61733f78365692",
-    "docs/stages/technical.html": "885199af23de77a4c77994e2be27763bb8964f76eee44dcc0546d055f7f1e3e1",
+    "docs/stages/technical.html": "f014f3e090414de7bc4c39d32c921dfc94b815fe168a407b4aba094c488d0ad2",
     "docs/stages/walking-force-forecast.html": "41bc5a3993a5d366b8cc76ba2f09fc9374651d9061b70b6e32c648b1e4aa512c",
     "docs/stages/walking-pass-count/compare.js": "6c63bb0644d5c50611914c0fb7d6b723ff3a3771ce74d861305f6ba0bca9a740",
     "docs/stages/walking-pass-count/index.html": "500b3e5f30c60013bcbd623974b6f86f00f0c33b3c0a38b7a8bc3c2dd2f020ee",
@@ -1102,7 +1102,7 @@
     "docs/stages/recording/orientation/packet.json": "277f1235b5e7bdb9bd51718d8f28b5fb21edfa4f330979f6659269293d1aa557",
     "docs/stages/recording/orientation/view.js": "9e59413a2f0930838cf74ac2f76b8fba80a1e61eecf96f44e92999c64907d29c",
     "docs/stages/recording/orientation/style.css": "aa0efcc6dadbe253a1998a513bf409e3d2afa2eb07550970326c2d99502d0326",
-    "docs/START.html": "f6d6c8b951114cfc9daaf91da89a186255bbdbc31a3eb00a22efdd08ebeee5ba",
+    "docs/START.html": "eb04462805c12c004e9d9755be478d7cad3aa0097cc5398029d6e8e9ffb07266",
     "docs/stages/recording/treadmill/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
     "docs/stages/recording/treadmill/SOURCES.md": "dae36b6f81ad7b625a97127ab95356efe23a98790a4107b59e36b6a4d20b9915",
     "docs/stages/recording/treadmill/floor-force/panel.mjs": "5c6a277cc61a48164ed889153022a34f1b40dfb2915ac108070134e2778e6a7b",
@@ -1310,11 +1310,18 @@
     "game_url": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/",
     "optional_archive": {
       "filename": "NeuroSurge-Lite.zip",
-      "release": "neurosurge-finger-reach-20261212",
-      "download_url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-finger-reach-20261212/NeuroSurge-Lite.zip",
-      "bytes": 83668054,
-      "sha256": "9d4a5225b194521ed37126ee6616a361757aad0a1beb5d933e6f1519b70a33f0",
+      "release": "neurosurge-turn-labels-20261212",
+      "download_url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-turn-labels-20261212/NeuroSurge-Lite.zip",
+      "bytes": 83669814,
+      "sha256": "dc71f2acc5e7eba38ca5d5e2c06c3196a0f11a699c1b60210aa9b0424753aaf2",
       "compatible_archives": [
+        {
+          "filename": "NeuroSurge-Lite.zip",
+          "release": "neurosurge-finger-reach-20261212",
+          "download_url": "https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-finger-reach-20261212/NeuroSurge-Lite.zip",
+          "bytes": 83668054,
+          "sha256": "9d4a5225b194521ed37126ee6616a361757aad0a1beb5d933e6f1519b70a33f0"
+        },
         {
           "filename": "NeuroSurge-Lite.zip",
           "release": "neurosurge-touch-surface-20261212",
@@ -1544,15 +1551,15 @@
     "presentation": "separate browser tab",
     "stage": "virtual-challenge",
     "game_source_repository": "https://github.com/eliminatenoise/NeuroTranslation",
-    "game_source_commit": "873e964f05c6bf4bc72cd3789beae8a6d224442d",
+    "game_source_commit": "d4b94a4c82a146e35f33ee7407ea4881867a4e73",
     "upstream_game_source": {
       "repository": "https://github.com/eliminatenoise/NeuroSurge",
       "commit": "e1d10292760d4aa9b9cec63071072353843f1984"
     },
     "online_camera_controls": {
       "preview": "https://eliminatenoise.github.io/NeuroTranslation/previews/neurosurge/",
-      "commit": "873e964f05c6bf4bc72cd3789beae8a6d224442d",
-      "guide": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-finger-reach-20261212"
+      "commit": "d4b94a4c82a146e35f33ee7407ea4881867a4e73",
+      "guide": "https://github.com/eliminatenoise/NeuroTranslation/releases/tag/neurosurge-turn-labels-20261212"
     }
   },
   "public_repository": "https://github.com/eliminatenoise/Interoceptomics",
@@ -1804,8 +1811,8 @@
     "bialystok_report": "https://github.com/eliminatenoise/NeuroTranslation/tree/ea918f9283ee19d8d635edd763ebbaadf4561fc7/benchmarks/delayed-floor-force/recurrent/bialystok"
   },
   "stage_guide_download": {
-    "tag": "stage-guide-finger-reach-20261212",
-    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-finger-reach-20261212/Interoceptomics-Stage-Guide.zip"
+    "tag": "stage-guide-turn-labels-20261212",
+    "url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-turn-labels-20261212/Interoceptomics-Stage-Guide.zip"
   },
   "walking_force_gap_evidence": {
     "benchmark_commit": "24ad7fb235e007f748edc4f100796aec3fef4f3c",
@@ -1853,7 +1860,7 @@
     "simple": "docs/stages/muscle-pressure/index.html",
     "technical": "docs/stages/muscle-pressure/technical.html",
     "data": "docs/stages/muscle-pressure/study-data.json",
-    "packaged_companion_registry_sha256": "5fbeea58911ab0a9834371ddbbf2c58f37c762765bae91cf5ec96a3560766c36",
+    "packaged_companion_registry_sha256": "3da1d49ed795aafb07cf1601d84e0700e9df49a39eb169d9c2d554bcd29b5334",
     "reference_anatomy": "docs/stages/muscle-pressure/forearm.json",
     "renderer": "docs/stages/muscle-pressure/forearm-renderer.mjs",
     "inspection": "Select visible atlas surfaces, expose the radius or ulna, or inspect the illustrative surface probe. The same pooled force trace is available at each example site."
