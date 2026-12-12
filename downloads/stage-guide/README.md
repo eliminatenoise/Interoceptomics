@@ -1,6 +1,6 @@
 # Offline experiment guide
 
-[Download the current Stage Guide (ZIP)](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-brain-sections-20261213/Interoceptomics-Stage-Guide.zip)
+[Download the current Stage Guide (ZIP)](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-guidance-20261213/Interoceptomics-Stage-Guide.zip)
 
 To locate a point in three brain sections, open **START-HERE.html** in the extracted folder and choose **Open three linked brain sections**. This link opens **www/brain-sections.html** directly. The full guide uses the launcher.
 
@@ -16,6 +16,6 @@ In **NeuroTranslate (Stage 0.1)**, open **Compare a recorded reach with a simula
 
 Under **Animal learning**, select **0.1 · NeuroTranslate**, then **Turn the sensor axes on a recorded reach**. **Open here** runs the recorded example and the fitted models inside the extracted guide.
 
-[Verify the ZIP checksum](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-brain-sections-20261213/Interoceptomics-Stage-Guide.zip.sha256). The earlier Spatial Orientation archive is available by its original filename.
+[Verify the ZIP checksum](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-guidance-20261213/Interoceptomics-Stage-Guide.zip.sha256). The earlier Spatial Orientation archive is available by its original filename.
 
 The ZIP at the top of this page contains the current guide. The older ZIP stored in this folder includes the five revised atlas evidence notes.

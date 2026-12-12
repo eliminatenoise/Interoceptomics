@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1217,
-  "bytes": 112084853,
-  "sha256": "49ccdd728118df40fbdb62dd5312d8e10b1e56a73fcf8dc99b58e661947ba17a",
-  "prior_unmodified_members": 1209,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-brain-sections-20261213/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-brain-sections-20261213/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-brain-sections-20261213",
+  "bytes": 112084928,
+  "sha256": "2b9c684b4512f7e75acaaab8596ee64e0f4aa612dfeb169bf3fa61f91498d73d",
+  "prior_unmodified_members": 1208,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-guidance-20261213/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-guidance-20261213/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-touch-guidance-20261213",
   "previous_archive": {
-    "version": "stage-guide-shoulder-drag-20261212",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-shoulder-drag-20261212/Interoceptomics-Stage-Guide.zip",
-    "bytes": 111219262,
-    "sha256": "9701ae2398ec0d0e258d45ff5f4ce0b4269ae4c99ea983df734f1da2cd8032de",
-    "commit": "a7d49366ccc2a199d16a353e506fd0e477449380"
+    "version": "stage-guide-brain-sections-20261213",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-brain-sections-20261213/Interoceptomics-Stage-Guide.zip",
+    "bytes": 112084853,
+    "sha256": "49ccdd728118df40fbdb62dd5312d8e10b1e56a73fcf8dc99b58e661947ba17a",
+    "commit": "e3e6ae5e8fca395246ab8b276b6ea9e4ef1f60a0"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
