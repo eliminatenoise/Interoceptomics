@@ -557,3 +557,10 @@ footer p {
   background: #f6e7d2;
   border-color: #d6b68e;
 }
+.intro .editions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.6rem;
+  font-size: 0.9rem;
+}

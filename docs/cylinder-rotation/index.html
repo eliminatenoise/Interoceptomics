@@ -7,7 +7,7 @@
       name="description"
       content="Turn a model of a hand-held cylinder through 18 real recordings and compare its measured angular velocity with a forecast made 100 milliseconds earlier."
     />
-    <title>How the cylinder turns · Interoceptomics</title>
+    <title>How the cylinder turns · Simple · Interoceptomics</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -20,10 +20,13 @@
     </header>
     <main class="shell">
       <div class="intro">
+        <nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
         <h1>How the cylinder turns</h1>
         <p>
-          A person carries a cylinder across a table. The sensor on its lid
-          records every twist, ten milliseconds at a time.
+          A person sitting at a table carries a small cylinder from a starting point to one of nine targets. A motion sensor on the cylinder’s lid records which way the cylinder is facing, how fast it turns and how it accelerates, once every 10 milliseconds (100 times a second). This page replays 18 of these recordings in 3D and compares a short stretch of each with a model’s forecast.
+        </p>
+        <p>
+          To begin, press Play to watch the cylinder turn, or drag the view to look at it from another side. Then choose a hand and a target to open another recording. The sections below explain the sensor readings, the forecast and the object itself.
         </p>
       </div>
       <div class="workspace">
@@ -74,7 +77,7 @@
             ><label>Destination<select id="target"></select></label>
           </div>
           <p class="hint">
-            Each hand and target opens a separate trial from one participant.
+            Each hand and target opens a separate trial. All 18 trials come from one anonymous participant.
           </p>
           <div class="line"></div>
           <h2>Sensor vector</h2>
@@ -113,16 +116,20 @@
         </div>
         <span id="trace-current" hidden></span>
         <p class="hint" id="trace-help">
-          Click the chart to pick a sample. Press an arrow key to step by 10 ms.
-          Home goes to the first sample. End goes to the last.
+          The chart shows the X, Y and Z readings across the whole trial. The two shaded bands mark the 200 milliseconds that the forecast starts from (input) and the 100 milliseconds that it forecasts (outcome). Click the chart to pick a sample. Press an arrow key to step by 10 ms. Home goes to the first sample. End goes to the last.
+        </p>
+        <p class="hint">
+          Angular velocity, from the gyroscope, is how fast the cylinder turns, in radians per second (rad/s); one radian is just over 57 degrees. Acceleration, from the accelerometer, is how quickly the cylinder’s motion speeds up or slows down, in metres per second squared (m/s²). It includes gravity, so a sensor resting upright still shows a reading. X, Y and Z are the sensor’s own three directions, which turn with the cylinder. The Sensor vector menu switches the chart and the 3D arrow between the two.
         </p>
       </section>
       <section class="forecast">
         <div>
           <h2>The next tenth of a second</h2>
           <p>
-            The model sees 20 earlier samples and the assigned target. Compare
-            its forecast with the mean of the next ten gyroscope readings.
+            A forecast here starts from a chosen moment, called the cutoff. The model is given the 20 readings before the cutoff, which cover 200 milliseconds, grouped into five blocks of four. It is also told which hand carried the cylinder, which target was assigned and how much time had passed since the recording began. From these it forecasts the average angular velocity over the next ten readings, the next tenth of a second, separately for each of the sensor’s three axes.
+          </p>
+          <p>
+            Each recording offers seven cutoffs. Choosing one moves the replay to the start of the forecast period, so you can watch the movement being forecast. The table compares, axis by axis, the measured average of the next ten gyroscope readings with the forecast. The line below the table gives the three-axis error: the straight-line distance between the measured and forecast values, with all three axes combined, in rad/s. It describes this one recording, this one stretch and one fitted version of the model, trained with random seed 17 (the starting number for the random choices made in training).
           </p>
           <label class="cutoff"
             >End of input
@@ -148,10 +155,10 @@
         </div>
       </section>
       <p class="caption">
-        These recordings helped fit the model. On 2,653 matched windows from
-        later repetitions in 24 people, its average error was 0.158 rad/s across
-        three fits. Using only the sensors, hand and elapsed time gave 0.151
-        rad/s.
+        The model learned from these 18 recordings while it was being fitted. Fitting is the step in which a model adjusts its internal numbers to match example recordings. A model usually does better on recordings it has learned from, so the forecast replayed here is not a test. Each of the 18 is the earliest usable training recording for its hand and target.
+      </p>
+      <p class="caption">
+        The test used later repetitions of the same movements by 24 people whose recordings were already part of the fitting. It was scored on 2,653 matched windows: stretches for which the same person had an earlier repetition to match. On these, the average three-axis error was 0.158 rad/s. That figure averages three separately fitted versions of the model and counts each person equally. A model given only the sensor readings, the hand and the elapsed time, without the destination, gave 0.151 rad/s, slightly lower. On these windows, knowing the destination did not lower the average error.
         <a
           href="https://eliminatenoise.github.io/NeuroTranslation/cylinder-rotation/"
           >Run the model</a
@@ -164,17 +171,15 @@
       </p>
       <section class="sources">
         <div>
-          <h2>What was in the hand?</h2>
+          <h2>The object in the hand</h2>
           <p>
-            A printed cylinder, 50 mm across and 25 mm tall. Two reflective
-            markers sit above the orange sensor. The whole assembly weighed 41
-            g.
+            The object is a printed cylinder, 50 mm across and 25 mm tall. A motion sensor in an orange case sits on its lid. Two reflective markers sit above the sensor so that the laboratory’s cameras could follow the same object. With the sensor and markers attached, the whole assembly weighed 41 g.
           </p>
           <p>
-            The instrument estimates its orientation on board. Here the first
-            pose sets the reference. The cylinder turns around a fixed centre.
-            The recording supplies no table heading, wrist angle, muscle
-            activity or nerve signals.
+            The sensor works out its own orientation, the way it is facing, from its readings. The 3D view turns the cylinder by that on-board estimate, measured from the first pose of the recording. The drawing turns about a fixed centre, so it shows how the cylinder turned and not where it travelled across the table. The recording has no table heading, wrist angle, muscle activity or nerve signals, so the page cannot show any of these.
+          </p>
+          <p>
+            The download link gives the selected recording as an animated 3D model in GLB format, a file that many 3D viewers can open.
           </p>
           <p>
             <a id="modelLink" download>Download this animated 3D model</a> ·

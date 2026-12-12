@@ -24,7 +24,7 @@ The gallery examples were part of model fitting. A separate test used later repe
 
 ## Files and verification
 
-Extract the whole ZIP. Open the launcher for your operating system or open index.html directly in a modern browser. On Linux, you can run `sh "Open on Linux.sh"`. The replay, illustrated apparatus, forecast comparisons, figures and eighteen GLB animations work offline. Source links and the companion model website use the internet. A remote link to the complete ZIP remains available from the reader.
+Extract the whole ZIP. Open the launcher for your operating system or open index.html directly in a modern browser. The launchers and index.html open the Simple edition of the reader, and technical.html opens the Technical edition; both run the same replay. On Linux, you can run `sh "Open on Linux.sh"`. The replay, illustrated apparatus, forecast comparisons, figures and eighteen GLB animations work offline. Source links and the companion model website use the internet. A remote link to the complete ZIP remains available from the reader.
 
 Each entry in recordings.js names the original measurement-X member and its SHA-256. Its rows hold elapsed seconds, three acceleration values, three gyroscope values and four orientation values. The full source measurements retain their exported precision. Its windows include each cutoff, ten-row measured mean and fitted three-axis forecast. The entry for the seed-17 model gives its weights hash. To check an extracted dataset against the gallery, run `python check-recordings.py /path/to/Output`. Python 3.10 or later suffices. Rebuild the eighteen animations with `python export-models.py`.
 

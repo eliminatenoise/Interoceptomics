@@ -5,7 +5,7 @@ import stat
 import zipfile
 
 HERE=Path(__file__).resolve().parent
-MEMBERS=['index.html','style.css','reader.js','scene.js','recording-camera.js','recordings.js','apparatus.js','METHODS.md','export-models.py',
+MEMBERS=['index.html','technical.html','style.css','reader.js','scene.js','recording-camera.js','recordings.js','apparatus.js','METHODS.md','export-models.py',
          'check-recordings.py','package.py','CC0-1.0.txt','CC-BY-4.0.txt','Open on Linux.sh','Open on Windows.cmd','Open on macOS.command',
          *(f'references/figure-{i}.png' for i in [2,4,6]),*(f'models/{side}-{i}.glb' for side in ['left','right'] for i in range(1,10))]
 
@@ -15,7 +15,7 @@ def member_bytes(name):
         shared = HERE.parent / 'viewer' / name
         return (local if local.is_file() else shared).read_bytes()
     data = (HERE / name).read_bytes()
-    if name == 'index.html':
+    if name in ('index.html', 'technical.html'):
         data = data.replace(b'../viewer/recording-camera.js', b'recording-camera.js')
     return data
 

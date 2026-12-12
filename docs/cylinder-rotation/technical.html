@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Turn a model of a hand-held cylinder through 18 real recordings and compare its measured angular velocity with a forecast made 100 milliseconds earlier."
+    />
+    <title>How the cylinder turns · Technical · Interoceptomics</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="shell nav">
+        <a href="https://eliminatenoise.github.io/Interoceptomics/"
+          >Interoceptomics</a
+        ><span>Movement atlas</span>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <nav class="editions" aria-label="Page editions"><span aria-current="page">Technical</span><a href="index.html">Simple</a></nav>
+        <h1>How the cylinder turns</h1>
+        <p>
+          A seated person carries a printed cylinder from a starting station to one of nine targets on a table. The inertial sensor on its lid records orientation, angular velocity and acceleration every 10 ms. Play a recording or turn the view, choose a hand and target, then compare the measured angular velocity with a forecast made from the preceding 200 ms.
+        </p>
+      </div>
+      <div class="workspace">
+        <section
+          class="instrument"
+          aria-label="Three-dimensional cylinder and playback"
+        >
+          <div class="instrument-head">
+            <strong>Sensor orientation</strong><span id="clipLabel"></span>
+          </div>
+          <div class="sceneWrap">
+            <canvas
+              id="scene"
+              tabindex="0"
+              aria-label="Cylinder rotated by the recorded orientation estimate" aria-describedby="camera-help"
+              >Three-dimensional cylinder orientation. Read the same recording
+              in the sensor values below.</canvas
+            >
+          </div>
+          <div class="stagefoot">
+            <span><i id="legendDot"></i><span id="legendText"></span></span
+            >
+            <div id="scene-controls" role="group" aria-label="Camera controls">
+              <button type="button" data-camera="pan" aria-pressed="false">Pan</button>
+              <button type="button" data-camera="farther">Zoom out</button>
+              <button type="button" data-camera="closer">Zoom in</button>
+              <button type="button" data-camera="reset" id="resetView">Reset view</button>
+            </div>
+            <span id="camera-help">Drag or use the arrow keys to turn. Hold Shift to pan. With two fingers, slide to pan or pinch to zoom. Scroll or press + and − to zoom. Home resets the view.</span>
+          </div>
+          <div class="transport">
+            <button id="play" type="button">▶ Play</button
+            ><label class="sr" for="clock">Sensor recording time</label
+            ><input type="range" id="clock" min="0" step="1" /><output
+              id="clockRead"
+              for="clock"
+            ></output>
+          </div>
+        </section>
+        <aside class="controls">
+          <h2>Recording</h2>
+          <div class="fields">
+            <label
+              >Hand<select id="hand">
+                <option value="left">Left hand</option>
+                <option value="right">Right hand</option>
+              </select></label
+            ><label>Destination<select id="target"></select></label>
+          </div>
+          <p class="hint">
+            Each hand and target opens a separate trial. All 18 come from one anonymous participant.
+          </p>
+          <div class="line"></div>
+          <h2>Sensor vector</h2>
+          <label class="sr" for="channel">Vector and trace</label
+          ><select id="channel">
+            <option value="gyro">Angular velocity · rad/s</option>
+            <option value="accel">Acceleration · m/s²</option>
+          </select>
+          <div class="readings" id="readings"></div>
+          <p class="hint" id="vectorHint"></p>
+          <div class="stepper">
+            <button id="prev" aria-label="Previous sensor sample">−10 ms</button
+            ><button id="next" aria-label="Next sensor sample">+10 ms</button
+            ><button id="peak">Peak turn</button>
+          </div>
+        </aside>
+      </div>
+      <section class="traceStrip">
+        <div class="traceHead">
+          <h2 id="traceTitle">Angular velocity</h2>
+          <div class="key">
+            <span class="ax">X</span><span class="ay">Y</span
+            ><span class="az">Z</span>
+          </div>
+        </div>
+        <canvas
+          id="trace"
+          tabindex="0"
+          role="slider"
+          aria-labelledby="traceTitle"
+          aria-describedby="trace-current trace-help"
+          aria-valuemin="0"
+        ></canvas>
+        <div class="bands">
+          <span>200 ms input</span><span>100 ms outcome</span>
+        </div>
+        <span id="trace-current" hidden></span>
+        <p class="hint" id="trace-help">
+          Click the chart to pick a sample. Press an arrow key to step by 10 ms. Home goes to the first sample; End goes to the last. The shaded bands mark the 200 ms input and the 100 ms outcome of the selected cutoff.
+        </p>
+        <p class="hint">
+          Angular velocity (gyroscope, rad/s) and acceleration including gravity (accelerometer, m/s²) are given about the sensor’s own X, Y and Z axes. The Sensor vector menu switches the chart and the 3D arrow between them.
+        </p>
+      </section>
+      <section class="forecast">
+        <div>
+          <h2>The next tenth of a second</h2>
+          <p>
+            The model receives the 20 samples before the cutoff as five four-sample intervals, together with the hand, the assigned target and the elapsed time. It forecasts the mean angular velocity of the next ten gyroscope readings on the three sensor axes. Each recording has seven cutoffs; choosing one moves playback to the start of the outcome. The table compares the measured and forecast means, and the readout gives the three-axis error, the Euclidean distance in rad/s, for this one recording, window and fit (the full model, seed 17).
+          </p>
+          <label class="cutoff"
+            >End of input
+            <select id="cutoff"></select
+          ></label>
+          <p id="windowText" class="hint"></p>
+        </div>
+        <div class="comparison">
+          <div class="compare-title">
+            <strong>Mean angular velocity</strong><span>rad/s</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Sensor axis</th>
+                <th>Measured</th>
+                <th>Forecast</th>
+              </tr>
+            </thead>
+            <tbody id="compare"></tbody>
+          </table>
+          <p id="miss" aria-live="polite"></p>
+        </div>
+      </section>
+      <p class="caption">
+        These recordings helped fit the model, so this replay is not a test; each is the earliest usable training recording for its hand and target. On 2,653 windows with a matching earlier repetition, from later repetitions by 24 people already represented in fitting, the average three-axis error was 0.158 rad/s across three fits, with each person weighted equally. Using only the sensors, hand and elapsed time, without the destination, gave 0.151 rad/s, slightly lower.
+        <a
+          href="https://eliminatenoise.github.io/NeuroTranslation/cylinder-rotation/"
+          >Run the model</a
+        >
+        ·
+        <a
+          href="https://eliminatenoise.github.io/NeuroTranslation/papers/cylinder-rotation/"
+          >Read the study</a
+        >
+      </p>
+      <section class="sources">
+        <div>
+          <h2>The object in the hand</h2>
+          <p>
+            A printed cylinder, 50 mm across and 25 mm tall, with the inertial sensor in an orange case on its lid and two reflective markers above it for the laboratory cameras. The whole assembly weighed 41 g.
+          </p>
+          <p>
+            The 3D view rotates the cylinder by the instrument’s on-board orientation estimate, relative to the first pose, about a fixed centre. The recording supplies no table heading, wrist angle, muscle activity or nerve signals. The download gives the selected recording as an animated GLB model.
+          </p>
+          <p>
+            <a id="modelLink" download>Download this animated 3D model</a> ·
+            <a href="METHODS.md">Methods and licences</a>
+          </p>
+          <p id="member" class="sourceID"></p>
+        </div>
+        <figure>
+          <a href="references/figure-2.png"
+            ><img
+              src="references/figure-2.png"
+              alt="Original study photograph showing the dark cylinder, orange sensor case and two reflective markers."
+          /></a>
+          <figcaption>Fig. 2 · The instrument</figcaption>
+        </figure>
+        <figure>
+          <a href="references/figure-4.png"
+            ><img
+              src="references/figure-4.png"
+              alt="Nine assigned target locations arranged in a semicircle around the starting station."
+          /></a>
+          <figcaption>Fig. 4 · The destinations</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer>
+      <div class="shell">
+        <p>
+          Measurements and figures by Tim Sziburis, Susanne Blex, Tobias
+          Glasmachers and Ioannis Iossifidis (2025).
+          <a href="https://doi.org/10.17605/OSF.IO/J3QC8">Source recordings</a>
+          ·
+          <a href="https://doi.org/10.1038/s41597-025-05576-7"
+            >Original study</a
+          >
+          · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+        </p>
+        <a
+          href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/cylinder-rotation.zip"
+          >Download the complete offline atlas</a
+        >
+      </div>
+    </footer>
+    <script src="recordings.js"></script>
+    <script src="apparatus.js"></script>
+    <script src="../viewer/recording-camera.js"></script>
+    <script src="scene.js"></script>
+    <script src="reader.js"></script>
+  </body>
+</html>
