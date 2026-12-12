@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1216,
-  "bytes": 111218932,
-  "sha256": "74da0e72d265af9fb4ba27344d9bbac2013c1ebe541b22930cfb133059ded3d8",
+  "bytes": 111219015,
+  "sha256": "4a4f37ac3e53fe664019b79fd54bd8e936051a781027dd373104fd56e8a6ff25",
   "prior_unmodified_members": 1207,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-turn-ring-20261212/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-turn-ring-20261212/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-turn-ring-20261212",
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-hand-in-view-20261212/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-hand-in-view-20261212/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-hand-in-view-20261212",
   "previous_archive": {
-    "version": "stage-guide-command-input-20261212",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-command-input-20261212/Interoceptomics-Stage-Guide.zip",
-    "bytes": 111218790,
-    "sha256": "7772d524968f15df96d119628cc3d8bd601d756fb1fc6cadb88533e25eef26a7",
-    "commit": "7d4a06a017d333b7645981db1b78bd4ab2a53f11"
+    "version": "stage-guide-turn-ring-20261212",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-turn-ring-20261212/Interoceptomics-Stage-Guide.zip",
+    "bytes": 111218932,
+    "sha256": "74da0e72d265af9fb4ba27344d9bbac2013c1ebe541b22930cfb133059ded3d8",
+    "commit": "1a80f919a3c072ecd46fb8656d0bf27aea91e026"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",
