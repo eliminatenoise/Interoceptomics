@@ -17,23 +17,23 @@
     },
     {
       "name": "Interoceptomics-Script-Simple.docx",
-      "bytes": 26126,
-      "sha256": "105e253c08a63304a9d97b2bf055951dafa71202bbb109ede1117d7be298e24f"
+      "bytes": 27178,
+      "sha256": "3ad016bed5fd956be401109c656e73391fea01eb3a4b5ea5100227205456a3fb"
     },
     {
       "name": "Interoceptomics-Script-Simple.pdf",
-      "bytes": 351920,
-      "sha256": "cce180133187d6a4796546a49b9beaeba3900e5e9a9566b919b43f41d01b78b9"
+      "bytes": 385384,
+      "sha256": "a03e1bb359b8722a031d78d5cc2fa9d3a974af956a974e28d74712e945d41812"
     },
     {
       "name": "Interoceptomics-Script-Technical.docx",
-      "bytes": 59910,
-      "sha256": "3badee98735ff6204021ff1258727374878e263d2d1bdb53d2f55b78a9119857"
+      "bytes": 60270,
+      "sha256": "dbafa1c1bcf12fa072d588776aa64be25f7e530c06fbc5a7278a7bdc1209963b"
     },
     {
       "name": "Interoceptomics-Script-Technical.pdf",
-      "bytes": 573660,
-      "sha256": "ae07b1d7784ad28945b7ece9da528da585037032292f347e7dafec3c01b24e7d"
+      "bytes": 603657,
+      "sha256": "7b82ea4bcf3df43fd3f28535b81b4f87f395dfdb288ab61aaeb0791a9d5c50b2"
     },
     {
       "name": "LICENSE-CC0-1.0.txt",
@@ -47,13 +47,13 @@
     },
     {
       "name": "README.md",
-      "bytes": 4464,
-      "sha256": "d4092c7aa32fd730e687b401952bbd80bac8f9e81ec3c54642fb806ef8627d96"
+      "bytes": 3869,
+      "sha256": "06480dcffaa0d0153a943b09379021b04c4caeeb41d7c01cf764bef355e04f4a"
     },
     {
       "name": "RELEASE-NOTES.md",
-      "bytes": 1377,
-      "sha256": "d52ea7ad2fc833018f46ea9f0e27d5f214088a3e7a0fae17f4b6c5b4895cb2ce"
+      "bytes": 1905,
+      "sha256": "a68baae35abcd214401128f57ff64817f190b335ac91a08d925a157849ea8bd4"
     }
   ]
 }

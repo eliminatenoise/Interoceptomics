@@ -1,46 +1,41 @@
-# The scripts of *I Know Kung Fu*
+# I Know Kung Fu presentation scripts
 
-In *The Matrix*, Neo has kung fu loaded into his brain through a cable. Four words, and years of practice disappear. *I Know Kung Fu* is a talk of 111 slides that asks what a real version would have to measure, and it begins small: can recorded signals predict a movement that was measured separately? Interoceptomics is proposed near its end, on slides 87 and 88.
+A wrist turns. A model has already predicted two angles for that moment. [Open the recorded trial](https://eliminatenoise.github.io/Interoceptomics/stages/#map-brain2body) to compare the prediction with the sensor readings a quarter of a second after the last input.
 
-The talk is paused. In this edition, steps 0.3 and 0.5 use the name **NeuroReplay**.
+The talk proposes three tests. **NeuroTranslate** estimates the movement. **NeuroReplay** would use a signal to help someone perform it. **NeuroTransfer** measures how much of the skill that person keeps once the help stops. The recorded wrist example shows how to check a prediction. The later tests remain proposals.
 
-| Script | Pages | Read | Edit |
-| --- | --- | --- | --- |
-| **Technical.** Every step argued in full, with its references. | 114 | [PDF](Interoceptomics-Script-Technical.pdf) | [DOCX](Interoceptomics-Script-Technical.docx) |
-| **Simple.** The essential spoken lines for the same slides. | 36 | [PDF](Interoceptomics-Script-Simple.pdf) | [DOCX](Interoceptomics-Script-Simple.docx) |
+| Edition | Read | Edit |
+| --- | --- | --- |
+| Technical · The reasoning, comparisons and references | [PDF, 114 pages](Interoceptomics-Script-Technical.pdf) | [Word](Interoceptomics-Script-Technical.docx) |
+| Simple · The spoken lines and cues | [PDF, 36 pages](Interoceptomics-Script-Simple.pdf) | [Word](Interoceptomics-Script-Simple.docx) |
 
-Both follow the same 111 slides in the same order, with 135 cues for what appears when.
+## Follow a slide across editions
 
-## From a film to a field in 111 slides
+Open the PDF bookmarks and choose a slide number. Both scripts have 111 slides and 135 cues. A cue marks a change on the same slide. **Use the slide number when you change editions.** For example, slide 49, *XenoTransgenesis*, starts on page 51 in Technical and page 16 in Simple.
 
-The names in bold are the talk's own slide titles.
+Slide 12 introduces a way to measure a reach. Record when the person starts and where the hand ends up. Slide 79 shows how two people can miss the target by the same distance. One starts late. The other starts on time but stops short. Connecting either pattern to a disease would require independent evidence.
 
-| Slides | Part |
+The names on slides 44, 46 and 48–51 follow the [Stage Guide](https://eliminatenoise.github.io/Interoceptomics/stages/) and revision 49 of the programme glossary. The references to revision 33 in the scripts identify the earlier source.
+
+## Reading order
+
+| Slides | What the speaker covers |
 | --- | --- |
-| 1–6 | **I Know Kung Fu.** *The Matrix*, a comic-book telepath, and twin sisters whose two brains are connected. What would a working link between nervous systems have to show? |
-| 7–13 | **Human Genome Project Failed.** The genome was sequenced, and most rare diseases still have no approved treatment. A Croc is not a crocodile: what a thing looks like does not settle what it does. |
-| 14–24 | **Representation, Context, Grounding.** Three questions taken from machine learning. What information did we keep? Which body, task and moment does it belong to? What independent observation could show it is wrong? |
-| 25–35 | **Start With Movement.** A movement can be measured from outside, so a prediction about it can fail. |
-| 36–74 | **Kung Fu THE HARD WAY.** Six proposed stages in a small model animal (the scripts picture an antechinus, a marsupial mouse): from relating brain recordings to body movement in one task, to passing help from one nervous system to another, to help from a software agent. |
-| 75–82 | **Muscle Function First. Then We Do It In Humans.** Sensing tied to muscle (the talk's word is *myoception*), then sensing tied to the organs (*visceroception*). |
-| 83–89 | **Starting A New Field.** Two proposed papers, and on slides 87 and 88 the field itself: Interoceptomics, interoception plus connectomics. |
-| 90–102 | **Kung Fu THE “EASY” WAY.** Four proposed tasks for people, using recordings from the scalp (EEG), recordings of muscle activity (EMG) and cameras. |
-| 103–111 | **Coming Eventually.** Slide 108 shows the inner surface of the left half of the brain. [Open the Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/) and drag to turn it. The colours mark regions the project associates with movement and touch, automatic organ control, or both, using published sources. |
+| 1–13 | The film scene behind the title and the limits of inferring function from structure. |
+| 14–24 | Representation, context and grounding. Follow a signal from the recording to the task that produced it and the observation that can check its meaning. |
+| 25–35 | Movement gives the model a prediction that someone can check independently. |
+| 36–74 | The proposed animal studies. Steps 0.2 and 0.4 change the route through a maze. Steps 0.3 and 0.5 test NeuroReplay on each route. |
+| 75–82 | Feedback from muscles and organs, and the questions that need separate evidence in people. |
+| 83–89 | Interoceptomics connects the study of internal sensation with maps of neural connections. |
+| 90–102 | Four proposed tasks in people. Cameras would track movement, scalp electrodes would record EEG and forearm electrodes would record muscle activity (EMG). EMG alone cannot establish which nerve signals produced the movement. |
+| 103–111 | The final demonstrations. On slide 108, [turn the atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/) to inspect the inner surface of the left hemisphere. The colours mark anatomical regions and their proposed roles. |
 
-## Everything in the scripts is a proposal
+Read [NeuroTranslation](https://github.com/eliminatenoise/Papers-and-Publications#neurotranslation) for the movement forecasts and [Brain2Body](https://github.com/eliminatenoise/Papers-and-Publications#brain2body) for the proposed skill-retention tests.
 
-The scripts cite published studies. Everything beyond those is proposed: none of the experiments has been run, and no skill has been transferred to anyone.
+## Scope and reuse
 
-The scripts describe pictures you cannot see here. The slides are not published. 22 of their 88 pictures are known not to be cleared for redistribution, among them film and character images, a photograph of the twins and a broadcaster's illustration, and the rights to the other 66 have not been confirmed.
+The scripts describe pictures that are absent from this preview. The slide deck remains private while the image rights are unresolved. The proposed experiments have yet to establish skill transfer.
 
-EMG is a recording of muscle's electrical activity. It is not a recording of nerves. Where the scripts pair it with a brain recording, they still need a separately measured movement to check any prediction against.
+Use the PDFs for stable page numbers. Word may substitute fonts for Arial or Comic Sans MS and change the page breaks. The PDFs embed the fonts they use.
 
-## Fonts and files
-
-The DOCX files are the editable originals and ask for Arial and Comic Sans MS. On a computer without those fonts another is substituted, and page breaks move. The PDFs carry their fonts with them.
-
-`SHA256SUMS.txt` and `PUBLIC-MANIFEST.json` give the checksum of every file in this folder. [What changed here and when](RELEASE-NOTES.md).
-
-## Reuse
-
-The prose is the project's own and is dedicated to the public domain under [CC0 1.0](LICENSE-CC0-1.0.txt), to the extent the project holds the rights. The works the scripts cite and the film, character and brand names they mention belong to their owners. The fonts embedded in the PDFs keep their own licences. See the [notice](NOTICE.txt) and the repository's [licences and credits](../../RIGHTS.md#the-scripts).
+[Reuse terms](NOTICE.txt) · [Release notes](RELEASE-NOTES.md) · [Checksums](SHA256SUMS.txt) · [File inventory](PUBLIC-MANIFEST.json)

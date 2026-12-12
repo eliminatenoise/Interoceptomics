@@ -210,3 +210,45 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 .scene:has([data-performer]) #scene-regions button.targeted{text-decoration:underline;text-underline-offset:.2em}
 /* A cleared figure can still have a previous canvas tile in the compositor. */
 .stage-drawing:has([data-performer]):not(.has-region) #scene-highlight{visibility:hidden}
+
+/* The two editions use different page breaks. Keep the page numbers on screen
+   for readers whose PDF viewer opens at the cover. */
+.evidence .script-pages {
+  max-width: 32rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr));
+  gap: 12px;
+  margin-block: .9rem .35rem;
+}
+.script-pages > strong {
+  grid-column: 1/-1;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.evidence .script-pages a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15rem .65rem;
+  margin: 0;
+  padding: .6rem .8rem;
+  min-height: 44px;
+  border-radius: .5rem;
+  border: 1px solid #9eafa6;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.35;
+  font-size: 1rem;
+  font-weight: 660;
+  text-decoration: none;
+  scroll-margin-block: 1rem;
+  overflow-wrap: anywhere;
+}
+.evidence .script-pages [hidden] { display: none; }
+.script-pages a span { color: var(--green); text-decoration: underline; text-underline-offset: .18em; }
+.script-pages a small { font-size: .94em; font-weight: 500; font-variant-numeric: tabular-nums; }
+.evidence .script-pages a:is(:hover,:focus-visible) { border-color: var(--green); background: #e4f1e9; }
+.evidence .script-pages a:active { color: white; background: var(--green); }
+.evidence .script-pages a:active span { color: inherit; }
+@media (forced-colors: active) { .evidence .script-pages a { border-color: LinkText; } }

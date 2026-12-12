@@ -67,7 +67,7 @@ Save the atlas or experiment guide with its desktop launcher.
 
 [Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
 
-[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-touch-guidance-20261213/Interoceptomics-Stage-Guide.zip)
+[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-script-pages-20261213/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 
@@ -250,9 +250,9 @@ The 3D drawing is done by [Three.js](https://github.com/mrdoob/three.js) (MIT li
 - **Technical script**, 114 pages: [PDF](docs/current/Interoceptomics-Script-Technical.pdf) · [DOCX](docs/current/Interoceptomics-Script-Technical.docx). Every step argued in full, with references.
 - **Simple script**, 36 pages: [PDF](docs/current/Interoceptomics-Script-Simple.pdf) · [DOCX](docs/current/Interoceptomics-Script-Simple.docx). The essential spoken lines for the same slides.
 
-[About the two scripts](docs/current/README.md): the talk mapped part by part.
+[Follow the talk in either script](docs/current/README.md). In the Stage Guide, choose **Simple** or **Technical** under **Evidence and limits**. The links give the page number in each PDF.
 
-The slides are not published: 22 of their 88 pictures are known not to be cleared for redistribution, and the rights to the other 66 have not been confirmed.
+The scripts describe the slides. We have withheld the slide deck because the rights to its illustrations remain unresolved.
 
 <a id="three-projects-one-question"></a>
 

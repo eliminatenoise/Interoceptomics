@@ -4,8 +4,8 @@
   "programme": "Brain2Body",
   "canonical_terminology": {
     "registry": "Brain2Body shared glossary",
-    "revision": 39,
-    "sha256": "2dfd29ae05c509025bd5c1a74a940a2a933b78c6c44fe2f94030d6fb69709741",
+    "revision": 49,
+    "sha256": "7616651d3aa3fb20e2f6094e0082c671b45f674c4c805ef81b3dca2c688bce13",
     "terms": [
       {
         "id": "interoceptomics",
@@ -23,13 +23,14 @@
   "programme_focus": "Three projects share the Brain2Body programme: NeuroTranslation, NeuroSurge and Interoceptomics. All three are active.",
   "experimental_preview": {
     "status": "partial: the two current scripts, without their slides",
-    "source": "Scripts of 4 November 2026 (UTC), with the step name NeuroReplay corrected on 20 November 2026.",
+    "source": "Scripts of 4 November 2026, with the NeuroReplay correction of 20 November and revised titles, explanations, cues and PDF bookmarks on 13 December.",
     "core_files": 4,
     "presentation_included": false,
-    "reason": "22 of the slide deck's 88 pictures are known not to be cleared for redistribution; the rights to the other 66 have not been confirmed",
+    "reason": "The public preview withholds the slide images while redistribution rights remain unresolved.",
     "site": "https://eliminatenoise.github.io/Interoceptomics/#scripts",
-    "development": "Work on the talk and scripts continues. The two published scripts keep their existing pagination. The slides remain unpublished.",
-    "complete_scientific_or_production_acceptance": false
+    "development": "Each of the 50 Stage Guide steps links to its slide in both PDFs. The Simple script has 36 pages and the Technical script has 114 pages. The four script files cover 111 slides and 135 cues.",
+    "complete_scientific_or_production_acceptance": false,
+    "inventory": "docs/current/PUBLIC-MANIFEST.json"
   },
   "atlas_viewer": {
     "edition": "Interoceptomics Atlas Viewer, version of 13 December 2026",

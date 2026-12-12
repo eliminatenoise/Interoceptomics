@@ -1,5 +1,6 @@
 import {backslashDownload,bindCompanions,cameraRestart,measurementField,neuroSurgeUrl} from './companions.js';
 import {allSteps,groups,visions,technicalPage} from './roadmap.js';
+import * as scripts from './roadmap.js';
 import {sceneInfo,showScene} from './scene.js';
 import {bindSceneCamera} from './scene-camera.js';
 import {bindInspection} from './scene-inspect.js';
@@ -11,6 +12,36 @@ import {bindFloorForce} from './recording/treadmill/floor-force/panel.mjs';
 import {showWristRecording,wristView,waitForWristView} from './recording/wrist.js';
 
 const $=id=>document.getElementById(id);
+
+function showScriptPages(slide) {
+  const technical = $('script-link');
+  const simple = $('script-simple');
+  const heading = $('script-slide');
+  const fullPage = technicalPage(slide);
+  const shortPage = scripts.simplePage?.(slide);
+  function destination(a, edition, page) {
+    const name = document.createElement('span');
+    const number = document.createElement('small');
+    name.textContent = edition;
+    number.textContent = 'Page ' + page;
+    a.href = '../current/Interoceptomics-Script-' + edition + '.pdf#page=' + page;
+    a.setAttribute('aria-label', edition + ' script, page ' + page + ', slide ' + slide + ' (PDF)');
+    a.replaceChildren(name, ' ', number);
+    a.hidden = false;
+  }
+  // During a site update an earlier copy of the guide may still be open.
+  if (!simple || !heading) {
+    technical.href = '../current/Interoceptomics-Script-Technical.pdf#page=' + fullPage;
+    technical.textContent = 'Technical script · slide ' + slide + ' · page ' + fullPage;
+    return;
+  }
+  heading.textContent = 'Slide ' + slide + ' · Scripts (PDF)';
+  heading.hidden = false;
+  if (Number.isInteger(shortPage)) destination(simple, 'Simple', shortPage);
+  else { simple.hidden = true; simple.removeAttribute('href'); }
+  destination(technical, 'Technical', fullPage);
+}
+
 // The standalone launcher replaces the hosted game chooser with this local route.
 const bundledGuide=neuroSurgeUrl==='/open-neurosurge/';
 const external={
@@ -292,8 +323,7 @@ function render(directionFocus=false){
   if(current.id==='map-brain2body')
     $('evidence').append(' ',link('See how a shared pulse checks brain and wheel clocks in a mouse recording',
       'https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/probe-wheel-clock/'));
-  $('script-link').href='../current/Interoceptomics-Script-Technical.pdf#page='+technicalPage(current.slide);
-  $('script-link').textContent='Technical script · slide '+current.slide+' ↗';
+  showScriptPages(current.slide);
   let spikeFocus;
   $('wtrack-forecast').hidden = !showWTrack;
   if (showWTrack) {
