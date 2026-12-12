@@ -438,7 +438,7 @@ const models = {
     offlineReading: 'Keep the game ZIP beside the extracted guide or its launcher. If you added your first game ZIP, open the game link. To update, stop the old guide with Ctrl+C and close the game tab. Start the new guide with just the linked ZIP beside it. Older copies can have different camera controls. On a narrow phone held upright, tap inside the labelled ring, lift your finger, then repeat when the next lesson appears. If the label says Left toes, watch the left big toe curl. To aim a hand in first person, move the pointer up or down. On a phone, open Touch controls and drag on Aim. The view follows your movement. If you turn the phone while holding Aim, keep your finger down and continue dragging in the new orientation. Press F in the game to type a movement. Choose Move or press Enter. Press C to open the camera controls, then select Start camera to request video. ' + cameraRestart,
     download: {
       label: 'Download NeuroSurge Lite for offline play (ZIP)',
-      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-hand-in-view-20261212/NeuroSurge-Lite.zip'
+      url: 'https://github.com/eliminatenoise/NeuroTranslation/releases/download/neurosurge-touch-surface-20261212/NeuroSurge-Lite.zip'
     },
     externalOnly: true
   },
