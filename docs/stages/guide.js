@@ -37,16 +37,17 @@ let current,localOrigin,wtrack,copyAttempt=0;
 
 const treadmillSection=$('treadmill');
 const treadmillDetails=$('treadmill-controls');
-let treadmillPlayer, treadmillOpen=false;
+let treadmillPlayer, treadmillStage=null;
 function showTreadmill() {
   const available=current?.id==='0.1' || current?.id==='movement-model';
   treadmillSection.hidden=!available;
-  const active=available && treadmillDetails.open;
-  if(active===treadmillOpen)return;
-  treadmillOpen=active;
-  if(active){
+  // Both stages share the panel. Re-enter show() to pause at the current frame.
+  const stage=available && treadmillDetails.open ? current.id : null;
+  if(stage===treadmillStage)return;
+  treadmillStage=stage;
+  if(stage){
     treadmillPlayer??=bindFloorForce($('treadmill-player'),'07b15c924390f7e1022e5f011b6c69df2cf1454bf5452ad89dc44d13f7fb65c0','treadmill');
-    void treadmillPlayer.show(()=>treadmillOpen);
+    void treadmillPlayer.show(()=>treadmillStage===stage);
   }else{
     treadmillPlayer?.hide();
   }
