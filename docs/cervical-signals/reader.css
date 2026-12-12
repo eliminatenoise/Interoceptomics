@@ -6,3 +6,4 @@
 
 .reference-camera-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.reference-camera-controls button[aria-pressed="true"]{outline:2px solid currentColor;outline-offset:1px}canvas[tabindex]{touch-action:none}
 @media(max-width:800px){.orbit button{min-width:40px;min-height:40px}}
+header .brand{font-size:inherit;color:var(--ink);text-decoration:none}header nav.editions{margin-bottom:0;gap:14px;font-size:.88rem}header nav.editions a{text-decoration:underline}.channels{margin:22px 0}.channels p{max-width:89ch}@media(max-width:440px){header{flex-wrap:wrap;row-gap:6px;column-gap:14px}}
