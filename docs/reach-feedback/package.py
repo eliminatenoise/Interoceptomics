@@ -9,6 +9,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 BASE = Path(__file__).resolve().parent
 FILES = [
     "index.html",
+    "technical.html",
     "reader.js",
     "scene.js",
     "style.css",
@@ -56,7 +57,8 @@ def write_zip(output):
         return ''.join(f"{hashlib.sha256(raw).hexdigest()}  {n}\n" for n,raw in sorted(items.items())).encode()
     if hosted:
         (BASE / 'SHA256SUMS').write_bytes(manifest({**files,'../viewer/recording-camera.js':camera_bytes}))
-    files['index.html'] = files['index.html'].replace(b'../viewer/recording-camera.js', b'recording-camera.js')
+    for page in ('index.html', 'technical.html'):
+        files[page] = files[page].replace(b'../viewer/recording-camera.js', b'recording-camera.js')
     files['recording-camera.js'] = camera_bytes
     files['SHA256SUMS'] = manifest(files)
     output.parent.mkdir(exist_ok=True, parents=True)

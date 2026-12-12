@@ -7,8 +7,14 @@
       name="description"
       content="Follow a macaque’s hand, elbow marker and robot handle in two reach workspaces. Compare their paths and later sensory-cortex spike counts with forecasts."
     />
-    <title>After the reach · Interoceptomics</title>
+    <title>After the reach · Simple · Interoceptomics</title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      .intro nav.editions {width: auto; height: auto; margin: 0 0 .9rem; padding: 0; justify-content: flex-start; gap: 16px; font-size: .86rem}
+      .intro nav.editions a {text-decoration: underline}
+      .intro p + p {margin-top: .8rem}
+      .case + .hint {margin: 0 0 .9rem}
+    </style>
     <script src="recordings.js" defer></script>
     <script src="../viewer/recording-camera.js" defer></script>
     <script src="scene.js" defer></script>
@@ -29,10 +35,16 @@
     <main>
       <section class="intro">
         <div>
+          <nav class="editions" aria-label="Page editions"><span aria-current="page">Simple</span><a href="technical.html">Technical</a></nav>
           <h1>After the reach</h1>
           <p>
-            A macaque moved a handle through two workspaces. What could the preceding 200 milliseconds
-            tell us about the next stretch of that reach, and the spikes that followed in sensory cortex?
+            A macaque, a kind of monkey, used its arm to move a robot handle towards a series of visual targets, in two separate areas of space called workspaces. Cameras followed marks painted on its arm, sensors in the robot measured the handle, and electrodes in area 2 of the sensory cortex, the part of the brain’s surface that handles sensations from the body, recorded spikes: the brief electrical pulses that nerve cells send.
+          </p>
+          <p>
+            This reader replays four of those reaches. For each one, models used the 200 milliseconds before a chosen moment to forecast how the arm would move over the next 100 milliseconds, and how many spikes would follow in area 2 over the 100 milliseconds after that. The reader sets each forecast beside what was measured.
+          </p>
+          <p>
+            To begin, choose a recording from the menu, then press Play slowly or move the time slider. The 3D view shows the hand and elbow markers, the flat plot beside it shows the handle, and the grid further down shows the spikes. Each part is explained where it appears.
           </p>
         </div>
         <div class="source">
@@ -48,6 +60,9 @@
           </div>
           <label>Recording<select id="clip"></select></label>
         </div>
+        <p class="hint">
+          The four recordings come from four groups of trials: trials used to train the models, trials used to check them during development (validation), later trials in the same workspace, and trials in the other workspace. Some recordings have no fitted spike-count or movement forecast; when that happens, a note in the reader says why.
+        </p>
         <p id="unavailable" hidden></p>
         <div id="viewer">
           <div class="modelrow">
@@ -58,6 +73,9 @@
               </select></label
             ><span id="modelCaption"></span>
           </div>
+          <p class="hint">
+            The Forecast comparison menu offers two comparisons. The main one gives a spike-count model a forecast of the coming movement and compares it with a model that sees only the earlier measurements. The second uses one shared network to forecast both the movement and the later spike counts, and compares two ways of making its step-by-step forecasts: one feeds each predicted step into the next, and the other forecasts every step from the same earlier information.
+          </p>
           <div class="panels">
             <article class="optical">
               <div class="panel-title">
@@ -109,8 +127,7 @@
                 <span class="measure">Recorded path</span><span class="forecast">Forecast</span>
               </div>
               <p class="hint">
-                The encoders record motion in the apparatus plane. This plot has its own origin and
-                scale.
+                Sensors in the robot, called encoders, record where the handle is on its flat working surface, in centimetres. This plot has its own starting point and scale, separate from the 3D view.
               </p>
             </article>
           </div>
@@ -133,6 +150,9 @@
               ><output id="row"></output>
             </div>
             <p id="phaseNote"></p>
+            <p class="hint">
+              Time is cut into bins of 10 milliseconds. The 20 earlier bins, from −200 to 0 milliseconds, are what the models could use. The next 10 bins, from 0 to +100 milliseconds, are the movement being forecast; the position comparison ends at the last position sample, +90 milliseconds. The 10 bins after that, from +100 to +200 milliseconds, are the later spike counts being forecast. Play slowly moves forward one bin every 150 milliseconds, and the three buttons jump to the start of each period.
+            </p>
           </div>
           <div class="data-block">
             <div class="section-title">
@@ -151,18 +171,23 @@
               <tbody></tbody>
             </table>
             <p id="motorNote" class="hint"></p>
+            <p class="hint">
+              The table gives the measured position of each site at the selected bin: the hand and elbow markers in metres, and the handle in centimetres. During the movement period, ticking Show motor forecast adds the forecast position under each measured one, and the note gives the distance between them.
+            </p>
           </div>
           <div class="data-block">
             <div class="section-title">
               <div>
                 <h3>Spikes in area 2</h3>
                 <p>
-                  Each square is one 10 ms bin for a sorted unit on an electrode. Select a row to inspect
-                  the recorded counts and the model’s expectation.
+                  Each square is one 10 ms bin for a sorted unit on an electrode. Select a row to see that unit’s recorded counts and what the model expected.
                 </p>
               </div>
               <label>Electrode / sort<select id="unit"></select></label>
             </div>
+            <p class="hint">
+              The electrode array picked up spikes, and the experimenters later sorted them into units; each unit is labelled by its electrode channel and a sort number. Each row of the grid is one unit and each column one 10 millisecond bin. The colour key under the grid shows how many spikes a square holds, from 0 to 3 or more. The table below lists, for the selected unit, the observed count in each of the ten later bins, the count expected by the model that also had the movement forecast, and the count expected from the earlier measurements alone. Each expected count is the average of three fitted models, so it can be a fraction. The note under the table gives observed minus expected over the later 100 milliseconds.
+            </p>
             <canvas
               id="raster"
               tabindex="0"
@@ -187,17 +212,15 @@
             <p id="countNote" class="hint"></p>
           </div>
           <div class="data-block">
-            <h3>Did the movement forecast help?</h3>
+            <h3>What the movement forecast changed</h3>
             <p>
-              Adding the predicted movement failed to improve later spike-count forecasts over the same
-              earlier measurements alone. On later trials in workspace 1, the change in count error was
-              +0.0035 (95% interval −0.0232 to +0.0277, 113 windows from 42 original trials). On transfer
-              to workspace 2, it rose by +0.0100 (+0.0011 to +0.0185, 822 windows from 315 trials).
+              Giving the count model a forecast of the movement failed to improve its spike-count forecasts: they were no better than forecasts from the same earlier measurements alone. The numbers below are changes in error, so a positive number means the error went up when the movement forecast was added.
+            </p>
+            <p>
+              On later trials in the same workspace (workspace 1), the error changed by +0.0035. Its 95% interval, −0.0232 to +0.0277, includes zero, so this test cannot tell whether the movement forecast helped or harmed there. This result comes from 113 windows taken from 42 original trials. When the models were used in the other workspace (workspace 2), the error rose by +0.0100. Its interval, +0.0011 to +0.0185, lies above zero, so there the movement forecast made the spike-count forecasts worse. This result comes from 822 windows from 315 trials.
             </p>
             <p class="hint">
-              Error is Poisson deviance per sorted unit for the 100 ms total. Lower is better. The
-              intervals resample chronological blocks of eight original trials. These are cohort results
-              from the primary comparison.
+              The error measure is the Poisson deviance per sorted unit for the total count over the 100 milliseconds. Poisson deviance is a usual way to score forecasts of counts: it grows as expected and observed counts move apart, and lower is better. The 95% interval shows how much the change could vary; it comes from resampling the trials in blocks of eight consecutive original trials, keeping their time order. These are results for the whole group of windows in the main comparison, not for the single reach shown above.
               <a href="https://eliminatenoise.github.io/NeuroTranslation/papers/reach-feedback/"
                 >Read the full comparisons and controls</a
               >.
@@ -207,8 +230,7 @@
             <div>
               <h3>Take this reach with you</h3>
               <p>
-                Each 3D file plays 30 recorded samples. The marker and encoder files open separately in a
-                glTF viewer.
+                The selected reach can be downloaded as two animated 3D files in glTF format (GLB files), one for the arm markers and one for the robot handle; many 3D viewers can open them. Each plays 30 recorded samples: the 20 samples before the cutoff and ten samples from 0 to +90 milliseconds. The complete offline atlas is a ZIP file of this whole reader, which works without an internet connection once extracted.
               </p>
             </div>
             <div class="files">
@@ -224,13 +246,9 @@
         </div>
       </section>
       <section id="references">
-        <h2>What was measured?</h2>
+        <h2>What was measured</h2>
         <p>
-          Chowdhury, Glaser and Miller tracked painted arm landmarks with a depth camera while the
-          macaque moved a robot handle towards successive visual targets. The two plotted landmarks are
-          Marker_1 on the hand and Pronation_Pt1 on the proximal ulna near the elbow. The encoders
-          measured the handle independently. A cortical array recorded spikes that the experimenters
-          sorted offline.
+          The recordings were made by Chowdhury, Glaser and Miller. A depth camera tracked marks painted on the macaque’s arm while it moved a robot handle towards a series of visual targets. The two marks plotted here are Marker_1 on the hand and Pronation_Pt1 on the ulna, one of the two forearm bones, close to the elbow. Sensors in the robot, called encoders, measured the handle separately from the camera. An array of electrodes in the cortex recorded spikes, which the experimenters sorted into units after the recording.
         </p>
         <div class="refs">
           <figure>
@@ -271,12 +289,10 @@
           </figure>
         </div>
         <p>
-          Each clip was fixed as the first candidate in its split by controller timing before inspecting
-          movement or spike counts. All clips come from the same macaque on the same day. The original
-          authors released the recordings under CC0 and these three figures under CC BY 4.0. The samples
-          share a processed 10 ms clock. Filtering, optical interpolation and offline sorting limit what
-          this replay can say about real-time sensing. Movement precedes the later counts here. That
-          ordering alone cannot tell us which movements caused which spikes.
+          Each replay was chosen by a fixed rule before anyone looked at its movement or spike counts: the first candidate in its group, in the order of the controller’s timing. All of them come from the same macaque on the same day. The original authors released the recordings under CC0, a public-domain dedication, and these three figures under CC BY 4.0.
+        </p>
+        <p>
+          All samples share one processed clock, with steps of 10 milliseconds. The camera data were filtered, gaps in the camera tracking were filled by interpolation, and the spikes were sorted after the recording. These steps limit what the replay can say about sensing in real time. In this replay the movement comes before the later spike counts, but that order alone cannot show which movements caused which spikes. The spikes are measurements recorded from the brain; the forecasts are outputs of models, and the page keeps the two apart.
         </p>
         <p class="refs-links">
           <a href="https://doi.org/10.5061/dryad.nk98sf7q7">Data on Dryad ↗</a

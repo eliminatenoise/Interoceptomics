@@ -289,7 +289,7 @@
     $('showPred').disabled = !c.motorPositions.length;
     $('modelCaption').textContent = isJoint()
       ? 'One encoder estimates both outcomes. Compare recurrent rollout with parallel count heads.'
-      : 'Does a forecast of movement improve the estimate of later spikes?';
+      : 'Compare later spike-count estimates made with and without a movement forecast.';
     $('fullHeader').textContent = isJoint() ? 'Joint rollout' : 'Past + forecast motion';
     $('otherHeader').textContent = isJoint() ? 'Parallel heads' : 'Past alone';
     setStep(step);
