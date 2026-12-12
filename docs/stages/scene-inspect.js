@@ -32,13 +32,92 @@ function paint(layer,source,items,selection) {
   g.clearRect(0,0,w,h);
   g.globalCompositeOperation='source-over';
   for(const item of items){
-    g.fillStyle=g.strokeStyle=selection?item.color:'#fff7dd';
+    g.fillStyle=g.strokeStyle=selection?(item.inspectColor||item.color):'#fff7dd';
     for(const part of item.parts)trace(g,part);
   }
+  if(!items.length)return;
   // Transparent scene pixels retain zero alpha even within an enlarged limb segment.
   g.globalCompositeOperation='destination-in';
   g.drawImage(source,0,0,w,h);
   g.globalCompositeOperation='source-over';
+}
+
+// Surface parts have a shared depth map in display order. Honour a visible
+// hand or foot even when its projected joint is closer to a different segment.
+function visiblePart(mesh,x,y,slop){
+  const {w,h}=mesh, ids=mesh.read();
+  if(x>=0&&x<w&&y>=0&&y<h){
+    const id=ids[Math.floor(y)*w+Math.floor(x)];
+    if(id)return id;
+  }
+  let best=slop*slop+1,id=0;
+  for(let j=Math.max(0,Math.floor(y-slop));j<=Math.min(h-1,y+slop);j++){
+    for(let i=Math.max(0,Math.floor(x-slop));i<=Math.min(w-1,x+slop);i++){
+      const d=(i+.5-x)**2+(j+.5-y)**2;
+      if(d<best && ids[j*w+i]){id=ids[j*w+i];best=d;}
+    }
+  }
+  return id;
+}
+
+// Follow the closest visible point to the named joint. Place the caption in
+// the nearer free margin. A hidden part keeps its button and description.
+function reveal(layer,marker,item){
+  const {mesh,partId}=item,{w,h}=mesh, ids=mesh.read();
+  const lead=item.parts[0].points, [cx,cy]=lead[Math.floor(lead.length/2)];
+  const g=layer.getContext('2d');
+  // Trace horizontal spans of the visible part. Collect the body's margins
+  // in the same pass to keep even a wrapped caption off the figure.
+  const path=new Path2D(),left=new Int32Array(h).fill(w),right=new Int32Array(h).fill(-1);
+  let best=Infinity,ax,ay;
+  for(let y=0;y<h;y++){
+    let start=-1;
+    for(let x=0;x<w;x++){
+      const id=ids[y*w+x];
+      if(id){
+        left[y]=Math.min(left[y],x);
+        right[y]=x;
+      }
+      if(id===partId){
+        if(start<0)start=x;
+        const d=(x-cx)**2+(y-cy)**2;
+        if(d<best){ax=x;ay=y;best=d;}
+      }else if(start>=0){
+        path.rect(start,y,x-start,1);
+        start=-1;
+      }
+    }
+    if(start>=0)path.rect(start,y,w-start,1);
+  }
+  if(!Number.isFinite(best)){marker.hidden=true;return;}
+  g.setTransform(layer.width/w,0,0,layer.height/h,0,0);
+  // Keep the movement colour visible when the same limb is inspected.
+  g.strokeStyle=g.fillStyle=item.inspectColor;
+  g.globalAlpha=.34;g.fill(path);g.globalAlpha=1;
+  marker.style.transform='none';
+  marker.style.left='0px';
+  marker.style.maxWidth='32%';
+  const labelW=marker.offsetWidth,labelH=marker.offsetHeight;
+  const center=Math.round(clamp(ay-labelH/2,4,h-labelH-4));
+  for(let delta=0;delta<h;delta+=4){
+    for(const y of [center-delta,center+delta]){
+      if(y<4||y+labelH>h-4)continue;
+      let l=ax,r=ax;
+      for(let j=y-3;j<y+labelH+3;j++){
+        l=Math.min(l,left[j]);r=Math.max(r,right[j]);
+      }
+      const roomLeft=l-4-labelW,roomRight=w-4-r-labelW;
+      if(Math.max(roomLeft,roomRight)<5)continue;
+      const onLeft=roomRight<5 || (roomLeft>=5 && ax-l<r-ax);
+      const x=onLeft?l-Math.min(18,roomLeft)-labelW:r+Math.min(18,roomRight);
+      marker.style.left=x+'px';marker.style.top=y+'px';
+      g.lineWidth=1.5;g.beginPath();g.moveTo(onLeft?x+labelW:x,y+labelH/2);g.lineTo(ax,ay);g.stroke();
+      g.beginPath();g.arc(ax,ay,3,0,2*Math.PI);g.fill();
+      return;
+    }
+  }
+  // A close crop may fill the canvas. Its label and detail stay below.
+  marker.hidden=true;
 }
 
 export function bindInspection(source) {
@@ -58,15 +137,24 @@ export function bindInspection(source) {
   let regions=[],stage,buttons='',locked=null,over=null,active=null,drag=false;
   function renderSelection(force=false) {
     const current=regions.find(r=>r.key===(over||locked));
-    if(force || active!==current?.key){
+    const changed=force || active!==current?.key;
+    if(changed){
       active=current?.key;
-      paint(picked,source,current?[current]:[],true);
-      const detail=current?`${current.name}. ${current.detail}`:'Point to a part or choose its label.';
+      paint(picked,source,current&&!current.mesh?[current]:[],true);
+      let detail='Point to a part or choose its label.';
+      if(current){
+        const name=current.inspectColor?'You’re inspecting the '+current.name.toLowerCase():current.name;
+        detail=name+'. '+current.detail;
+      }
       if(description.textContent!==detail)description.textContent=detail;
       marker.hidden=!current;
       if(current)marker.textContent=current.name;
+      frame.style.setProperty('--inspection',current?.inspectColor||'');
     }
-    if(current){
+    if(current?.mesh){
+      if(changed)reveal(picked,marker,current);
+    }else if(current){
+      marker.style.transform='';marker.style.maxWidth='';
       const part=current.parts[0];
       const [x,y]=part.points[Math.floor(part.points.length/2)];
       marker.style.left=clamp(x/source.clientWidth*100,12,88)+'%';
@@ -80,19 +168,52 @@ export function bindInspection(source) {
   }
   function inspect(e) {
     const rect=source.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
-    let best=null, nearest=Infinity;
+    let best=null, nearest=Infinity, inside=false;
     const slop=e.pointerType==='touch'?10:4;
     for(const r of regions){
+      if(r.mesh)continue;
       for(const part of r.parts){
         const d=distance(x,y,part.points);
-        if(d<=part.radius+slop && d<nearest){nearest=d;best=r.key;}
+        if(d<=part.radius+slop && d<nearest){nearest=d;best=r.key;inside=d<=part.radius;}
       }
     }
-    return best;
+    const mesh=regions[0]?.mesh;
+    if(!mesh || inside)return best;
+    // The drawn cue wins where it covers the figure. Its enlarged tap target
+    // must not steal an adjacent hand.
+    const part=visiblePart(mesh,x,y,best?0:slop);
+    return regions.find(r=>r.partId===part)?.key??best;
   }
   function choose(key) {
     locked=locked===key?null:key;over=null;renderSelection();
   }
+  // After a camera drag, a touchscreen may deliver a tap without a click.
+  // Consume only a short, stationary, single-finger tap on a figure label.
+  // Other gestures and keyboard activation use the browser's normal behavior.
+  let tap;
+  controls.addEventListener('touchstart',e=>{
+    const b=e.target.closest('button');
+    tap=null;
+    if(!source.dataset.performer||!b||e.touches.length!==1)return;
+    const {clientX,clientY,identifier}=e.touches[0];
+    tap={b,clientX,clientY,identifier,time:e.timeStamp};
+  },{passive:true});
+  controls.addEventListener('touchmove',e=>{
+    if(!tap)return;
+    const t=e.touches[0];
+    if(e.touches.length!==1||Math.hypot(t.clientX-tap.clientX,t.clientY-tap.clientY)>10)tap=null;
+  },{passive:true});
+  controls.addEventListener('touchcancel',()=>{tap=null;},{passive:true});
+  controls.addEventListener('touchend',e=>{
+    const start=tap;
+    tap=null;
+    if(!start||!e.cancelable||e.touches.length||e.timeStamp-start.time>500)return;
+    const {clientX,clientY,identifier}=e.changedTouches[0];
+    if(identifier!==start.identifier||Math.hypot(clientX-start.clientX,clientY-start.clientY)>10)return;
+    if(!start.b.contains(document.elementFromPoint(clientX,clientY)))return;
+    e.preventDefault();
+    choose(start.b.dataset.key);
+  },{passive:false});
   controls.addEventListener('click',e=>{
     const b=e.target.closest('button');
     if(b&&controls.contains(b))choose(b.dataset.key);
@@ -137,6 +258,7 @@ export function bindInspection(source) {
         const b=document.createElement('button');
         b.type='button';b.dataset.key=r.key;b.textContent=r.name;
         b.style.setProperty('--part-colour',r.color);
+        if(r.inspectColor)b.style.setProperty('--inspection',r.inspectColor);
         return b;
       }));
       buttons=signature;

@@ -195,3 +195,18 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
   .companion-actions > * { justify-content: center; text-align: center; }
   .control, .controls > *, .resources a, footer > * { min-width: 0; max-width: 100%; }
 }
+
+/* Keep inspection labels and the keyboard focus ring legible over the drawing. */
+.scene canvas[data-performer]:focus-visible{outline-color:#9af4d6;outline-offset:-3px}
+.stage-drawing:has([data-performer]) #region-marker{font-size:.84rem;line-height:1.25}
+.stage-drawing:has([data-performer]) #scene-light{opacity:.13}
+.stage-drawing:has([data-performer]) #scene-highlight{opacity:.72}
+.scene:has([data-performer]) #scene-regions button{min-height:36px;font-size:.86rem}
+@media(pointer:coarse){.scene:has([data-performer]) #scene-regions button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.stage-drawing:has([data-performer]) #scene-light{opacity:0}}
+
+.stage-drawing:has([data-performer]) #region-marker{border-color:var(--inspection);background:#362b49;color:#fff}
+.scene:has([data-performer]) #scene-regions button:is(.targeted,[aria-pressed=true]){background:#46365c;border-color:var(--inspection);color:#fff}
+.scene:has([data-performer]) #scene-regions button.targeted{text-decoration:underline;text-underline-offset:.2em}
+/* A cleared figure can still have a previous canvas tile in the compositor. */
+.stage-drawing:has([data-performer]):not(.has-region) #scene-highlight{visibility:hidden}

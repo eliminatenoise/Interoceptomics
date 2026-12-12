@@ -55,6 +55,8 @@ treadmillDetails.addEventListener('toggle',showTreadmill);
 
 const last={small:'map-brain2body',big:'0.1'};
 const historyViews=new Map();
+// Spike table positions belong to one visit, never to the shared address.
+const spikePositions=new WeakMap();
 let historyEntry,latestHistoryEntry=0,orientationEntry;
 
 function openHistoryView(){
@@ -127,9 +129,11 @@ function locationFor(step,companion,view){
   const query=view?.toString();
   return '#'+step+(companion?'/'+companion:'')+(query?'?'+query:'');
 }
+let displayedURL;
 function selectCompanion(step,companion){
   clearShare();
   history.replaceState(history.state,'',locationFor(step,companion,location.hash.includes('?')?captureView(true):null));
+  displayedURL=location.href;
   updateReaderLinks();
 }
 async function copyView(){
@@ -149,6 +153,7 @@ async function copyView(){
   const url=new URL(publicGuide);
   const hash=locationFor(current.id,companion,captureView());
   history.replaceState(history.state,'',hash);
+  displayedURL=location.href;
   url.hash=hash;
   try{
     await navigator.clipboard.writeText(url.href);
@@ -288,10 +293,16 @@ function render(directionFocus=false){
       'https://eliminatenoise.github.io/NeuroTranslation/joint-alpha/probe-wheel-clock/'));
   $('script-link').href='../current/Interoceptomics-Script-Technical.pdf#page='+technicalPage(current.slide);
   $('script-link').textContent='Technical script · slide '+current.slide+' ↗';
+  let spikeFocus;
   $('wtrack-forecast').hidden = !showWTrack;
   if (showWTrack) {
     wtrack ??= bindWTrack($('wtrack-forecast'));
     wtrack.restore(visibleView.get('wtrack'));
+    for(const {area,top,atEnd,focused} of spikePositions.get(cachedView)??[]){
+      if(!area.getClientRects().length)continue;
+      area.scrollTop=atEnd ? area.scrollHeight : top;
+      if(focused)spikeFocus=area;
+    }
   }
   showMazeRecording(showWTrack,visibleView.get('maze-row'));
   const showOrientation = current.id === '0.4';
@@ -320,6 +331,7 @@ function render(directionFocus=false){
   if(!selected&&field)view.delete(field);
   const canonical=locationFor(current.id,selected?model:null,view);
   if(canonical!=='#'+fragment)history.replaceState(history.state,'',canonical);
+  displayedURL=location.href;
   $('resources').replaceChildren();
   if(small || ['0.1','movement-model','composite','5.3'].includes(current.id))
     resource('Inspect recordings in NeuroTranslate 0.0 ↗',external.model);
@@ -346,7 +358,16 @@ function render(directionFocus=false){
   }
   document.title=$('title').textContent+' · '+visions[vision].name+' · Interoceptomics';
   updateCoverage();renderLocal();renderScene();
-  if(selected && !view.size){
+  if(spikeFocus){
+    spikeFocus.focus({preventScroll:true});
+    const visit=historyEntry;
+    requestAnimationFrame(()=>{
+      if(history.state?.stageGuideEntry!==visit || document.activeElement!==spikeFocus ||
+         !spikeFocus.getClientRects().length)return;
+      const box=spikeFocus.getBoundingClientRect();
+      if(box.top<8 || box.bottom>innerHeight-8)spikeFocus.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+    });
+  }else if(selected && !view.size){
     $('companion-choice').focus({preventScroll:true});
     $('companions').scrollIntoView({block:'start'});
   }else if(directionFocus || view.size)$('experiment').focus({preventScroll:true});
@@ -389,13 +410,30 @@ document.addEventListener('keydown',event=>{
   if(event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest('input,select,textarea,[contenteditable=true]'))return;
   if(['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();move(event.key==='ArrowRight'?1:-1);}
 });
-window.addEventListener('hashchange',event=>{
-  if(event.newURL!==location.href)return;
+function restoreVisit(previousURL){
   // The previous view is still on screen after navigation has changed the URL.
   const previous=captureView(true);
+  if(previous.has('wtrack')){
+    const areas=$('wtrack-forecast').querySelectorAll('.wt-area');
+    spikePositions.set(previous,Array.from(areas,area=>({
+      area,top:area.scrollTop,focused:area===document.activeElement,
+      atEnd:area.scrollTop>0 && area.scrollHeight-area.clientHeight-area.scrollTop<=1
+    })));
+  }
   historyViews.set(historyEntry,previous);
-  saveOrientationEntry(event.oldURL,previous);
+  saveOrientationEntry(previousURL,previous);
   render(true);
+}
+window.addEventListener('hashchange',event=>{
+  if(event.newURL===location.href)restoreVisit(event.oldURL);
+});
+window.addEventListener('popstate',event=>{
+  // Copy can give two separate visits the same URL. Traversing those visits
+  // changes the history entry without firing hashchange.
+  const next=event.state?.stageGuideEntry;
+  if(displayedURL===location.href && Number.isSafeInteger(next) && next>0 && next!==historyEntry){
+    restoreVisit(displayedURL);
+  }
 });
 render();
 new ResizeObserver(renderScene).observe(canvas);

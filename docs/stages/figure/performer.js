@@ -24,34 +24,72 @@ function segment(a, b, c, d) {
 }
 
 const vs=`attribute vec3 position, normal, joints, weights;
-uniform mat4 pose[9];
-uniform mat4 view;
-uniform float selected;
-varying vec3 pigment;
+uniform mat4 pose[9], view;
+uniform mat3 camera;
+varying mediump vec3 normalEye, rest;
+varying mediump vec4 influence;
+varying mediump float contact;
+
+float pairWeight(float first) {
+  return dot(weights,1.-step(vec3(1.),abs(joints-vec3(first+.5))));
+}
 void main() {
   mat4 joint=pose[int(joints.x)]*weights.x+pose[int(joints.y)]*weights.y+pose[int(joints.z)]*weights.z;
   vec3 xyz=(joint*vec4(position,1.)).xyz;
   mat3 m=mat3(joint);
   vec3 n=normalize(mat3(cross(m[1],m[2]),cross(m[2],m[0]),cross(m[0],m[1]))*normal);
-  vec3 toward=normalize(vec3(-.55,.86,1.));
-  float shade=.43+.52*max(0.,dot(n,toward))+.12*max(0.,dot(n,vec3(.67,.25,-.70)));
-  vec3 g=1.-step(vec3(1.1),abs(joints-vec3(selected+.5)));
-  float picked=dot(weights,g);
-  vec3 colour=vec3(.78,.64,.50);
-  float shoulder=.40+(.10*abs(position.y-2.40));
-  bool sleeve=abs(position.x)<shoulder+.12 && position.y>1.50;
-  bool shirt=position.y<2.58 && position.y>1.48 && sleeve;
-  bool shorts=position.y<=1.54 && position.y>1.06 && abs(position.x)<.47;
-  if(shirt)colour=vec3(.43,.57,.57);
-  if(shorts)colour=vec3(.27,.34,.38);
-  colour=mix(colour,vec3(.38,.89,.70),.75*picked);
-  vec3 halfVector=normalize(toward+vec3(0.,0.,1.));
-  pigment=colour*shade+vec3(.037*pow(max(0.,dot(n,halfVector)),18.));
+  normalEye=camera*n;
+  rest=position;
+  influence=vec4(pairWeight(1.),pairWeight(3.),pairWeight(5.),pairWeight(7.));
+  // Attenuate the floor bounce at a planted foot and below the chin.
+  float neck=1.-smoothstep(.12,.34,length(position-vec3(0.,2.72,.12)));
+  contact=(.68+.32*smoothstep(.0,.19,xyz.y))*(1.-.24*neck);
   gl_Position=view*vec4(xyz,1.);
 }`;
 const fs=`precision mediump float;
-varying vec3 pigment;
-void main(){gl_FragColor=vec4(pigment,1.);}`;
+varying vec3 normalEye, rest;
+varying vec4 influence;
+varying float contact;
+uniform vec4 activeLimb;
+void main(){
+  float arm=max(influence.x,influence.z);
+  // Tailor the colours in the undeformed surface frame so cuffs follow the arm.
+  float sleeve=dot(vec2(abs(rest.x)-.42,2.45-rest.y),vec2(.74,.673));
+  float collar=2.63-.075*smoothstep(.05,.15,rest.z)*(1.-smoothstep(.065,.2,abs(rest.x)));
+  float hem=rest.y-1.53;
+  float cuff=.265-sleeve;
+  bool shirt=hem>0. && rest.y<collar && (arm<.4||cuff>0.);
+  bool shorts=hem<=0. && rest.y>1.065;
+  float cloth=shirt||shorts?1.:0.;
+  vec3 dye=vec3(.88,.63,.49);
+  if(shirt){
+    dye=vec3(.47,.67,.70);
+    float seam=min(min(hem,collar-rest.y),arm>.4?cuff:1.);
+    dye*=.73+.27*smoothstep(.011,.022,seam);
+  }
+  if(shorts){
+    dye=vec3(.30,.40,.49);
+    dye*=.74+.26*smoothstep(.014,.024,min(-hem,rest.y-1.065));
+  }
+  float active=smoothstep(.1,.85,dot(influence,activeLimb));
+  dye=mix(dye,vec3(.29,.86,.605),active*.87);
+
+  // A broad, warm examination lamp, cool skylight and back rim. Use eye-space
+  // normals even at a rear or tilted view. Preserve the body's opaque contour.
+  vec3 n=normalize(normalEye);
+  vec3 key=normalize(vec3(-.63,.86,.82));
+  float light=max(0.,(dot(n,key)+.18)/1.18);
+  float sky=.5+.5*n.y;
+  float edge=1.-clamp(n.z,0.,1.);
+  float rim=pow(max(0.,dot(n,normalize(vec3(.88,.40,-.38)))),2.);
+  vec3 fill=mix(vec3(.26,.24,.22),vec3(.44,.53,.62),sky);
+  vec3 shade=fill+light*vec3(.75,.68,.61)+vec3(.09,.15,.19)*edge;
+  float sheen=pow(max(0.,dot(n,normalize(key+vec3(0.,0.,1.)))),14.+cloth*6.);
+  vec3 pigment=dye*shade*contact;
+  pigment+=vec3(.14,.12,.095)*sheen*(1.-.64*cloth);
+  pigment+=vec3(.35,.53,.56)*rim+vec3(.04,.085,.08)*active;
+  gl_FragColor=vec4(pigment,1.);
+}`;
 
 function createPainter(canvas) {
   const gl=canvas.getContext('webgl',{antialias:true,alpha:true,premultipliedAlpha:true});
@@ -73,15 +111,17 @@ function createPainter(canvas) {
     const loc=gl.getAttribLocation(program,name);
     gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,type,normalized,stride,offset);
   }
-  buffer(Float32Array.from(unpack(surface.positions,Int16Array),v=>v/surface.positionScale));
+  const positions=Float32Array.from(unpack(surface.positions,Int16Array),v=>v/surface.positionScale);
+  buffer(positions);
   attr('position',3,gl.FLOAT);
   buffer(unpack(surface.normals,Int8Array));attr('normal',3,gl.BYTE,true);
-  buffer(unpack(surface.binding,Uint8Array));attr('joints',3,gl.UNSIGNED_BYTE,false,6,0);attr('weights',3,gl.UNSIGNED_BYTE,true,6,3);
+  const binding=unpack(surface.binding,Uint8Array);
+  buffer(binding);attr('joints',3,gl.UNSIGNED_BYTE,false,6,0);attr('weights',3,gl.UNSIGNED_BYTE,true,6,3);
   const indices=unpack(surface.indices,Uint16Array);buffer(indices,gl.ELEMENT_ARRAY_BUFFER);
-  const locs=Object.fromEntries(['view','pose[0]','selected'].map(k=>[k,gl.getUniformLocation(program,k)]));
+  const locs=Object.fromEntries(['view','pose[0]','camera','activeLimb'].map(k=>[k,gl.getUniformLocation(program,k)]));
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0,0,0,0);
-  return {canvas,gl,locs,count:indices.length};
+  return {canvas,gl,locs,count:indices.length,inspect:makeInspector(positions,binding,indices)};
 }
 
 let painter;
@@ -128,8 +168,87 @@ export function paintPerformer(ctx, chains, selected, {width,height,dpr,scale,li
   }
   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
   gl.uniformMatrix4fv(locs.view,false,view);gl.uniformMatrix4fv(locs['pose[0]'],false,pose);
-  gl.uniform1f(locs.selected,1+2*names.indexOf(selected));
+  gl.uniformMatrix3fv(locs.camera,false,[ca,-sa*se,sa*ce, 0,ce,se, -sa,-ca*se,ca*ce]);
+  gl.uniform4fv(locs.activeLimb,names.map(name=>Number(name===selected)));
   gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_SHORT,0);
   ctx.drawImage(canvas,-panX*width,-panY*height,width,height);
-  return true;
+  return painter.inspect(view,pose,width,height);
+}
+
+// Pick on demand in CSS pixels. Keep the same triangle order, blended rig,
+// orthographic view and depth convention as the WebGL draw. Reading a second
+// draw back from WebGL would stall the next camera or pose update.
+function makeInspector(positions,binding,indices) {
+  const count=positions.length/3;
+  const weights=new Uint8Array(4*count);
+  const projected=new Float32Array(positions.length);
+  // Each pair of rig segments belongs to one limb. Zero is the fixed body.
+  for(let i=0;i<count;i++){
+    for(let j=6*i;j<6*i+3;j++){
+      const limb=(binding[j]+1)>>1;
+      if(limb)weights[4*i+limb-1]+=binding[j+3];
+    }
+  }
+  let depth=new Float32Array(0);
+  return function inspect(view,pose,width,height){
+    const w=Math.round(width),h=Math.round(height);
+    let ids;
+    function read(){
+      if(ids)return ids;
+      ids=new Uint8Array(w*h);
+      if(depth.length<ids.length)depth=new Float32Array(ids.length);
+      depth.fill(1,0,ids.length);
+      for(let i=0;i<positions.length;i+=3){
+        const x=positions[i],y=positions[i+1],z=positions[i+2];
+        let u=0,v=0,t=0;
+        for(let j=i*2;j<i*2+3;j++){
+          const weight=binding[j+3]/255;
+          if(!weight)continue;
+          const p=binding[j]*16;
+          u+=weight*(pose[p]*x+pose[p+4]*y+pose[p+8]*z+pose[p+12]);
+          v+=weight*(pose[p+1]*x+pose[p+5]*y+pose[p+9]*z+pose[p+13]);
+          t+=weight*(pose[p+2]*x+pose[p+6]*y+pose[p+10]*z+pose[p+14]);
+        }
+        // Subtract a half pixel so integer samples lie at pixel centres.
+        projected[i]=(1+view[0]*u+view[8]*t+view[12])*w*.5-.5;
+        projected[i+1]=(1-view[1]*u-view[5]*v-view[9]*t-view[13])*h*.5-.5;
+        projected[i+2]=view[2]*u+view[6]*v+view[10]*t;
+      }
+      for(let i=0;i<indices.length;i+=3){
+        const a=indices[i],b=indices[i+1],c=indices[i+2];
+        const ax=projected[a*3],ay=projected[a*3+1],az=projected[a*3+2];
+        const bx=projected[b*3],by=projected[b*3+1],bz=projected[b*3+2];
+        const cx=projected[c*3],cy=projected[c*3+1],cz=projected[c*3+2];
+        const left=Math.max(0,Math.ceil(Math.min(ax,bx,cx)));
+        const right=Math.min(w-1,Math.max(ax,bx,cx));
+        if(left>right)continue;
+        const top=Math.max(0,Math.ceil(Math.min(ay,by,cy)));
+        const bottom=Math.min(h-1,Math.max(ay,by,cy));
+        if(top>bottom)continue;
+        const area=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+        if(!area)continue;
+        for(let y=top;y<=bottom;y++)for(let x=left;x<=right;x++){
+          const u=((x-ax)*(cy-ay)-(y-ay)*(cx-ax))/area;
+          const v=((y-ay)*(bx-ax)-(x-ax)*(by-ay))/area;
+          const s=1-u-v;
+          if(u<0||v<0||s<0)continue;
+          const pixel=y*w+x,z=s*az+u*bz+v*cz;
+          if(z>=depth[pixel]||z< -1)continue;
+          depth[pixel]=z;
+          // The four limb weights are interpolated, including at the shoulder
+          // and hip. On the fixed body, use the neck in the rest mesh.
+          const neck=s*positions[a*3+1]+u*positions[b*3+1]+v*positions[c*3+1];
+          let id=neck>2.64?6:5;
+          for(let k=0;k<4;k++){
+            if(s*weights[4*a+k]+u*weights[4*b+k]+v*weights[4*c+k]>127.5){
+              id=k+1;break;
+            }
+          }
+          ids[pixel]=id;
+        }
+      }
+      return ids;
+    }
+    return {w,h,read};
+  };
 }

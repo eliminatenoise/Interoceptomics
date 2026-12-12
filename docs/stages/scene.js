@@ -16,11 +16,12 @@ function requestPerformer(canvas) {
 }
 // Original, unitless geometry. The drawn paths are specified here, never inferred from a recording.
 const mint = '#73e9bd', amber = '#ffc878', blue = '#8bc4ff', paper = '#e0eee5';
+const inspection = '#e0beff';
 const models = {
-  body: ['Articulated movement', [[mint,'Selected limb'],[paper,'Linked segments']]],
-  juggle: ['Hand-to-hand timing', [[mint,'Selected limb'],[amber,'Programmed object']]],
-  box: ['Response to a cue', [[mint,'Selected limb'],[amber,'Screen cue']]],
-  target: ['Two-hand timing', [[mint,'Selected limb'],[amber,'Virtual target']]],
+  body: ['Articulated movement', [[mint,'Programmed limb'],[inspection,'Inspection label'],[paper,'Linked segments']]],
+  juggle: ['Hand-to-hand timing', [[mint,'Programmed limb'],[inspection,'Inspection label'],[amber,'Programmed object']]],
+  box: ['Response to a cue', [[mint,'Programmed limb'],[inspection,'Inspection label'],[amber,'Screen cue']]],
+  target: ['Two-hand timing', [[mint,'Programmed limb'],[inspection,'Inspection label'],[amber,'Virtual target']]],
   straight: ['Straight corridor', [[mint,'Route position'],[blue,'Entrance'],[amber,'Exit']]],
   winding: ['Winding corridor', [[mint,'Route position'],[blue,'Entrance'],[amber,'Exit']]],
   guide: ['Follow a timed reference', [[mint,'Task position'],[amber,'Guide position']]],
@@ -198,11 +199,19 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}, regions
     }
     for(const [name,chain] of Object.entries(chains)){
       region(limbNames[name],name===limb?mint:paper,
-        name===limb?'This limb is selected for the programmed movement.':'The joint chain shows this limb in the programmed pose.',
+        name===limb?'This limb is selected for the programmed movement.':'The '+limbNames[limb].toLowerCase()+' follows the programmed movement.',
         chain,name.endsWith('arm')?.12:.16);
     }
     region('Torso',paper,'The torso connects the shoulder and hip joints.',[pelvis,neck],.29);
     region('Head',paper,'The head is part of the illustrated body.',[[0,2.97,0]],.21);
+    if(painted){
+      // Part IDs use the rig's segment order, followed by torso and head.
+      const parts=['Left arm','Left leg','Right arm','Right leg','Torso','Head'];
+      for(const item of regions){
+        item.partId=parts.indexOf(item.name)+1;
+        item.mesh=painted;
+      }
+    }
     if(base==='juggle'){
       const x=(t-.5)*2.2, object=[x,2.15+1.08*Math.sin(Math.PI*t),.55];orb(object,.13,amber);
       region('Programmed object',amber,'The object follows a preset hand-to-hand path.',[object],.13);
@@ -216,6 +225,7 @@ export function showScene(canvas, step, limb, t, angle, mode, camera={}, regions
         pts,.035);
       if(base==='target')stroke([ends[limb],[x,2.04,.75]],'#ffc87899',1,[3,5]);
     }
+    for(const item of regions)item.inspectColor=inspection;
     return limbNames[limb]+' selected. The programmed pose is at '+pct+'% of the task. The sketch runs without a camera, trained model or participant recording.';
   }
   if(base==='loop'){

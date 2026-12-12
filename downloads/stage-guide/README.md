@@ -1,6 +1,6 @@
 # Offline experiment guide
 
-[Download the current Stage Guide (ZIP)](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-recording-selection-20261212/Interoceptomics-Stage-Guide.zip)
+[Download the current Stage Guide (ZIP)](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-performer-20261212/Interoceptomics-Stage-Guide.zip)
 
 At Stage 0.1, open **Compare human grip and simulated jaw force** to inspect the three jaw mechanisms. You can also [download the standalone grip comparison (ZIP)](https://github.com/eliminatenoise/Interoceptomics/releases/download/grip-force-comparison-20261202/Interoceptomics-Grip-Comparison.zip). Extract the standalone ZIP and open its launcher or `index.html` in a browser.
 
@@ -14,6 +14,6 @@ In **NeuroTranslate (Stage 0.1)**, open **Compare a recorded reach with a simula
 
 Under **Animal learning**, select **0.1 · NeuroTranslate**, then **Turn the sensor axes on a recorded reach**. **Open here** runs the recorded example and the fitted models inside the extracted guide.
 
-[Verify the ZIP checksum](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-recording-selection-20261212/Interoceptomics-Stage-Guide.zip.sha256). The earlier Spatial Orientation archive is available by its original filename.
+[Verify the ZIP checksum](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-performer-20261212/Interoceptomics-Stage-Guide.zip.sha256). The earlier Spatial Orientation archive is available by its original filename.
 
 The ZIP at the top of this page contains the current guide. The older ZIP stored in this folder includes the five revised atlas evidence notes.

@@ -1,18 +1,18 @@
 {
   "file": "Interoceptomics-Stage-Guide.zip",
   "members": 1216,
-  "bytes": 111213207,
-  "sha256": "21dafbbb2fdb285881b87293d4db1d955f03734975c72306b31ecde9928b9a5c",
-  "prior_unmodified_members": 1204,
-  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-recording-selection-20261212/Interoceptomics-Stage-Guide.zip",
-  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-recording-selection-20261212/Interoceptomics-Stage-Guide.zip.sha256",
-  "version": "stage-guide-recording-selection-20261212",
+  "bytes": 111218525,
+  "sha256": "192d393712a6c049419380e8f02966301817d3d5b1165f2699710305a5c81fea",
+  "prior_unmodified_members": 1199,
+  "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-performer-20261212/Interoceptomics-Stage-Guide.zip",
+  "checksum_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-performer-20261212/Interoceptomics-Stage-Guide.zip.sha256",
+  "version": "stage-guide-performer-20261212",
   "previous_archive": {
-    "version": "stage-guide-replay-controls-20261212",
-    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-replay-controls-20261212/Interoceptomics-Stage-Guide.zip",
-    "bytes": 111211344,
-    "sha256": "654e238635f6eaac938a1aafb986c0315b65a9c94b9961b68094434d1ff75408",
-    "commit": "c48dd4920b683333d80d953debaf24f955e3ee21"
+    "version": "stage-guide-recording-selection-20261212",
+    "download_url": "https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-recording-selection-20261212/Interoceptomics-Stage-Guide.zip",
+    "bytes": 111213207,
+    "sha256": "21dafbbb2fdb285881b87293d4db1d955f03734975c72306b31ecde9928b9a5c",
+    "commit": "aa81addd4eaeb1e73b8689e268908f09a6e93edc"
   },
   "standalone_grip_comparison": {
     "file": "Interoceptomics-Grip-Comparison.zip",

@@ -7,9 +7,14 @@
 .wt-clock,.wt-small,.wt-credit,.wt-study,.wt-evidence p,.wt-inspector [data-wt=outcome] {font-size:.86rem}
 .wt-clock,.wt-inspector table,.wt-bins {font-variant-numeric:tabular-nums}
 .wt-maps,.wt-areas {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 6px}
+/* Accommodate both 276-unit maps plus their figure padding before splitting. */
+.wt-maps {
+  --wt-map-width:clamp(276px,17.25rem,480px);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(var(--wt-map-width) + 16px)),1fr))
+}
 .wt-maps figure {margin:0;background:#eaf0e9;border-radius:7px;padding:8px;min-width:0}
 .wt-maps figcaption {font-weight:650;text-align:center;font-size:.88rem;color:var(--ink)}
-.wt-maps svg {width:100%;height:auto;max-height:260px;display:block;margin:auto}
+.wt-maps svg {width:100%;height:auto;max-width:var(--wt-map-width);display:block;margin:auto}
 .wt-maps text {font:11px system-ui,sans-serif;fill:#40554b}
 .wt-grid {stroke:#cad5cd;stroke-width:.7}
 .wt-key {list-style:none;display:flex;flex-wrap:wrap;gap:3px 16px;margin:6px 0;padding:0;font-size:.79rem}
@@ -56,6 +61,5 @@
 @media (max-width:500px) {
   .wt-controls {display:grid;gap:7px}
   .wt-maps,.wt-areas {grid-template-columns:minmax(0,1fr)}
-  .wt-maps svg {max-height:235px}
   .wt-area {max-height:171px}
 }
