@@ -221,6 +221,8 @@
     }
   },
   "file_blobs": {
+    "docs/inside/recording-forecast.html": "cdd65e78915d718815bd483b9e7864c85487afb9",
+    "docs/inside/recording-forecast-technical.html": "bec3d04c2e140436f72484a9e4cf04e2fca4c323",
     "docs/stages/README.md": "2b4223c87b06e76879bb42395844971cbfee2e82",
     "docs/stages/area2-hand-force/compare.js": "b8528ffee44c093c00a2e21cce48d1f66cff97b0",
     "docs/stages/area2-hand-force/index.html": "09eef93ba7dfc7c707cf8ab33ec1895cbd2bc9df",
@@ -702,7 +704,8 @@
     "docs/inside/data/manifest.json": "ea8aa4fe4546bf79b09a89a30c89c128fb28bbb580ecca09e0cead69c5b6be8d",
     "docs/inside/forecast.html": "eacd10c4370756eadfbd85a837688b3f81826ec72a2eb25708ea92bb6261061b",
     "docs/inside/index.html": "9c33f0a3715a19562c123f98f5afc05930791ddc718476a023cf386b5b1e1777",
-    "docs/inside/recording-forecast.html": "b9ce42f1b9fdb462df3abb4a5c1e343c2dc7ed059934df82e2b6cf5974542f47",
+    "docs/inside/recording-forecast.html": "d5019db343a00239425586204ad3f967c002d1a4146d27116ef1df96d98900c3",
+    "docs/inside/recording-forecast-technical.html": "64a27d3ddcb7a86dbd4db5dc360ac356a547660e43b355915579b28959e827a3",
     "docs/inside/style.css": "53583e6efddcb09f00f05997ab9fa55764d7adf32cede6d41735bcef8152a699",
     "docs/inside/viewer.js": "4ff8d4d47526ef3a50747f3a62e421f4a801475df471ec4f379d1b690728fc15",
     "docs/stages/README.md": "ed7ab0ba2850c2cf2cf6695d4161dc6204c6e7cbeb48ac41ca31d7b40b6abee6",
