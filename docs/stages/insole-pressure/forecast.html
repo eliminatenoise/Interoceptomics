@@ -23,7 +23,7 @@
         <label>Model<select id="model"><option value="same">Same-foot recurrent</option><option value="both">Both-feet recurrent</option></select></label>
       </div>
       <div id="pads" class="pads" aria-label="Choose a sensor location"></div>
-      <dl class="values" aria-label="Selected pad values in millibar">
+      <dl class="values" aria-label="Selected pad values in millibar" aria-live="polite" aria-atomic="true">
         <div><dt>Latest reading</dt><dd id="latest" data-unit="mbar">—</dd></div>
         <div><dt>Forecast at +100 ms</dt><dd id="prediction" data-unit="mbar">—</dd></div>
       </dl>
