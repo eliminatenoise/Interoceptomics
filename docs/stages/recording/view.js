@@ -106,7 +106,13 @@ async function load() {
 }
 
 $('open-recording').addEventListener('click', () => {
+  const button = $('open-recording');
+  const hadFocus = document.activeElement === button;
   hasSelection = true;
   setOpen(!wantsOpen);
+  // A focused button loses focus while it is disabled for loading; put keyboard focus back afterwards.
+  if (hadFocus && loading) loading.then(() => {
+    if (document.activeElement === document.body && !button.disabled) button.focus({preventScroll: true});
+  });
 });
 for (const id of ['sensor','forecast','sample']) $(id).addEventListener('input',draw);
