@@ -11,7 +11,7 @@
 <div class="buttons"><button id="left">Turn left</button><button id="right">Turn right</button><button id="reset">Reset view</button></div>
 </section><section class="reading"><h2 id="name">Selected point</h2><p id="delta" class="number"></p><p id="axes"></p>
 <button id="reveal" aria-pressed="false">Reveal later measurement</button><p id="measured" aria-live="polite"></p>
-<label>Recorded time <output id="clock"></output><input id="frame" type="range" min="4" step="1" value="4"></label><button id="play">Play recording</button>
+<label>Recorded time <output id="clock"></output><input id="frame" type="range" aria-label="Recorded time" min="4" step="1" value="4"></label><button id="play">Play recording</button>
 <label id="muscle-choice" hidden><input type="checkbox" id="muscles"> Use the recorded right-leg muscle signals</label>
 <p id="info"></p><a id="credit">Recording source</a></section></div>
 <details><summary>Open my own recording</summary><p>Open a five-frame 3D pose file or two synchronized tracks with camera calibration. Use millimetres for spatial coordinates and seconds for time. Your file stays in this browser.</p>
