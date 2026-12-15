@@ -262,9 +262,9 @@
     "docs/stages/hand-forecasts/results.json": "574c33c4ed1c6b3906747c743b823d9133e21039",
     "docs/stages/hand-forecasts/technical.html": "39107bf1831c683a24abacad2484177a04133611",
     "docs/stages/hand-position-forecast/LICENSE": "0e259d42c996742e9e3cba14c677129b2c1b6311",
-    "docs/stages/hand-position-forecast/SOURCE.json": "f3e21834476ab9c21d7c6e9573182045325b0e3b",
+    "docs/stages/hand-position-forecast/SOURCE.json": "112ba81fb66b3be45d97bbbdb941382934d12a63",
     "docs/stages/hand-position-forecast/forecast.js": "8f495a9569beb2205b886e79c53c8403a84b1980",
-    "docs/stages/hand-position-forecast/index.html": "5d542a057ec3166e065152115a6948d765bcd95b",
+    "docs/stages/hand-position-forecast/index.html": "a4ae0e14582dd81a5c0031237e1697d0e2831251",
     "docs/stages/hand-position-forecast/study-data.js": "f98eead8bcf67a10fa17160798eeb462d9116a9a",
     "docs/stages/hand-position-forecast/style.css": "16f87711d2af2bbd0509ef9c7891ffc63b495343",
     "docs/stages/hand-position-forecast/technical.html": "d59fec10785f509b767c351eb14428a0ad23100e",
@@ -748,9 +748,9 @@
     "docs/stages/hand-forecasts/results.json": "a2fc567bc520a900cdfe0905fcc26b5d174e6e42af91141fd274b1a90c918848",
     "docs/stages/hand-forecasts/technical.html": "43cc0a363c56fe71f20e9b3214d24b768cd7e164ba6f485e3b920be3fe25c53c",
     "docs/stages/hand-position-forecast/LICENSE": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499",
-    "docs/stages/hand-position-forecast/SOURCE.json": "d84d11fe201d3414c2776fcb4cad6a730befd27808f9a41ead76a3614f253869",
+    "docs/stages/hand-position-forecast/SOURCE.json": "8798331681bcf4f8baf52ee9893cf5ddd3af695ccf742b1572491d403c362b0f",
     "docs/stages/hand-position-forecast/forecast.js": "61e2bb32fb635c86e256d101e89933f720ff81eb2c4c0c4c29e3f8535fcae09d",
-    "docs/stages/hand-position-forecast/index.html": "01626688af78a8023aa0fe6fde523442868321838896939a9b9618d8a6be67d4",
+    "docs/stages/hand-position-forecast/index.html": "44324b9a2283028dbd36ab28d30edab1b183459da971047b35cf3a1c8df077a4",
     "docs/stages/hand-position-forecast/study-data.js": "88f362ee05007afb4685083690a92c88d4b9962b292683cb514b4d388c0199dc",
     "docs/stages/hand-position-forecast/style.css": "238aed8c4a4792d67ac393d58dd299e257e50778f8e00a858217bf3d2e3c0c49",
     "docs/stages/hand-position-forecast/technical.html": "bdf823f8cccf21897a66d2ad9a49de1f5f83f8655593c43de1bc6c8bb83bfc25",
@@ -1219,9 +1219,9 @@
   "hand_position_forecast_browser_reader": {
     "assets": [
       {
-        "bytes": 9840,
+        "bytes": 10029,
         "path": "index.html",
-        "sha256": "01626688af78a8023aa0fe6fde523442868321838896939a9b9618d8a6be67d4"
+        "sha256": "44324b9a2283028dbd36ab28d30edab1b183459da971047b35cf3a1c8df077a4"
       },
       {
         "bytes": 6449,

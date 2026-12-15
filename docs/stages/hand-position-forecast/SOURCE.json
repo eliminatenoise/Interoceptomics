@@ -7,8 +7,8 @@
   "assets": [
     {
       "path": "index.html",
-      "bytes": 9840,
-      "sha256": "01626688af78a8023aa0fe6fde523442868321838896939a9b9618d8a6be67d4"
+      "bytes": 10029,
+      "sha256": "44324b9a2283028dbd36ab28d30edab1b183459da971047b35cf3a1c8df077a4"
     },
     {
       "path": "technical.html",
