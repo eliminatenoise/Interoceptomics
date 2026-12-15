@@ -163,7 +163,7 @@ Select **Open the walking recording** farther down the guide to try a different 
 
 Three short human recordings let you follow a heartbeat alongside chest vibration and breathing. Pick a time to see what each sensor measured. Only the first recording has heartbeat marks that match its waveform. [Open the heart and breathing recordings](https://eliminatenoise.github.io/Interoceptomics/inside/)
 
-The heartbeat forecast study compares a rule that repeats the last interval with rules fitted to heart timing and breathing. Move the forecast clock to see where its inputs end and which future interval it predicts. [Open the heartbeat forecast](https://eliminatenoise.github.io/Interoceptomics/heartbeat-ahead/)
+The heartbeat forecast study compares a rule that repeats the last interval with rules fitted to heart timing and breathing. Move the forecast clock to see where its inputs end and which future interval it predicts. The study stopped at its development check with the outcome “pipeline not sensitive”: in the 42 development people the breathing belt lowered the typical forecast error by 0.33% where the protocol required 2%, and nobody kept apart for testing was scored. [Open the heartbeat forecast](https://eliminatenoise.github.io/Interoceptomics/heartbeat-ahead/)
 
 ## The atlas viewer: a brain map you can turn, cut and measure
 
