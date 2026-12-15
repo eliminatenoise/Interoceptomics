@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif;color:#202c2b;background:#f8f9f5;--line:#ced5cc;--muted:#465651;--ink:#153d35;--green:#075b49}
 body{margin:0}a{color:var(--green);text-underline-offset:3px}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{background:white;border:1px solid var(--line);border-radius:6px;padding:.4em .8em}button:disabled{opacity:.4;cursor:default}
-a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #da8000;outline-offset:3px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #c67400;outline-offset:3px}
 .skip{position:absolute;top:-90px;background:white;padding:12px}.skip:focus{top:0;z-index:4}
 header{border-bottom:1px solid var(--line);min-height:62px;padding:12px max(4%,calc((100vw - 1250px)/2));display:flex;align-items:center;gap:22px}.wordmark{font-weight:750;letter-spacing:-.045em;font-size:1.3rem;color:var(--ink);text-decoration:none}.location{font-size:.86rem;color:var(--muted);padding-left:20px;border-left:1px solid var(--line)}.source{margin-left:auto;font-size:.86rem}
 main{max-width:1270px;margin:auto;padding:clamp(20px,3.4vw,46px) max(3%,16px) 10px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.5rem,5vw,4.6rem);line-height:1.04;font-weight:640;letter-spacing:-.075em;color:var(--ink)}.intro{max-width:730px;color:var(--muted);margin:.75em 0 1.4em}
@@ -126,7 +126,7 @@ dl{margin:0}dl div{display:grid;grid-template-columns:minmax(106px,21%) 1fr;gap:
 .treadmill-lab { margin-top: .75rem; }
 
 .scene canvas{touch-action:none;cursor:grab}.scene canvas:active{cursor:grabbing}
-.scene canvas:focus-visible{outline:3px solid #147d70;outline-offset:2px}
+.scene canvas:focus-visible{outline:3px solid #148073;outline-offset:2px}
 .scene-tools{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem}
 .scene-tools button[aria-pressed=true]{background:#18594b;color:white}
 #scene-camera-help{margin:.38rem 0;color:#415a50;font-size:.85rem}

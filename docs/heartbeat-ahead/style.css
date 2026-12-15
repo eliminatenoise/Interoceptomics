@@ -41,6 +41,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: #fffef9;
 }
 .masthead a { color: #ecf2e4; }
+.masthead a:focus-visible, .skip:focus-visible { outline-color: #2679a1; }
 .masthead nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; }
 .wordmark { font-weight: 710; text-decoration: none; }
 [aria-current="page"] { color: #c7e5d0; font-weight: 700; }
