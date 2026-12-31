@@ -4,7 +4,7 @@ A muscle stretches. An artery expands. The signals enter the nervous system by d
 
 - [Open the interactive anatomy atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/)
 - [Read the 28-page illustrated atlas](../../docs/atlas/backslash/atlas.pdf)
-- [Download the complete offline model and PDF](../../downloads/backslash/Backslash-Atlas.zip)
+- [Download the complete offline model and PDF](https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-2027-01-01/Backslash-Atlas.zip)
 - [Browse the viewer code and model assets](../../docs/atlas/backslash/)
 - [Rebuild the PDF from its figures and text](pdf-source/README.md)
 - [Inspect the anatomical sources and licences](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/sources.html)

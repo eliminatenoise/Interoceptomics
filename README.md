@@ -2,13 +2,15 @@
 
 In the 3D atlas, choose **Exercise and arterial pressure**. Trace feedback from a working muscle and from pressure sensors to the brainstem. The route shows where a signal could travel. To see what an instrument actually recorded, open the mouse gut recording. A mark on the pelvic nerve channel falls between two pressure samples. You can read the pressure on either side of the mark. Its value at the mark is unknown. [Follow the exercise route](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/#route=exercise&step=0) · [Replay the mouse recording](https://eliminatenoise.github.io/Interoceptomics/visceral-clock/)
 
-Interoceptomics is a proposed field combining *interoception* (how the body senses its own interior) with *connectomics* (how nerve cells connect). The Allen human brain atlas supplies named regions, published tissue sections show the brainstem, and the Human Reference Atlas supplies organ models. You can follow a proposed path across these sources. Each retains its original coordinates. [Anatomical sources](docs/atlas/backslash/sources.html)
+Interoceptomics is a proposed field combining *interoception* (how the body senses its own interior) with *connectomics* (how nerve cells connect). The Allen human brain atlas supplies named regions, published tissue sections show the brainstem, and the Human Reference Atlas supplies organ models. You can follow a proposed path across these sources. Each retains its original coordinates. [Anatomical sources](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/sources.html)
 
 ## Start here
 
 ### [Open the 3D atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/)
 
 Turn the models and trace routes between muscles, organs and the brain.
+
+[Explore the 74-region map](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/study.html) · [Compare the two arches](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/study.html#callosal/arches)
 
 ### [Explore the experiments](https://eliminatenoise.github.io/Interoceptomics/stages/)
 
@@ -59,15 +61,17 @@ Save the atlas or experiment guide with its desktop launcher.
 - [Read the illustrated atlas PDF](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf)
 - [Open the Interoceptomics dashboard](https://eliminatenoise.github.io/NeuroTranslation/projects/?project=interoceptomics) · [Technical index](https://eliminatenoise.github.io/NeuroTranslation/projects/technical.html?project=interoceptomics)
 
-<img src="docs/atlas/assets/overview.png" width="480" alt="Labelled regions on the inner surface of the left half of a reference brain.">
+<img src="docs/atlas/backslash/brain/medial.webp" width="480" alt="Inner view of the left hemisphere. The whole corpus callosum runs in teal beneath the two violet parts of the cingulate gyrus.">
+
+The front of this hemisphere is on your right. Follow the lighter violet fold around the rounded back of the teal arch on the left.
 
 </details>
 
 ## Offline copies
 
-[Download the offline atlas](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip)
+[Download Backslash-Atlas.zip for the two arches and the illustrated PDF](https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-2027-01-01/Backslash-Atlas.zip)
 
-[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/stage-guide-script-pages-20261213/Interoceptomics-Stage-Guide.zip)
+[Download the offline experiment guide](https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-2027-01-01/Interoceptomics-Stage-Guide.zip)
 
 For the offline experiment guide, extract the ZIP and run the launcher for your computer with Python 3.10 or newer installed. It prints the address you can open in your browser.
 
@@ -134,7 +138,7 @@ Rotate the scalp to find any of 61 electrode sites from the Ofner upper-limb stu
 
 A labelled region tells you where to look. The Backslash atlas adds an ordered route through the structures involved in a response. Follow a signal from a working muscle towards the brainstem, then switch to the return path that regulates the heart and blood vessels. You can inspect the original brainstem plates and organ shapes along the way. They come from separate reference sources. [Allen human brain atlas](https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405) · [Coulombe brainstem sections](https://doi.org/10.3389/fnana.2021.627656) · [Human Reference Atlas organs](https://humanatlas.io/3d-reference-library)
 
-[Open the interactive atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Read the illustrated PDF](docs/atlas/backslash/atlas.pdf) · [Download the standalone model and PDF](downloads/backslash/Backslash-Atlas.zip)
+[Open the interactive atlas](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/) · [Read the illustrated PDF](docs/atlas/backslash/atlas.pdf) · [Download Backslash-Atlas.zip](https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-2027-01-01/Backslash-Atlas.zip)
 
 To open the download, extract the entire ZIP and run **Windows.cmd**, **macOS.command** or **Linux.sh** with Python 3.10 or newer installed. The model runs on your own computer. Each anatomical source retains its own frame, species or donor information and reuse terms. The guide shows structural anatomy and explanatory routes. [Sources and licences](https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/sources.html)
 
@@ -169,7 +173,7 @@ The heartbeat forecast study compares a rule that repeats the last interval with
 
 A brain atlas is a published map that divides the brain into named regions. The viewer turns the Allen Institute's human reference atlas into a 3D model of the left half of the brain: all 141 regions the atlas draws there are in the model, twenty of them shown only when you ask, and all 141 can also be read in flat cuts through its grid of half-millimetre cubes. It colours the regions this project links to moving and feeling the body, to running its organs, or to both. The colours describe published associations.
 
-**[Open the Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/)** · [Download it for offline use](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (ZIP, 65.2 MB) · [What it is not](#an-illustration-not-a-measurement) · [Licences and credits](RIGHTS.md)
+**[Open the Interoceptomics Atlas Viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/)** · [Download the separate Atlas Viewer from 13 December 2026](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) (ZIP, 65.2 MB) · [What it is not](#an-illustration-not-a-measurement) · [Licences and credits](RIGHTS.md)
 
 It opens in any current browser that can show 3D graphics (WebGL). The website sends about 37 MB for the compressed model. The local copy reads 66 MB from disk. The viewer's own guide, linked from its panel, explains every control.
 
@@ -185,7 +189,7 @@ The atlas ZIP includes **brain-sections.html**. The Stage Guide ZIP has the same
 
 You need Python 3.10 or newer and a browser with WebGL.
 
-1. [Download the ZIP](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) and extract all of it into a folder.
+1. [Download Interoceptomics-Atlas-Viewer.zip](https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip) and extract all of it into a folder.
 2. In that folder, start the viewer with the file for your system:
 
    | Your computer | Start file |
@@ -196,7 +200,7 @@ You need Python 3.10 or newer and a browser with WebGL.
 
 3. The start file runs in a terminal window and opens your browser on the viewer, at an address on your own computer. If the browser stays closed, copy the address the terminal shows into it. Keep the terminal open while you explore. To stop, press Ctrl+C in the terminal.
 
-The viewer runs on your computer without installing anything. The website and the download share the atlas data and controls. The download adds start files and arranges the guides in a separate folder from the viewer. Links to papers, the project website and other online studies need an internet connection.
+The viewer runs on your computer without installing anything. The website and this download use the same 141 atlas labels. The 13 December download uses the earlier colours. For the two arches and the illustrated PDF, choose **Backslash-Atlas.zip** under **Offline copies**. The download adds start files and arranges the guides in a separate folder from the viewer. Links to papers, the project website and other online studies need an internet connection.
 
 So far the viewer has been run on Linux, in Chromium. The Windows and macOS start files have not yet been tried on those systems, and the viewer has not been tried on a phone. If something fails for you, [say so here](https://github.com/eliminatenoise/Interoceptomics/issues).
 
@@ -269,6 +273,6 @@ Brain2Body studies how the brain directs movement and receives feedback from mus
 
 ---
 
-[Project page](https://eliminatenoise.github.io/Interoceptomics/) · [Atlas viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/) · [Atlas Viewer release notes](downloads/atlas-viewer/RELEASE-NOTES.md) · [Checksum of the download](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip.sha256) · [Desktop shortcuts](LAUNCHERS.md) · [Repository facts in machine-readable form](PROJECT-CONTEXT.json)
+[Project page](https://eliminatenoise.github.io/Interoceptomics/) · [Atlas viewer](https://eliminatenoise.github.io/Interoceptomics/atlas/) · [Atlas Viewer release notes](downloads/atlas-viewer/RELEASE-NOTES.md) · [Atlas Viewer checksum](downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip.sha256) · [Desktop shortcuts](LAUNCHERS.md) · [Repository facts in machine-readable form](PROJECT-CONTEXT.json)
 
 [Machine-readable resources (JSON)](https://eliminatenoise.github.io/Interoceptomics/agent-resources.json)

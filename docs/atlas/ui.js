@@ -193,7 +193,7 @@ function options() {
     if (row.state === 'available_omitted') continue;
     const hasSeparate = available.separate.has(row.id) || available.deferred.get(row.id) === 'pending';
     const group = hasSeparate ? separate : available.shared.has(row.id) ? shared : sourceOnly;
-    collect(String(row.id), name(row), [name(row), row.name, row.acronym, row.id].join(' '), group);
+    collect(String(row.id), name(row), [name(row), row.name, row.acronym, row.id].join(' ') + (row.id === 12157 ? ' anterior cingulate' : row.id === 12158 ? ' posterior cingulate' : ''), group);
   }
   select.replaceChildren(new Option('Choose a region', ''));
   for (const [label, choices] of [['Can be shown alone', separate], ['Part of a larger surface', shared], ['Named only, no surface', sourceOnly]]) {
@@ -518,7 +518,7 @@ function selection(value, {moveFocus = true, fromCanvas = false, fromRegionList 
   const drawn = !isolationOnlyLabel && (meshes || shared);
   document.querySelector('#tags').textContent = rows.length
     ? (groups.length ? (groups.length === 1 ? 'Colour group: ' : 'Colour groups: ') + groups.join(', ')
-      + (drawn ? '' : isolationOnlyLabel ? ' (coloured once you choose Show it alone)' : ' (not drawn: it has no surface)') : 'No colour group')
+      + (drawn ? '' : isolationOnlyLabel ? ' (coloured once you choose Show it alone)' : ' (not drawn: it has no surface)') : 'No assigned role group')
     : '';
   let instruction = 'Drag to turn the brain; pinch or scroll to zoom. From the keyboard, press Tab to reach the model (a blue ring marks it): Shift and the arrow keys turn it, the arrow keys move it, + and − zoom. In the views Insula exposed and Deep regions, a click or tap on a region chooses it. The small picture and the axis letters stay on screen when a region is shown alone.';
   if (family) {
@@ -526,7 +526,7 @@ function selection(value, {moveFocus = true, fromCanvas = false, fromRegionList 
   } else if (meshes) {
     instruction = 'Show it alone hides everything else. Zoom to it centres the region from the view’s starting angle.';
   } else if (shared) {
-    instruction = 'Its part of a larger surface turns dark grey where that surface is visible. It has no surface of its own, so it cannot be shown alone.';
+    instruction = 'The selected part changes shade where the surface is visible. This viewer cannot show it alone.' + ([10561,12157,12158].includes(row.id) ? ' Choose Inner face (medial) to see the two arches.' : '');
   } else if (row) {
     instruction = 'The atlas names this region, but no point of any surface in the model belongs to it.';
   }
@@ -546,7 +546,7 @@ function selection(value, {moveFocus = true, fromCanvas = false, fromRegionList 
     if (regionView) {
       command.view = regionView;
     } else if (shared && row.existing_group === 'cerebral_surface_parcels' && ['InsulaDissection', 'Deep'].includes(view.value)) {
-      command.view = 'Lateral';
+      command.view = fromRegionList && !fromCanvas && (row.id === 12157 || row.id === 12158) ? 'Medial' : 'Lateral';
     }
   }
   if (command.view) view.value = command.view;

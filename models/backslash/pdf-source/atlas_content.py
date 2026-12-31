@@ -5,7 +5,7 @@ ALLEN = "https://download.alleninstitute.org/informatics-archive/allen_human_ref
 HRA = "https://cdn.humanatlas.io/digital-objects/ref-organ/united-female/v1.10/metadata.json"
 STEM = "https://doi.org/10.3389/fnana.2021.627656"
 LIC = "https://creativecommons.org/licenses/by/4.0/"
-GLOSSARY = "39 · SHA-256 2dfd29ae05c509025bd5c1a74a940a2a933b78c6c44fe2f94030d6fb69709741"
+GLOSSARY = "52 · SHA-256 76b1c339af642a7c9e80e08271c82cb86d364a5e946492b4c4d007e5d175cb08"
 
 # A field guide is linear; the biology has branches. Links enter the corresponding
 # directions and portable fragment for the actual named state in the companion.
@@ -26,8 +26,8 @@ PLATES = {
         "Inside the shared outer capsule, separate bundles of intrafusal fibres sit side by side. The arrowheads mark them. A spindle responds to muscle length and its rate of change. The scale bar is 100 μm."),
     "receptors": ("Length and force have different sensors", "Mouse · receptor drawings and labelled tissue",
         "Read panel a, then d. Group Ia and II sensory fibres end in spindles. Group Ib fibres end in Golgi tendon organs, where muscle tension loads the tendon. The images identify endings in mice; they do not record their firing."),
-    "cord": ("Where spinal sensory and motor circuits meet", "Adult human lumbar enlargement · lamina maps and tissue sections",
-        "Panels E–J locate cell groups by depth in the dorsal and ventral horns. Incoming sensory fibres enter through dorsal roots. A stretch-sensitive Ia fibre can excite the same muscle’s motor pool; local interneurons help adjust activity in the opposing muscle. Cell markers alone cannot demonstrate that reflex."),
+    "cord": ("Where spinal sensory and motor circuits meet", "Adult human lumbar enlargement · regions and tissue sections",
+        "Panel E marks the superficial and deep dorsal horn (SD and DD) and ventral horn (V). Panel F pairs an estimated cell distribution with stained tissue. A sensory fibre from a muscle spindle can excite motor neurons for the same muscle. These stains alone cannot demonstrate that reflex."),
     "corticospinal": ("From cortex to skeletal muscle", "Human teaching diagram · no individual specimen",
         "Axons descend from motor cortex through the internal capsule and brainstem. Most cross at the medullary pyramids. Signals reach spinal interneurons and lower motor neurons. Their axons leave by a ventral root and reach skeletal muscle at the neuromuscular junction."),
     "motor": ("The cortex in front of the central sulcus", "Human fMRI · left precentral gyrus, surface views",
@@ -43,11 +43,11 @@ PLATES = {
     "insula": ("The insula lies under the opercula", "Human donor anatomy · lateral exposure and coronal slice",
         "The overlying frontal, parietal and temporal folds hide the insula in an intact lateral view. Compare the exposed surface with the coronal specimen. The model’s insula view removes the combined outer surface, a broader exposure than the dissection."),
     "cingulate": ("The cingulate curves around the callosum", "Human MRI · medial surface · 47 adult participants",
-        "Start above the corpus callosum and follow the curve forward. The colours mark divisions inferred from functional connectivity. Cingulate networks can link bodily demands with effort and action selection. A border defined by connectivity can differ from a gyrus on a structural atlas."),
+        "These colours show divisions inferred from functional connectivity. The cover uses anatomical labels. Cingulate networks can link effort with action. The companion’s Anterior cingulate landmark selects only the front of the left cingulate gyrus."),
     "amygdala": ("The amygdala in the anterior temporal lobe", "Human MRI · 0.6-mm in vivo segmentation · 3D view",
         "Locate the amygdala in front of the hippocampus. The stria terminalis curves towards the bed nucleus; the neighbouring fornix follows another route. This structural view leaves the amygdalofugal pathway unresolved. It cannot identify a particular emotion."),
     "hypothalamus3d": ("The hypothalamus contains many nuclei", "Human group MRI template · assembled and expanded 3D views",
-        "Match PA, the paraventricular nucleus, in the upper assembly and the expanded view below. The authors used 1,000 Human Connectome Project datasets. Compare the assembled nuclei with the Allen coronal cut on the next page. Fine borders from this group atlas have not been fitted to the Allen label."),
+        "Find PA, the paraventricular nucleus, in the lower view. Match its colour in the group above. The template uses 990 of 1,000 Human Connectome Project scans. The Allen section on the next page shows a broader region. The borders of these nuclei have not been fitted to it."),
     "pag": ("Grey matter around the cerebral aqueduct", "Coulombe · right hemi-brainstem · plate 5, +8.23 mm",
         "Find PAG around the aqueduct in this section through the midbrain. Adjacent cell-body and myelin stains reveal different boundaries. The periaqueductal grey participates in descending control and in circuits linking bladder filling to voiding."),
     "pbn": ("Parabrachial nuclei at the upper pons", "Coulombe · right hemi-brainstem · plate F, −5.91 mm",
@@ -69,7 +69,7 @@ PLATES = {
 }
 
 SECTIONS = [
-    ("receptors","Muscle and tendon","Muscle length and tendon tension","A lengthening muscle and a tightening tendon load different endings. This is one part of myoception, the programme’s name for sensation associated with muscle-driven movement, including task-relevant touch.","spindle receptors",("Trace muscle sensation",route("muscle"))),
+    ("receptors","Muscle and tendon","Muscle length and tendon tension","A lengthening muscle and a tightening tendon load different endings. Myoception on this map includes both muscle control and sensory feedback, such as the sense of body position and touch during movement.","spindle receptors",("Trace muscle sensation",route("muscle"))),
     ("cord","Spinal cord","One input has several destinations","Some fibres branch into a local reflex. Others ascend towards conscious limb-position sense or supply cerebellar circuits that help adjust a movement already under way.","cord",("Trace the reflex and cerebellar branch",route("reflex",1))),
     ("motorpath","Somatic motor","A motor command leaves the spinal cord","Follow the descending pathway to the ventral horn. The final motor axon reaches skeletal muscle, where its effect changes the length and force that muscle sensors report.","corticospinal",("Follow the descending command",route("skeletal",1))),
     ("cortex","Sensorimotor cortex","Find the fold between sensing and acting","The central sulcus separates the precentral and postcentral gyri. Their medial continuations include leg territories. Compare each experiment with the folded structural surface in the model.","motor s1",("Locate the precentral gyrus",brain("motor"))),

@@ -199,6 +199,42 @@
         "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/brain-sections.html",
         "contentType": "text/html"
       }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#atlas-study",
+      "identifier": "atlas-study",
+      "name": "Compare brain regions involved in movement and organ control",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/study.html",
+        "contentType": "text/html"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#atlas-pdf",
+      "identifier": "atlas-pdf",
+      "name": "Read the illustrated anatomy atlas",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://eliminatenoise.github.io/Interoceptomics/atlas/backslash/atlas.pdf",
+        "contentType": "application/pdf"
+      }
+    },
+    {
+      "@type": "ReadAction",
+      "@id": "https://eliminatenoise.github.io/Interoceptomics/agent-resources.json#atlas-downloads",
+      "identifier": "atlas-downloads",
+      "name": "Find the atlas and Stage Guide ZIP files, sizes and SHA-256 checksums",
+      "target": {
+        "@type": "EntryPoint",
+        "httpMethod": "GET",
+        "urlTemplate": "https://raw.githubusercontent.com/eliminatenoise/Interoceptomics/main/downloads/stage-guide/current.json",
+        "contentType": "text/plain"
+      }
     }
   ]
 }

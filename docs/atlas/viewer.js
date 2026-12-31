@@ -145,7 +145,23 @@ try{
  const palette={};for(const [k,rgb] of Object.entries(registry.palette))palette[k]=new THREE.Color().setRGB(rgb[0]/255,rgb[1]/255,rgb[2]/255).convertSRGBToLinear();
  const selectedIds=()=>state.selection.startsWith('group:')?new Set(registry.labels.filter(r=>r.state==='new_per_label_mesh'&&r.family===state.selection.slice(6)).map(r=>r.id)):new Set(state.selection?[Number(state.selection)]:[]);
  const selectedMeshes=()=>{const ids=selectedIds();return meshes.filter(o=>o.userData.info.kind==='new'&&ids.has(o.userData.info.native_id));};
- function colours(){if(query.get('stock')==='1'||query.get('asset')==='1'){for(const o of meshes){o.material=o.userData.originalMaterial.clone();o.material.side=query.get('double')==='1'?THREE.DoubleSide:THREE.FrontSide;o.material.flatShading=!o.geometry.hasAttribute('normal');}return;}const chosen=selectedIds(),selectionColour=new THREE.Color(0x34464f);for(const o of meshes){const n=o.userData.info,P=o.geometry.attributes.position,values=new Float32Array(P.count*3),ids=o.userData.labels;for(let i=0;i<P.count;i++){const r=labels.get(n.kind==='new'?n.native_id:ids[i]);let shade=state.role==='anatomy'?'neutral':state.role==='all'?r.default_shade:r.display_tags.includes(state.role)?state.role:'neutral';const c=chosen.has(r.id)&&!state.isolate?selectionColour:palette[shade]||palette.neutral;values.set([c.r,c.g,c.b],i*3);}o.geometry.setAttribute('color',new THREE.BufferAttribute(values,3));o.material?.dispose();o.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.83,metalness:0,side:query.get('double')==='1'?THREE.DoubleSide:THREE.FrontSide,flatShading:!o.geometry.hasAttribute('normal')});if(n.see_through&&!state.isolate)Object.assign(o.material,{transparent:true,opacity:.3,depthWrite:false});}}
+ // Anatomical landmarks on exposed source samples. The role filters keep their original assignments.
+ const archSamples=new Map([
+  ['corpus_callosum',new Map([[10561,[new THREE.Color(0x0bafa9),new THREE.Color(0x087d79)]]])],
+  ['cerebral_surface_parcels',new Map([
+   [12157,[new THREE.Color(0x6f3497),new THREE.Color(0x502468)]],
+   [12158,[new THREE.Color(0x9853a6),new THREE.Color(0xc487d3)]]
+  ])]
+ ]);
+ function colours(){if(query.get('stock')==='1'||query.get('asset')==='1'){for(const o of meshes){o.material=o.userData.originalMaterial.clone();o.material.side=query.get('double')==='1'?THREE.DoubleSide:THREE.FrontSide;o.material.flatShading=!o.geometry.hasAttribute('normal');}return;}const chosen=selectedIds(),selectionColour=new THREE.Color(0x34464f);for(const o of meshes){const n=o.userData.info,P=o.geometry.attributes.position,values=new Float32Array(P.count*3),ids=o.userData.labels;
+  const landmarks=state.role==='all'&&!state.isolate&&!state.compare&&n.kind==='existing'&&n.node===n.source_group
+   ?archSamples.get(n.node):null;
+  for(let i=0;i<P.count;i++){const r=labels.get(n.kind==='new'?n.native_id:ids[i]);let shade=state.role==='anatomy'?'neutral':state.role==='all'?r.default_shade:r.display_tags.includes(state.role)?state.role:'neutral';
+   const selected=chosen.has(r.id)&&!state.isolate;
+   const pair=landmarks&&r.state==='existing_compound_surface'&&r.existing_group===n.node
+    ?landmarks.get(r.id):null;
+   const c=pair?pair[selected?1:0]:selected?selectionColour:palette[shade]||palette.neutral;
+   values.set([c.r,c.g,c.b],i*3);}o.geometry.setAttribute('color',new THREE.BufferAttribute(values,3));o.material?.dispose();o.material=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.83,metalness:0,side:query.get('double')==='1'?THREE.DoubleSide:THREE.FrontSide,flatShading:!o.geometry.hasAttribute('normal')});if(n.see_through&&!state.isolate)Object.assign(o.material,{transparent:true,opacity:.3,depthWrite:false});}}
  function visible(){
   const stock=query.get('stock')==='1',chosen=selectedIds();
   for(const o of meshes){

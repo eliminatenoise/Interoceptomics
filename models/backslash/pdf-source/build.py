@@ -60,7 +60,7 @@ def destination(target, rect):
         q=parse_qs(target.partition("#")[2])
         anchor="localviews"
         if "route" in q:
-            anchor="circuit-"+q["route"][0]
+            anchor="stop-"+q["route"][0]+"-"+str(int(q.get("step",["0"])[0]))
         elif "cut" in q:
             anchor="local-coronal"
         elif "landmark" in q or "plate" in q or "organ" in q:
@@ -84,6 +84,8 @@ def hr(x,y,x2):
 def image(key,x,y,w,h,url,*,is_capture=False):
     if is_capture:
         path=ASSETS/("view-"+key+".png")
+        if key=="arches" and hashlib.sha256(path.read_bytes()).hexdigest()!="517e9257a431c34b28ca1ef1c84fa1f2bee793e4ba41cc14513d99fc751cf535":
+            raise ValueError("Unexpected arch illustration")
     else:
         m=plates[key]; path=ASSETS/m["file"]
         if hashlib.sha256(path.read_bytes()).hexdigest()!=m["sha256"]:
@@ -127,7 +129,16 @@ def footer(key,nav=None):
     link("Sources & image use","@evidence",M+107,26,10)
     if nav:
         link(nav[0],nav[1],M+275,26,10.4)
-    c.setFillColor(SUB);c.setFont("Sans",11);c.drawRightString(W-M,26,f"{page_no[key]} / {len(pages)}")
+    if key=="insular":
+        link("Locate the anterior cingulate",brain("cingulate"),436,26,10.4)
+    number=page_no[key]
+    if number>1:
+        link("Previous","@"+pages[number-2],W-M-194,26,10.4)
+    if number<len(pages):
+        link("Next","@"+pages[number],W-M-122,26,10.4)
+    c.setFillColor(SUB)
+    c.setFont("Sans",11)
+    c.drawRightString(W-M,26,f"{number} / {len(pages)}")
     c.showPage()
 
 def cover():
@@ -137,15 +148,17 @@ def cover():
     line("Backslash of the Brain",M,530,55,True)
     line("An illustrated atlas of movement, organ sensation and the circuits they share",M,495,21,color=SUB)
     hr(M,471,W-M)
-    image("brain",M,117,528,329,brain("medial"),is_capture=True)
+    image("arches",M,117,528,329,"@two-arches",is_capture=True)
     x=602
-    y=paragraph("Start inside the left hemisphere.",x,442,252,20,24,bold=True)
-    y=paragraph("The front faces right. The back faces left. The curved strip above the corpus callosum is cingulate cortex. The cerebellum sits behind the brainstem.",x,y-14,252,14.3,19.8)
-    y=paragraph("Extract Backslash-Atlas.zip. With Python 3.10+ installed, run Linux.sh, macOS.command or Windows.cmd. The launcher prints the local address. Keep its window open.",x,y-15,252,14.3,19.8,color=SUB)
+    y=paragraph("Teal corpus callosum · Violet cingulate cortex",x,442,252,20,24,bold=True)
+    y=paragraph("The left hemisphere faces right. The violet arch is darker in front and lighter at the back. The teal bundle below connects the two hemispheres.",x,y-14,252,14.3,19.8)
+    y=paragraph("In Backslash of the brain, choose Two arches, then Just the two arches. Follow the teal curve to the thick, rounded end at the back.",x,y-15,252,14.3,19.8,color=SUB)
+    if y<166: raise ValueError("Opening instructions extend beyond their column")
     link("Choose a pathway", "@routes",x,y-24,13)
-    link("Find a view in the offline model","@localviews",x,y-48,13)
+    link("Find the two arches","@two-arches",x,y-48,13)
     line("Medial model view · Song-Lin Ding and Allen Institute for Brain Science, Allen Human Reference Atlas – 3D (2020), v1.0.0.",M,95,10.4)
     link("Original atlas",ALLEN,M,76,10);link("CC BY 4.0",LIC,M+82,76,10)
+    line("Interoceptomics isolated, smoothed, simplified, lit and coloured three surfaces. These colours show position.",M+166,76,10,color=SUB)
     footer(key,("Offline model directions","@localviews"))
 
 def routes_page():
@@ -163,7 +176,7 @@ def routes_page():
             paragraph(s,x,y+12,177,13,16)
         line("→",375,y,18,True,TEAL);line("→",600,y,18,True,TEAL)
         hr(M,y-32,W-M)
-    y=paragraph("Myoception includes proprioception, touch and other task-relevant feedback from muscle-driven movement. Visceroception means sensing conditions inside an organ, such as the stretch of a filling bladder.",M,163,W-2*M,14.3,20)
+    y=paragraph("On the Backslash map, Myoception covers somatic sensation and skeletal muscle control. Visceroception covers organ signals and autonomic control. Overlap alone cannot establish integration.",M,163,W-2*M,14.3,20)
     line("Follow the integration",M,96,13,True)
     for x,(t,k) in zip((205,381,545,693),[("Spinal stretch reflex","reflex"),("Exercise","exercise"),("Pelvis","pelvis"),("Gut wall","gut")]):
         link(t,route(k),x,96,12)
@@ -178,8 +191,8 @@ def orientation():
     for i,(k,title,desc,u) in enumerate(names):
         x=M+278*i;image(k,x,241,258,205,u,is_capture=True)
         link(title,u,x,215,15);paragraph(desc,x,195,251,13.5,18.8)
-    paragraph("All three captures come from the 0.5-mm Allen annotation of a symmetric population-average MRI template. The colours identify selected anatomical associations. The resting or moving brain of an individual would require a separate measurement.",M,112,W-2*M,12.7,17,color=SUB)
-    footer(key,("Find Full brain controls","@localviews"))
+    paragraph("These earlier companion views use the Allen atlas on a 0.5 mm grid. Its symmetric MRI template averages scans from many people. The middle image shows the corpus callosum in grey. The cover shows it in teal. Neither colour measures brain activity.",M,112,W-2*M,12.7,17,color=SUB)
+    footer(key,("Find Full brain controls","@parent-atlas"))
 
 def section(s):
     key,group,title,intro,ids,nav=s; keys=ids.split()
@@ -192,7 +205,11 @@ def section(s):
             image(k,x,173,w,211,m["source"])
             bottom=paragraph(caption,x,161,w,12.3,16.4)
             if bottom<74:raise ValueError(f"Caption too long: {k} {bottom}")
-            link(m["credit"],m["source"],x,67,9.7);link(m["license"],m["license_url"],x,55,9.1)
+            link(m["credit"],m["source"],x,67,9.7)
+            # The credit above starts at 64 pt. Leave a 1 pt gap between separate actions.
+            line(m["license"],x,55,9.1,True,TEAL)
+            width=pdfmetrics.stringWidth(m["license"],"Bold",9.1)
+            destination(m["license_url"],(x,52,x+width,63))
     else:
         k=keys[0];t,mode,caption=PLATES[k];m=plates[k]
         image(k,M,61,493,392,m["source"])
@@ -266,14 +283,14 @@ def index():
         line(label,x,y,12.15,True)
         link(f"p. {page_no[k]:02d}","@"+k,x,y-16,10.8)
         link(anchor,u,x+52,y-16,10.8);hr(x,y-25,x+391)
-    footer(key,("Start the offline model","@localviews"))
+    footer(key,("Offline model directions","@localviews"))
 
 def local_views():
     key="localviews"
     begin(key,"Open a view on your own computer","Offline companion",
-        "Extract Backslash-Atlas.zip in full. With Python 3.10+ available, run Linux.sh on Linux, macOS.command on macOS or Windows.cmd on Windows. Leave the launcher running. If the browser does not open, copy the printed address into it.")
-    line("Choose the tab, then the named option",M,442,15,True)
-    paragraph("Or remove any existing # fragment from the printed local address and append the text below. The port can change each time the launcher starts.",M,426,W-2*M,12,16)
+        "Extract Backslash-Atlas.zip. With Python 3.10+ installed, run Linux.sh, macOS.command or Windows.cmd. Keep the launcher running. If the browser stays closed, copy the printed address into it. On a phone, load the 3D brain when prompted.")
+    line("Choose a tab and a view in the wider atlas",M,442,15,True)
+    paragraph("Open the named view or add the code beginning with # to the local address. Remove any earlier # and what follows it.",M,426,W-2*M,12,16)
     controls=json.loads((BASE/"controls.json").read_text())
     items=[("Brain",v,brain(k),k) for k,v in controls["landmarks"].items() if k in ("medial","motor","sensory","vpl","cerebellum","insula","cingulate","hypothalamus")]
     items += [("Brain","Hypothalamus → Coronal section",coronal_url,"coronal"),
@@ -282,34 +299,52 @@ def local_views():
               ("Brainstem sections","Medulla · solitary and vagal motor nuclei",stem("medulla"),"medulla"),
               ("Cord & organs","Cord and organs",body("all"),"all")]
     for i,(tab,label,target,k) in enumerate(items):
-        col,row=divmod(i,7);x=M+col*416;y=380-row*44
-        c.bookmarkHorizontalAbsolute("local-"+k,y+17)
-        paragraph(tab+"  /  "+label,x,y+12,392,11.4,14,bold=True)
+        col,row=divmod(i,7);x=M+col*416;y=379-row*38.4
+        c.bookmarkPage("local-"+k,fit="XYZ",left=x-6,top=y+17,zoom=0)
+        if paragraph(tab+"  /  "+label,x,y+12,392,11.4,14,bold=True)<y-3: raise ValueError(label)
         line("#"+target.split("#",1)[1],x,y-16,10.5,color=TEAL)
-        hr(x,y-25,x+392)
-    paragraph("For the original region finder, annotation planes and camera controls, choose Full brain controls in the companion header.",M,67,W-2*M,11.5,14,color=SUB)
+        hr(x,y-21,x+392)
+    x=M+416
+    y=379-6*38.4
+    c.bookmarkPage("parent-atlas",fit="XYZ",left=x-6,top=y+17,zoom=0)
+    line("Full brain controls   /   Under Atlas resources on small screens",x,y+1,11.4,True)
+    line("Explore full atlas labels → Find a structure → Show voxel in all three cuts",x,y-16,10.6,color=TEAL)
+    hr(x,y-21,x+392)
+    c.bookmarkPage("two-arches",fit="XYZ",left=M-4,top=119,zoom=0)
+    line("The two arches on the cover",M,107,13,True)
+    y=paragraph("In the extracted folder, open viewer/backslash/study.html. Choose Two arches, then Just the two arches. In Region index, select All regions. Enter 10561 (callosum), 12157 (anterior cingulate) or 12158 (posterior cingulate). Choose Show region or Atlas section.",M,97,W-2*M,12.3,16)
+    if y < 54: raise ValueError("Arch directions touch the footer")
     footer(key,("Find a circuit","@localroutes"))
 
 def circuit_guide(key,title,ids):
     begin(key,title,"Offline companion",
-        "In the model, open Follow a circuit and select the title below. Use Next or choose a numbered stop. You can also append the printed fragment to the launcher’s local address, replacing any earlier fragment. The first stop has step=0.")
+        "In the wider atlas, choose Follow a circuit. The numbers show viewing order. Some stops describe parallel branches. To open a stop, add its code to the launcher address, replacing any earlier # fragment.")
     controls=json.loads((BASE/"controls.json").read_text())["routes"]
-    y=443
-    for k in ids:
+    gap=80 if len(ids)==5 else 98
+    for row,k in enumerate(ids):
         name,stops=controls[k]
-        c.bookmarkHorizontalAbsolute("circuit-"+k,y+16)
-        line(name,M,y,15,True)
-        line(f"#route={k}&step=0",573,y,11.4,color=TEAL)
-        sequence="     ".join(f"{i+1}. {t}" for i,t in enumerate(stops))
-        b=paragraph(sequence,M,y-11,W-2*M,12.6,16.3)
-        hr(M,b-11,W-M);y=b-33
+        y=447-row*gap
+        line(name,M,y,14.2,True)
+        code="#route="+k+"&step="
+        if k=="autonomic": line("Compare the spinal and vagal routes.",M+320,y,11.4,color=SUB)
+        if k=="reflex": line("Compare the local reflex with the route to the cerebellum.",M+320,y,11.4,color=SUB)
+        step=(W-2*M)/len(stops)
+        for i,t in enumerate(stops):
+            x=M+step*i
+            c.bookmarkPage(f"stop-{k}-{i}",fit="XYZ",left=x-4,top=y+14,zoom=0)
+            caption=f"{i+1}   {code}{i}"
+            if pdfmetrics.stringWidth(caption,"Bold",10.8)>step-12:raise ValueError(caption)
+            line(caption,x,y-20,10.8,True,TEAL)
+            base=paragraph(t,x,y-25,step-12,12,13.6)
+            if base<y-gap+22:raise ValueError("Stop label overflows "+k+str(i))
+        hr(M,y-gap+18,W-M)
     footer(key,("Model launch instructions","@localviews"))
 
 def evidence():
     key="evidence"
-    begin(key,"Where the images and routes come from","Sources & image use","Each published plate links to its original figure or article. Credits and licence links sit next to the corresponding image. The reference frames differ; the atlas does not register them to a single person.")
+    begin(key,"Where the images and routes come from","Sources & image use","The 22 published plates link to their sources online. The seven companion images link to instructions in this PDF. The reference brains and body come from different people.")
     items=[
-        ("Brain","Song-Lin Ding, Joshua J. Royall, Susan M. Sunkin, Benjamin A. C. Facer, Phil Lesnar, Amy Bernard, Lydia Ng and Ed S. Lein (2020). Allen Human Reference Atlas – 3D v1.0.0. © 2019 Allen Institute for Brain Science. Left labels on ICBM 2009b Nonlinear Symmetric; selected, coloured and rendered for this atlas.",ALLEN),
+        ("Brain","Song-Lin Ding, Joshua J. Royall, Susan M. Sunkin, Benjamin A. C. Facer, Phil Lesnar, Amy Bernard, Lydia Ng and Ed S. Lein (2020). Allen Human Reference Atlas – 3D v1.0.0. © 2019 Allen Institute for Brain Science. RRID:SCR_017764. The left and midline labels use ICBM 2009b Nonlinear Symmetric.",ALLEN),
         ("Brainstem","V. Coulombe, S. Saikali, L. Goetz, M. A. Takech, É. Philippe, A. Parent and M. Parent (2021). Right hemi-brainstem of one 61-year-old woman. Sections parallel to the pontomesencephalic junction; check each scale bar.",STEM),
         ("Body","Kristen Browne and Heidi Schlehlein (2026). 3D Reference Organ Set for Female, v1.10. Four selected organ groups retain their HRA coordinates. The viewer supplies the display colours and camera. Source data include the National Library of Medicine Visible Human Dataset.",HRA),
         ("Reference plates","Journal figures and OpenStax illustrations retain their original labels, scales and colours. Reproductions are fitted to the page and encoded for PDF. Original typography inside a supplied image belongs to that source.","@find"),
@@ -333,10 +368,10 @@ source_view("coronal","Find the hypothalamus in its source section","Coronal ana
      ("What the colour means","At this level 98 source-left voxels carry parent label 10467 directly. Other hypothalamic tissue can have a more specific label. This sparse patch alone gives neither the full hypothalamic outline nor the borders of its nuclei.")],ALLEN,
     "Song-Lin Ding and Allen Institute for Brain Science · Human Reference Atlas – 3D, 2020 v1.0.0 · CC BY 4.0. Author-selected section and colour.")
 source_view("sections","Read the brainstem one section at a time","The brainstem viewer",
-    "The companion moves from the midbrain and upper pons to a sequence of three medullary sections. This capture shows the middle medullary level. Select the image to inspect it in the companion.","brainstem",stem("medulla"),
+    "The midbrain and upper pons lead into three sections of the medulla. This image shows the middle level. Select it for directions to the same plate in the wider atlas.","brainstem",stem("medulla"),
     [("Compare adjacent levels","Plate 36 lies at −34.87 mm, plate 37 at −35.87 mm and plate 38 at −36.87 mm. Follow the solitary nucleus across all three. Its outline changes with the level."),
      ("Read the stains","Cresyl violet reveals cell-body patterns. Luxol fast blue reveals myelinated fibres. These are adjacent tissue sections from the donor’s right side. The interactive brain view uses the left side of a different reference.")],STEM,
-    "Coulombe et al. (2021) · Fig. 38, plate 37 · CC BY 4.0. Viewer capture includes article image and section controls.")
+    "Coulombe et al. (2021) · Plate 37 · CC BY 4.0. The companion shows the published plate with controls for moving between sections.")
 for s in SECTIONS[8:13]:section(s)
 pressure();section(SECTIONS[13])
 source_view("body","Keep the cord and organs in their own frame","The body model",

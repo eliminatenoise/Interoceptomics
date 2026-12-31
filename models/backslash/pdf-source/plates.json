@@ -121,7 +121,7 @@
   },
   "hypothalamus3d": {
     "title": "Hypothalamic nuclei",
-    "source": "https://www.nature.com/articles/s41597-020-00644-8/figures/5",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7492465/pdf/#page=7",
     "credit": "Neudorfer et al. (2020), Fig. 5",
     "license": "CC BY 4.0",
     "authors": "Clemens Neudorfer, Jürgen Germann, Gavin J. B. Elias, Robert Gramer, Alexandre Boutet, Andres M. Lozano",
@@ -132,7 +132,7 @@
   "pag": {
     "title": "Periaqueductal gray (PAG)",
     "source": "https://www.frontiersin.org/files/Articles/627656/xml-images/fnana-15-627656-g0006.webp",
-    "credit": "Coulombe et al. (2021), Fig. 6",
+    "credit": "Coulombe et al. (2021), Plate 5",
     "license": "CC BY 4.0",
     "authors": "Coulombe V, Saikali S, Goetz L, Takech MA, Philippe É, Parent A, Parent M.",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -143,7 +143,7 @@
   "pbn": {
     "title": "Parabrachial nuclei (PBN)",
     "source": "https://www.frontiersin.org/files/Articles/627656/xml-images/fnana-15-627656-g0052.webp",
-    "credit": "Coulombe et al. (2021), Fig. 52",
+    "credit": "Coulombe et al. (2021), Plate F",
     "license": "CC BY 4.0",
     "authors": "Vincent Coulombe, Stephan Saikali, Laurent Goetz, Mohamad A. Takech, Éric Philippe, André Parent and Martin Parent",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
@@ -154,7 +154,7 @@
   "medulla": {
     "title": "Solitary nucleus and nucleus ambiguus",
     "source": "https://www.frontiersin.org/files/Articles/627656/xml-images/fnana-15-627656-g0038.webp",
-    "credit": "Coulombe et al. (2021), Fig. 38",
+    "credit": "Coulombe et al. (2021), Plate 37",
     "license": "CC BY 4.0",
     "authors": "Vincent Coulombe, Stephan Saikali, Laurent Goetz, Mohamad A. Takech, Éric Philippe, André Parent and Martin Parent",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",

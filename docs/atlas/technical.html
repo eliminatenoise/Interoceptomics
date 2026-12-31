@@ -14,10 +14,11 @@
 <a href="simple.html">Simple edition</a>
 </nav>
 <main>
-<p><small>Viewer version of 13 December 2026 · <a href="RELEASE-NOTES.txt">what changed</a> (a plain-text file)</small></p>
+<p><small>Atlas Viewer download of 13 December 2026 · <a href="RELEASE-NOTES.txt">what changed</a> (a plain-text file)</small></p>
 <h1>Interoceptomics Atlas Viewer · Technical guide</h1>
+<p>On the website, choose <strong>Two arches</strong> to compare the teal corpus callosum with the violet cingulate gyrus. Choose <strong>Just the two arches</strong> to hide the neighbouring folds. The Atlas Viewer ZIP uses the earlier colours. For this comparison and the illustrated PDF offline, choose <strong>Backslash-Atlas.zip</strong> under <strong>Offline copies</strong> in the project README.</p>
 
-<p>The Interoceptomics Atlas Viewer shows, in a web browser, a 3D model of the left half of the human brain. The model can be turned, cut through and measured, and 54 of its regions can be shown on their own. It is made from a brain atlas: a published map that divides the brain into named regions. The atlas is the Allen Institute’s reference atlas of the human brain. The model has 141 named regions on a grid of 0.5 mm cubes. Three colours mark the regions that this project links to movement and touch (blue), to the automatic running of the organs (copper), and to where the two meet (purple). The project is Interoceptomics, a proposed field of science that joins the body’s sense of its own interior (for example of a heartbeat or a breath) to the mapping of nerve connections.</p>
+<p>The Interoceptomics Atlas Viewer shows, in a web browser, a 3D model of the left half of the human brain. The model can be turned, cut through and measured, and 54 of its regions can be shown on their own. It is made from a brain atlas: a published map that divides the brain into named regions. The atlas is the Allen Institute’s reference atlas of the human brain. The model has 141 named regions on a grid of 0.5 mm cubes. Blue, copper and purple identify the somatic, autonomic and integration groups. Teal and two shades of violet identify anatomical landmarks. The project is Interoceptomics, a proposed field of science that joins the body’s sense of its own interior (for example of a heartbeat or a breath) to the mapping of nerve connections.</p>
 
 <p>The viewer is a picture of published anatomy, and its colours are a reading of published sources. No brain activity was recorded for it, and nothing in it has been validated, which means confirmed by tests. The limits are listed under <a href="#limits">Limits of the viewer</a>.</p>
 
@@ -27,7 +28,7 @@
 
 <h2 id="open">Open the viewer on the website or from the download</h2>
 
-<p>You can open the atlas on the project’s website or run it on your computer. The download is <a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">a ZIP file</a>, for use without an internet connection.</p>
+<p>You can open the atlas on the project’s website or run it on your computer. The <a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">Atlas Viewer ZIP</a> contains the 3D viewer and linked sections for offline use.</p>
 
 <p><a class="open" href="https://eliminatenoise.github.io/Interoceptomics/atlas/">Open the viewer on the website</a></p>
 
@@ -52,7 +53,7 @@
 <h3 id="offline">Start the download</h3>
 
 <ol>
-<li><a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">Download the ZIP</a> and extract all of it into a folder.</li>
+<li><a href="https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/atlas-viewer/Interoceptomics-Atlas-Viewer.zip">Download Interoceptomics-Atlas-Viewer.zip</a> and extract all of it into a folder.</li>
 <li>In that folder, start the viewer with the start file for your system:
 <div data-columns="Start files by operating system">
 <table>
@@ -148,7 +149,7 @@
 <div data-columns="Region colours">
 <table>
 <tr><th>Choice</th><th>Colours</th></tr>
-<tr><td><strong>All three groups</strong></td><td>Blue, copper and purple at once.</td></tr>
+<tr><td><strong>All three groups</strong></td><td>Blue, copper and purple show role groups. Teal and two shades of violet mark three anatomical labels.</td></tr>
 <tr><td><strong>Somatic: movement and touch</strong></td><td>Blue: regions linked to moving the body and feeling touch.</td></tr>
 <tr><td><strong>Autonomic: running the organs</strong></td><td>Copper: regions linked to the automatic running of the organs.</td></tr>
 <tr><td><strong>Integration: where the two meet</strong></td><td>Purple: regions that this project places where the two meet. Every coloured region is one of them.</td></tr>
@@ -156,7 +157,8 @@
 </table>
 </div>
 
-<p>A region is drawn in one colour at a time. With <strong>All three groups</strong>, a region that belongs to more than one group has the colour of one of its groups, so the colour alone does not give all its groups. With a single group chosen, every region that belongs to it takes that group’s colour.</p>
+<p>Choose <strong>Inner face (medial)</strong> and <strong>All three groups</strong>. On the website, teal marks the corpus callosum (10561). The cingulate gyrus curves above it. Deep violet marks its anterior part (12157) and light violet its posterior part (12158).</p>
+<p>These colours indicate anatomical position. The anterior part belongs to the integration and autonomic groups in this viewer. Neither the posterior part nor the corpus callosum has a role group assigned here. Select one group at a time to check the assignments.</p>
 
 <p>The colour groups reflect the project’s interpretation of published work. No brain activity was measured. The viewer lists 54 sources. The notes for individual regions cite 49 of them.</p>
 
@@ -164,18 +166,18 @@
 
 <h3 id="find">Find a region and show it alone</h3>
 
-<p>Type a name, an abbreviation or an atlas number into <strong>Find a region</strong> (for example <code>insula</code>, <code>VPL</code> or <code>13230</code>) and pick from the list under it. The list has three groups. The group states what the model can do with the region:</p>
+<p>Type a name, an abbreviation or an atlas number into <strong>Find a region</strong> (for example <code>insula</code>, <code>VPL</code> or <code>13230</code>) and pick from the list under it. In the 3D panel, <code>anterior cingulate</code> finds the rostral part and <code>posterior cingulate</code> finds the caudal part. The list has three groups. The group states what the model can do with the region:</p>
 
 <div data-columns="Ways to show a region">
 <table>
 <tr><th>Group in the list</th><th>Regions</th><th>What you can do</th></tr>
 <tr><td><strong>Can be shown alone</strong></td><td>54 regions with a surface of their own, and five ready-made groups of them, such as the whole insula.</td><td><strong>Show it alone</strong> hides everything else. <strong>Zoom to it</strong> centres the region and zooms in. <strong>Show the whole brain</strong> brings the rest back. For some regions <strong>Zoom to it</strong> can be chosen only while the region is shown alone: for the twenty regions drawn only when you ask, listed below, and for VPL, VPM, the parietal operculum and the red nucleus (a small region deep in the brain).</td></tr>
-<tr><td><strong>Part of a larger surface</strong></td><td>82 regions merged into larger surfaces.</td><td>Selecting one turns its part of the larger surface dark grey where that surface is in sight. It cannot be shown alone.</td></tr>
+<tr><td><strong>Part of a larger surface</strong></td><td>82 regions merged into larger surfaces.</td><td>Selection changes the exposed part of the surface. The region cannot be shown alone. With <strong>All three groups</strong>, the callosum and anterior cingulate darken on selection. The posterior cingulate becomes lighter. Other selections here turn dark grey. With a single group or <strong>No colours</strong>, selecting any of these three landmarks turns it dark grey.</td></tr>
 <tr><td><strong>Named only, no surface</strong></td><td>Nuclei (clusters of nerve cells) of the thalamus that the atlas names, five in all: mediodorsal nucleus of thalamus (MD), lateral posterior nucleus of thalamus (LP), ventral lateral nucleus of thalamus (VL), centromedian nucleus of thalamus (CM) and parafascicular nucleus of thalamus (Pf). The thalamus is a mass of grey matter (tissue where the bodies of the nerve cells lie) deep in the middle of the brain.</td><td>Their notes can be read. They lie inside the thalamus, and no point of any surface in the model belongs to them.</td></tr>
 </table>
 </div>
 
-<p>Those three groups are all 141 of the atlas’s regions. Picking from the list can change <strong>Starting view</strong>: a region of the insula, or the whole insula, turns it to <strong>Insula exposed</strong>; anything else under <strong>Can be shown alone</strong> turns it to <strong>Deep regions</strong>, except the regions whose <strong>Zoom to it</strong> waits for <strong>Show it alone</strong>. Of those, VPL, VPM, the red nucleus and the twenty regions drawn only when you ask keep the view. The parietal operculum, which has a surface of its own and is also part of the brain’s outer surface, acts as a cortical region under <strong>Part of a larger surface</strong> does: picked in <strong>Inner face (medial)</strong> or <strong>Outer face (lateral)</strong>, either keeps the view; picked in <strong>Insula exposed</strong> or <strong>Deep regions</strong>, either turns it to <strong>Outer face (lateral)</strong>, which shows little or nothing of many of these cortical regions: those on the inner face or the underside (for example the cingulate gyrus and the precuneus) and those deep in the groove along the side (for example the frontal operculum). Use <strong>Inner face (medial)</strong> for those on the inner face; the flat cuts show every region. <strong>Show the whole brain</strong> then returns to the view that is chosen.</p>
+<p>Those three groups are all 141 of the atlas’s regions. Picking from the list can change <strong>Starting view</strong>: a region of the insula, or the whole insula, turns it to <strong>Insula exposed</strong>; anything else under <strong>Can be shown alone</strong> turns it to <strong>Deep regions</strong>, except the regions whose <strong>Zoom to it</strong> waits for <strong>Show it alone</strong>. Of those, VPL, VPM, the red nucleus and the twenty regions drawn only when you ask keep the view. The parietal operculum, which has a surface of its own and is also part of the brain’s outer surface, acts as a cortical region under <strong>Part of a larger surface</strong> does: picked in <strong>Inner face (medial)</strong> or <strong>Outer face (lateral)</strong>, either keeps the view; from <strong>Insula exposed</strong> or <strong>Deep regions</strong>, selecting either cingulate part in the list opens <strong>Inner face (medial)</strong>. Other cortical regions on shared surfaces and the parietal operculum open <strong>Outer face (lateral)</strong>. This view shows little or nothing of many of these cortical regions, including those on the inner face or the underside (for example the cingulate gyrus and the precuneus) and those deep in the groove along the side (for example the frontal operculum). Use <strong>Inner face (medial)</strong> for those on the inner face; the flat cuts show every region. <strong>Show the whole brain</strong> then returns to the view that is chosen.</p>
 <p>While isolation is off, selecting an individual region with its own surface in the active preset preserves the camera angle, position and zoom. A region assigned to a different preset still switches the view.</p>
 
 <p><a href="omissions-technical.html">Twenty of the regions are drawn only when you ask</a>: the white matter of the forebrain and five of its fibre bundles, the nine fluid spaces, the four regions of the smell pathway (which carries smell from the nose into the brain), and the claustrum (a thin sheet of grey matter). Pick one and choose <strong>Show it alone</strong>; its surface loads when you pick it. Every region can also be read in <a href="#cuts">the flat cuts</a>.</p>
@@ -260,7 +262,7 @@
 
 <ul>
 <li>One reference brain, left half. The atlas was drawn on an averaged reference brain (the ICBM 2009b nonlinear symmetric MNI152 average), not on a person. It is nobody’s brain. The atlas labels almost only the left side: all 141 regions have voxels on the left, 22 have some on the midline and 7 have some on the right. The 3D model draws the left side up to the midline.</li>
-<li>The colours are a reading, not a recording. A region can belong to more than one group. No colour does not mean that a region does nothing, only that this project gave it no colour group: 81 of the atlas’s 141 regions carry none.</li>
+<li>Of the 141 regions, 81 lack a role assignment in this viewer. Landmark colours leave that count unchanged. A missing assignment cannot establish that a region has no role.</li>
 <li>The grid steps in 0.5 mm. Borders follow the atlas’s cubes, so small regions look blocky. Most surfaces were smoothed a little, and the smoothing moved no point more than 0.125 mm; the surfaces of VPL, VPM, the red nucleus and the parietal operculum were not smoothed. Where the model is cut at the midline, points beyond the midline were moved onto it, by at most 0.25 mm.</li>
 <li>The atlas gives no voxels of their own to the small nuclei that regulate the organs, so they are not drawn separately. They lie in the brainstem (the stalk at the base of the brain that joins the rest of the brain to the spinal cord) and in the hypothalamus (a small region at the base of the brain). The same holds for the separate deep nuclei of the cerebellum (the folded part at the back of the brain, below the hemispheres), which the atlas has only together, as one region, the cerebellar deep nuclei.</li>
 <li>The atlas does not mark the working fields of the cortex, the areas defined by the work they do, such as the field that first receives touch from the body. A coloured stretch of cortex is the atlas’s outline, not a field that has been shown to do that work.</li>

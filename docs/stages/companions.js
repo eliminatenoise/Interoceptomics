@@ -4,7 +4,7 @@ export const cameraRestart = 'Keep the game tab visible while you allow video. I
 
 export const backslashDownload = {
   label: 'Download Backslash circuits and PDF (ZIP)',
-  url: 'https://github.com/eliminatenoise/Interoceptomics/raw/main/downloads/backslash/Backslash-Atlas.zip',
+  url: 'https://github.com/eliminatenoise/Interoceptomics/releases/download/backslash-2027-01-01/Backslash-Atlas.zip',
   stagesWithResource: ['myoception', 'visceroception', 'composite', '5.3', 'mechanics']
 };
 const neuro = 'https://eliminatenoise.github.io/NeuroTranslation/';

@@ -28,3 +28,21 @@ th { background: #e5eef2; }
 td:first-child { width: 29%; }
 @media (max-width: 28rem) { th, td { padding: 0.4rem; } }
 @media print { :root { background: #fff; } main { padding: 0; } }
+
+@media screen and (max-width: 36em) {
+  main { padding-inline: clamp(14px, 4vw, 1rem); overflow-wrap: anywhere; }
+  li, dd { hyphens: auto; }
+  ol, ul { padding-inline-start: 1.5em; }
+  table, thead, tbody, tr, th, td { display: block; }
+  th, td { padding: .45em 0; }
+  th { padding-inline: .35em; }
+  td:first-child { width: auto; border-bottom: 0; padding-bottom: 0; }
+}
+@media screen and (max-width: 18em) {
+  h1 { font-size: clamp(1.25rem, 13.25vw, 1.9rem); }
+  h2 { font-size: clamp(1.12rem, 11.75vw, 1.45rem); }
+  h3 { font-size: 1.1rem; }
+  h1, h2, h3 { letter-spacing: -.02em; }
+  ol, ul { padding-inline-start: 1.12em; }
+  li + li { margin-top: .9em; }
+}
